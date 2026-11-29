@@ -551,7 +551,14 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
     const sourceWidth = transform ? this.props.width : canvas.width;
     const sourceHeight = transform ? this.props.height : canvas.height;
     const centerOffset = (transform?.offsetX || 0) * pixelSize;
-    if (iconScaleX === 1 && iconScaleY === 1 && !centerOffset) {
+    if (
+      iconScaleX === 1 &&
+      iconScaleY === 1 &&
+      !centerOffset &&
+      (!transform ||
+        (canvas.width === sourceWidth * pixelSize &&
+          canvas.height === sourceHeight * pixelSize))
+    ) {
       drawLayers(ctx, pixelSize);
       return;
     }
@@ -1148,10 +1155,7 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
         gridHeight = column.length;
       }
     }
-    const offsetX =
-      resolvedTargetWidth > grid.length
-        ? Math.round((resolvedTargetWidth - grid.length) / 2)
-        : 0;
+    const offsetX = Math.round((resolvedTargetWidth - grid.length) / 2);
     const offsetY =
       resolvedTargetHeight > gridHeight ? resolvedTargetHeight - gridHeight : 0;
     for (let x = 0; x < grid.length; x++) {
@@ -1387,10 +1391,15 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
     );
     const canvasWidth = liveCanvasSize.width;
     const canvasHeight = liveCanvasSize.height;
-    const clampedFitWidth = fitToFrame
+    const fitPreview =
+      fitToFrame ||
+      resolvedLayers.some(
+        (layer) => (layer?.grid?.length || 0) > FULL_GRID_FIT_TARGET
+      );
+    const clampedFitWidth = fitPreview
       ? Math.min(canvasWidth, FULL_GRID_FIT_TARGET * size)
       : canvasWidth;
-    const clampedFitHeight = fitToFrame
+    const clampedFitHeight = fitPreview
       ? Math.min(canvasHeight, FULL_GRID_FIT_TARGET * size)
       : canvasHeight;
     const cropWidthUnits = Math.min(CANVAS_FIT_TARGET, gridWidth);
@@ -1398,7 +1407,7 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
     const cropWidth = cropWidthUnits * size;
     const cropHeight = cropHeightUnits * size;
     const displayScale =
-      fitToFrame && canvasWidth > 0 && canvasHeight > 0
+      fitPreview && canvasWidth > 0 && canvasHeight > 0
         ? Math.min(
             cropWidth / clampedFitWidth,
             cropHeight / clampedFitHeight,
