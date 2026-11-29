@@ -1391,15 +1391,10 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
     );
     const canvasWidth = liveCanvasSize.width;
     const canvasHeight = liveCanvasSize.height;
-    const fitPreview =
-      fitToFrame ||
-      resolvedLayers.some(
-        (layer) => (layer?.grid?.length || 0) > FULL_GRID_FIT_TARGET
-      );
-    const clampedFitWidth = fitPreview
+    const clampedFitWidth = fitToFrame
       ? Math.min(canvasWidth, FULL_GRID_FIT_TARGET * size)
       : canvasWidth;
-    const clampedFitHeight = fitPreview
+    const clampedFitHeight = fitToFrame
       ? Math.min(canvasHeight, FULL_GRID_FIT_TARGET * size)
       : canvasHeight;
     const cropWidthUnits = Math.min(CANVAS_FIT_TARGET, gridWidth);
@@ -1407,7 +1402,7 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
     const cropWidth = cropWidthUnits * size;
     const cropHeight = cropHeightUnits * size;
     const displayScale =
-      fitPreview && canvasWidth > 0 && canvasHeight > 0
+      fitToFrame && canvasWidth > 0 && canvasHeight > 0
         ? Math.min(
             cropWidth / clampedFitWidth,
             cropHeight / clampedFitHeight,
