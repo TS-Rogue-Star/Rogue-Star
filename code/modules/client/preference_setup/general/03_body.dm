@@ -509,9 +509,6 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 	pref.r_skin			= sanitize_integer(pref.r_skin, 0, 255, initial(pref.r_skin))
 	pref.g_skin			= sanitize_integer(pref.g_skin, 0, 255, initial(pref.g_skin))
 	pref.b_skin			= sanitize_integer(pref.b_skin, 0, 255, initial(pref.b_skin))
-	pref.h_style		= sanitize_inlist(pref.h_style, hair_styles_list, initial(pref.h_style))
-	pref.f_style		= sanitize_inlist(pref.f_style, facial_hair_styles_list, initial(pref.f_style))
-	pref.grad_style		= sanitize_inlist(pref.grad_style, GLOB.hair_gradients, initial(pref.grad_style))
 	pref.r_eyes			= sanitize_integer(pref.r_eyes, 0, 255, initial(pref.r_eyes))
 	pref.g_eyes			= sanitize_integer(pref.g_eyes, 0, 255, initial(pref.g_eyes))
 	pref.b_eyes			= sanitize_integer(pref.b_eyes, 0, 255, initial(pref.b_eyes))
@@ -578,10 +575,17 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 	pref.b_wing3	= sanitize_integer(pref.b_wing3, 0, 255, initial(pref.b_wing3))
 	pref.digitigrade	= sanitize_integer(pref.digitigrade, 0, 1, initial(pref.digitigrade))
 
+	sanitize_appearance_styles() // RS Edit: Character Designer - Load Optimization (Lira, November 2026)
+
+// RS Edit: Character Designer - Load Optimization (Lira, November 2026)
+/datum/category_item/player_setup_item/general/body/proc/sanitize_appearance_styles()
+	pref.h_style		= sanitize_inlist(pref.h_style, hair_styles_list, initial(pref.h_style))
+	pref.f_style		= sanitize_inlist(pref.f_style, facial_hair_styles_list, initial(pref.f_style))
+	pref.grad_style		= sanitize_inlist(pref.grad_style, GLOB.hair_gradients, initial(pref.grad_style))
 	pref.sanitize_body_styles()
 
-// Moved from /datum/preferences/proc/copy_to()
-/datum/category_item/player_setup_item/general/body/copy_to_mob(var/mob/living/carbon/human/character)
+// RS Edit: Character Designer - Load Optimization (Lira, November 2026)
+/datum/category_item/player_setup_item/general/body/proc/copy_appearance_to_mob(var/mob/living/carbon/human/character)
 	// Copy basic values
 	character.r_eyes	= pref.r_eyes
 	character.g_eyes	= pref.g_eyes
@@ -658,6 +662,10 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 	character.g_wing3 =    pref.g_wing3
 
 	character.set_gender(pref.biological_gender)
+
+// Moved from /datum/preferences/proc/copy_to()
+/datum/category_item/player_setup_item/general/body/copy_to_mob(var/mob/living/carbon/human/character)
+	copy_appearance_to_mob(character) // RS Edit: Character Designer - Load Optimization (Lira, November 2026)
 
 	// Destroy/cyborgize organs and limbs.
 	//VOREStation Edit
