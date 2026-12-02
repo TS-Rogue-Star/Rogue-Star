@@ -1,1 +1,5 @@
 The assets within this directory/folder and any sub-directories/sub-folders are credited to VerySoft, and may not be used for any purpose without permission.
+
+The following assets were modified by DameonOwen with permission from and based off of assets created by VerySoft:
+  - tails_128x32_rs.dmi: All icon states
+  - loafs_128x32_rs.dmi: All icon states

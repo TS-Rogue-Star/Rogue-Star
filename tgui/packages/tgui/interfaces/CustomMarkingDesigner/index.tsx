@@ -131,6 +131,7 @@ import {
   buildBodySavedStateFromPayload,
   createReferenceOpacityControls,
   getCanvasFrameStyle,
+  normalizeOverlayGrid,
   buildLocalSessionKey,
   convertCompositeLayerMap,
   createSavingHandlers,
@@ -360,7 +361,9 @@ const mergeGrid = (target: string[][], source?: string[][] | null) => {
 
 const buildAppearanceOverlayGrids = (
   preview: PreviewDirectionEntry[],
-  dirKey: number
+  dirKey: number,
+  canvasWidth: number,
+  canvasHeight: number
 ): {
   head: string[][] | null;
   other: string[][] | null;
@@ -399,7 +402,10 @@ const buildAppearanceOverlayGrids = (
     const merged: string[][] = [];
     layers.forEach((layer) => {
       if (layer.grid?.length) {
-        mergeGrid(merged, layer.grid);
+        mergeGrid(
+          merged,
+          normalizeOverlayGrid(layer.grid, canvasWidth, canvasHeight)
+        );
       }
     });
     return merged.length ? merged : null;
@@ -417,6 +423,8 @@ const applyAppearanceToReferenceSources = (options: {
   appearanceContext: AppearancePreviewContext;
   preview: PreviewDirectionEntry[];
   dirKey: number;
+  canvasWidth: number;
+  canvasHeight: number;
 }) => {
   const {
     referenceParts,
@@ -425,6 +433,8 @@ const applyAppearanceToReferenceSources = (options: {
     appearanceContext,
     preview,
     dirKey,
+    canvasWidth,
+    canvasHeight,
   } = options;
   const preservedParts: Record<string, string[][]> = {};
   const layers: PreviewLayerEntry[] = [];
@@ -509,7 +519,12 @@ const applyAppearanceToReferenceSources = (options: {
     }
     nextReferenceParts.overlay = merged;
   };
-  const appearanceOverlayGrids = buildAppearanceOverlayGrids(preview, dirKey);
+  const appearanceOverlayGrids = buildAppearanceOverlayGrids(
+    preview,
+    dirKey,
+    canvasWidth,
+    canvasHeight
+  );
   if (appearanceOverlayGrids.head) {
     const mergedHeadReferences = applyHeadAppearanceToCanvasReferences({
       referenceParts: nextReferenceParts,
@@ -3549,6 +3564,8 @@ const CustomMarkingDesignerContent = (_props, context) => {
     appearanceContext,
     preview: previewWithAppearance,
     dirKey: currentDirectionKey,
+    canvasWidth,
+    canvasHeight,
   });
   const canvasReferenceParts = buildGenericCanvasReference({
     referenceParts: canvasReferenceSources.referenceParts,

@@ -1547,7 +1547,7 @@ const pickOverlayLayers = (
   return result.length ? result : null;
 };
 
-const normalizeOverlayGrid = (
+export const normalizeOverlayGrid = (
   grid: string[][] | null,
   targetWidth: number,
   targetHeight: number
