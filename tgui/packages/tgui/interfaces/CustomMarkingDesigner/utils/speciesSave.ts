@@ -1,6 +1,8 @@
 // ////////////////////////////////////////////////////////////////////////////////////////
 // Created by Lira for Rogue Star August 2026: Character Designer species save utilities //
 // ////////////////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star November 2026: Character Designer - Load Optimization ///
+// ////////////////////////////////////////////////////////////////////////////////////////
 
 import { retainExpressionDraft } from './expression';
 import type { PreviewDirectionSource } from '../../../utils/character-preview';
@@ -159,6 +161,45 @@ export const syncSpeciesSaveResultState = (
   const nextSpeciesId = result.species_id || null;
   const nextIconBase = result.custom_base || null;
   const nextCustomSpeciesName = result.custom_species || null;
+  const speciesState = {
+    ...(speciesPayload
+      ? {
+          speciesPayload: applyCustomSpeciesNameToPayload(
+            {
+              ...speciesPayload,
+              selected_species: nextSpeciesId,
+              preview_species: nextSpeciesId,
+              selected_icon_base: nextIconBase,
+              preview_icon_base: nextIconBase,
+            },
+            nextCustomSpeciesName
+          ),
+        }
+      : {}),
+    speciesSelection: nextSpeciesId,
+    speciesSavedSelection: nextSpeciesId,
+    speciesIconBaseSelection: nextIconBase,
+    speciesSavedIconBaseSelection: nextIconBase,
+    speciesCustomName: nextCustomSpeciesName || '',
+    speciesSavedCustomName: nextCustomSpeciesName || '',
+    speciesDirty: false,
+    [`speciesLoadInProgress-${stateToken}`]: false,
+    [`speciesReloadPending-${stateToken}`]: false,
+    speciesPendingSave: false,
+    speciesPendingClose: false,
+    [`pendingSave-${stateToken}`]: false,
+    [`pendingClose-${stateToken}`]: false,
+  };
+  if (result.appearance_reload_required) {
+    writeStates({
+      ...speciesState,
+      bodyPayload: null,
+      basicPayload: null,
+      [`bodyMarkingsReloadPending-${stateToken}`]: true,
+      [`basicAppearanceReloadPending-${stateToken}`]: true,
+    });
+    return;
+  }
   const nextMarkings = deepCopyMarkings(result.body_markings);
   const nextOrder = (result.order || []).filter(
     (markId) => !!nextMarkings?.[markId]
@@ -240,29 +281,7 @@ export const syncSpeciesSaveResultState = (
   };
 
   writeStates({
-    ...(speciesPayload
-      ? {
-          speciesPayload: applyCustomSpeciesNameToPayload(
-            {
-              ...speciesPayload,
-              selected_species: nextSpeciesId,
-              preview_species: nextSpeciesId,
-              selected_icon_base: nextIconBase,
-              preview_icon_base: nextIconBase,
-            },
-            nextCustomSpeciesName
-          ),
-        }
-      : {}),
-    speciesSelection: nextSpeciesId,
-    speciesSavedSelection: nextSpeciesId,
-    speciesIconBaseSelection: nextIconBase,
-    speciesSavedIconBaseSelection: nextIconBase,
-    speciesCustomName: nextCustomSpeciesName || '',
-    speciesSavedCustomName: nextCustomSpeciesName || '',
-    speciesDirty: false,
-    [`speciesLoadInProgress-${stateToken}`]: false,
-    [`speciesReloadPending-${stateToken}`]: false,
+    ...speciesState,
     bodyMarkingsState: nextMarkings,
     bodyMarkingsOrder: resolvedOrder,
     bodyMarkingsSelected: nextSelectedId,
@@ -283,9 +302,5 @@ export const syncSpeciesSaveResultState = (
     ),
     [`bodyMarkingsReloadPending-${stateToken}`]: false,
     [`basicAppearanceReloadPending-${stateToken}`]: false,
-    speciesPendingSave: false,
-    speciesPendingClose: false,
-    [`pendingSave-${stateToken}`]: false,
-    [`pendingClose-${stateToken}`]: false,
   });
 };

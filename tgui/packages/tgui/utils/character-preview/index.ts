@@ -72,6 +72,7 @@ export type DiffEntry = {
 
 export type PreviewLayerEntry = {
   type: string;
+  slot?: string | null;
   key: string;
   label?: string;
   source?: string;
@@ -189,6 +190,7 @@ export type PreviewDirectionSource = {
   custom_parts?: Record<string, string[][] | null>;
   part_order?: string[];
   hidden_body_parts?: string[];
+  amputated_parts?: string[];
   marking_excluded_parts?: string[];
 };
 
@@ -214,6 +216,7 @@ export type PreviewDirState = {
   eyeColorMode?: PreviewEyeColorMode;
   partOrder?: string[];
   hiddenBodyParts?: string[];
+  missingFeet?: string[];
   markingExcludedParts?: string[];
   customParts: Record<string, PreviewCustomPartState>;
 };

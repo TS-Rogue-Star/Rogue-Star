@@ -92,7 +92,12 @@
 /datum/tgui_module/custom_marking_designer/proc/get_occupation_context_signature()
 	if(!prefs)
 		return null
-	return md5(json_encode(list(get_equipment_catalog_signature(), prefs.age, prefs.organ_data?["brain"], prefs.identifying_gender, prefs.backbag, prefs.pdachoice, prefs.all_underwear, prefs.all_underwear_metadata, prefs.shoe_hater, prefs.gear, ispAI(prefs.client?.mob))))
+	return md5(json_encode(list(
+		get_equipment_catalog_signature(), prefs.age, prefs.organ_data?[O_BRAIN], prefs.identifying_gender,
+		(/datum/trait/negative/breathes/phoron in prefs.neg_traits), (/datum/trait/negative/breathes/nitrogen in prefs.neg_traits),
+		prefs.backbag, prefs.pdachoice, prefs.all_underwear, prefs.all_underwear_metadata,
+		prefs.shoe_hater, prefs.gear, ispAI(prefs.client?.mob)
+	)))
 
 /datum/tgui_module/custom_marking_designer/proc/get_occupation_revision()
 	return md5(json_encode(list(get_occupation_snapshot(), get_occupation_context_signature())))
@@ -262,15 +267,14 @@
 	var/key = job ? "[job.title]\n[title]" : "none"
 	if(occupation_preview_cache[key])
 		return occupation_preview_cache[key]
-	var/mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin = get_static_gear_recipe_mannequin()
+	var/mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin
 	var/static/list/layers = list(6, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 23, 25, 26, 27)
 	var/list/override = list("job" = job, "title" = title)
 	var/list/gear = list("equipment" = list(), "job" = list(), "loadout" = list())
 	var/list/tail_override
 	var/exception/build_error
 	try
-		reset_mannequin_equipment(mannequin, layers)
-		copy_preferences_to_mannequin_without_marking(mannequin)
+		mannequin = get_prepared_gear_mannequin(layers)
 		tail_override = apply_preview_tail_override(mannequin)
 		for(var/mode in list(EQUIP_PREVIEW_EQUIPMENT, EQUIP_PREVIEW_JOB, EQUIP_PREVIEW_LOADOUT))
 			reset_mannequin_equipment(mannequin, layers)
@@ -300,19 +304,18 @@
 	return result
 
 /datum/tgui_module/custom_marking_designer/proc/stream_occupation_previews(mob/user, request_id, generation, signature, list/queue)
-	set waitfor = FALSE
 	var/next = 1
 	var/sequence = 0
 	while(next <= queue.len)
 		sleep(world.tick_lag > 0 ? world.tick_lag : 1)
 		CHECK_TICK
-		if(QDELETED(src) || generation != occupation_preview_generation || signature != get_occupation_context_signature() || !SStgui.get_open_ui(user, src))
+		if(QDELETED(src) || generation != occupation_preview_generation || !SStgui.get_open_ui(user, src))
 			return
 		var/list/previews = list()
 		var/exception/build_error
 		acquire_preview_payload_build_lock()
 		try
-			if(generation != occupation_preview_generation || signature != get_occupation_context_signature())
+			if(QDELETED(src) || generation != occupation_preview_generation || !SStgui.get_open_ui(user, src) || signature != get_occupation_context_signature())
 				release_preview_payload_build_lock()
 				return
 			while(next <= queue.len && previews.len < 4)
@@ -412,7 +415,7 @@
 	var/datum/tgui/ui = SStgui.get_open_ui(user, src)
 	ui?.send_update(list((saving ? "occupation_save_result" : "occupation_payload") = response, "occupation_context_signature" = get_occupation_context_signature(), "equipment_context_signature" = get_equipment_context_signature(), "loadout_context_signature" = get_loadout_context_signature()))
 	if(ui && !saving && !errors.len && queue.len)
-		stream_occupation_previews(user, request_id, generation, response["context_signature"], queue)
+		run_background_preview(CALLBACK(src, PROC_REF(stream_occupation_previews), user, request_id, generation, response["context_signature"], queue))
 	if(accepted)
 		try
 			refresh_preferences_window_if_visible(TRUE)
