@@ -1,6 +1,8 @@
-// //////////////////////////////////////////////////////////////////////////////
-// Created by Lira for Rogue Star August 2026: New species selection tab added //
-// //////////////////////////////////////////////////////////////////////////////
+// ///////////////////////////////////////////////////////////////////////////////////////
+// Created by Lira for Rogue Star August 2026: New species selection tab added ///////////
+// ///////////////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star November 2026: Character Designer - Load Optimization //
+// ///////////////////////////////////////////////////////////////////////////////////////
 
 import { Component, type InfernoNode } from 'inferno';
 import {
@@ -79,6 +81,8 @@ import type {
 
 type SpeciesTabProps = Readonly<{
   data: CustomMarkingDesignerData;
+  loadRequestId: string | null;
+  requestPayload: () => void;
   setPendingClose: (state: boolean) => void;
   canvasBackgroundOptions: CanvasBackgroundOption[];
   resolvedCanvasBackground: CanvasBackgroundOption | null;
@@ -651,6 +655,7 @@ type SpeciesSaveSectionProps = Readonly<{
   uiLocked: boolean;
   dirty: boolean;
   saveBlocked: boolean;
+  removedTraits?: string[];
   onSave: () => void;
   onSaveAndClose: () => void;
   onDiscardAndClose: () => void;
@@ -662,6 +667,7 @@ const SpeciesSaveSection = ({
   uiLocked,
   dirty,
   saveBlocked,
+  removedTraits,
   onSave,
   onSaveAndClose,
   onDiscardAndClose,
@@ -704,6 +710,11 @@ const SpeciesSaveSection = ({
         />
       </Flex.Item>
     </Flex>
+    {!!removedTraits?.length && (
+      <NoticeBox mt={1} mb={0}>
+        Removed incompatible traits: {removedTraits.join(', ')}.
+      </NoticeBox>
+    )}
   </Section>
 );
 
@@ -1236,6 +1247,50 @@ const SpeciesPreviewColumn = ({
   </Flex>
 );
 
+class SpeciesLoading extends Component<
+  { failed: boolean; onRetry: () => void },
+  { failed: boolean; timedOut: boolean }
+> {
+  state = { failed: false, timedOut: false };
+  private timer?: ReturnType<typeof setTimeout>;
+
+  static getDerivedStateFromProps({ failed }: { failed: boolean }) {
+    return failed ? { failed: true } : null;
+  }
+
+  componentDidMount() {
+    this.timer = setTimeout(() => this.setState({ timedOut: true }), 15_000);
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this.timer);
+  }
+
+  render() {
+    const { failed, timedOut } = this.state;
+    if (failed || timedOut) {
+      return (
+        <Section title="Species">
+          <NoticeBox warning>
+            {failed
+              ? 'The server could not load the species list.'
+              : 'The server has not returned the species list yet.'}
+          </NoticeBox>
+          <Button icon="redo" onClick={this.props.onRetry}>
+            Retry
+          </Button>
+        </Section>
+      );
+    }
+    return (
+      <LoadingOverlay
+        title="Loading species..."
+        subtitle="Fetching available species data. This should only take a moment."
+      />
+    );
+  }
+}
+
 type SpeciesInitializerProps = Readonly<{
   speciesPayload: SpeciesPayload | null;
   dataPayload?: SpeciesPayload | null;
@@ -1243,7 +1298,6 @@ type SpeciesInitializerProps = Readonly<{
   syncPayload: (payload: SpeciesPayload) => void;
   loadInProgress: boolean;
   reloadPending: boolean;
-  setLoadInProgress: (value: boolean) => void;
 }>;
 
 class SpeciesInitializer extends Component<SpeciesInitializerProps> {
@@ -1276,7 +1330,6 @@ class SpeciesInitializer extends Component<SpeciesInitializerProps> {
       requestPayload,
       loadInProgress,
       reloadPending,
-      setLoadInProgress,
     } = this.props;
     if (
       !speciesPayload &&
@@ -1285,7 +1338,6 @@ class SpeciesInitializer extends Component<SpeciesInitializerProps> {
       !loadInProgress
     ) {
       this.hasRequested = true;
-      setLoadInProgress(true);
       requestPayload();
     }
   }
@@ -1451,7 +1503,7 @@ const useSpeciesTabLocalState = (
     'speciesPendingClose',
     false
   );
-  const [loadInProgress, setLoadInProgress] = useLocalState<boolean>(
+  const [loadInProgress] = useLocalState<boolean>(
     context,
     `speciesLoadInProgress-${stateToken}`,
     false
@@ -1496,7 +1548,7 @@ const useSpeciesTabLocalState = (
     'bodyMarkingsOrder',
     (data.body_markings_payload?.order as string[]) || []
   );
-  const [, setBodyMarkingsDirty] = useLocalState<boolean>(
+  const [bodyMarkingsDirty, setBodyMarkingsDirty] = useLocalState<boolean>(
     context,
     'bodyMarkingsDirty',
     false
@@ -1568,7 +1620,6 @@ const useSpeciesTabLocalState = (
     pendingClose,
     setPendingCloseLocal,
     loadInProgress,
-    setLoadInProgress,
     assetRevision,
     speciesReloadPending,
     search,
@@ -1582,6 +1633,7 @@ const useSpeciesTabLocalState = (
     bodyPayload,
     bodyMarkingsState,
     bodyMarkingsOrder,
+    bodyMarkingsDirty,
     setBodyMarkingsDirty,
     markingLayersCache,
     bodyMarkingsPreviewCache,
@@ -1754,10 +1806,16 @@ const resolveSpeciesPreviewBodyMarkings = (options: {
   bodyPayload: BodyMarkingsPayload | null;
   bodyMarkingsState: Record<string, BodyMarkingEntry>;
   bodyMarkingsOrder: string[];
+  bodyMarkingsDirty: boolean;
 }) => {
-  const { bodyPayload, bodyMarkingsState, bodyMarkingsOrder } = options;
+  const {
+    bodyPayload,
+    bodyMarkingsState,
+    bodyMarkingsOrder,
+    bodyMarkingsDirty,
+  } = options;
   const localMarkingKeys = Object.keys(bodyMarkingsState || {});
-  if (localMarkingKeys.length) {
+  if (bodyMarkingsDirty || localMarkingKeys.length) {
     const localOrder = (bodyMarkingsOrder || []).filter(
       (markId) => !!bodyMarkingsState?.[markId]
     );
@@ -1932,6 +1990,8 @@ const resolveSpeciesPreviewBackground = (
 export const SpeciesTab = (props: SpeciesTabProps, context) => {
   const {
     data,
+    loadRequestId,
+    requestPayload,
     setPendingClose,
     canvasBackgroundOptions,
     resolvedCanvasBackground,
@@ -1969,7 +2029,6 @@ export const SpeciesTab = (props: SpeciesTabProps, context) => {
     pendingClose,
     setPendingCloseLocal,
     loadInProgress,
-    setLoadInProgress,
     assetRevision,
     speciesReloadPending,
     search,
@@ -1983,6 +2042,7 @@ export const SpeciesTab = (props: SpeciesTabProps, context) => {
     bodyPayload,
     bodyMarkingsState,
     bodyMarkingsOrder,
+    bodyMarkingsDirty,
     setBodyMarkingsDirty,
     markingLayersCache,
     bodyMarkingsPreviewCache,
@@ -2000,10 +2060,6 @@ export const SpeciesTab = (props: SpeciesTabProps, context) => {
     const next = !previewFitToFrame;
     setPreviewFitToFrame(next);
     setCanvasFitToFrame(next);
-  };
-
-  const requestPayload = () => {
-    act('load_species');
   };
 
   const syncPayload = (payload: SpeciesPayload) => {
@@ -2317,6 +2373,7 @@ export const SpeciesTab = (props: SpeciesTabProps, context) => {
     bodyPayload: selectedSpeciesBodyPayload,
     bodyMarkingsState,
     bodyMarkingsOrder,
+    bodyMarkingsDirty,
   });
   const previewCanvasWidth =
     selectedSpeciesBodyPayload?.preview_width || canvasWidth;
@@ -2380,6 +2437,9 @@ export const SpeciesTab = (props: SpeciesTabProps, context) => {
   const { definitions: bodyMarkingsDefinitions, context: bodyMarkingsContext } =
     resolveBodyMarkingsContext({
       bodyPayload: selectedSpeciesBodyPayload,
+      previewSources: resolvedBasicPayload
+        ? undefined
+        : selectedSpeciesBodyPayload?.preview_sources,
       bodyMarkingsState: speciesPreviewMarkings.markings,
       bodyMarkingsOrder: speciesPreviewMarkings.order,
       appearanceState: appearanceContext.appearanceState,
@@ -2427,11 +2487,14 @@ export const SpeciesTab = (props: SpeciesTabProps, context) => {
           syncPayload={syncPayload}
           loadInProgress={loadInProgress}
           reloadPending={speciesReloadPending}
-          setLoadInProgress={setLoadInProgress}
         />
-        <LoadingOverlay
-          title="Loading species..."
-          subtitle="Fetching available species data. This should only take a moment."
+        <SpeciesLoading
+          key={loadRequestId || 'initial'}
+          failed={
+            !!loadRequestId &&
+            data.species_load_failed_request_id === loadRequestId
+          }
+          onRetry={requestPayload}
         />
       </Box>
     );
@@ -2446,7 +2509,6 @@ export const SpeciesTab = (props: SpeciesTabProps, context) => {
         syncPayload={syncPayload}
         loadInProgress={loadInProgress}
         reloadPending={speciesReloadPending}
-        setLoadInProgress={setLoadInProgress}
       />
       <Flex direction="row" gap={1} wrap={false} align="stretch" height="100%">
         <Flex.Item basis="840px" shrink={0}>
@@ -2480,6 +2542,12 @@ export const SpeciesTab = (props: SpeciesTabProps, context) => {
                 pendingClose={pendingClose}
                 uiLocked={uiLocked || loadInProgress}
                 dirty={speciesDirty}
+                removedTraits={
+                  !speciesDirty &&
+                  data.species_save_result?.species_id === selectedId
+                    ? data.species_save_result.removed_traits
+                    : undefined
+                }
                 saveBlocked={
                   !isSpeciesSaveAllowed(selectedId, speciesCustomName)
                 }

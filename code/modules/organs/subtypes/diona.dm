@@ -215,7 +215,7 @@
 /obj/item/organ/internal/brain/cephalon/Initialize()
 	. = ..()
 	spawn(30 SECONDS)	// FBP Dionaea need some way to be disassembled through surgery, if absolutely necessary.
-		if(!owner.isSynthetic())
+		if(!QDELETED(src) && !QDELETED(owner) && !owner.isSynthetic()) // RS Edit: Character Designer - Load Optimization (Lira, November 2026)
 			vital = FALSE
 
 /obj/item/organ/internal/brain/cephalon/robotize()

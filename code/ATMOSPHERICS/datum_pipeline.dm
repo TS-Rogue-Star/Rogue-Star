@@ -1,3 +1,7 @@
+///////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star October 2026: Piped Gas Flow and Telemetry //
+///////////////////////////////////////////////////////////////////////////////
+
 
 /datum/pipeline
 	var/datum/gas_mixture/air
@@ -19,6 +23,7 @@
 		temporarily_store_air()
 	for(var/obj/machinery/atmospherics/pipe/P in members)
 		P.parent = null
+		P.piped_atmos_invalidate() // RS Add: Piped Gas Flow and Telemetry (Lira, October 2026)
 	members = null
 	edges = null
 	leaks = null
@@ -113,6 +118,7 @@
 			if(!istype(result,/obj/machinery/atmospherics/pipe) && (result!=reference))
 				result.network_expand(new_network, edge)
 
+	SEND_SIGNAL(src, COMSIG_PIPED_ATMOS_CHANGED) // RS Add: Piped Gas Flow and Telemetry (Lira, October 2026)
 	return 1
 
 /datum/pipeline/proc/return_network(obj/machinery/atmospherics/reference)
@@ -166,6 +172,7 @@
 			air.temperature += thermal_conductivity * (modeled_location.special_temperature - air.temperature)
 			if (air.temperature < TCMB)
 				air.temperature = TCMB
+			air.room_atmos_changed() // RS Add: Room Atmosphere Processing (Lira, October 2026)
 			if (network)
 				network.update = TRUE
 
@@ -207,8 +214,10 @@
 
 			if(modeled_location.zone)
 				modeled_location.zone.air.temperature += sharer_temperature_delta/modeled_location.zone.air.group_multiplier
+				modeled_location.zone.air.room_atmos_changed() // RS Add: Room Atmosphere Processing (Lira, October 2026)
 			else
 				modeled_location.air.temperature += sharer_temperature_delta
+				modeled_location.air.room_atmos_changed() // RS Add: Room Atmosphere Processing (Lira, October 2026)
 
 
 	else
@@ -219,6 +228,7 @@
 				(partial_heat_capacity*target.heat_capacity/(partial_heat_capacity+target.heat_capacity))
 
 			air.temperature -= heat/total_heat_capacity
+	air.room_atmos_changed() // RS Add: Room Atmosphere Processing (Lira, October 2026)
 	if(network)
 		network.update = 1
 

@@ -49,6 +49,9 @@ import {
   resolveSelectedSpeciesPreviewSources,
   resolveSharedPreviewSourceSelection,
   resolveBlendMode,
+  filterMarkingHiddenShoes,
+  shouldHidePreviewShoes,
+  getMissingPreviewFeet,
   shouldRetainBodyMarkingBaseLayer,
   splitPreviewOverlayLayers,
   tintGrid,
@@ -103,7 +106,9 @@ import {
   buildBodyPayloadSignature,
   buildBodySavedStateFromPayload,
   cloneEntry,
+  createDefaultBodyMarkingEntry,
   deepCopyMarkings,
+  buildHiddenBodyPartsMapForMarkings,
   isBodyMarkingPartEnabled,
   resolveBodyMarkingColorTarget,
 } from './utils/bodyMarkings';
@@ -236,7 +241,6 @@ const OVERLAY_SLOT_PRIORITY_MAP: Record<string, number> = {
   custom_marking: 40,
 };
 
-const HIDDEN_LEG_PARTS = new Set(['l_leg', 'r_leg', 'l_foot', 'r_foot']);
 const APPEARANCE_OVERLAY_SLOTS = new Set([
   'hair',
   'hair_accessory',
@@ -404,19 +408,6 @@ const applyMaskToGrid = (target: string[][], mask: string[][]) => {
       targetColumn[y] = TRANSPARENT_HEX;
     }
   }
-};
-
-const collectHiddenLegParts = (hiddenBodyParts?: string[] | null): string[] => {
-  if (!Array.isArray(hiddenBodyParts)) {
-    return [];
-  }
-  const parts: string[] = [];
-  for (const partId of hiddenBodyParts) {
-    if (typeof partId === 'string' && HIDDEN_LEG_PARTS.has(partId)) {
-      parts.push(partId);
-    }
-  }
-  return parts;
 };
 
 const buildSuppressedMarkingPartsByDir = (
@@ -844,36 +835,6 @@ const buildHiddenBodyPartsMapForSingleMarking = (
   return hidden;
 };
 
-const buildHiddenBodyPartsMapForMarkings = (
-  defs: Record<string, BodyMarkingDefinition>,
-  entries: Record<string, BodyMarkingEntry>,
-  orderedIds: string[]
-): Record<string, boolean> => {
-  const hidden: Record<string, boolean> = {};
-  for (const markId of orderedIds || []) {
-    const def = defs[markId];
-    const entry = entries[markId];
-    if (!def || !entry) {
-      continue;
-    }
-    const hideList = def.hide_body_parts;
-    if (!Array.isArray(hideList) || !hideList.length) {
-      continue;
-    }
-    for (const partId of def.body_parts || []) {
-      if (!partId || hideList.indexOf(partId) === -1) {
-        continue;
-      }
-      const partState = entry?.[partId] as BodyMarkingPartState;
-      if (!isBodyMarkingPartEnabled(partState?.on)) {
-        continue;
-      }
-      hidden[partId] = true;
-    }
-  }
-  return hidden;
-};
-
 const applyGridOffset = (
   source: string[][],
   offsetX: number,
@@ -994,7 +955,7 @@ const collectMarkingTileAssetPayloads = (
     }
     for (const [partId, payload] of Object.entries(assetsByDir)) {
       const partState = defaultEntry[partId] as BodyMarkingPartState;
-      if (!isBodyMarkingPartEnabled(partState?.on) || !payload) {
+      if (!isBodyMarkingPartEnabled(partState?.on ?? true) || !payload) {
         continue;
       }
       payloads.push(payload);
@@ -1362,9 +1323,10 @@ const prepareAppearanceOverlayEntriesForDir = (options: {
   if (!dirState) {
     return () => [] as PreviewLayerEntry[];
   }
-  const hiddenLegParts = collectHiddenLegParts(dirState.hiddenBodyParts);
-  const hideShoes =
-    hiddenLegParts.includes('l_foot') || hiddenLegParts.includes('r_foot');
+  const hideShoes = shouldHidePreviewShoes(
+    dirState.hiddenBodyParts,
+    dirState.missingFeet
+  );
   const clipMask = tailDef?.clip_mask;
   const overlayAssetsRaw = Array.isArray(dirState.overlayAssets)
     ? (dirState.overlayAssets as Array<GearOverlayAsset | IconAssetPayload>)
@@ -1561,6 +1523,7 @@ const prepareAppearanceOverlayEntriesForDir = (options: {
     return {
       type: 'overlay',
       key: `overlay_body_${dir}_${entry.source}_${entry.slot || index}_${index}`,
+      slot: entry.slot,
       label:
         entry.source === 'equipment'
           ? 'Equipment'
@@ -2971,7 +2934,7 @@ const BodyMarkingsActiveSection = ({
               const partState = selectedEntry[partId] as BodyMarkingPartState;
               const allowColor = selectedDef.do_colouration;
               const partColor =
-                (partState?.color as string) ||
+                (partState?.color && normalizeHex(partState.color)) ||
                 (selectedEntry.color as string) ||
                 selectedDef.default_color ||
                 '#000000';
@@ -3550,9 +3513,7 @@ export const BodyMarkingsTab = (props: BodyMarkingsTabProps, context) => {
     if (!def) {
       return;
     }
-    const entry = cloneEntry<BodyMarkingEntry>(
-      def.default_entry || ({} as BodyMarkingEntry)
-    );
+    const entry = createDefaultBodyMarkingEntry(def);
     if (def.do_colouration && previewTint) {
       entry.color = previewTint;
       if (def.body_parts) {
@@ -3755,28 +3716,6 @@ export const BodyMarkingsTab = (props: BodyMarkingsTabProps, context) => {
     if (!dirty) {
       setDirty(true);
     }
-  };
-
-  const normalizeEntryPartState = (
-    entry: BodyMarkingEntry,
-    def: BodyMarkingDefinition
-  ): BodyMarkingEntry => {
-    if (!def?.body_parts || !def.body_parts.length) {
-      return entry;
-    }
-    const normalized = cloneEntry<BodyMarkingEntry>(entry);
-    for (const partId of def.body_parts) {
-      const raw = normalized[partId] as BodyMarkingPartState;
-      if (!raw || typeof raw !== 'object') {
-        normalized[partId] = { on: true } as BodyMarkingPartState;
-        continue;
-      }
-      normalized[partId] = {
-        on: isBodyMarkingPartEnabled(raw.on),
-        color: raw.color ? normalizeHex(raw.color) : raw.color,
-      } as BodyMarkingPartState;
-    }
-    return normalized;
   };
 
   const toggleAll = (markId: string, value: boolean) => {
@@ -4041,9 +3980,7 @@ export const BodyMarkingsTab = (props: BodyMarkingsTabProps, context) => {
       if (!tileDirections.length || !Object.keys(basePreviewByDir).length) {
         return [];
       }
-      const defaultEntry = cloneEntry<BodyMarkingEntry>(
-        def.default_entry || ({} as BodyMarkingEntry)
-      );
+      const defaultEntry = createDefaultBodyMarkingEntry(def);
       if (!defaultEntry.color && def.default_color) {
         defaultEntry.color = def.default_color;
       }
@@ -4385,7 +4322,11 @@ export const BodyMarkingsTab = (props: BodyMarkingsTabProps, context) => {
     const hiddenPartsMap = buildHiddenBodyPartsMapForMarkings(
       definitions,
       markings,
-      order
+      order,
+      getMissingPreviewFeet(
+        appearanceContext.appearanceState.limbs,
+        activePreviewSources?.[0]?.amputated_parts
+      )
     );
     const hasHiddenParts = Object.keys(hiddenPartsMap).length > 0;
     const previewBase = liveBasePreview.length ? liveBasePreview : basePreview;
@@ -4508,7 +4449,7 @@ export const BodyMarkingsTab = (props: BodyMarkingsTabProps, context) => {
         ...dirEntry,
         layers: [
           ...normalLayers,
-          ...overlayLayers,
+          ...filterMarkingHiddenShoes(overlayLayers, hiddenPartsMap),
           ...after,
           ...priorityLayers,
         ],
@@ -4549,10 +4490,9 @@ export const BodyMarkingsTab = (props: BodyMarkingsTabProps, context) => {
     effectiveSelectedId && definitions[effectiveSelectedId]
       ? definitions[effectiveSelectedId]
       : null;
-  const selectedEntry =
-    effectiveSelectedId && markings[effectiveSelectedId] && selectedDef
-      ? normalizeEntryPartState(markings[effectiveSelectedId], selectedDef)
-      : null;
+  const selectedEntry = effectiveSelectedId
+    ? markings[effectiveSelectedId] || null
+    : null;
   const markingKeysSignature = Object.keys(markings || {})
     .sort()
     .join('|');
