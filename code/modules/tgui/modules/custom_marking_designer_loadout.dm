@@ -1,6 +1,8 @@
-/////////////////////////////////////////////////////////////////////////////////
-// Created by Lira for Rogue Star September 2026: Character Designer - Loadout //
-/////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////
+// Created by Lira for Rogue Star September 2026: Character Designer - Loadout ///////////
+//////////////////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star November 2026: Character Designer - Load Optimization //
+//////////////////////////////////////////////////////////////////////////////////////////
 
 /datum/tgui_module/custom_marking_designer
 	var/loadout_save_in_progress = FALSE
@@ -13,8 +15,8 @@
 /datum/tgui_module/custom_marking_designer/proc/get_loadout_recipe_signature()
 	return get_equipment_catalog_signature()
 
-/datum/tgui_module/custom_marking_designer/proc/get_loadout_variant_cache_key(datum/gear/G, variant, item_path)
-	return "[get_loadout_recipe_signature()]|[G.type]|[G.slot]|[variant]|[item_path]"
+/datum/tgui_module/custom_marking_designer/proc/get_loadout_variant_cache_key(datum/gear/G, variant, item_path, recipe_signature)
+	return "[recipe_signature]|[G.type]|[G.slot]|[variant]|[item_path]"
 
 /datum/tgui_module/custom_marking_designer/proc/cache_loadout_variant(key, list/recipe)
 	loadout_variant_cache -= key
@@ -267,9 +269,9 @@
 			qdel(temporary_item)
 	qdel(template_holder)
 
-/datum/tgui_module/custom_marking_designer/proc/build_loadout_variant(datum/gear/G, variant, item_path, mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin)
+/datum/tgui_module/custom_marking_designer/proc/build_loadout_variant(datum/gear/G, variant, item_path, mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin, cache_key)
 	try
-		return build_loadout_variant_recipe(G, variant, item_path, mannequin)
+		return build_loadout_variant_recipe(G, variant, item_path, mannequin, cache_key)
 	catch(var/exception/error)
 		log_debug("Loadout gallery using base preview for [G.display_name] ([item_path]): [error.name]")
 		reset_mannequin_equipment(mannequin, list(6, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 23, 25, 26, 27))
@@ -277,8 +279,7 @@
 		var/list/source = get_loadout_base_source(item_type)
 		return list("id" = variant || "", "name" = variant || initial(item_type.name), "default_name" = initial(item_type.name), "default_description" = initial(item_type.desc), "icon" = resolve_static_gear_appearance_asset(source[1], source[2], SOUTH), "recipes" = list(), "equippable" = FALSE, "worn" = FALSE, "color" = initial(item_type.color))
 
-/datum/tgui_module/custom_marking_designer/proc/build_loadout_variant_metadata(datum/gear/G, variant, item_path)
-	var/cache_key = get_loadout_variant_cache_key(G, variant, item_path)
+/datum/tgui_module/custom_marking_designer/proc/build_loadout_variant_metadata(datum/gear/G, variant, item_path, cache_key)
 	var/list/cached = loadout_variant_cache[cache_key]
 	if(islist(cached))
 		cache_loadout_variant(cache_key, cached)
@@ -294,8 +295,8 @@
 			base_overlays = list(list("asset" = accent, "colors" = list(initial(pouch_type.accent_color)), "loadout_tint" = FALSE))
 	return list("preview_pending" = !!G.slot && G.slot != "implant", "id" = variant || "", "name" = variant || initial(item_type.name), "default_name" = initial(item_type.name), "default_description" = initial(item_type.desc), "icon" = icon_asset, "recipes" = list(), "equippable" = FALSE, "worn" = FALSE, "color" = initial(item_type.color), "base_overlays" = base_overlays)
 
-/datum/tgui_module/custom_marking_designer/proc/build_loadout_variant_recipe(datum/gear/G, variant, item_path, mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin)
-	var/list/base = build_loadout_variant_metadata(G, variant, item_path)
+/datum/tgui_module/custom_marking_designer/proc/build_loadout_variant_recipe(datum/gear/G, variant, item_path, mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin, cache_key)
+	var/list/base = build_loadout_variant_metadata(G, variant, item_path, cache_key)
 	if(!base["preview_pending"])
 		return base
 	var/icon_asset = base["icon"]
@@ -375,6 +376,7 @@
 	var/signature = md5("[context_signature]|[json_encode(valid)]|[jobban_isbanned(user, "Custom loadout")]")
 	if(loadout_catalog_signature == signature && islist(loadout_catalog))
 		return loadout_catalog
+	var/recipe_signature = get_loadout_recipe_signature()
 	var/list/items = list()
 	var/list/names = valid.Copy()
 	var/list/slots = get_loadout_slots()
@@ -400,9 +402,12 @@
 		var/list/variants = list()
 		if(path_tweak)
 			for(var/variant in path_tweak.valid_paths)
-				variants += list(build_loadout_variant_metadata(G, variant, path_tweak.valid_paths[variant]))
+				var/item_path = path_tweak.valid_paths[variant]
+				var/cache_key = get_loadout_variant_cache_key(G, variant, item_path, recipe_signature)
+				variants += list(build_loadout_variant_metadata(G, variant, item_path, cache_key))
 		else
-			variants += list(build_loadout_variant_metadata(G, "", G.path))
+			var/cache_key = get_loadout_variant_cache_key(G, "", G.path, recipe_signature)
+			variants += list(build_loadout_variant_metadata(G, "", G.path, cache_key))
 		var/permitted = (!G.allowed_roles || (preview_job && (preview_job.title in G.allowed_roles))) && (!G.whitelisted || G.whitelisted == prefs.species)
 		items += list(list("id" = name, "name" = G.display_name, "category" = G.sort_category, "description" = G.description, "cost" = G.cost, "available" = (name in valid), "permitted" = permitted, "slot" = "[G.slot]", "stackable" = (G.slot == slot_tie), "requires_uniform" = (G.slot == slot_wear_id), "tweaks" = tweaks, "variant_tweak" = path_tweak ? "[path_tweak]" : null, "variants" = variants))
 	if(context_signature != get_loadout_context_signature())
@@ -435,7 +440,6 @@
 	return queue
 
 /datum/tgui_module/custom_marking_designer/proc/stream_loadout_previews(mob/user, request_id, generation, recipe_signature, list/queue)
-	set waitfor = FALSE
 	var/sequence = 0
 	var/next = 1
 	var/next_update = world.time
@@ -443,17 +447,17 @@
 	while(next <= queue.len)
 		sleep(world.tick_lag > 0 ? world.tick_lag : 1)
 		CHECK_TICK
-		if(QDELETED(src) || generation != loadout_preview_generation || recipe_signature != get_loadout_recipe_signature() || !SStgui.get_open_ui(user, src))
+		if(QDELETED(src) || generation != loadout_preview_generation || !SStgui.get_open_ui(user, src))
 			return
 		var/list/previews = list()
 		var/exception/build_error
 		acquire_preview_payload_build_lock()
-		var/mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin = get_static_gear_recipe_mannequin()
+		var/mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin
 		try
-			if(generation != loadout_preview_generation || recipe_signature != get_loadout_recipe_signature())
+			if(QDELETED(src) || generation != loadout_preview_generation || !SStgui.get_open_ui(user, src) || recipe_signature != get_loadout_recipe_signature())
 				release_preview_payload_build_lock()
 				return
-			copy_preferences_to_mannequin_without_marking(mannequin)
+			mannequin = get_prepared_gear_mannequin()
 			while(next <= queue.len && previews.len < 20)
 				var/list/task = queue[next++]
 				var/list/entry = task["entry"]
@@ -463,8 +467,8 @@
 				var/item_path = G.path
 				for(var/datum/gear_tweak/path/T in G.gear_tweaks)
 					item_path = T.valid_paths[variant["id"]]
-				var/cache_key = get_loadout_variant_cache_key(G, variant["id"], item_path)
-				var/list/recipe = build_loadout_variant(G, variant["id"], item_path, mannequin)
+				var/cache_key = get_loadout_variant_cache_key(G, variant["id"], item_path, recipe_signature)
+				var/list/recipe = build_loadout_variant(G, variant["id"], item_path, mannequin, cache_key)
 				cache_loadout_variant(cache_key, recipe)
 				variants[task["index"]] = recipe
 				previews += list(list("gear_id" = entry["id"], "variant" = recipe))
@@ -472,7 +476,11 @@
 					break
 		catch(var/exception/error)
 			build_error = error
-		reset_mannequin_equipment(mannequin, list(6, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 23, 25, 26, 27))
+		try
+			reset_mannequin_equipment(mannequin, list(6, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 23, 25, 26, 27))
+		catch(var/exception/reset_error)
+			release_preview_payload_build_lock()
+			throw reset_error
 		release_preview_payload_build_lock()
 		if(QDELETED(src) || generation != loadout_preview_generation || recipe_signature != get_loadout_recipe_signature())
 			return
@@ -601,6 +609,7 @@
 	else
 		loadout_save_in_progress = saving
 		loadout_load_in_progress = !saving
+		acquire_preview_payload_build_lock()
 		if(!saving)
 			generation = ++loadout_preview_generation
 			try
@@ -612,7 +621,6 @@
 			catch(var/exception/error)
 				errors += "Loadout could not be loaded. Please try again."
 				log_error("Character Designer Loadout catalog failed: [error.name]")
-		acquire_preview_payload_build_lock()
 		try
 			if(saving)
 				var/list/values = json_decode(params?["loadout"])
@@ -641,7 +649,7 @@
 	if(ui)
 		ui.send_update(list((saving ? "loadout_save_result" : "loadout_payload") = response, "occupation_context_signature" = get_occupation_context_signature(), "loadout_context_signature" = get_loadout_context_signature(), "equipment_context_signature" = get_equipment_context_signature(), "loadout_recipe_signature" = get_loadout_recipe_signature()))
 	if(ui && !saving && !errors.len && length(preview_queue))
-		stream_loadout_previews(user, request_id, generation, response["recipe_signature"], preview_queue)
+		run_background_preview(CALLBACK(src, PROC_REF(stream_loadout_previews), user, request_id, generation, response["recipe_signature"], preview_queue))
 	if(accepted)
 		try
 			refresh_preferences_window_if_visible(TRUE)

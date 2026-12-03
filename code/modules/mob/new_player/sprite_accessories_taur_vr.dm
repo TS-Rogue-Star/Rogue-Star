@@ -1080,4 +1080,16 @@
 	icon_loaf = 'icons/rogue-star/loafs_64x32.dmi'
 	loaf_offset = 4
 
+/datum/sprite_accessory/tail/taur/bunny/bigtail
+	name = "Big Tail Bunny (Taur, Fat vwag)"
+	icon = 'icons/rogue-star/tails_128x32_rs.dmi'
+	icon_state = "bigtailbunny"
+	extra_overlay = "bigtailbunny-m1"
+	extra_overlay2 = "bigtailbunny-m2"
+	ani_state = "bigtailbunny-f"
+	extra_overlay_w = "bigtailbunny-m1"
+	extra_overlay2_w = "bigtailbunny-f-m2"
+	offset_x = -48
+	icon_loaf = 'icons/rogue-star/loafs_128x32_rs.dmi'
+
 //RS ADD END

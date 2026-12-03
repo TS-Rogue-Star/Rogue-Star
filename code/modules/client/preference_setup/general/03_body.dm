@@ -63,6 +63,7 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 	var/datum/browser/markings_subwindow = null
 
 // Sanitize ear/wing/tail styles
+// RS Edit: Character Preference Filtering (Lira, October 2026)
 /datum/preferences/proc/sanitize_body_styles()
 
 	// Grandfather in anyone loading paths from a save.
@@ -80,25 +81,25 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 			tail_style = instance.name
 
 	// Sanitize for non-existent keys.
-	if(ear_style && !(ear_style in get_available_styles(global.ear_styles_list)))
+	if(ear_style && ear_style != "Normal" && !get_available_style(global.ear_styles_list, ear_style))
 		var/backup = get_available_backup_style(global.ear_styles_list, ear_style)
 		if(backup)
 			ear_style = backup
 		else
 			ear_style = null
-	if(ear_secondary_style && !(ear_secondary_style in get_available_styles(global.ear_styles_list))) // RS EDIT START (Port of VS PR#16513 'Adds a second ear slot.')
+	if(ear_secondary_style && ear_secondary_style != "Normal" && !get_available_style(global.ear_styles_list, ear_secondary_style)) // RS EDIT START (Port of VS PR#16513 'Adds a second ear slot.')
 		var/backup = get_available_backup_style(global.ear_styles_list, ear_style)
 		if(backup)
 			ear_secondary_style = backup
 		else
 			ear_secondary_style = null // RS EDIT END (Port of VS PR#16513 'Adds a second ear slot.')
-	if(wing_style && !(wing_style in get_available_styles(global.wing_styles_list)))
+	if(wing_style && wing_style != "Normal" && !get_available_style(global.wing_styles_list, wing_style))
 		var/backup = get_available_backup_style(global.wing_styles_list, wing_style)
 		if(backup)
 			wing_style = backup
 		else
 			wing_style = null
-	if(tail_style && !(tail_style in get_available_styles(global.tail_styles_list)))
+	if(tail_style && tail_style != "Normal" && !get_available_style(global.tail_styles_list, tail_style))
 		var/backup = get_available_backup_style(global.tail_styles_list, tail_style)
 		if(backup)
 			tail_style = backup
@@ -119,6 +120,19 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 		if(instance.species_allowed && (!species || !(species in instance.species_allowed)) && (!custom_base || !(custom_base in instance.species_allowed))) //VOREStation Edit: Custom Species || RS Edit: Keep admin views consistent (Lira, December 2025)
 			continue
 		.[instance.name] = instance
+
+// RS Add: Character Preference Filtering (Lira, October 2026)
+/datum/preferences/proc/get_available_style(list/style_list, style_name)
+	if(!istext(style_name))
+		return null
+	for(var/i = length(style_list), i >= 1, i--)
+		var/datum/sprite_accessory/instance = style_list[style_list[i]]
+		if(!istype(instance) || instance.name != style_name)
+			continue
+		var/list/available = get_available_styles(list("candidate" = instance))
+		if(available[style_name] == instance)
+			return instance
+	return null
 
 /datum/preferences/proc/get_available_backup_style(var/style_list, var/our_value)
 	. = list("Normal" = null)
@@ -495,9 +509,6 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 	pref.r_skin			= sanitize_integer(pref.r_skin, 0, 255, initial(pref.r_skin))
 	pref.g_skin			= sanitize_integer(pref.g_skin, 0, 255, initial(pref.g_skin))
 	pref.b_skin			= sanitize_integer(pref.b_skin, 0, 255, initial(pref.b_skin))
-	pref.h_style		= sanitize_inlist(pref.h_style, hair_styles_list, initial(pref.h_style))
-	pref.f_style		= sanitize_inlist(pref.f_style, facial_hair_styles_list, initial(pref.f_style))
-	pref.grad_style		= sanitize_inlist(pref.grad_style, GLOB.hair_gradients, initial(pref.grad_style))
 	pref.r_eyes			= sanitize_integer(pref.r_eyes, 0, 255, initial(pref.r_eyes))
 	pref.g_eyes			= sanitize_integer(pref.g_eyes, 0, 255, initial(pref.g_eyes))
 	pref.b_eyes			= sanitize_integer(pref.b_eyes, 0, 255, initial(pref.b_eyes))
@@ -564,10 +575,17 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 	pref.b_wing3	= sanitize_integer(pref.b_wing3, 0, 255, initial(pref.b_wing3))
 	pref.digitigrade	= sanitize_integer(pref.digitigrade, 0, 1, initial(pref.digitigrade))
 
+	sanitize_appearance_styles() // RS Edit: Character Designer - Load Optimization (Lira, November 2026)
+
+// RS Edit: Character Designer - Load Optimization (Lira, November 2026)
+/datum/category_item/player_setup_item/general/body/proc/sanitize_appearance_styles()
+	pref.h_style		= sanitize_inlist(pref.h_style, hair_styles_list, initial(pref.h_style))
+	pref.f_style		= sanitize_inlist(pref.f_style, facial_hair_styles_list, initial(pref.f_style))
+	pref.grad_style		= sanitize_inlist(pref.grad_style, GLOB.hair_gradients, initial(pref.grad_style))
 	pref.sanitize_body_styles()
 
-// Moved from /datum/preferences/proc/copy_to()
-/datum/category_item/player_setup_item/general/body/copy_to_mob(var/mob/living/carbon/human/character)
+// RS Edit: Character Designer - Load Optimization (Lira, November 2026)
+/datum/category_item/player_setup_item/general/body/proc/copy_appearance_to_mob(var/mob/living/carbon/human/character)
 	// Copy basic values
 	character.r_eyes	= pref.r_eyes
 	character.g_eyes	= pref.g_eyes
@@ -606,8 +624,7 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 		character.digitigrade = 0
 		pref.digitigrade = 0
 
-	var/list/ear_styles = pref.get_available_styles(global.ear_styles_list)
-	character.ear_style =  ear_styles[pref.ear_style]
+	character.ear_style = pref.get_available_style(global.ear_styles_list, pref.ear_style) // RS Edit: Character Preference Filtering (Lira, October 2026)
 	character.r_ears =     pref.r_ears
 	character.b_ears =     pref.b_ears
 	character.g_ears =     pref.g_ears
@@ -619,11 +636,10 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 	character.g_ears3 =    pref.g_ears3
 
 	// apply secondary ears; sanitize again to prevent runtimes in rendering //RS EDIT START (Port of VS PR#16513 'Adds a second ear slot.')
-	character.ear_secondary_style = ear_styles[pref.ear_secondary_style]
+	character.ear_secondary_style = pref.get_available_style(global.ear_styles_list, pref.ear_secondary_style) // RS Edit: Character Preference Filtering (Lira, October 2026)
 	character.ear_secondary_colors = SANITIZE_LIST(pref.ear_secondary_colors) //RS EDIT END (Port of VS PR#16513 'Adds a second ear slot.')
 
-	var/list/tail_styles = pref.get_available_styles(global.tail_styles_list)
-	character.tail_style = tail_styles[pref.tail_style]
+	character.tail_style = pref.get_available_style(global.tail_styles_list, pref.tail_style) // RS Edit: Character Preference Filtering (Lira, October 2026)
 	character.r_tail =     pref.r_tail
 	character.b_tail =     pref.b_tail
 	character.g_tail =     pref.g_tail
@@ -634,8 +650,7 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 	character.b_tail3 =    pref.b_tail3
 	character.g_tail3 =    pref.g_tail3
 
-	var/list/wing_styles = pref.get_available_styles(global.wing_styles_list)
-	character.wing_style = wing_styles[pref.wing_style]
+	character.wing_style = pref.get_available_style(global.wing_styles_list, pref.wing_style) // RS Edit: Character Preference Filtering (Lira, October 2026)
 	character.r_wing =     pref.r_wing
 	character.b_wing =     pref.b_wing
 	character.g_wing =     pref.g_wing
@@ -647,6 +662,10 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 	character.g_wing3 =    pref.g_wing3
 
 	character.set_gender(pref.biological_gender)
+
+// Moved from /datum/preferences/proc/copy_to()
+/datum/category_item/player_setup_item/general/body/copy_to_mob(var/mob/living/carbon/human/character)
+	copy_appearance_to_mob(character) // RS Edit: Character Designer - Load Optimization (Lira, November 2026)
 
 	// Destroy/cyborgize organs and limbs.
 	//VOREStation Edit

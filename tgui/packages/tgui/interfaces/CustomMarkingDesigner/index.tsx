@@ -131,6 +131,7 @@ import {
   buildBodySavedStateFromPayload,
   createReferenceOpacityControls,
   getCanvasFrameStyle,
+  normalizeOverlayGrid,
   buildLocalSessionKey,
   convertCompositeLayerMap,
   createSavingHandlers,
@@ -360,7 +361,9 @@ const mergeGrid = (target: string[][], source?: string[][] | null) => {
 
 const buildAppearanceOverlayGrids = (
   preview: PreviewDirectionEntry[],
-  dirKey: number
+  dirKey: number,
+  canvasWidth: number,
+  canvasHeight: number
 ): {
   head: string[][] | null;
   other: string[][] | null;
@@ -399,7 +402,10 @@ const buildAppearanceOverlayGrids = (
     const merged: string[][] = [];
     layers.forEach((layer) => {
       if (layer.grid?.length) {
-        mergeGrid(merged, layer.grid);
+        mergeGrid(
+          merged,
+          normalizeOverlayGrid(layer.grid, canvasWidth, canvasHeight)
+        );
       }
     });
     return merged.length ? merged : null;
@@ -417,6 +423,8 @@ const applyAppearanceToReferenceSources = (options: {
   appearanceContext: AppearancePreviewContext;
   preview: PreviewDirectionEntry[];
   dirKey: number;
+  canvasWidth: number;
+  canvasHeight: number;
 }) => {
   const {
     referenceParts,
@@ -425,6 +433,8 @@ const applyAppearanceToReferenceSources = (options: {
     appearanceContext,
     preview,
     dirKey,
+    canvasWidth,
+    canvasHeight,
   } = options;
   const preservedParts: Record<string, string[][]> = {};
   const layers: PreviewLayerEntry[] = [];
@@ -509,7 +519,12 @@ const applyAppearanceToReferenceSources = (options: {
     }
     nextReferenceParts.overlay = merged;
   };
-  const appearanceOverlayGrids = buildAppearanceOverlayGrids(preview, dirKey);
+  const appearanceOverlayGrids = buildAppearanceOverlayGrids(
+    preview,
+    dirKey,
+    canvasWidth,
+    canvasHeight
+  );
   if (appearanceOverlayGrids.head) {
     const mergedHeadReferences = applyHeadAppearanceToCanvasReferences({
       referenceParts: nextReferenceParts,
@@ -866,6 +881,7 @@ const resolveSpeciesPreviewSelection = (options: {
 
 const resolveMarkingsPreviewState = (options: {
   bodyPayloadSnapshot: BodyMarkingsPayload | null;
+  previewSources?: BodyMarkingsPayload['preview_sources'];
   bodyMarkingsState: Record<string, BodyMarkingEntry>;
   bodyMarkingsOrder: string[];
   markingsAppearanceState: BasicAppearanceState;
@@ -911,6 +927,7 @@ const resolveMarkingsPreviewState = (options: {
     context: bodyMarkingsContext,
   } = resolveBodyMarkingsContext({
     bodyPayload: bodyPayloadSnapshot,
+    previewSources: options.previewSources,
     bodyMarkingsState,
     bodyMarkingsOrder,
     appearanceState: markingsAppearanceState,
@@ -2696,6 +2713,7 @@ const resolveIdentityPayload = (
 let traitsSaveRequestCounter = 0;
 let identitySaveRequestCounter = 0;
 let identityRandomNameRequestCounter = 0;
+let speciesLoadRequestCounter = 0;
 
 const createTraitsSaveRequestId = (stateToken: string) => {
   traitsSaveRequestCounter = (traitsSaveRequestCounter + 1) % 1000000;
@@ -3208,6 +3226,24 @@ const CustomMarkingDesignerContent = (_props, context) => {
       `speciesLoadInProgress-${stateToken}`,
       false
     );
+  const speciesRequestKey = `speciesLoadRequestId-${stateToken}`;
+  const [speciesLoadRequestId] = useLocalState<string | null>(
+    context,
+    speciesRequestKey,
+    null
+  );
+  const requestSpeciesPayload = () => {
+    const requestId = `${stateToken}-species-${Date.now()}-${++speciesLoadRequestCounter}`;
+    context.store.dispatch(
+      backendSetSharedStates({
+        states: {
+          [speciesRequestKey]: requestId,
+          [`speciesLoadInProgress-${stateToken}`]: true,
+        },
+      })
+    );
+    return act('load_species', { request_id: requestId });
+  };
   const [speciesReloadPending, setSpeciesReloadPending] =
     useLocalState<boolean>(
       context,
@@ -3344,6 +3380,9 @@ const CustomMarkingDesignerContent = (_props, context) => {
     markingsHiddenParts,
   } = resolveMarkingsPreviewState({
     bodyPayloadSnapshot,
+    previewSources: basicPayloadSnapshot
+      ? undefined
+      : bodyPayloadSnapshot?.preview_sources,
     bodyMarkingsState,
     bodyMarkingsOrder,
     markingsAppearanceState,
@@ -3549,6 +3588,8 @@ const CustomMarkingDesignerContent = (_props, context) => {
     appearanceContext,
     preview: previewWithAppearance,
     dirKey: currentDirectionKey,
+    canvasWidth,
+    canvasHeight,
   });
   const canvasReferenceParts = buildGenericCanvasReference({
     referenceParts: canvasReferenceSources.referenceParts,
@@ -5267,8 +5308,7 @@ const CustomMarkingDesignerContent = (_props, context) => {
         if (!resolvedSpeciesPayload) {
           setSpeciesPayload(null);
         }
-        setSpeciesLoadInProgress(true);
-        act('load_species');
+        requestSpeciesPayload();
       }
     }
     if (nextTab === 'identity') {
@@ -5419,8 +5459,7 @@ const CustomMarkingDesignerContent = (_props, context) => {
     if (!resolvedSpeciesPayload) {
       setSpeciesPayload(null);
     }
-    setSpeciesLoadInProgress(true);
-    await act('load_species');
+    await requestSpeciesPayload();
   };
 
   const ensureIdentityPayloadForSwitch = async (forceReload: boolean) => {
@@ -6289,7 +6328,8 @@ const CustomMarkingDesignerContent = (_props, context) => {
                     context: bodyMarkingsContext,
                     stripReferenceMarkings,
                     suppressedPartsByDir: previewHiddenPartsByDir,
-                  })
+                  }),
+                bodyMarkingsContext?.hiddenPartsMap
               );
             }}
             notifyAssetReady={notifyAssetReady}
@@ -6546,6 +6586,8 @@ const CustomMarkingDesignerContent = (_props, context) => {
         ) : resolvedActiveTab === 'species' ? (
           <SpeciesTab
             data={data}
+            loadRequestId={speciesLoadRequestId}
+            requestPayload={requestSpeciesPayload}
             setPendingClose={setPendingClose}
             canvasBackgroundOptions={canvasBackgroundOptions}
             resolvedCanvasBackground={resolvedCanvasBackground}

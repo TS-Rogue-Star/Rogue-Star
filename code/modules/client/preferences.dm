@@ -230,6 +230,7 @@ var/list/preferences_datums = list()
 /datum/preferences/Destroy()
 	. = ..()
 	QDEL_LIST_ASSOC_VAL(char_render_holders)
+	QDEL_NULL(player_setup) // RS ADD
 	// RS Add Start: Clear cached custom marking references when preferences are deleted (Lira, September 2025)
 	if(islist(custom_markings))
 		for(var/id in custom_markings.Copy())
@@ -955,8 +956,15 @@ var/list/preferences_datums = list()
 		return 1
 
 	if(href_list["save"])
-		save_preferences()
-		save_character()
+		// RS Edit Start: Character slot save feedback (Lira, October 2026)
+		var/preferences_saved = save_preferences()
+		var/character_saved = save_character()
+		log_debug("[key_name(usr)] pressed Save slot in Character Setup for [real_name] in slot [default_slot] (preferences_saved=[preferences_saved], character_saved=[character_saved]).")
+		if(preferences_saved && character_saved)
+			to_chat(usr, "<span class='notice'>Character settings for [html_encode(real_name)] saved to slot [default_slot].</span>")
+		else
+			to_chat(usr, "<span class='warning'>Unable to fully save character settings for [html_encode(real_name)] to slot [default_slot]. Please try again.</span>")
+		// RS Edit End
 	else if(href_list["reload"])
 		// RS Add Start: Prevent reload spam (Lira, November 2025)
 		if(world.time < next_charsetup_reload)
@@ -976,7 +984,8 @@ var/list/preferences_datums = list()
 	else if(href_list["resetslot"])
 		if("No" == tgui_alert(usr, "This will reset the current slot. Continue?", "Reset current slot?", list("No", "Yes")))
 			return 0
-		if("No" == tgui_alert(usr, "Are you completely sure that you want to reset this character slot?", "Reset current slot?", list("No", "Yes")))
+		var/choice = tgui_input_text(usr, "This action will PERMANENTLY DELETE [real_name]'s character data. If you would like to proceed, please enter the character's full name.","THIS IS PERMANENT")	//RS EDIT
+		if(choice != real_name)	//RS EDIT
 			return 0
 		load_character(SAVE_RESET)
 		sanitize_preferences()
