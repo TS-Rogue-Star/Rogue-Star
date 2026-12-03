@@ -787,11 +787,11 @@
 		hud.stopped()
 
 /obj/machinery/drone_helm/proc/dronetalk()
-	playsound(src, 'sound/rogue-star/be nice to drones.ogg', 75, 1)
+	playsound(src, "sound/rogue-star/be nice to drones.ogg", 75, 1)
 /obj/machinery/drone_helm/proc/dronecomplain()
-	playsound(src, 'sound/rogue-star/the drone is unhappy.ogg', 75, 1)
+	playsound(src, "sound/rogue-star/the drone is unhappy.ogg", 75, 1)
 /obj/machinery/drone_helm/proc/dronelaugh()
-	playsound(src, 'sound/rogue-star/drone laugh.ogg', 75, 1)
+	playsound(src, "sound/rogue-star/drone laugh.ogg", 75, 1)
 
 ///// HUD /////
 
