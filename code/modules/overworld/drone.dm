@@ -415,6 +415,8 @@
 		return FALSE
 	if(!isliving(user))
 		return FALSE
+	if(isAI(user))
+		return FALSE
 	enter(user)
 
 /obj/machinery/drone_helm/proc/enter(var/mob/living/carbon/human/user)
@@ -426,13 +428,15 @@
 	if(contents.len)
 		to_chat(user, SPAN_DANGER("It's already occupied."))
 		return
+	if(!user.IsAdvancedToolUser(FALSE))
+		return
 	if(tgui_alert(user,"Do you want to enter [src]?","[src]",list("Enter","Do not")) != "Enter")
 		return
 	if(contents.len)
 		to_chat(user, SPAN_DANGER("It's already occupied."))
 		return
 	user.loc = src
-	if(ishuman(user))
+	if(isliving(user))
 		if(user.hud_used)
 			refresh_hud(user)
 	if(deployable)
@@ -485,7 +489,6 @@
 
 	var/turf/T = get_turf(src)
 	if(deployable?.driver)
-		deployable.driver.unset_machine()
 		deployable.driver = null
 
 	for(var/atom/movable/thing in contents)
@@ -494,9 +497,14 @@
 			continue
 		var/mob/living/L = thing
 		UnregisterSignal(L, COMSIG_MOB_LOGIN)
+		L.unset_machine()
+		L.looking_elsewhere = FALSE
+		L.handle_vision()
 		if(!L.client)
 			continue
 		L.reset_look()
+		L.client.perspective = MOB_PERSPECTIVE
+		L.client.eye = L
 	if(hud)
 		QDEL_NULL(hud)
 	update_icon()
@@ -504,7 +512,7 @@
 /obj/machinery/drone_helm/proc/refresh_hud(var/mob/living/carbon/human/driver)
 	if(!driver)
 		for(var/thing in contents)
-			if(ishuman(thing))
+			if(isliving(thing))
 				var/mob/living/carbon/human/H = thing
 				if(!H.client)
 					continue

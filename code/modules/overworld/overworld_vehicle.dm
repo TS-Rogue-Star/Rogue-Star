@@ -613,7 +613,7 @@ var/global/list/Zs_with_active_overworld_vehicle = list()
 	else if(istype(O, /obj/item/weapon/weldingtool))
 		var/obj/item/weapon/weldingtool/our_welder = O
 		if(our_welder.remove_fuel(1,user))
-			adjust_health(-25)
+			adjust_health(25)
 			to_chat(user, SPAN_NOTICE("You repair \the [src]!"))
 
 /obj/overworld_vehicle/forceMove(atom/destination)
