@@ -20,8 +20,10 @@ var/global/list/Zs_with_active_overworld_vehicle = list()
 	animate_movement = 0
 	glide_size = 0
 
-	var/idle_state = "pip"
-	var/move_state = "pip_m"
+	var/ground_state = "pip"
+	var/space_state = "pip"
+	var/water_state = "pip"
+	var/map_state = "pip"
 	var/speed = 1							//We're basing our movement around 1 pixel!
 	var/mob/living/driver					//The mob who's input we care about.
 	var/list/passengers = list()			//All the player mobs we care about
@@ -50,7 +52,9 @@ var/global/list/Zs_with_active_overworld_vehicle = list()
 	var/on_map = FALSE						//If true it's on the OM, and may behave differently
 	var/locked = FALSE
 	var/health = 100
+	var/max_health = 100
 	var/energy = 100
+	var/max_energy = 100
 
 /obj/overworld_vehicle/Initialize(mapload)
 	. = ..()
@@ -65,14 +69,16 @@ var/global/list/Zs_with_active_overworld_vehicle = list()
 
 /obj/overworld_vehicle/update_icon()
 	. = ..()
-	if(!isstopped())
-		var/heading = get_heading_degrees(momentum)
-		dir = angle2dir(round(heading, 45))
-		icon_state = move_state
+	if(isoverworld(loc))
+		icon_state = map_state
+	else if(isspace(loc))
+		icon_state = space_state
 	else
-		icon_state = idle_state
+		icon_state = ground_state
 
-//	match_client_pix()
+	if(!isstopped())
+		dir = angle2dir(round(get_heading_degrees(momentum), 45))
+		icon_state = "[icon_state]_m"
 
 /obj/overworld_vehicle/process()
 	switch(movement_mode)
@@ -177,10 +183,9 @@ var/global/list/Zs_with_active_overworld_vehicle = list()
 
 	input_momentum[1] = xmo
 	input_momentum[2] = ymo
-
 	if(movement_mode == OWV_WALK)
 		process_walk()
-	else if(isstopped())
+	if(isstopped())
 		START_PROCESSING(SSprocessing, src)
 	return TRUE
 
@@ -377,6 +382,10 @@ var/global/list/Zs_with_active_overworld_vehicle = list()
 			return
 		if(noinput())
 			return
+	if(noinput())
+		if(!isoverworld(src.loc))
+			if(icon_state != space_state)
+				icon_state = space_state
 
 	consider_space_weather()
 
@@ -525,18 +534,32 @@ var/global/list/Zs_with_active_overworld_vehicle = list()
 					to_chat(driver, SPAN_WARNING("\The [src] impacted a carp!!!"))
 				adjust_health(-25)
 		if(istype(E,/obj/effect/overmap/event/ion))
-			adjust_energy(-5)
-			if(prob(10))
+			if(prob(5))
 				if(driver)
 					to_chat(driver, SPAN_WARNING("\The [src]'s circuits are overheating!!!"))
 				adjust_health(-50)
 				adjust_energy(-25)
+			else
+				adjust_energy(-5)
 		if(istype(E,/obj/effect/overmap/event/electric))
-			adjust_energy(5)
-			if(prob(5))
-				if(driver)
-					to_chat(driver, SPAN_WARNING("\The [src] was struck by lightning!!!"))
-				adjust_health(-50)
+			var/over = adjust_energy(5, TRUE)
+			if(over)
+				if(prob(over))
+					max_energy -= rand(10,30)
+					energy = max_energy * 0.5
+					if(max_energy <= 0)
+						if(driver)
+							to_chat(driver, SPAN_WARNING("Battery fire detected!"))
+						destruction()
+						return
+					if(driver)
+						to_chat(driver, SPAN_WARNING("\The [src]'s battery has overloaded and taken damage!!! New max energy: [max_energy]!"))
+
+					adjust_health(-10)
+//			if(prob(5))
+//				if(driver)
+//					to_chat(driver, SPAN_WARNING("\The [src] was struck by lightning!!!"))
+				adjust_health(-25)
 
 /obj/overworld_vehicle/emp_act(severity)
 	. = ..()
@@ -604,39 +627,66 @@ var/global/list/Zs_with_active_overworld_vehicle = list()
 	if(heading)
 		return (ATAN2(heading[2], heading[1]) + 360) % 360
 
+/obj/overworld_vehicle/proc/halt()
+	set name = "Halt"
+	set category = "Object"
+	set src in view(1)
 
+	if(locked)
+		return FALSE
+	if(isstopped())
+		to_chat(usr, SPAN_NOTICE("\The [src] is stopped."))
+		return TRUE
+	if(world.time < last_input + input_cooldown)
+		return FALSE
+	last_input = world.time
+	adjust_energy(-0.1)
+	var/xmo = momentum[1]
+	var/ymo	 = momentum[2]
+	var/total_mo = abs(xmo) + abs(ymo)
+	var/budget = space_accelleration
+	if(!isoverworld(loc))
+		budget *= 10
+	if(total_mo <= budget)
+		momentum = list(0,0)
+		return TRUE
+	if(xmo != 0)
+		var/xbudget = budget * (abs(xmo) / total_mo)
+		var/new_x = 0
+		if(xmo > 0)
+			new_x = xmo - xbudget
+			if(new_x < space_accelleration)
+				new_x = 0
+		else
+			new_x = xmo + xbudget
+			if(new_x > -space_accelleration)
+				new_x = 0
+		momentum[1] = new_x
+	if(ymo != 0)
+		var/ybudget = budget * (abs(ymo) / total_mo)
+		var/new_y = 0
+		if(ymo > 0)
+			new_y = ymo - ybudget
+			if(new_y < space_accelleration)
+				new_y = 0
+		else
+			new_y = ymo + ybudget
+			if(new_y > -space_accelleration)
+				new_y = 0
+		momentum[2] = new_y
+	if(isstopped())
+		return TRUE
+	return FALSE
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+///// DRONE /////
 /obj/overworld_vehicle/drone
 	name = "drone"
 	desc = "No thoughts"
 	icon = 'icons/rogue-star/overworld.dmi'
-	icon_state = "drone"
-	idle_state = "drone"
-	move_state = "pip_m"
+	icon_state = "drone_g"
+	ground_state = "drone_g"
+	space_state = "drone_s"
+	map_state = "drone_pip"
 	seats = 0
 	remote_controlled = TRUE
 	speed = 10
@@ -644,7 +694,7 @@ var/global/list/Zs_with_active_overworld_vehicle = list()
 
 /obj/overworld_vehicle/drone/Initialize(mapload)
 	. = ..()
-	set_light(2)
+	set_light(2,3)
 
 /obj/overworld_vehicle/drone/relaymove(mob/user, direction)
 	if(locked)
@@ -658,22 +708,27 @@ var/global/list/Zs_with_active_overworld_vehicle = list()
 	if(!amount)
 		return
 	health += amount
+	if(amount < 0)
+		SEND_SIGNAL(src,COMSIG_DRONE_COMPLAIN)
 	SEND_SIGNAL(src,COMSIG_HEALTH_RELAY, health)
 	if(health <= 0)
 		destruction()
 
-/obj/overworld_vehicle/proc/adjust_energy(var/amount)
+/obj/overworld_vehicle/proc/adjust_energy(var/amount, var/allow_overload = FALSE)
 	if(!amount)
-		return
+		return 0
 	energy += amount
 	SEND_SIGNAL(src,COMSIG_ENERGY_RELAY, energy)
 	if(energy <= 0)
 		energy = 0
 		power_out()
 		set_light(0)
-
-
-
+	if(energy > max_energy)
+		if(allow_overload)
+			return energy - max_energy
+		else
+			energy = max_energy
+	return 0
 
 #undef OWV_WALK
 #undef OWV_DRIVE

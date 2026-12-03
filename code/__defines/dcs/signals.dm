@@ -805,4 +805,6 @@
 #define COMSIG_VEHICLE_POWER_OUT "vehicle_power_out"
 #define COMSIG_VEHICLE_ENTERED_OM "owv_enter_om"
 #define COMSIG_VEHICLE_EXITED_OM "owv_exit_om"
+
+#define COMSIG_DRONE_COMPLAIN "drone_whine"
 //RS ADD END

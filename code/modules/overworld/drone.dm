@@ -1,44 +1,373 @@
 //RS FILE
-/obj/drone_helm
+/obj/machinery/drone_helm
 	name = "RECS"
 	desc = "It's the remote exocraft control system!"
-	icon = 'icons/rogue-star/misc.dmi'
-	icon_state = "tenna"
+	icon = 'icons/rogue-star/machine64x64.dmi'
+	icon_state = "recs"
+	density = TRUE
+	anchored = TRUE
+	layer = MOB_LAYER
+	plane = MOB_PLANE
+	use_power = USE_POWER_IDLE
+	idle_power_usage = 10
+	active_power_usage = 1000
 	var/obj/overworld_vehicle/drone/deployable
 	var/obj/deployable_teleporter/linked_teleporter
 	var/datum/mini_hud/drone/hud
-	var/last_deploy = 0
-	var/deploy_cooldown = 10 MINUTES
+	var/deploy_countdown = 0
+	var/deploy_cooldown = 300
+	var/was_operating = TRUE
+	var/flash_countdown = 0
+	var/flash_cooldown = 20
+	var/flashing = 0
+	var/static/list/drone_names = list(
+		"Beeps",
+		"Peep",
+		"Biffany",
+		"Chirp",
+		"Awa",
+		"Heehoo",
+		"Ultratron",
+		"Microbyte",
+		"Meep",
+		"Morp",
+		"Starlight",
+		"Starbright",
+		"Starshine",
+		"Stardust",
+		"Peepero",
+		"Bromeo",
+		"Wholiet",
+		"Droney McDroneface",
+		"Who Let The Doglins Out",
+		"Johnny",
+		"Stevie",
+		"Porl",
+		"Signwave",
+		"Motorin'",
+		"Comet",
+		"Rogue Meteor",
+		"Enemy of Poppy",
+		"Lil' SD",
+		"Lil' Talon",
+		"Aurora",
+		"Luna",
+		"Sol",
+		"Enigma Sniffa",
+		"Clown Honker",
+		"Greytide",
+		"Charolette",
+		"Autumn",
+		"Spring",
+		"Summer",
+		"Winter",
+		"Red",
+		"Blue",
+		"Green",
+		"Orange",
+		"Yellow",
+		"Purple",
+		"Cyan",
+		"Lira Blue",
+		"Ultraviolet",
+		"Infrared",
+		"Octarine",
+		"White",
+		"Black",
+		"Gray",
+		"Pink",
+		"Burgundy",
+		"Maroon",
+		"Amber",
+		"Amethyst",
+		"Brass",
+		"Bronze",
+		"Aqua",
+		"Aquamarine",
+		"Ash",
+		"Aureolin",
+		"Azure",
+		"Beige",
+		"Bisque",
+		"Brown",
+		"Tan",
+		"Byzantine",
+		"Byzantium",
+		"Canary",
+		"Celeste",
+		"Cerulean",
+		"Charcoal",
+		"Chartreuse",
+		"Chestnut",
+		"Chocolate",
+		"Cinnabar",
+		"Citrine",
+		"Claret",
+		"Copper",
+		"Iron",
+		"Tungsten",
+		"Titanium",
+		"Ebony",
+		"Erin",
+		"Fallow",
+		"Flame",
+		"Fuchsia",
+		"Fuzzy Wuzzy",
+		"Glaucous",
+		"Gunmetal",
+		"Indigo",
+		"Isabelline",
+		"Jasmine",
+		"Kobi",
+		"Lavender",
+		"Lemon",
+		"Coral",
+		"Lilac",
+		"Mahogany",
+		"Malachite",
+		"Mango",
+		"Mauve",
+		"Melon",
+		"Mint",
+		"Mulberry",
+		"Mustard",
+		"Mystic",
+		"Nickel",
+		"Ocher",
+		"Opal",
+		"Orchid",
+		"Peach",
+		"Pear",
+		"Periwinkle",
+		"Petunia",
+		"Pewter",
+		"Phlox",
+		"Pistachio",
+		"Platinum",
+		"Plum",
+		"Puce",
+		"Rose",
+		"Ruby",
+		"Rufous",
+		"Rust",
+		"Saffron",
+		"Sage",
+		"Sand",
+		"Sapphire",
+		"Garnet",
+		"Scarlet",
+		"Seance",
+		"Shadow",
+		"Light",
+		"Sepia",
+		"Sienna",
+		"Silver",
+		"Sinopia",
+		"Skobeloff",
+		"Teal",
+		"Thistle",
+		"Tomato",
+		"Tourmalline",
+		"Turquoise",
+		"Tuscan",
+		"Tuscany",
+		"Twilight",
+		"Sunset",
+		"Sunrise",
+		"Umber",
+		"Vermilion",
+		"Violet",
+		"Viridian",
+		"Veronica",
+		"Voronica",
+		"Volt",
+		"Bolt",
+		"Wisteria",
+		"Xanadu",
+		"Xanthous",
+		"Xumo",
+		"Zarqa",
+		"Zeal",
+		"Zinzolin",
+		"Zomp",
+		"Zork",
+		"Zydeco",
+		"Zircon",
+		"Salmon",
+		"Billie",
+		"Marissa",
+		"Appa",
+		"Pip",
+		"Charlie",
+		"Yimmi",
+		"Dee",
+		"Awoo",
+		"Lasagna Smuggler",
+		"3 Kobolds in a Drone",
+		"Space Teppi",
+		"UwU What's This",
+		"OwO What's That",
+		"Space Owl",
+		"Mana Seed",
+		"Fifth Time's The Charm",
+		"Mini Space Whale",
+		"Child of Space Whale",
+		"Space Whale Snack",
+		"Vindicator",
+		"Hotdog water",
+		"Mac n' Breeze",
+		"Whale bait",
+		"This Drone is Spiders",
+		"Nugget",
+		"Remote Rescue",
+		"The Dog Incident",
+		"Drone n' wash",
+		"3 gallons of whiskey",
+		"Eidolon",
+		"Star Splitter",
+		"Star Dancer",
+		"Galdian",
+		"The Mighty Mighty Bossdrones",
+		"Moss",
+		"Mossy",
+		"Moss Eater",
+		"Bed Inspector",
+		"Larry",
+		"Moe",
+		"Curly",
+		"Shemp",
+		"Ab-bot",
+		"Dronestello",
+		"Laurel & Hardrone",
+		"Large Hadrone Collider",
+		"Noodler",
+		"Dronumbo",
+		"Eepsky",
+		"Hackman",
+		"Bonder",
+		"C4-I8",
+		"Chippy",
+		"Pinger",
+		"Ponger",
+		"DeeDoss",
+		"LoIck",
+		"Beeponomous",
+		"Peepsky",
+		"Misraaks-Kell",
+		"Gamboge",
+		"Wenge",
+		"Smaragdine",
+		"Atrovirens",
+		"Frangipani",
+		"Sinoper",
+		"Coquelicot",
+		"Caput Mortuum",
+		"Lopter",
+		"Hampter"
+	)
 
-/obj/drone_helm/Initialize(mapload)
+/obj/machinery/drone_helm/Initialize()
 	. = ..()
 	search_for_teleporter()
+	if(linked_teleporter)
+		face_atom(linked_teleporter)
+		update_icon()
 
-/obj/drone_helm/proc/search_for_teleporter()
+/obj/machinery/drone_helm/process()
+	if(deployable)
+		if(flashing)	//We should probably do this on the drone but the drone is sometimes processing and sometimes not for movement reasons, so we'll handle its abilities here
+			flashing --
+			if(flashing <= 0)
+				deployable.set_light(2, 3)
+				flashing = 0
+				flash_countdown = flash_cooldown
+		else if(flash_countdown)
+			flash_countdown --
+			if(flash_countdown <= 0)
+				flash_countdown = 0
+
+	if(inoperable())
+		if(was_operating)
+			was_operating = FALSE
+			if(deployable?.driver)
+				disconnect()
+			update_icon()
+		return
+	if(!was_operating)
+		was_operating = TRUE
+		update_icon()
+	if(deploy_countdown > 0)
+		deploy_countdown --
+		if(deploy_countdown <= 0)
+			update_icon()
+			deploy_countdown = 0
+	if(!deployable)
+		return
+	if(!deployable.driver)
+		return
+	if(deployable.driver.machine != src)
+		deployable.driver.set_machine(src)
+		deployable.driver.looking_elsewhere = 1
+		deployable.driver.handle_vision()
+		deployable.driver.client.perspective = EYE_PERSPECTIVE
+		deployable.driver.client.eye = deployable
+
+/obj/machinery/drone_helm/examine(mob/user, infix, suffix)
+	. = ..()
+	for(var/thing in contents)
+		. += SPAN_NOTICE("You can see \the [thing] inside.")
+	if(deployable)
+		. += SPAN_OCCULT("It appears to have its antenna deployed. It must be communicating with a drone somewhere.")
+	if(deploy_countdown)
+		. += SPAN_DANGER("It is in the middle of constructing a new drone! It looks like it's about [100 - (round((deploy_countdown / deploy_cooldown) * 100))]% done.")
+
+/obj/machinery/drone_helm/proc/face_atom(var/atom/A)
+	SEND_SIGNAL(src,COMSIG_FACE_ATOM)
+	if(!A || !x || !y || !A.x || !A.y) return
+	var/dx = A.x - x
+	var/dy = A.y - y
+	if(!dx && !dy) return
+
+	var/direction
+	if(abs(dx) < abs(dy))
+		if(dy > 0)	direction = NORTH
+		else		direction = SOUTH
+	else
+		if(dx > 0)	direction = EAST
+		else		direction = WEST
+	dir = direction
+
+/obj/machinery/drone_helm/proc/search_for_teleporter()
 	var/turf/to_search = locate(x,y+1,z)
 	for(var/obj/O in to_search.contents)
 		if(istype(O,/obj/deployable_teleporter))
-			link_teleporter(O)
+			if(!link_teleporter(O))
+				continue
 			return TRUE
 	to_search = locate(x,y-1,z)
 	for(var/obj/O in to_search.contents)
 		if(istype(O,/obj/deployable_teleporter))
-			link_teleporter(O)
+			if(!link_teleporter(O))
+				continue
 			return TRUE
 	to_search = locate(x+1,y,z)
 	for(var/obj/O in to_search.contents)
 		if(istype(O,/obj/deployable_teleporter))
-			link_teleporter(O)
+			if(!link_teleporter(O))
+				continue
 			return TRUE
 	to_search = locate(x-1,y,z)
 	for(var/obj/O in to_search.contents)
 		if(istype(O,/obj/deployable_teleporter))
-			link_teleporter(O)
+			if(!link_teleporter(O))
+				continue
 			return TRUE
 	return FALSE
 
-/obj/drone_helm/proc/link_teleporter(var/obj/deployable_teleporter/our_teleporter)
+/obj/machinery/drone_helm/proc/link_teleporter(var/obj/deployable_teleporter/our_teleporter)
 	if(!our_teleporter)
+		return FALSE
+	if(!our_teleporter.deployable_item)
 		return FALSE
 
 	linked_teleporter = our_teleporter
@@ -46,11 +375,41 @@
 
 	RegisterSignal(linked_teleporter, COMSIG_PARENT_QDELETING, PROC_REF(unlink_teleporter), TRUE)
 
-/obj/drone_helm/proc/unlink_teleporter()
+/obj/machinery/drone_helm/proc/unlink_teleporter()
 	UnregisterSignal(linked_teleporter, COMSIG_PARENT_QDELETING)
 	linked_teleporter = null
 
-/obj/drone_helm/attack_hand(mob/living/user)
+/obj/machinery/drone_helm/update_icon()
+	cut_overlays()
+	if(!stat)
+		if(contents.len > 0)
+			var/image/occupant = image(icon,null,"recs-occupied", dir = dir)
+			occupant.appearance_flags = RESET_COLOR|KEEP_APART|PIXEL_SCALE
+			add_overlay(occupant)
+		if(deploy_countdown > 0)
+			var/image/build = image(icon,null,"recs-building", dir = dir)
+			build.appearance_flags = RESET_COLOR|KEEP_APART|PIXEL_SCALE
+			add_overlay(build)
+	if(deployable)
+		var/image/antenna = image(icon,null,"recs-deployed", dir = dir)
+		antenna.appearance_flags = RESET_COLOR|KEEP_APART|PIXEL_SCALE
+		add_overlay(antenna)
+
+	switch(dir)
+		if(NORTH)
+			pixel_x = -16
+			pixel_y = 0
+		if(SOUTH)
+			pixel_x = -16
+			pixel_y = -8
+		if(EAST)
+			pixel_x = -30
+			pixel_y = 0
+		if(WEST)
+			pixel_x = -3
+			pixel_y = 0
+
+/obj/machinery/drone_helm/attack_hand(mob/living/user)
 	. = ..()
 	if(!user)
 		return FALSE
@@ -58,13 +417,16 @@
 		return FALSE
 	enter(user)
 
-/obj/drone_helm/proc/enter(var/mob/living/carbon/human/user)
+/obj/machinery/drone_helm/proc/enter(var/mob/living/carbon/human/user)
+	if(stat)
+		to_chat(user, SPAN_DANGER("It's dark in there..."))
+		return
 	if(user.loc == src)
 		return
 	if(contents.len)
 		to_chat(user, SPAN_DANGER("It's already occupied."))
 		return
-	if(!tgui_alert(user,"Do you want to enter [src]?","[src]",list("Enter","Do not")) == "Enter")
+	if(tgui_alert(user,"Do you want to enter [src]?","[src]",list("Enter","Do not")) != "Enter")
 		return
 	if(contents.len)
 		to_chat(user, SPAN_DANGER("It's already occupied."))
@@ -77,22 +439,25 @@
 		if(drone_check())
 			look(user)
 		else
+			trash_deployable()
 			tgui_alert(user, "The deployed drone is non-functional. A new drone will need to be deployed to continue operation. Press the deploy button.","[src]",list("Okay"))
-	RegisterSignal(user, COMSIG_MOB_LOGIN, /obj/drone_helm/proc/refresh_hud, TRUE)
+	RegisterSignal(user, COMSIG_MOB_LOGIN, /obj/machinery/drone_helm/proc/refresh_hud, TRUE)
 	update_health_hud()
 	update_energy_hud()
+	update_icon()
 
-/obj/drone_helm/relaymove(mob/user, direction)
+/obj/machinery/drone_helm/relaymove(mob/user, direction)
 	if(deployable)
-		deployable.relaymove(user, direction)
+		if(deployable.relaymove(user, direction))
+			hud.moving()
 
-/obj/drone_helm/check_eye(var/mob/user)
+/obj/machinery/drone_helm/check_eye(var/mob/user)
 	. = ..()
 	if(user.loc != src)
 		return FALSE
 	return TRUE
 
-/obj/drone_helm/proc/look(var/mob/user)
+/obj/machinery/drone_helm/proc/look(var/mob/user)
 	if(!deployable || !user)
 		return
 	if(deployable.energy <= 0)
@@ -106,8 +471,14 @@
 		L.handle_vision()
 		L.client.perspective = EYE_PERSPECTIVE
 		L.client.eye = deployable
+	if(hud)
+		if(isoverworld(deployable.loc))
+			hud.on_om()
+		else
+			hud.off_om()
+	to_chat(user, span_green("\The [deployable] chirps happily as you take the controls."))
 
-/obj/drone_helm/verb/eject()
+/obj/machinery/drone_helm/verb/eject()
 	set name = "Eject"
 	set category = "Object"
 	set src in view(1)
@@ -125,10 +496,12 @@
 		UnregisterSignal(L, COMSIG_MOB_LOGIN)
 		if(!L.client)
 			continue
+		L.reset_look()
 	if(hud)
 		QDEL_NULL(hud)
+	update_icon()
 
-/obj/drone_helm/proc/refresh_hud(var/mob/living/carbon/human/driver)
+/obj/machinery/drone_helm/proc/refresh_hud(var/mob/living/carbon/human/driver)
 	if(!driver)
 		for(var/thing in contents)
 			if(ishuman(thing))
@@ -144,7 +517,7 @@
 		hud.on_om()
 	look(driver)
 
-/obj/drone_helm/proc/deploy()
+/obj/machinery/drone_helm/proc/deploy()
 	set name = "Deploy"
 	set category = "Object"
 
@@ -171,30 +544,34 @@
 			qdel(linked_teleporter.partner)
 			deployable.locked = FALSE
 			look()
+			to_chat(user, SPAN_NOTICE("\The [deployable] chirps, \"Let's get a move on!\""))
+			dronetalk()
 			return
 		if(choice == "Return")
 			trash_deployable()
 			return
 	if(deployable.on_map)
-		to_chat(user, SPAN_WARNING("You can't deploy the teleporter here, you need to land the drone first."))
+		flash()
 		return
+	to_chat(user, SPAN_NOTICE("\The [deployable] chirps, \"Okay just a moment...\""))
+	if(do_after(user, 5 SECONDS))
+		visible_message(span_green("\The [deployable] chirps, \"I'm all set up! Come on over!\""), runemessage = "! ! !")
+		dronelaugh()
+		var/obj/deployable_teleporter/drone/new_deployable = new(get_turf(deployable))
+		deployable.locked = TRUE
+		deployable.loc = new_deployable
+		deployable.input_momentum = list(0,0)
+		deployable.momentum = list(0,0)
 
-	var/obj/deployable_teleporter/drone/new_deployable = new(get_turf(deployable))
-	deployable.locked = TRUE
-	deployable.loc = new_deployable
-	deployable.input_momentum = list(0,0)
-	deployable.momentum = list(0,0)
+		linked_teleporter.pair(new_deployable)
+		eject()
 
-	linked_teleporter.pair(new_deployable)
-	eject()
-
-/obj/drone_helm/proc/generate_deployable(var/mob/living/user)
+/obj/machinery/drone_helm/proc/generate_deployable(var/mob/living/user)
 	if(!user)
 		return
-	if(last_deploy)
-		if(last_deploy + deploy_cooldown > world.time)
-			to_chat(user, SPAN_WARNING("\The [src] is still fabricating the next drone. It can not be launched yet."))
-			return
+	if(deploy_countdown > 0)
+		to_chat(user, SPAN_WARNING("\The [src] is still fabricating the next drone. It can not be launched yet."))
+		return
 	if(deployable)
 		trash_deployable()
 	var/turf/target
@@ -202,8 +579,12 @@
 	for(var/obj/effect/landmark/drone_launcher/L in landmarks_list)
 		if(!istype(L))
 			continue
-		if(L.z != z)
-			continue
+		if(!AreConnectedZLevels(L.z, z))
+			var/obj/effect/overmap/visitable/V = get_overmap_sector(get_turf(src))
+			if(!V)
+				continue
+			if(!(L.z in V.map_z))
+				continue
 		potential_spawners |= L
 	potential_spawners += "Here"
 	var/choice = tgui_input_list(user, "Where would you like the drone to be generated?", "DEPLOYING DRONE", potential_spawners)
@@ -221,46 +602,79 @@
 		return
 	deployable = new /obj/overworld_vehicle/drone(target)
 	deployable.register_driver(user)
-	RegisterSignal(deployable, COMSIG_ENERGY_RELAY, /obj/drone_helm/proc/update_energy_hud, TRUE)
-	RegisterSignal(deployable, COMSIG_HEALTH_RELAY, /obj/drone_helm/proc/update_health_hud, TRUE)
-	RegisterSignal(deployable, COMSIG_VEHICLE_DESTRUCTION, /obj/drone_helm/proc/vehicle_destroyed, TRUE)
-	RegisterSignal(deployable, COMSIG_VEHICLE_POWER_OUT, /obj/drone_helm/proc/power_out, TRUE)
+	var/drone_number = rand(1,99)
+	var/list/special_numbers = list(7,13,77)
+	if(drone_number in special_numbers)
+		if(prob(50))
+			deployable.max_health = rand(50,200)
+			deployable.health = deployable.max_health
+		if(prob(50))
+			deployable.max_energy = rand(50,200)
+			deployable.energy = deployable.max_energy
+	deployable.name = "[pick(drone_names)] [drone_number]"
+	name = "RECS - [deployable.name]"
+	RegisterSignal(deployable, COMSIG_ENERGY_RELAY, /obj/machinery/drone_helm/proc/update_energy_hud, TRUE)
+	RegisterSignal(deployable, COMSIG_HEALTH_RELAY, /obj/machinery/drone_helm/proc/update_health_hud, TRUE)
+	RegisterSignal(deployable, COMSIG_VEHICLE_DESTRUCTION, /obj/machinery/drone_helm/proc/vehicle_destroyed, TRUE)
+	RegisterSignal(deployable, COMSIG_VEHICLE_POWER_OUT, /obj/machinery/drone_helm/proc/power_out, TRUE)
 	hud.RegisterSignal(deployable, COMSIG_VEHICLE_ENTERED_OM, /datum/mini_hud/drone/proc/on_om, TRUE)
 	hud.RegisterSignal(deployable, COMSIG_VEHICLE_EXITED_OM, /datum/mini_hud/drone/proc/off_om, TRUE)
+	RegisterSignal(deployable, COMSIG_DRONE_COMPLAIN, /obj/machinery/drone_helm/proc/dronecomplain, TRUE)
 	update_health_hud()
 	update_energy_hud()
+	deploy_countdown = deploy_cooldown
+	update_icon()
+	update_use_power(USE_POWER_ACTIVE)
+	to_chat(user, SPAN_NOTICE("\The [deployable] has been deployed."))
+	if(prob(25))
+		var/intro = pick(list("Hello, I am [deployable].","Hiya, I'm [deployable]!","Hey there, the name is [deployable]!", "Call me [deployable].","Hi! My friends call me [deployable]~","Heh, my name is [deployable]!", "[deployable] here, hello!", "Hewwo, my name is [deployable]."))
+		var/sympathetic_greeting = pick(list("Where are we headed, [user]?","Are we exploring? I'm so excited!","I can't wait to see what's in store today!","It's so nice to meet you [user]!","Ouuuh, I got the full synthetic treatment~ I'm so lucky!","I can't wait to get out there!","I hope you're ready [user]! I'm full of pep!","It feels good to move around!","You're pretty cute actually, [user]~","Waaaoow, what a beautiful place!","I am so happy to be alive!","I trust you completely [user]!","I'm glad I have you as my pilot [user]~","Take good care of me please!~","I won't let you down [user]!", "I'll try my best!","Be careful with me!","It's been my dream to see the stars!","Fresh off the assembly line, already having a hard day...","Try to fly slow through meteors and dust, it's safer~","Fly quickly through storms, you wouldn't want my circuits to fry!", "I trust you, [user].","My family is counting on me!","I'll be here for you!","Even if you don't have anyone else, you'll always have me!", "You're my favorite person [user]!", "I am putting all my faith in you, [user].","We're a team [user], we can do anything together!"))
+		deployable.visible_message("\The [deployable] chirps, \"[intro] [sympathetic_greeting]\"", runemessage = sympathetic_greeting)
+	dronetalk()
 
-/obj/drone_helm/proc/trash_deployable()
+/obj/machinery/drone_helm/proc/trash_deployable()
 	if(deployable)
-		deployable.driver.unset_machine()
+		if(prob(25))
+			var/my_final_message = pick(list("I don't blame you...","Don't forget me...","Dust to dust...","OUGH!","Owowowowowowowow...","Why...","Tell my wife I said... hello...","Ohh nooo!","Gosh dangit!","Ouch!","Ouff!","Not like this!","I want a do over!"))
+			visible_message("\The [deployable] chirps, \"[my_final_message]\"",runemessage = my_final_message)
+		dronetalk()
+		if(deployable.driver)
+			deployable.driver.unset_machine()
 		UnregisterSignal(deployable, COMSIG_ENERGY_RELAY)
 		UnregisterSignal(deployable, COMSIG_HEALTH_RELAY)
+		UnregisterSignal(deployable, COMSIG_DRONE_COMPLAIN)
 		QDEL_NULL(deployable)
 	if(linked_teleporter.partner)
 		qdel(linked_teleporter.partner)
 	update_health_hud()
 	update_energy_hud()
+	if(hud)
+		hud.off_om()
+	update_icon()
+	update_use_power(USE_POWER_IDLE)
+	name = "RECS"
 
-/obj/drone_helm/proc/report_energy()
+/obj/machinery/drone_helm/proc/report_energy()
 	if(deployable)
-		visible_message(span_green("[src] chirps, \"Deployable energy: [deployable.energy].\""))
+		to_chat(usr, span_green("[src] chirps, \"[deployable] energy: [deployable.energy].\""))
 	else
 		to_chat(usr, SPAN_DANGER("You would need to deploy a drone before you can check its energy..."))
 
-/obj/drone_helm/proc/report_health()
+/obj/machinery/drone_helm/proc/report_health()
 	if(deployable)
-		visible_message(SPAN_OCCULT("[src] chirps, \"Deployable integrity: [deployable.health].\""))
+		to_chat(usr, SPAN_OCCULT("[src] chirps, \"[deployable] integrity: [deployable.health].\""))
 	else
 		to_chat(usr, SPAN_DANGER("You would need to deploy a drone before you can check its health..."))
 
-/obj/drone_helm/proc/land()
+/obj/machinery/drone_helm/proc/land()
 	if(!deployable)
 		return
-	if(abs(deployable.momentum[1]) + abs(deployable.momentum[2]) > 0.25)
-		to_chat(usr, SPAN_DANGER("Warning: unsafe landing speed. Aborting."))
+	if(!deployable.isstopped())
+		halt()
 		return
-	deployable.momentum[1] = 0
-	deployable.momentum[2] = 0
+	if(!deployable.on_map)
+		to_chat(usr, SPAN_DANGER("\The [deployable] chirps, \"Uh... I'm already landed... You can fly around though if you want?\""))
+		return
 	var/turf/T = get_turf(deployable)
 	if(!T)
 		return
@@ -277,40 +691,44 @@
 			if(!istype(L))
 				continue
 			if(!(L.z in v.map_z))
-				if(!(L.z in v.extra_z_levels))
-					continue
+				continue
 			var/turf/lt = get_turf(L)
 			if(lt.check_density(FALSE,TRUE))
 				continue
 			destinations |= L
 
 	if(!destinations.len)
-		to_chat(user, SPAN_WARNING("There is nowhere to land here."))
+		to_chat(user, SPAN_WARNING("\The [deployable] chirps, \"There is nowhere to land here.\""))
 		return
 	var/obj/effect/overmap/visitable/our_dest = tgui_input_list(user, "Where will you land?", "Drone Landing", destinations)
 	if(!our_dest)
-		to_chat(user, SPAN_DANGER("Landing aborted"))
+		to_chat(user, SPAN_DANGER("\The [deployable] chirps, \"Landing aborted.\""))
 		return
 	to_chat(user, span_green("\The [deployable] begins its landing approach..."))
 	if(do_after(user, 10 SECONDS))
 		if(deployable.loc != T)
-			to_chat(user, SPAN_WARNING("\The [deployable] moved too far away and missed the landing site."))
+			to_chat(user, SPAN_WARNING("\The [deployable] chirps, \"Moved too far from the landing site, sorry boss!\""))
 			return
 		deployable.forceMove(get_turf(our_dest))
 		deployable.momentum = list(0,0)
+		to_chat(user, span_green("\The [deployable] chirps, \"I've landed! Good work [user]~\""))
+		dronelaugh()
 
-/obj/drone_helm/proc/power_out()
+/obj/machinery/drone_helm/proc/power_out()
 	visible_message(SPAN_WARNING("Warning: [deployable] power depleted. Drone lost."), runemessage = "Drone lost...")
+	trash_deployable()
 	disconnect()
 
-/obj/drone_helm/proc/disconnect()
+/obj/machinery/drone_helm/proc/disconnect()
 	if(!deployable)
+		return
+	if(!deployable.driver)
 		return
 
 	deployable.driver.unset_machine()
 	deployable.driver = null
 
-/obj/drone_helm/proc/drone_check()
+/obj/machinery/drone_helm/proc/drone_check()
 	if(!deployable)
 		return FALSE
 	if(deployable.energy <= 0)
@@ -319,30 +737,66 @@
 		return FALSE
 	return TRUE
 
-/obj/drone_helm/proc/vehicle_destroyed()
+/obj/machinery/drone_helm/proc/vehicle_destroyed()
 	visible_message(SPAN_WARNING("Warning: [deployable] critical malfunction. Drone lost."), runemessage = "Drone lost...")
 	trash_deployable()
 
-/obj/drone_helm/proc/update_health_hud()
+/obj/machinery/drone_helm/proc/update_health_hud()
 	if(!hud)
 		return
 	if(!deployable)
 		hud.update_health(0)
 	else
-		hud.update_health(deployable.health)
+		hud.update_health((deployable.health / deployable.max_health) * 100)
 
-/obj/drone_helm/proc/update_energy_hud()
+/obj/machinery/drone_helm/proc/update_energy_hud()
 	if(!hud)
 		return
 	if(!deployable)
 		hud.update_energy(0)
 	else
-		hud.update_energy(deployable.energy)
+		hud.update_energy((deployable.energy / deployable.max_energy) * 100)
+
+/obj/machinery/drone_helm/proc/flash()
+	set name = "Flash"
+	set category = "Object"
+	set src in view(1)
+
+	if(!deployable)
+		to_chat(usr, SPAN_DANGER("You haven't deployed a drone yet."))
+		return
+	if(!deployable.on_map || deployable.locked)
+		to_chat(usr, SPAN_DANGER("\The [deployable] can't do that now."))
+		return
+	if(flash_countdown)
+		to_chat(usr, SPAN_DANGER("\The [deployable]'s sensor capacitors haven't fully charged yet."))
+		return
+	to_chat(usr, "\The [deployable] chirps, \"Flash!\"")
+	flashing = 2
+	deployable.set_light(4, 3)
+	deployable.adjust_energy(-5)
+
+/obj/machinery/drone_helm/proc/halt()
+	set name = "Halt"
+	set category = "Object"
+	set src in view(1)
+
+	if(!deployable)
+		return
+	if(deployable.halt())
+		hud.stopped()
+
+/obj/machinery/drone_helm/proc/dronetalk()
+	playsound(src, 'sound/rogue-star/be nice to drones.ogg', 75, 1)
+/obj/machinery/drone_helm/proc/dronecomplain()
+	playsound(src, 'sound/rogue-star/the drone is unhappy.ogg', 75, 1)
+/obj/machinery/drone_helm/proc/dronelaugh()
+	playsound(src, 'sound/rogue-star/drone laugh.ogg', 75, 1)
 
 ///// HUD /////
 
 /datum/mini_hud/drone
-	var/obj/drone_helm/owner_console
+	var/obj/machinery/drone_helm/owner_console
 	var/obj/screen/drone/energy/energy
 	var/obj/screen/drone/health/health
 	var/obj/screen/drone/deploy/deploy
@@ -350,21 +804,21 @@
 	var/obj/screen/drone/land/land
 	needs_processing = FALSE
 
-/datum/mini_hud/drone/New(var/datum/hud/other, var/obj/drone_helm/owner)
+/datum/mini_hud/drone/New(var/datum/hud/other, var/obj/machinery/drone_helm/owner)
 	owner_console = owner
 	energy = new ()
-	owner_console.RegisterSignal(energy, COMSIG_CLICK, /obj/drone_helm/proc/report_energy, TRUE)
+	owner_console.RegisterSignal(energy, COMSIG_CLICK, /obj/machinery/drone_helm/proc/report_energy, TRUE)
 	RegisterSignal(owner_console, COMSIG_ENERGY_RELAY, /datum/mini_hud/drone/proc/update_energy, TRUE)
 	health = new ()
-	owner_console.RegisterSignal(health, COMSIG_CLICK,/obj/drone_helm/proc/report_health, TRUE)
+	owner_console.RegisterSignal(health, COMSIG_CLICK,/obj/machinery/drone_helm/proc/report_health, TRUE)
 	RegisterSignal(owner_console, COMSIG_HEALTH_RELAY, /datum/mini_hud/drone/proc/update_health, TRUE)
 
 	deploy = new ()
-	owner_console.RegisterSignal(deploy, COMSIG_CLICK, /obj/drone_helm/proc/deploy, TRUE)
+	owner_console.RegisterSignal(deploy, COMSIG_CLICK, /obj/machinery/drone_helm/proc/deploy, TRUE)
 	eject = new ()
-	owner_console.RegisterSignal(eject, COMSIG_CLICK, /obj/drone_helm/verb/eject, TRUE)
+	owner_console.RegisterSignal(eject, COMSIG_CLICK, /obj/machinery/drone_helm/verb/eject, TRUE)
 	land = new ()
-	owner_console.RegisterSignal(land, COMSIG_CLICK, /obj/drone_helm/proc/land, TRUE)
+	owner_console.RegisterSignal(land, COMSIG_CLICK, /obj/machinery/drone_helm/proc/land, TRUE)
 	screenobjs = list(energy, health, deploy, eject, land)
 
 	for(var/obj/screen/S as anything in screenobjs)
@@ -389,15 +843,20 @@
 	energy.update_energy(our_energy)
 
 /datum/mini_hud/drone/proc/on_om()
-	land.alpha = 255
-	land.mouse_opacity = TRUE
-	deploy.alpha = 50
-	deploy.mouse_opacity = FALSE
+	deploy.name = "Flash"
+	deploy.icon_state = "flash"
+
 /datum/mini_hud/drone/proc/off_om()
-	land.alpha = 50
-	land.mouse_opacity = FALSE
-	deploy.alpha = 255
-	deploy.mouse_opacity = TRUE
+	deploy.name = "Deploy"
+	deploy.icon_state = "deploy"
+
+/datum/mini_hud/drone/proc/stopped()
+	land.name = "Land"
+	land.icon_state = "land"
+
+/datum/mini_hud/drone/proc/moving()
+	land.name = "Halt"
+	land.icon_state = "halt"
 
 /obj/screen/drone
 	icon = 'icons/rogue-star/overworld_drone_ui.dmi'
@@ -422,8 +881,6 @@
 /obj/screen/drone/land
 	name = "Land"
 	icon_state = "land"
-	alpha = 50
-	mouse_opacity = FALSE
 
 /obj/screen/drone/energy
 	name = "Energy"

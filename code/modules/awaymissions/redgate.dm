@@ -14,7 +14,8 @@
 	var/secret = FALSE	//If either end of the redgate has this enabled, ghosts will not be able to click to teleport
 	var/restrict_mobs = TRUE
 	var/list/exceptions = list(
-		/obj/structure/ore_box
+		/obj/structure/ore_box,	//RS EDIT
+		/obj/overworld_vehicle/drone	//RS EDIT
 		)	//made it a var so that GMs or map makers can selectively allow things to pass through
 	var/list/restrictions = list(
 		/mob/living/simple_mob/vore/overmap/stardog,
@@ -37,25 +38,26 @@
 
 /obj/machinery/cryopod/robot/door/gateway/redgate/proc/teleport(var/mob/M as mob)
 	// RS Add: Shells can't leave the station (Lira, October 2025)
+	//RS EDIT START
+	if(M.type in restrictions)	//Some stuff we don't want to bring EVEN IF it has a key.
+		return
 	if(isrobot(M))
 		var/mob/living/silicon/robot/R = M
 		if(R.shell)
 			to_chat(R, "<span class='warning'>The [src] rejects the remote shell and remains inert.</span>")
 			return
 	var/keycheck = TRUE
-	if(!isliving(M))		//We only want mob/living, no bullets or mechs or AI eyes or items
-		if(M.type in exceptions)
-			keycheck = FALSE		//we'll allow it
-		if(isanimal(M))
-			var/mob/living/simple_mob/S = M
-			if(S.load_owner && S.load_owner != "seriouslydontsavethis" && S.load_owner == "STATION")	//RS ADD - Is it someone's personal pet?
-				keycheck = FALSE	//RS ADD - Then allow it
-		else return
-	if(!restrict_mobs || M.faction == "neutral" || M.faction == "pet")
-		keycheck = FALSE		//Probably a pet or something people will want to vibe with
-
-	if(M.type in restrictions)	//Some stuff we don't want to bring EVEN IF it has a key.
-		return
+	if(M.type in exceptions)
+		keycheck = FALSE		//we'll allow it
+	if(isanimal(M))
+		var/mob/living/simple_mob/S = M
+		if(S.load_owner)	//Is it someone's personal pet?
+			if(S.load_owner != "seriouslydontsavethis")
+				if(S.load_owner != "STATION")
+					keycheck = FALSE	//Then allow it
+		else if(!restrict_mobs || M.faction == "neutral" || M.faction == "pet")
+			keycheck = FALSE		//Probably a pet or something people will want to vibe with
+	//RS EDIT END
 
 	if(keycheck)		//exceptions probably won't have a ckey
 		if(!M.ckey)		//We only want players, no bringing the weird stuff on the other side back
@@ -67,7 +69,6 @@
 
 	if(!target.special_condition(M))
 		return
-
 	var/turf/ourturf = find_opposite_side_or_randomize(M,src,target)		//Find the turf on the opposite side of the target	//RS EDIT
 	if(!ourturf.check_density(TRUE,TRUE))	//Make sure there isn't a wall there
 		M.unbuckle_all_mobs(TRUE)
@@ -96,7 +97,6 @@
 	return TRUE
 
 /obj/machinery/cryopod/robot/door/gateway/redgate/Bumped(mob/M as mob)
-
 	src.teleport(M)
 	return
 
