@@ -796,6 +796,19 @@
 #define COMSIG_DUNGEON_TRIGGER "dungeon_trigger"
 #define COMSIG_DUNGEON_UNTRIGGER "dungeon_untrigger"
 #define COMSIG_RESOLVE_ATTACKBY "resolve_attackby"
+
+#define COMSIG_OWV_HEALTH "overworld_vehicle_health_adjusted"
+#define COMSIG_OWV_ENERGY "overworld_vehicle_energy_adjusted"
+
+#define COMSIG_HEALTH_RELAY "health_relay"
+#define COMSIG_ENERGY_RELAY "energy_relay"
+#define COMSIG_VEHICLE_DESTRUCTION "vehicle_destruction"
+#define COMSIG_VEHICLE_POWER_OUT "vehicle_power_out"
+#define COMSIG_VEHICLE_ENTERED_OM "owv_enter_om"
+#define COMSIG_VEHICLE_EXITED_OM "owv_exit_om"
+
+#define COMSIG_DRONE_COMPLAIN "drone_whine"
+
 #define COMSIG_CELL_CHARGE_CHANGED "cell_charge_changed" // Charging Station Processing (Lira, October 2026)
 
 // Computer and Related Machinery Idle Processing (Lira, October 2026)
@@ -811,4 +824,4 @@
 #define COMSIG_PIPED_ATMOS_CHANGED "piped_atmos_changed"
 #define COMSIG_RADIO_NEW_LISTENER "radio_new_listener"
 
-// RS Add End
+//RS ADD END
