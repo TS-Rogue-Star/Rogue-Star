@@ -2053,6 +2053,14 @@
 	outdoors = 1
 	},
 /area/gateway/honlethhighlands/town/garden)
+"HU" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Southwest"
+	},
+/turf/simulated/floor/outdoors/grass{
+	temperature = 253.15
+	},
+/area/gateway/honlethhighlands/beach)
 "HY" = (
 /obj/structure/bed/chair/sofa/right/green{
 	dir = 4
@@ -2111,6 +2119,12 @@
 	outdoors = 1
 	},
 /area/gateway/honlethhighlands/town/garden)
+"Jk" = (
+/obj/effect/overmap/visitable/sector/common_gateway/honlethhighlands,
+/turf/simulated/floor/water/deep{
+	temperature = 253.15
+	},
+/area/gateway/honlethhighlands/beach)
 "JI" = (
 /obj/item/weapon/stool/padded{
 	dir = 8
@@ -3322,7 +3336,7 @@ bm
 bm
 bm
 bm
-bm
+Jk
 aa
 "}
 (4,1,1) = {"
@@ -4012,7 +4026,7 @@ ba
 ba
 ba
 ba
-ba
+HU
 aY
 aY
 aY

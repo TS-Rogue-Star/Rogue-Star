@@ -228,6 +228,10 @@
 "zV" = (
 /turf/simulated/floor/tiled/eris/steel/orangecorner,
 /area/gateway/arynthilake/engine)
+"zX" = (
+/obj/effect/landmark/drone_landsite,
+/turf/simulated/floor/plating/eris/under,
+/area/gateway/arynthilake/underground/maintenance)
 "Cp" = (
 /obj/structure/table/steel_reinforced,
 /turf/simulated/floor/tiled/eris/techmaint,
@@ -1376,7 +1380,7 @@ wi
 oZ
 Rk
 oZ
-oZ
+zX
 oZ
 Rk
 oZ
@@ -1752,7 +1756,7 @@ oZ
 oZ
 oZ
 oZ
-oZ
+zX
 oZ
 Rk
 oZ
@@ -8865,7 +8869,7 @@ wi
 oZ
 Rk
 oZ
-oZ
+zX
 oZ
 Rk
 oZ
@@ -11137,7 +11141,7 @@ wi
 oZ
 Rk
 oZ
-oZ
+zX
 oZ
 Rk
 oZ
@@ -16799,7 +16803,7 @@ oZ
 wi
 oZ
 Rk
-oZ
+zX
 oZ
 Rk
 oZ
@@ -17550,7 +17554,7 @@ hB
 oZ
 Rk
 oZ
-oZ
+zX
 oZ
 Rk
 oZ

@@ -178,6 +178,10 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/plating/eris/under,
 /area/offmap/aerostat/surface/outpost/hallway)
+"eH" = (
+/obj/effect/landmark/drone_landsite,
+/turf/simulated/mineral/floor/ignore_mapgen/virgo2,
+/area/offmap/aerostat/surface/explored)
 "fa" = (
 /obj/machinery/atmospherics/pipe/simple/visible/scrubbers{
 	dir = 5
@@ -550,9 +554,7 @@
 "ql" = (
 /obj/effect/floor_decal/rust,
 /obj/effect/floor_decal/rust,
-/obj/machinery/computer/shuttle_control/aerostat_shuttle{
-	ai_control = 1
-	},
+/obj/machinery/computer/shuttle_control/aerostat_shuttle,
 /turf/simulated/floor/tiled/techfloor/virgo2,
 /area/offmap/aerostat/surface/shuttleconsole)
 "qs" = (
@@ -10550,7 +10552,7 @@ SS
 SS
 SS
 SS
-SS
+eH
 SS
 wf
 ql

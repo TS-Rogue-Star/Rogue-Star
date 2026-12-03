@@ -395,6 +395,10 @@
 /obj/effect/landmark/hidden_level,
 /turf/space,
 /area/space)
+"Mb" = (
+/obj/effect/landmark/drone_landsite,
+/turf/space,
+/area/space)
 
 (1,1,1) = {"
 aa
@@ -6013,7 +6017,7 @@ aa
 aa
 aa
 aa
-aa
+Mb
 aa
 aa
 aa
@@ -13257,7 +13261,7 @@ aa
 aa
 aa
 aa
-aa
+Mb
 aa
 aa
 aa

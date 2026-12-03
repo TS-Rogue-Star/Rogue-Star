@@ -5101,13 +5101,7 @@
 /turf/simulated/floor,
 /area/maintenance/stellardelight/substation/security)
 "jW" = (
-/obj/machinery/alarm/angled{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 5
-	},
-/obj/effect/landmark/start/pilot,
+/obj/deployable_teleporter,
 /turf/simulated/floor/tiled/eris/steel/panels,
 /area/stellardelight/deck1/pilot)
 "jY" = (
@@ -6074,7 +6068,6 @@
 /turf/simulated/floor/carpet,
 /area/library)
 "mf" = (
-/obj/structure/closet/secure_closet/pilot,
 /obj/machinery/status_display{
 	pixel_y = 32
 	},
@@ -6404,6 +6397,9 @@
 "mK" = (
 /obj/structure/table/sifwooden_reinforced,
 /obj/item/weapon/storage/box/nifsofts_pilot,
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/eris/steel/panels,
 /area/stellardelight/deck1/pilot)
 "mL" = (
@@ -7387,10 +7383,26 @@
 /turf/simulated/floor/tiled/dark,
 /area/security/security_lockerroom)
 "oR" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
+/obj/structure/table/rack,
+/obj/item/clothing/shoes/magboots,
+/obj/item/clothing/shoes/magboots,
+/obj/item/clothing/mask/breath,
+/obj/item/clothing/mask/breath,
+/obj/item/device/suit_cooling_unit{
+	pixel_y = -5
 	},
-/obj/effect/landmark/start/pilot,
+/obj/item/device/suit_cooling_unit{
+	pixel_y = -5
+	},
+/obj/item/weapon/tank/oxygen,
+/obj/item/weapon/tank/oxygen,
+/obj/item/clothing/suit/space/void/pilot,
+/obj/item/clothing/suit/space/void/pilot,
+/obj/item/clothing/head/helmet/space/void/pilot,
+/obj/item/clothing/head/helmet/space/void/pilot,
+/obj/machinery/alarm/angled{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/eris/steel/panels,
 /area/stellardelight/deck1/pilot)
 "oS" = (
@@ -8439,9 +8451,6 @@
 "ri" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/eris/steel/panels,
 /area/stellardelight/deck1/pilot)
@@ -10331,8 +10340,7 @@
 /turf/simulated/floor/tiled/milspec,
 /area/stellardelight/deck1/aft)
 "vk" = (
-/obj/structure/closet/secure_closet/pilot,
-/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled/eris/steel/panels,
 /area/stellardelight/deck1/pilot)
 "vm" = (
@@ -11735,6 +11743,15 @@
 /obj/machinery/recharger,
 /obj/item/device/retail_scanner/science,
 /obj/item/device/multitool/scioutpost,
+/obj/machinery/cell_charger,
+/obj/item/weapon/cell/high{
+	charge = 100;
+	maxcharge = 15000
+	},
+/obj/item/weapon/cell/high{
+	charge = 100;
+	maxcharge = 15000
+	},
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/research)
 "yr" = (
@@ -11781,6 +11798,7 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
+/obj/deployable_teleporter,
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/research)
 "yw" = (
@@ -15668,6 +15686,12 @@
 	},
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck1/portcent)
+"Hh" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Deck 1"
+	},
+/turf/space,
+/area/space)
 "Hi" = (
 /obj/machinery/computer/timeclock/premade/west,
 /obj/structure/disposalpipe/segment{
@@ -16627,14 +16651,6 @@
 /turf/simulated/floor/tiled/techmaint,
 /area/stellardelight/deck1/starboard)
 "Jc" = (
-/obj/structure/table/standard,
-/obj/item/weapon/stock_parts/scanning_module{
-	pixel_x = 2;
-	pixel_y = 3
-	},
-/obj/item/weapon/stock_parts/scanning_module,
-/obj/item/weapon/stock_parts/capacitor,
-/obj/item/weapon/stock_parts/capacitor,
 /obj/machinery/light,
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -17862,16 +17878,7 @@
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck1/exploration)
 "LP" = (
-/obj/structure/table/standard,
-/obj/machinery/cell_charger,
-/obj/item/weapon/cell/high{
-	charge = 100;
-	maxcharge = 15000
-	},
-/obj/item/weapon/cell/high{
-	charge = 100;
-	maxcharge = 15000
-	},
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/research)
 "LQ" = (
@@ -18184,6 +18191,10 @@
 /obj/machinery/camera/network/research{
 	dir = 4
 	},
+/obj/item/weapon/stock_parts/capacitor,
+/obj/item/weapon/stock_parts/capacitor,
+/obj/item/weapon/stock_parts/scanning_module,
+/obj/item/weapon/stock_parts/scanning_module,
 /turf/simulated/floor/tiled/steel_grid,
 /area/rnd/research)
 "Mz" = (
@@ -21230,9 +21241,6 @@
 /obj/structure/cable/green{
 	icon_state = "1-4"
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/eris/steel/panels,
 /area/stellardelight/deck1/pilot)
 "Ta" = (
@@ -21742,6 +21750,7 @@
 	pixel_y = -32
 	},
 /obj/effect/landmark/start/pilot,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/eris/steel/panels,
 /area/stellardelight/deck1/pilot)
 "Ud" = (
@@ -22241,9 +22250,6 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 8
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
@@ -22256,6 +22262,9 @@
 	dir = 10
 	},
 /obj/effect/floor_decal/steeldecal/steel_decals4,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
 /turf/simulated/floor/tiled/eris/steel/panels,
 /area/stellardelight/deck1/pilot)
 "Ve" = (
@@ -32122,7 +32131,7 @@ NH
 vk
 jW
 vK
-wt
+oR
 Vh
 Pd
 Xq
@@ -32262,7 +32271,7 @@ NH
 NH
 NH
 mf
-oR
+OF
 OF
 wt
 Vh
@@ -32715,7 +32724,7 @@ nk
 RF
 vF
 uq
-uq
+Hh
 uq
 uq
 uq

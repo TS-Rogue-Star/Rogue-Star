@@ -559,7 +559,7 @@ var/global/list/Zs_with_active_overworld_vehicle = list()
 //			if(prob(5))
 //				if(driver)
 //					to_chat(driver, SPAN_WARNING("\The [src] was struck by lightning!!!"))
-				adjust_health(-25)
+//				adjust_health(-25)
 
 /obj/overworld_vehicle/emp_act(severity)
 	. = ..()

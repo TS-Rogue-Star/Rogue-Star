@@ -6204,8 +6204,8 @@
 "uJ" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/machinery/light_switch{
-	pixel_y = 26;
-	pixel_x = -11
+	pixel_x = -11;
+	pixel_y = 26
 	},
 /obj/machinery/camera/network/talon,
 /turf/simulated/floor/tiled/techfloor/grid,
@@ -7105,10 +7105,10 @@
 	dir = 4
 	},
 /obj/machinery/power/apc/talon{
+	dir = 8;
 	name = "north bump";
 	nightshift_setting = 3;
-	pixel_x = -28;
-	dir = 8
+	pixel_x = -28
 	},
 /obj/structure/cable/green{
 	icon_state = "0-4"
@@ -8253,8 +8253,8 @@
 /obj/item/clothing/mask/breath,
 /obj/item/weapon/storage/belt/archaeology,
 /obj/machinery/light_switch{
-	pixel_y = 26;
-	pixel_x = -11
+	pixel_x = -11;
+	pixel_y = 26
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/talon_v2/anomaly_storage)
@@ -8639,8 +8639,8 @@
 	},
 /obj/structure/catwalk,
 /obj/machinery/light_switch{
-	pixel_y = 26;
-	pixel_x = -11
+	pixel_x = -11;
+	pixel_y = 26
 	},
 /turf/simulated/floor/plating,
 /area/talon_v2/engineering/atmospherics)
@@ -9712,6 +9712,10 @@
 /obj/machinery/camera/network/talon,
 /turf/simulated/floor/plating,
 /area/talon_v2/engineering/port)
+"Hp" = (
+/obj/effect/landmark/drone_landsite,
+/turf/space,
+/area/space)
 "Hq" = (
 /obj/machinery/light/small{
 	dir = 8
@@ -14484,8 +14488,8 @@
 	dir = 1
 	},
 /obj/machinery/light_switch{
-	pixel_y = 26;
-	pixel_x = -11
+	pixel_x = -11;
+	pixel_y = 26
 	},
 /obj/structure/disposalpipe/junction{
 	dir = 8;
@@ -14509,9 +14513,9 @@
 	},
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
 	dir = 4;
-	pixel_y = 28;
-	pixel_x = 4;
 	name = "airlock sensor";
+	pixel_x = 4;
+	pixel_y = 28;
 	req_one_access = list(301)
 	},
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
@@ -15259,8 +15263,8 @@
 	},
 /obj/structure/table/rack/steel,
 /obj/machinery/light_switch{
-	pixel_y = 26;
-	pixel_x = -11
+	pixel_x = -11;
+	pixel_y = 26
 	},
 /obj/item/device/suit_cooling_unit,
 /obj/item/device/suit_cooling_unit,
@@ -15521,9 +15525,9 @@
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/airlock_sensor/airlock_exterior/shuttle{
 	dir = 8;
-	pixel_y = -28;
-	pixel_x = -4;
 	name = "airlock sensor";
+	pixel_x = -4;
+	pixel_y = -28;
 	req_one_access = list(301)
 	},
 /obj/effect/map_helper/airlock/sensor/ext_sensor,
@@ -28861,7 +28865,7 @@ aa
 aa
 aa
 aa
-aa
+Hp
 aa
 aa
 aa
