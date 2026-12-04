@@ -590,6 +590,12 @@
 	},
 /turf/simulated/floor/wood,
 /area/tether_away/beach/resort/dorm3)
+"ii" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Northwest"
+	},
+/turf/simulated/floor/beach/sand/desert/outdoors,
+/area/tether_away/beach/jungle)
 "il" = (
 /obj/structure/closet/secure_closet/personal,
 /obj/item/clothing/shoes/sandal,
@@ -1019,6 +1025,12 @@
 /obj/effect/overlay/coconut,
 /turf/simulated/floor/beach/sand/outdoors,
 /area/tether_away/beach/resort)
+"td" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Southwest"
+	},
+/turf/simulated/floor/beach/sand/desert/outdoors,
+/area/tether_away/beach/jungle)
 "tj" = (
 /turf/simulated/floor/water/beach{
 	dir = 5
@@ -1399,6 +1411,12 @@
 	base_turf = /turf/simulated/floor/beach/sand/desert/outdoors;
 	landmark_tag = "beach_e";
 	name = "Virgo 4 Beach (E)"
+	},
+/turf/simulated/floor/beach/sand/desert/outdoors,
+/area/tether_away/beach/jungle)
+"Dt" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Central"
 	},
 /turf/simulated/floor/beach/sand/desert/outdoors,
 /area/tether_away/beach/jungle)
@@ -4712,7 +4730,7 @@ le
 oC
 BG
 aa
-aa
+td
 aa
 ab
 Yv
@@ -5586,7 +5604,7 @@ ae
 ae
 ae
 aa
-aa
+ii
 aa
 aa
 aa
@@ -13729,7 +13747,7 @@ aa
 aa
 aa
 aa
-aa
+Dt
 aa
 bp
 bp

@@ -12571,6 +12571,11 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/equipment)
+"kZc" = (
+/obj/effect/floor_decal/milspec/color/purple/half,
+/obj/machinery/drone_helm,
+/turf/simulated/floor/tiled,
+/area/groundbase/science/xenohall)
 "kZE" = (
 /obj/machinery/light,
 /obj/effect/floor_decal/milspec/color/emerald/half,
@@ -13505,6 +13510,9 @@
 /obj/effect/landmark/vines,
 /obj/effect/landmark{
 	name = "Observer-Start"
+	},
+/obj/effect/landmark/drone_landsite{
+	name = "Central Square"
 	},
 /turf/simulated/floor/outdoors/grass/seasonal/dark,
 /area/groundbase/unexplored/outdoors)
@@ -23605,6 +23613,11 @@
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/circuits)
+"uou" = (
+/obj/effect/floor_decal/milspec/color/purple/half,
+/obj/deployable_teleporter,
+/turf/simulated/floor/tiled,
+/area/groundbase/science/xenohall)
 "upb" = (
 /obj/structure/sign/department/atmos,
 /turf/simulated/wall/r_wall,
@@ -23680,6 +23693,13 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/wall/r_wall,
 /area/groundbase/command/hall)
+"usR" = (
+/obj/effect/floor_decal/corner/paleblue{
+	dir = 10
+	},
+/obj/deployable_teleporter,
+/turf/simulated/floor/tiled/white,
+/area/groundbase/medical/lhallway)
 "utt" = (
 /obj/machinery/hologram/holopad,
 /obj/structure/cable/yellow{
@@ -24947,8 +24967,8 @@
 	pixel_y = 11
 	},
 /obj/item/weapon/storage/secure/briefcase/ml3m_pack_med{
-	pixel_y = 7;
-	pixel_x = -5
+	pixel_x = -5;
+	pixel_y = 7
 	},
 /obj/item/weapon/storage/secure/briefcase/ml3m_pack_med{
 	pixel_x = -5;
@@ -27973,6 +27993,7 @@
 /obj/effect/floor_decal/corner/paleblue{
 	dir = 10
 	},
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/lhallway)
 "ykh" = (
@@ -36086,7 +36107,7 @@ ahe
 pZj
 bZC
 mPc
-flt
+kZc
 jHg
 fWx
 ppg
@@ -36228,7 +36249,7 @@ hSJ
 hbH
 bZC
 aJE
-flt
+uou
 jHg
 xnN
 uHN
@@ -44438,7 +44459,7 @@ vQP
 vBS
 hkW
 dSx
-tlg
+usR
 eam
 tcf
 dLD

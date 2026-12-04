@@ -927,6 +927,12 @@
 	},
 /turf/simulated/floor/airless,
 /area/stellardelight/deck3/exterior)
+"di" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Deck 3"
+	},
+/turf/space,
+/area/space)
 "dj" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -22866,7 +22872,7 @@ Ae
 NL
 NL
 Jh
-Jh
+di
 Jh
 Jh
 Jh

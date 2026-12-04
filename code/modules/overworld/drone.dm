@@ -18,8 +18,9 @@
 	var/deploy_cooldown = 300
 	var/was_operating = TRUE
 	var/flash_countdown = 0
-	var/flash_cooldown = 20
+	var/flash_cooldown = 10
 	var/flashing = 0
+	var/spacelauncher = FALSE
 	var/static/list/drone_names = list(
 		"Beeps",
 		"Peep",
@@ -285,6 +286,8 @@
 			flash_countdown --
 			if(flash_countdown <= 0)
 				flash_countdown = 0
+				if(hud)
+					hud.deploy.alpha = 255
 
 	if(inoperable())
 		if(was_operating)
@@ -588,13 +591,16 @@
 		if(!istype(L))
 			continue
 		if(!AreConnectedZLevels(L.z, z))
-			var/obj/effect/overmap/visitable/V = get_overmap_sector(get_turf(src))
+			var/turf/where = get_turf(src)
+			var/obj/effect/overmap/visitable/V = get_overmap_sector(where.z)
 			if(!V)
 				continue
 			if(!(L.z in V.map_z))
 				continue
 		potential_spawners |= L
 	potential_spawners += "Here"
+	if(spacelauncher)
+		potential_spawners += "Space"
 	var/choice = tgui_input_list(user, "Where would you like the drone to be generated?", "DEPLOYING DRONE", potential_spawners)
 	if(!choice)
 		return
@@ -603,12 +609,15 @@
 			target = get_turf(linked_teleporter)
 		else
 			target = get_turf(src)
+	else if(choice == "Space")
+		target = get_turf(src)
 	else if(isobj(choice))
 		target = get_turf(choice)
 	if(!target)
 		to_chat(user, SPAN_WARNING("An error has occured and a drone could not be generated. Contact a developer."))
 		return
 	deployable = new /obj/overworld_vehicle/drone(target)
+	deployable.locked = TRUE
 	deployable.register_driver(user)
 	var/drone_number = rand(1,99)
 	var/list/special_numbers = list(7,13,77)
@@ -639,6 +648,12 @@
 		var/sympathetic_greeting = pick(list("Where are we headed, [user]?","Are we exploring? I'm so excited!","I can't wait to see what's in store today!","It's so nice to meet you [user]!","Ouuuh, I got the full synthetic treatment~ I'm so lucky!","I can't wait to get out there!","I hope you're ready [user]! I'm full of pep!","It feels good to move around!","You're pretty cute actually, [user]~","Waaaoow, what a beautiful place!","I am so happy to be alive!","I trust you completely [user]!","I'm glad I have you as my pilot [user]~","Take good care of me please!~","I won't let you down [user]!", "I'll try my best!","Be careful with me!","It's been my dream to see the stars!","Fresh off the assembly line, already having a hard day...","Try to fly slow through meteors and dust, it's safer~","Fly quickly through storms, you wouldn't want my circuits to fry!", "I trust you, [user].","My family is counting on me!","I'll be here for you!","Even if you don't have anyone else, you'll always have me!", "You're my favorite person [user]!", "I am putting all my faith in you, [user].","We're a team [user], we can do anything together!"))
 		deployable.visible_message("\The [deployable] chirps, \"[intro] [sympathetic_greeting]\"", runemessage = sympathetic_greeting)
 	dronetalk()
+	if(choice == "Space")
+		deployable.overmap_transition()
+	deployable.consider_turf()
+	if(isoverworld(deployable.loc))
+		update_icon()
+	deployable.locked = FALSE
 
 /obj/machinery/drone_helm/proc/trash_deployable()
 	if(deployable)
@@ -721,6 +736,7 @@
 		deployable.momentum = list(0,0)
 		to_chat(user, span_green("\The [deployable] chirps, \"I've landed! Good work [user]~\""))
 		dronelaugh()
+		update_icon()
 
 /obj/machinery/drone_helm/proc/power_out()
 	visible_message(SPAN_WARNING("Warning: [deployable] power depleted. Drone lost."), runemessage = "Drone lost...")
@@ -783,6 +799,8 @@
 	flashing = 2
 	deployable.set_light(4, 3)
 	deployable.adjust_energy(-5)
+	if(hud)
+		hud.deploy.alpha = 75
 
 /obj/machinery/drone_helm/proc/halt()
 	set name = "Halt"
