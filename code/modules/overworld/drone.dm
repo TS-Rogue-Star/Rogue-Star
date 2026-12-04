@@ -591,7 +591,8 @@
 		if(!istype(L))
 			continue
 		if(!AreConnectedZLevels(L.z, z))
-			var/obj/effect/overmap/visitable/V = get_overmap_sector(get_turf(src))
+			var/turf/where = get_turf(src)
+			var/obj/effect/overmap/visitable/V = get_overmap_sector(where.z)
 			if(!V)
 				continue
 			if(!(L.z in V.map_z))

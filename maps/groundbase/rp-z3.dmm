@@ -5235,9 +5235,7 @@
 /turf/simulated/floor/outdoors/sidewalk/slab/virgo3c,
 /area/groundbase/level3/nw)
 "Xv" = (
-/obj/machinery/drone_helm{
-	spacelauncher = 1
-	},
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/civilian/pilot)
 "Xz" = (

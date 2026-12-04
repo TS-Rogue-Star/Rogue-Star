@@ -12573,9 +12573,7 @@
 /area/groundbase/medical/equipment)
 "kZc" = (
 /obj/effect/floor_decal/milspec/color/purple/half,
-/obj/machinery/drone_helm{
-	spacelauncher = 1
-	},
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled,
 /area/groundbase/science/xenohall)
 "kZE" = (
@@ -27995,9 +27993,7 @@
 /obj/effect/floor_decal/corner/paleblue{
 	dir = 10
 	},
-/obj/machinery/drone_helm{
-	spacelauncher = 1
-	},
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/lhallway)
 "ykh" = (
