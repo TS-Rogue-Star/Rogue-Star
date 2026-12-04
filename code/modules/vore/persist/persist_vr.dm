@@ -9,6 +9,10 @@
 // So that is what we need to add!  Whenever a mind is initialized from a save file slot,
 // we record that so we can save it back when persisting!
 
+///////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Departures Optimization //
+///////////////////////////////////////////////////////////////////////////
+
 /datum/mind
 	var/loaded_from_ckey = null
 	var/loaded_from_slot = null
@@ -16,7 +20,7 @@
 // Handle people leaving due to round ending.
 /hook/roundend/proc/persist_locations()
 	for(var/mob/Player in human_mob_list)
-		if(!Player.mind || isnewplayer(Player))
+		if(!Player.mind || isnewplayer(Player) || Player.cryo_despawning) // RS Edit: Departures Optimization (Lira, December 2026)
 			continue // No mind we can do nothing, new players we care not for
 		else if(Player.stat == DEAD)
 			if(istype(Player,/mob/observer/dead))
@@ -38,6 +42,7 @@
 /**
  * Prep for save: returns a preferences object if we're ready and allowed to save this mob.
  */
+// RS Edit: Departures Optimization (Lira, December 2026)
 /proc/prep_for_persist(var/mob/persister)
 	if(!istype(persister))
 		stack_trace("Persist (P4P): Given non-mob [persister].")
@@ -52,14 +57,10 @@
 			return
 
 		// Okay, lets do a few checks to see if we should really save tho!
-		if(!prefs.load_character(persister.mind.loaded_from_slot))
+		var/slot = persister.mind.loaded_from_slot
+		if(!prefs.path || !fexists(prefs.path) || !isnum(slot) || slot != round(slot) || slot < 1 || slot > config.character_slots)
 			warning("Persist (P4P): [persister.mind] was loaded from slot [persister.mind.loaded_from_slot] but loading prefs failed.")
 			return // Failed to load character
-
-		// For now as a safety measure we will only save if the name matches.
-		if(prefs.real_name != persister.real_name)
-			log_debug("Persist (P4P): Skipping [persister] because ORIG:[persister.real_name] != CURR:[prefs.real_name].")
-			return
 
 		return prefs
 
@@ -72,6 +73,7 @@
 	persist_interround_data(occupant, pod.spawnpoint_type)
 	return 1
 
+// RS Edit: Departures Optimization (Lira, December 2026)
 /proc/persist_interround_data(var/mob/occupant, var/datum/spawnpoint/new_spawn_point_type)
 	if(!istype(occupant))
 		stack_trace("Persist (PID): Given non-mob [occupant].")
@@ -79,33 +81,147 @@
 
 	var/datum/preferences/prefs = prep_for_persist(occupant)
 	if(!prefs)
-		warning("Persist (PID): Skipping [occupant] for persisting, as they have no prefs.")
+		return
+
+	var/slot = occupant.mind.loaded_from_slot
+	var/slot_dir = "character[slot]"
+	var/savefile/S = new(prefs.path)
+	S.cd = "/"
+	var/list/entries = S.dir.Copy()
+	if(!(slot_dir in entries))
+		return
+	var/saved_name
+	S["/[slot_dir]/real_name"] >> saved_name
+	// For now as a safety measure we will only save if the name matches.
+	if(!saved_name || saved_name != occupant.real_name)
+		log_debug("Persist (P4P): Skipping [occupant] because ORIG:[occupant.real_name] != CURR:[saved_name].")
 		return
 
 	//This one doesn't rely on persistence prefs
 	if(ishuman(occupant) && occupant.stat != DEAD)
 		persist_nif_data(occupant)	//RS ADD
 
-	if(!prefs.persistence_settings)
+	var/settings
+	S["/[slot_dir]/persistence_settings"] >> settings
+	settings = prefs.sanitize_persistence_settings(settings)
+	if(!settings)
 		return // Persistence disabled by preference settings
 
 	// Okay we can start saving the data
-	if(new_spawn_point_type && prefs.persistence_settings & PERSIST_SPAWN)
-		prefs.spawnpoint = initial(new_spawn_point_type.display_name)
-	if(ishuman(occupant) && occupant.stat != DEAD)
-		var/mob/living/carbon/human/H = occupant
-		testing("Persist (PID): Saving stuff from [H] to [prefs] (\ref[prefs]).")
-		if(prefs.persistence_settings & PERSIST_ORGANS)
-			apply_organs_to_prefs(H, prefs)
-		if(prefs.persistence_settings & PERSIST_MARKINGS)
-			apply_markings_to_prefs(H, prefs)
-		if(prefs.persistence_settings & PERSIST_WEIGHT)
-			resolve_excess_nutrition(H)
-			prefs.weight_vr = H.weight
-		if(prefs.persistence_settings & PERSIST_SIZE)
-			prefs.size_multiplier = H.size_multiplier
+	var/datum/preferences/active_prefs
+	if(prefs.default_slot == slot && prefs.real_name == saved_name)
+		active_prefs = prefs
+	if(new_spawn_point_type && (settings & PERSIST_SPAWN))
+		var/spawnpoint = initial(new_spawn_point_type.display_name)
+		S["/[slot_dir]/spawnpoint"] << spawnpoint
+		if(active_prefs)
+			active_prefs.spawnpoint = spawnpoint
+	if(!ishuman(occupant) || occupant.stat == DEAD)
+		return
+	var/mob/living/carbon/human/H = occupant
+	if(settings & PERSIST_ORGANS)
+		var/list/organs
+		var/list/models
+		S["/[slot_dir]/organ_data"] >> organs
+		S["/[slot_dir]/rlimb_data"] >> models
+		if(!islist(organs))
+			organs = list()
+		if(!islist(models))
+			models = list()
+		update_persistent_organs(H, organs, models)
+		S["/[slot_dir]/organ_data"] << organs
+		S["/[slot_dir]/rlimb_data"] << models
+		if(active_prefs)
+			LAZYINITLIST(active_prefs.organ_data)
+			LAZYINITLIST(active_prefs.rlimb_data)
+			apply_organs_to_prefs(H, active_prefs)
+	if(settings & PERSIST_MARKINGS)
+		var/list/saved_markings
+		S["/[slot_dir]/body_markings"] >> saved_markings
+		var/list/custom_style_origins = list()
+		var/list/worn = H.get_prioritised_markings(custom_style_origins)
+		S["/[slot_dir]/body_markings"] << merge_persistent_markings(body_markings_for_save(saved_markings), worn, custom_style_origins)
+		if(active_prefs)
+			var/datum/custom_marking/mark = active_prefs.get_primary_custom_marking()
+			var/datum/sprite_accessory/marking/custom/style = mark ? GLOB.custom_marking_styles[mark.id] : null
+			active_prefs.body_markings = merge_persistent_markings(active_prefs.body_markings, worn, custom_style_origins, style?.saved_style_names)
+	if(settings & PERSIST_WEIGHT)
+		resolve_excess_nutrition(H)
+		S["/[slot_dir]/weight_vr"] << H.weight
+		if(active_prefs)
+			active_prefs.weight_vr = H.weight
+	if(settings & PERSIST_SIZE)
+		S["/[slot_dir]/size_multiplier"] << H.size_multiplier
+		if(active_prefs)
+			active_prefs.size_multiplier = H.size_multiplier
 
-	prefs.save_character()
+// RS Add: Departures Optimization (Lira, December 2026)
+/proc/merge_persistent_markings(list/saved, list/worn, list/custom_style_origins, list/active_style_origins)
+	var/list/matched = list()
+	var/list/unmatched = list()
+	for(var/saved_key in saved)
+		if(!istext(saved_key) || !findtext(saved_key, " (Custom "))
+			continue
+		var/worn_key = find_worn_custom_marking(saved_key, active_style_origins?[saved_key], worn, custom_style_origins)
+		if(worn_key && !(worn_key in matched))
+			matched[worn_key] = saved_key
+		else
+			unmatched += saved_key
+
+	var/list/result = list()
+	for(var/key in worn)
+		var/saved_key = matched[key]
+		if(saved_key)
+			result[saved_key] = merge_custom_marking_limbs(saved[saved_key], worn[key])
+		else if(!(key in custom_style_origins) && !findtext(key, " (Custom "))
+			result[key] = worn[key]
+
+	for(var/key in unmatched)
+		var/saved_index = saved.Find(key)
+		var/insert_at = 0
+		for(var/i in 1 to saved.len)
+			var/neighbor = result.Find(saved[i])
+			if(!neighbor)
+				continue
+			if(i > saved_index)
+				insert_at = insert_at || neighbor
+				break
+			insert_at = neighbor + 1
+		result.Insert(insert_at || min(saved_index, result.len + 1), key)
+		result[key] = saved[key]
+	return result
+
+// RS Add: Departures Optimization (Lira, December 2026)
+/proc/find_worn_custom_marking(saved_key, active_origin, list/worn, list/custom_style_origins)
+	if(saved_key in worn)
+		return saved_key
+	if(active_origin && (active_origin in worn))
+		return active_origin
+	var/match
+	for(var/key in custom_style_origins)
+		var/origin = custom_style_origins[key]
+		if(origin != saved_key && origin != active_origin)
+			continue
+		if(match)
+			return null
+		match = key
+	return match
+
+// RS Add: Departures Optimization (Lira, December 2026)
+/proc/merge_custom_marking_limbs(list/saved, list/worn)
+	var/list/result = islist(saved) ? saved.Copy() : list()
+	for(var/part in worn)
+		var/list/observed = worn[part]
+		if(!islist(observed))
+			continue
+		var/list/details = result[part]
+		details = islist(details) ? details.Copy() : list()
+		if(!isnull(observed["on"]))
+			details["on"] = observed["on"]
+		if(istext(observed["color"]))
+			details["color"] = observed["color"]
+		result[part] = details
+	return result
 
 // Saves mob's current coloration state to prefs
 // This basically needs to be the reverse of /datum/category_item/player_setup_item/general/body/copy_to_mob() ~Leshana
@@ -173,34 +289,39 @@
 
 // Saves mob's current organ state to prefs.
 // This basically needs to be the reverse of /datum/category_item/player_setup_item/general/body/copy_to_mob() ~Leshana
+// RS Edit: Departures Optimization (Lira, December 2026)
 /proc/apply_organs_to_prefs(var/mob/living/carbon/human/character, var/datum/preferences/prefs)
+	update_persistent_organs(character, prefs.organ_data, prefs.rlimb_data)
+
+// RS Edit: Departures Optimization (Lira, December 2026)
+/proc/update_persistent_organs(mob/living/carbon/human/character, list/organ_data, list/rlimb_data)
 	if(!istype(character) || !character.species) return
 	// Checkify the limbs!
 	for(var/name in character.species.has_limbs)
 		var/obj/item/organ/external/O = character.organs_by_name[name]
 		if(!O)
-			prefs.organ_data[name] = "amputated"
+			organ_data[name] = "amputated"
 		else if(O.robotic >= ORGAN_ROBOT)
-			prefs.organ_data[name] = "cyborg"
+			organ_data[name] = "cyborg"
 			if(O.model)
-				prefs.rlimb_data[name] = O.model
+				rlimb_data[name] = O.model
 			else
-				prefs.rlimb_data.Remove(name) // Missing rlimb_data entry means default model
+				rlimb_data.Remove(name) // Missing rlimb_data entry means default model
 		else
-			prefs.organ_data.Remove(name) // Misisng organ_data entry means normal
+			organ_data.Remove(name) // Misisng organ_data entry means normal
 
 	// Internal organs also
 	for(var/name in character.species.has_organ)
 		var/obj/item/organ/I = character.internal_organs_by_name[name]
 		if(I)
 			if(istype(I, /obj/item/organ/internal/mmi_holder/robot))
-				prefs.organ_data[name] = "digital" // Need a better way to detect this special type
+				organ_data[name] = "digital" // Need a better way to detect this special type
 			else if(I.robotic == ORGAN_ASSISTED)
-				prefs.organ_data[name] = "assisted"
+				organ_data[name] = "assisted"
 			else if(I.robotic >= ORGAN_ROBOT)
-				prefs.organ_data[name] = "mechanical"
+				organ_data[name] = "mechanical"
 			else
-				prefs.organ_data.Remove(name) // Missing organ_data entry means normal
+				organ_data.Remove(name) // Missing organ_data entry means normal
 
 // Saves mob's current body markings state to prefs.
 // This basically needs to be the reverse of /datum/category_item/player_setup_item/general/body/copy_to_mob() ~Leshana

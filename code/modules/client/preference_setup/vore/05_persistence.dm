@@ -14,6 +14,10 @@
 /datum/preferences
 	var/persistence_settings = PERSIST_DEFAULT	// Control what if anything is persisted for this character between rounds.
 
+// RS Add: Departures Optimization (Lira, December 2026)
+/datum/preferences/proc/sanitize_persistence_settings(settings)
+	return sanitize_integer(settings, 0, (1<<(PERSIST_COUNT+1)-1), initial(persistence_settings))
+
 // Definition of the stuff for Sizing
 /datum/category_item/player_setup_item/vore/persistence
 	name = "Persistence"
@@ -27,4 +31,4 @@
 	S["persistence_settings"]		<< pref.persistence_settings
 
 /datum/category_item/player_setup_item/vore/persistence/sanitize_character()
-	pref.persistence_settings		= sanitize_integer(pref.persistence_settings, 0, (1<<(PERSIST_COUNT+1)-1), initial(pref.persistence_settings))
+	pref.persistence_settings		= pref.sanitize_persistence_settings(pref.persistence_settings) // RS Edit: Departures Optimization (Lira, December 2026)
