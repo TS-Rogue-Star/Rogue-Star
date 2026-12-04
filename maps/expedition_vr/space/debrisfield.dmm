@@ -27,6 +27,18 @@
 "h" = (
 /turf/space,
 /area/space)
+"l" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Northwest"
+	},
+/turf/space,
+/area/space)
+"r" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Southeast"
+	},
+/turf/space,
+/area/space)
 
 (1,1,1) = {"
 h
@@ -5171,7 +5183,7 @@ h
 h
 h
 h
-h
+l
 h
 h
 h
@@ -18612,7 +18624,7 @@ h
 h
 h
 h
-h
+r
 h
 h
 h

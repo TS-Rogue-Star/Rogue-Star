@@ -1068,6 +1068,10 @@
 /obj/structure/largecrate,
 /turf/simulated/floor/wood,
 /area/awaymission/wwmines)
+"kL" = (
+/obj/effect/landmark/drone_landsite,
+/turf/simulated/floor/outdoors/ironsand,
+/area/awaymission/wwmines)
 "kS" = (
 /obj/machinery/light/small,
 /turf/simulated/floor/wood,
@@ -2054,6 +2058,10 @@
 	},
 /turf/simulated/floor/grass,
 /area/awaymission/wwgov)
+"Wy" = (
+/obj/effect/overmap/visitable/sector/common_gateway/wildwest,
+/turf/simulated/floor/outdoors/ironsand,
+/area/awaymission/wwmines)
 "Xl" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -10068,7 +10076,7 @@ aL
 gN
 gN
 gN
-gN
+Wy
 gN
 gN
 gN
@@ -10210,7 +10218,7 @@ aL
 gN
 gN
 gN
-gN
+kL
 gN
 gN
 gN

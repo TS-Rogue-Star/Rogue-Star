@@ -41,6 +41,7 @@
 	var/blood_time = 0						//RS ADD - hunting mobs will only care about blood that is newer than this.
 	var/last_target_sighting = 0			//RS ADD - The last time a mob saw its target
 	var/last_attacked_time = 0				//RS ADD - The last time a mob was attacked
+	var/OWV_hostile = TRUE					//RS ADD - If the AI will target OWV
 
 // A lot of this is based off of /TG/'s AI code.
 
@@ -49,10 +50,13 @@
 	. = ohearers(vision_range, holder)
 	. -= dview_mob // Not the dview mob!
 
-	var/static/hostile_machines = typecacheof(list(/obj/machinery/porta_turret, /obj/mecha, /obj/structure/blob))
+	var/static/hostile_machines = typecacheof(list(/obj/machinery/porta_turret, /obj/mecha, /obj/structure/blob, /obj/overworld_vehicle))	//RS ADD
 
 	for(var/HM in typecache_filter_list(range(vision_range, holder), hostile_machines))
 		if(can_see(holder, HM, vision_range))
+			if(istype(HM, /obj/overworld_vehicle))	//RS ADD START
+				if(!OWV_hostile)
+					continue	//RS ADD END
 			. += HM
 	if(holder.hunter)	//RS ADD START
 		if(holder.nutrition < 1500)

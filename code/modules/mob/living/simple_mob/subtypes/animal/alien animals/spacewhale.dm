@@ -136,6 +136,7 @@
 	handle_corpse = TRUE
 	mauling = TRUE
 	base_wander_delay = 50
+	OWV_hostile = FALSE	//RS ADD
 
 /datum/ai_holder/simple_mob/melee/spacewhale/set_stance(var/new_stance)
 	. = ..()

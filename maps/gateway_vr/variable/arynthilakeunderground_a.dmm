@@ -54,6 +54,10 @@
 	},
 /turf/simulated/floor/tiled/eris/steel/techfloor,
 /area/gateway/arynthilake/engine)
+"hT" = (
+/obj/effect/landmark/drone_landsite,
+/turf/simulated/floor/plating/eris/under,
+/area/gateway/arynthilake/underground/maintenance)
 "jv" = (
 /obj/effect/gibspawner/generic,
 /turf/simulated/floor/tiled/eris/steel/orangecorner,
@@ -2129,7 +2133,7 @@ Vm
 LF
 BJ
 LF
-LF
+hT
 LF
 LF
 LF
@@ -6820,7 +6824,7 @@ LF
 LF
 LF
 BJ
-LF
+hT
 LF
 Vm
 LF
@@ -7632,7 +7636,7 @@ LF
 LF
 BJ
 LF
-LF
+hT
 LF
 LF
 LF
@@ -8844,7 +8848,7 @@ Vm
 LF
 BJ
 LF
-LF
+hT
 LF
 LF
 LF
@@ -12483,7 +12487,7 @@ Vm
 BJ
 LF
 LF
-LF
+hT
 LF
 LF
 LF
@@ -18647,7 +18651,7 @@ LF
 LF
 BJ
 LF
-LF
+hT
 LF
 LF
 LF

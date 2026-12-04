@@ -2626,6 +2626,10 @@
 	},
 /turf/simulated/floor/tiled,
 /area/tether_away/snowbase/hall)
+"CD" = (
+/obj/effect/landmark/drone_landsite,
+/turf/simulated/floor/outdoors/snow/snowbase,
+/area/tether_away/snowbase/outside)
 "CG" = (
 /obj/structure/table/steel_reinforced,
 /obj/machinery/door/window/brigdoor/eastright{
@@ -15638,7 +15642,7 @@ XV
 XV
 XV
 XV
-XV
+CD
 XV
 Mh
 IZ
