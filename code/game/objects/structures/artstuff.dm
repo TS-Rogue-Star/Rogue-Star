@@ -50,6 +50,7 @@
 	var/height = 11
 	var/canvas_color = "#ffffff" //empty canvas color
 	var/used = FALSE
+	var/show_wip_overlay = TRUE // RS Add: Drawing Tablet Overlay Fix (Lira, December 2026)
 	var/painting_name = "Untitled Artwork" //Painting name, this is set after framing.
 	var/finalized = FALSE //Blocks edits
 	var/author_name
@@ -497,7 +498,7 @@
 		detail.pixel_y = 1
 		add_overlay(detail)
 		return
-	if(!used)
+	if(!used || !show_wip_overlay) // RS Edit: Drawing Tablet Overlay Fix (Lira, December 2026)
 		return
 
 	var/mutable_appearance/detail = mutable_appearance(icon, "[icon_state]wip")
@@ -932,6 +933,7 @@
 	desc = "A digital art tablet for painting.  Can be inserted into a photocopier to print your finished work!"
 	icon = 'icons/rogue-star/misc.dmi'
 	icon_state = "dtablet_off"
+	show_wip_overlay = FALSE
 	// Give the tablet a larger working area by default
 	width = 24
 	height = 24
