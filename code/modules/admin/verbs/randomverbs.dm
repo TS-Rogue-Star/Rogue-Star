@@ -1032,6 +1032,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 		message_admins("Admin [key_name_admin(usr)] has disabled random events.", 1)
 	feedback_add_details("admin_verb","TRE") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
+// RS Edit: Departures Optimization (Lira, December 2026)
 /client/proc/despawn_player(var/mob/M in living_mob_list)
 	set name = "Cryo Player"
 	set category = "Admin"
@@ -1052,7 +1053,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	var/list/robot_cryopods = list()
 
 	for(var/obj/machinery/cryopod/CP in machines)
-		if(!CP.control_computer)
+		if(!CP.control_computer || CP.departure_in_progress || (CP.occupant && CP.occupant != M))
 			continue //Broken pod w/o computer, move on.
 
 		var/listname = "[CP.name] ([CP.x],[CP.y],[CP.z])"
@@ -1062,17 +1063,16 @@ Traitors and the like can also be revived with the previous role mostly intact.
 			human_cryopods[listname] = CP
 
 	//Gotta log this up here before they get ghostized and lose their key or anything.
-	log_and_message_admins("[key_name(src)] admin cryo'd [key_name(M)].")
-	feedback_add_details("admin_verb","ACRYO") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
+	var/admin_log = "[key_name(src)] admin cryo'd [key_name(M)]."
 
 	if(ishuman(M))
 		var/choice = tgui_input_list(usr,"Select a cryopod to use","Cryopod Choice", human_cryopods)
 		var/obj/machinery/cryopod/CP = human_cryopods[choice]
 		if(!CP)
 			return
-		M.ghostize()
-		CP.despawn_occupant(M)
-		return
+		if(!CP.despawn_occupant(M, TRUE))
+			to_chat(src, span_warning("The pod could not accept that departure."))
+			return
 
 	else if(issilicon(M))
 		if(isAI(M))
@@ -1080,19 +1080,23 @@ Traitors and the like can also be revived with the previous role mostly intact.
 			empty_playable_ai_cores += new /obj/structure/AIcore/deactivated(ai.loc)
 			global_announcer.autosay("[ai] has been moved to intelligence storage.", "Artificial Intelligence Oversight")
 			ai.clear_client()
-			return
 		else
 			var/choice = tgui_input_list(usr,"Select a cryopod to use","Cryopod Choice", robot_cryopods)
 			var/obj/machinery/cryopod/robot/CP = robot_cryopods[choice]
 			if(!CP)
 				return
-			M.ghostize()
-			CP.despawn_occupant(M)
-			return
+			if(!CP.despawn_occupant(M, TRUE))
+				to_chat(src, span_warning("The pod could not accept that departure."))
+				return
 
 	else if(isliving(M))
 		M.ghostize()
 		qdel(M) //Bye
+	else
+		return
+
+	log_and_message_admins(admin_log)
+	feedback_add_details("admin_verb","ACRYO") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/proc/cmd_admin_droppod_spawn(var/object as text)
 	set name = "Drop Pod Atom"

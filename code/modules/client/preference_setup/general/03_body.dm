@@ -1,3 +1,7 @@
+///////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Departures Optimization //
+///////////////////////////////////////////////////////////////////////////
+
 var/global/list/valid_bloodtypes = list("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")
 
 //RS Add: Lets cache the base preview icon (Lira, August 2025)
@@ -348,6 +352,32 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 		new_marking["color"] = default_color // RS Edit: Incorporate default color (Lira, September 2025)
 	return new_marking
 
+// RS Add: Departures Optimization (Lira, December 2026)
+/proc/body_markings_for_save(list/markings)
+	var/list/clean_markings
+	for(var/key in markings)
+		var/list/entry = markings[key]
+		if(!islist(entry))
+			continue
+		var/list/clean_entry
+		if("datum" in entry)
+			clean_entry = entry.Copy()
+			clean_entry -= "datum"
+		for(var/part in entry)
+			var/list/limb = entry[part]
+			if(!islist(limb) || !("datum" in limb))
+				continue
+			if(!clean_entry)
+				clean_entry = entry.Copy()
+			var/list/clean_limb = limb.Copy()
+			clean_limb -= "datum"
+			clean_entry[part] = clean_limb
+		if(clean_entry)
+			if(!clean_markings)
+				clean_markings = markings.Copy()
+			clean_markings[key] = clean_entry
+	return clean_markings || markings
+
 /datum/category_item/player_setup_item/general/body
 	name = "Body"
 	sort_order = 3
@@ -379,6 +409,12 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 	S["organ_data"]			>> pref.organ_data
 	S["rlimb_data"]			>> pref.rlimb_data
 	S["body_markings"]		>> pref.body_markings
+	// RS Add Start: Departures Optimization (Lira, December 2026)
+	var/list/saved_markings = body_markings_for_save(pref.body_markings)
+	if(saved_markings != pref.body_markings)
+		S["body_markings"] << saved_markings
+		pref.body_markings = saved_markings
+	// RS Add End
 	// RS Add Start: Custom markings data
 	var/list/custom_markings_payload
 	S["custom_markings"]	>> custom_markings_payload
@@ -450,7 +486,7 @@ var/global/icon/GLOB_markings_base_preview_icon = null
 	S["disabilities"]		<< pref.disabilities
 	S["organ_data"]			<< pref.organ_data
 	S["rlimb_data"]			<< pref.rlimb_data
-	S["body_markings"]		<< pref.body_markings
+	S["body_markings"]		<< body_markings_for_save(pref.body_markings) // RS Edit: Departures Optimization (Lira, December 2026)
 	S["custom_markings"]	<< pref.get_custom_markings_payload() // RS Add: Custom markings (Lira, September 2025)
 	S["synth_color"]		<< pref.synth_color
 	S["synth_red"]			<< pref.r_synth

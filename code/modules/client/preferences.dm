@@ -376,7 +376,11 @@ var/list/preferences_datums = list()
 					rebuilt_markings[key] = value
 			body_markings = rebuilt_markings
 		mark.register()
-		mark.ensure_sprite_accessory(TRUE)
+		// RS Edit Start: Departures Optimization (Lira, December 2026)
+		var/datum/sprite_accessory/marking/custom/style = mark.ensure_sprite_accessory(TRUE)
+		style.saved_style_names = list()
+		style.saved_style_names[mark.get_style_name()] = old_style_name
+		// RS Edit End
 		custom_markings[mark.id] = mark
 		sync_loaded_custom_marking(mark)
 		loaded = TRUE
