@@ -1981,18 +1981,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/hallway/moonbase/southhall)
-"aSd" = (
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/powerstorage)
 "aSv" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_external,
@@ -2682,12 +2670,12 @@
 /turf/simulated/floor/tiled,
 /area/crew_quarters/kitchen)
 "brF" = (
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
+/obj/machinery/light/small{
+	dir = 1
 	},
-/obj/machinery/power/terminal,
+/obj/structure/prop/machine/tgmc_console1/starts_on,
 /turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/powerstorage)
+/area/maintenance/moonbase/level1/west)
 "brM" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
@@ -4195,6 +4183,18 @@
 	},
 /turf/simulated/floor/tiled,
 /area/quartermaster/moonbase/trashroom)
+"cno" = (
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
+	},
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/simulated/floor/plating,
+/area/maintenance/moonbase/level1/powerstorage)
 "cnp" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -5259,6 +5259,13 @@
 /obj/structure/railing/grey,
 /turf/simulated/open/vacuum/outdoors,
 /area/moonbase/surface/levelone/south)
+"cXo" = (
+/obj/machinery/power/terminal,
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor/plating,
+/area/maintenance/moonbase/level1/powerstorage)
 "cXy" = (
 /obj/structure/flora/lily1,
 /turf/simulated/floor/water/indoors,
@@ -6914,10 +6921,9 @@
 /turf/simulated/wall,
 /area/maintenance/moonbase/level1/southeast)
 "ecM" = (
-/obj/machinery/light/small{
-	dir = 1
+/obj/structure/bed/chair/sofa/orange{
+	dir = 8
 	},
-/obj/structure/prop/machine/tgmc_console1/starts_on,
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/west)
 "ecP" = (
@@ -7694,7 +7700,6 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/light/small,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -7703,6 +7708,9 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/machinery/light/small{
+	dir = 1
 	},
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/west)
@@ -8099,6 +8107,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/southeast)
+"eTr" = (
+/obj/structure/table/steel,
+/obj/item/weapon/folder/yellow,
+/obj/item/weapon/folder/yellow,
+/turf/simulated/floor/plating,
+/area/maintenance/moonbase/level1/west)
 "eTH" = (
 /obj/effect/catwalk_plated,
 /obj/structure/disposalpipe/segment{
@@ -9681,12 +9695,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/engineering/foyer)
-"fTS" = (
-/obj/structure/bed/chair/sofa/left/orange{
-	dir = 8
-	},
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/west)
 "fUb" = (
 /obj/structure/table/steel_reinforced,
 /obj/effect/floor_decal/industrial/warning/color{
@@ -10796,6 +10804,11 @@
 	},
 /turf/simulated/floor/plating/eris,
 /area/ai)
+"gIK" = (
+/obj/structure/table/steel,
+/obj/random/maintenance/clean,
+/turf/simulated/floor/plating,
+/area/maintenance/moonbase/level1/west)
 "gIX" = (
 /obj/structure/flora/ausbushes/sparsegrass,
 /turf/simulated/floor/outdoors/grass/forest{
@@ -12785,12 +12798,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/moonbase/southwesthall)
-"hXJ" = (
-/obj/structure/bed/chair/sofa/right/orange{
-	dir = 8
-	},
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/west)
 "hXY" = (
 /obj/effect/floor_decal/chapel{
 	dir = 1
@@ -16907,6 +16914,12 @@
 /obj/machinery/light,
 /turf/simulated/floor/tiled/monotile,
 /area/engineering/aft_hallway)
+"kDI" = (
+/obj/structure/bed/chair/sofa/right/orange{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/maintenance/moonbase/level1/west)
 "kDW" = (
 /turf/simulated/floor/tiled,
 /area/engineering/foyer)
@@ -19061,12 +19074,6 @@
 /obj/machinery/vending/loadout/uniform,
 /turf/simulated/floor/tiled/techmaint,
 /area/crew_quarters/locker)
-"lTx" = (
-/obj/structure/table/steel,
-/obj/item/weapon/folder/yellow,
-/obj/item/weapon/folder/yellow,
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/west)
 "lTO" = (
 /obj/effect/floor_decal/corner/green{
 	dir = 9
@@ -19309,9 +19316,9 @@
 /turf/simulated/floor/tiled,
 /area/engineering/engineering_monitoring)
 "mbb" = (
-/obj/machinery/power/terminal,
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	icon_state = "1-2"
 	},
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/powerstorage)
@@ -23602,12 +23609,11 @@
 /turf/simulated/open,
 /area/moonbase/dorms)
 "oZv" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/cable{
-	icon_state = "1-2"
+/obj/structure/bed/chair/sofa/left/orange{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/powerstorage)
+/area/maintenance/moonbase/level1/west)
 "oZA" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
@@ -24481,11 +24487,12 @@
 /turf/simulated/floor/tiled/techmaint,
 /area/engineering/locker_room)
 "pGi" = (
-/obj/structure/bed/chair/sofa/orange{
-	dir = 8
+/obj/structure/cable/yellow{
+	icon_state = "0-4"
 	},
+/obj/machinery/power/terminal,
 /turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/west)
+/area/maintenance/moonbase/level1/powerstorage)
 "pGE" = (
 /obj/effect/floor_decal/steeldecal/steel_decals5,
 /obj/structure/bed/chair/office/light,
@@ -29139,10 +29146,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/moonbase/easthall)
-"sBI" = (
-/obj/structure/prop/machine/tgmc_console3/starts_on,
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/west)
 "sBJ" = (
 /obj/machinery/conveyor{
 	dir = 1;
@@ -34244,6 +34247,10 @@
 /obj/structure/table/woodentable,
 /turf/simulated/floor/carpet/blue2,
 /area/hallway/moonbase/shop)
+"wba" = (
+/obj/structure/prop/machine/tgmc_console3/starts_on,
+/turf/simulated/floor/plating,
+/area/maintenance/moonbase/level1/west)
 "wbi" = (
 /obj/structure/table/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -34611,11 +34618,6 @@
 /obj/item/weapon/reagent_containers/spray/cleaner,
 /turf/simulated/floor/tiled,
 /area/janitor)
-"wqo" = (
-/obj/structure/table/steel,
-/obj/random/maintenance/clean,
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/west)
 "wqy" = (
 /obj/structure/railing/grey,
 /obj/structure/flora/lily2,
@@ -34827,7 +34829,6 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/crew_quarters/sleep/cryo)
 "wwQ" = (
-/obj/structure/foamedmetal,
 /turf/simulated/floor/plating,
 /area/engineering/locker_room)
 "wwU" = (
@@ -35621,6 +35622,11 @@
 /obj/effect/map_helper/airlock/atmos/chamber_pump,
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/ai_monitored/storage/eva)
+"xaX" = (
+/turf/simulated/wall/r_wall{
+	can_open = 1
+	},
+/area/engineering/locker_room)
 "xbd" = (
 /obj/item/weapon/stool/padded{
 	dir = 8
@@ -39533,7 +39539,7 @@ fgg
 fgg
 xeq
 feF
-lTx
+eTr
 tpH
 pml
 pbG
@@ -39674,7 +39680,7 @@ fgg
 fgg
 fgg
 xeq
-wqo
+gIK
 xnU
 xnU
 xgK
@@ -39816,7 +39822,7 @@ hAw
 xeq
 xeq
 xeq
-ecM
+brF
 xnU
 xnU
 xnU
@@ -39958,7 +39964,7 @@ xnU
 xnU
 onb
 xeq
-sBI
+wba
 sLf
 xnU
 xnU
@@ -40092,10 +40098,10 @@ fgg
 xeq
 uYw
 xnU
-hXJ
-pGi
-pGi
-fTS
+kDI
+ecM
+ecM
+oZv
 xnU
 xnU
 xnU
@@ -40374,11 +40380,11 @@ fgg
 fgg
 fgg
 fKl
-mbb
+cXo
 kfK
-brF
+pGi
 kfK
-brF
+pGi
 kfK
 fKl
 aSP
@@ -40516,7 +40522,7 @@ fgg
 fgg
 fgg
 fKl
-aSd
+cno
 eZt
 acK
 acK
@@ -40802,7 +40808,7 @@ fgg
 fKl
 sYU
 xzB
-oZv
+mbb
 gPj
 xXm
 cqd
@@ -42651,7 +42657,7 @@ oLh
 oLh
 dTB
 eAg
-awo
+wwQ
 wwQ
 awo
 qJS
@@ -42794,7 +42800,7 @@ ker
 dTB
 dVw
 awo
-awo
+xaX
 awo
 vzc
 eAv
