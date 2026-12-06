@@ -1,4 +1,5 @@
 /*//Normal map defs
+//Out of date
 #define Z_LEVEL_MOONBASE_LOW				1
 #define Z_LEVEL_MOONBASE_MID				2
 #define Z_LEVEL_MOONBASE_HIGH				3
@@ -174,29 +175,30 @@
 	unit_test_z_levels = list(
 		Z_LEVEL_MOONBASE_LOW,
 		Z_LEVEL_MOONBASE_MID,
-		Z_LEVEL_MOONBASE_HIGH
+		Z_LEVEL_MOONBASE_HIGH,
+		Z_LEVEL_MOONBASE_SATELLITE
 	)
 
 //RS ADD START - Map swap related
 	z_list = list(
-	"z_centcom" = 7,
-	"z_misc" = 8,
-	"z_beach" = 9,
-	"z_beach_cave" = 10,
-	"z_aerostat" = 11,
-	"z_aerostat_surface" = 12,
-	"z_debrisfield" = 13,
-	"z_fueldepot" = 14,
-	"z_offmap1" = 15,
-	"z_snowbase" = 16,
-	"z_glacier" = 17,
-	"z_gateway" = 18,
-	"z_om_adventure" = 19,
-	"z_redgate" = 20,
-	"overmap_z" = 8
+	"z_centcom" = 8,
+	"z_misc" = 9,
+	"z_beach" = 10,
+	"z_beach_cave" = 11,
+	"z_aerostat" = 12,
+	"z_aerostat_surface" = 13,
+	"z_debrisfield" = 14,
+	"z_fueldepot" = 15,
+	"z_offmap1" = 16,
+	"z_snowbase" = 17,
+	"z_glacier" = 18,
+	"z_gateway" = 19,
+	"z_om_adventure" = 20,
+	"z_redgate" = 21,
+	"overmap_z" = 9
 	)
 
-	station_z_levels = list("SP0","SP1","SP2","SPE","SPW","SPM")	//RS ADD END
+	station_z_levels = list("SP0","SP1","SP2","SPE","SPW","SPM","SPS")	//RS ADD END
 	lateload_z_levels = list(
 		list("Moonbase - Central Command"),
 		list("Moonbase - Misc"), //Shuttle transit zones, holodeck templates, etc
@@ -246,7 +248,8 @@
 		Z_LEVEL_MOONBASE_HIGH,
 		Z_LEVEL_MOONBASE_EAST,
 		Z_LEVEL_MOONBASE_WEST,
-		Z_LEVEL_MOONBASE_MINING
+		Z_LEVEL_MOONBASE_MINING,
+		Z_LEVEL_MOONBASE_SATELLITE
 		)
 
 	expected_station_connected = list(
@@ -255,7 +258,8 @@
 		Z_LEVEL_MOONBASE_HIGH,
 		Z_LEVEL_MOONBASE_EAST,
 		Z_LEVEL_MOONBASE_WEST,
-		Z_LEVEL_MOONBASE_MINING
+		Z_LEVEL_MOONBASE_MINING,
+		Z_LEVEL_MOONBASE_SATELLITE
 	)
 /*
 	belter_docked_z = 		list(Z_LEVEL_SPACE_LOW)
@@ -290,7 +294,8 @@
 		Z_LEVEL_MOONBASE_HIGH,
 		Z_LEVEL_MOONBASE_EAST,
 		Z_LEVEL_MOONBASE_WEST,
-		Z_LEVEL_MOONBASE_MINING
+		Z_LEVEL_MOONBASE_MINING,
+		Z_LEVEL_MOONBASE_SATELLITE
 		)
 	. = ..()
 
@@ -310,21 +315,21 @@
 	icon = 'icons/obj/overmap.dmi'
 	icon_state = "barren"
 
-//	skybox_icon = 'icons/skybox/skybox_rs.dmi'
-//	skybox_icon_state = "3c"
+	skybox_icon = 'icons/skybox/anomaly.dmi'
+	skybox_icon_state = "seven"
 
 	skybox_pixel_x = 0
 	skybox_pixel_y = 0
 
-	initial_generic_waypoints = list("east_shuttlepad", "west_shuttlepad","northeast_shuttlepad","sp_excursion_hangar","west_crater_pad1")
+	initial_generic_waypoints = list("east_shuttlepad", "west_shuttlepad","northeast_shuttlepad","sp_excursion_hangar","west_crater_pad1","satellite_west","satellite_east")
 	initial_restricted_waypoints = list()
 	levels_for_distress = list()
-
 
 	extra_z_levels = list(
 		Z_LEVEL_MOONBASE_MINING,
 		Z_LEVEL_MOONBASE_EAST,
-		Z_LEVEL_MOONBASE_WEST
+		Z_LEVEL_MOONBASE_WEST,
+		Z_LEVEL_MOONBASE_SATELLITE
 	)
 
 /obj/effect/overmap/visitable/sector/virgo3r/New(loc, ...)	//RS ADD START - Map swap related
@@ -387,6 +392,12 @@
 	base_turf = /turf/simulated/mineral/floor/vacuum/moonbase
 	flags = MAP_LEVEL_CONTACT|MAP_LEVEL_PLAYER|MAP_LEVEL_CONSOLES|MAP_LEVEL_PERSIST|MAP_LEVEL_SEALED
 	transit_chance = 0
+/datum/map_z_level/sirius_point/satellite
+	z = Z_LEVEL_MOONBASE_SATELLITE
+	name = "Sirius Point Engine Satellite"
+	base_turf = /turf/space
+	flags = MAP_LEVEL_CONTACT|MAP_LEVEL_PLAYER|MAP_LEVEL_CONSOLES|MAP_LEVEL_PERSIST
+	transit_chance = 100
 
 /datum/map_template/moonbase_lateload
 	allow_duplicates = FALSE
@@ -438,6 +449,12 @@
 	mappath = 'maps/sirius_point/sirius_point_mining.dmm'
 
 	associated_map_datum = /datum/map_z_level/sirius_point/mining
+
+/datum/map_template/station_map/sps
+	name = "SPS"
+	mappath = 'maps/sirius_point/sirius_point_satellite.dmm'
+
+	associated_map_datum = /datum/map_z_level/sirius_point/satellite
 
 /datum/map_template/station_map/spw/on_map_loaded(z)
 	seed_submaps(list(Z_LEVEL_MOONBASE_WEST), 210, /area/moonbase/surface/west_crater/unexplored, /datum/map_template/surface/moonbase/west_crater)
