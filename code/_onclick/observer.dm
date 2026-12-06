@@ -12,8 +12,7 @@
 
 /mob/observer/dead/DblClickOn(var/atom/A, var/params)
 	if(client.buildmode)
-		build_click(src, client.buildmode, params, A)
-		return
+		return // RS Edit: Build Mode Double-Clicks (Lira, December 2026)
 	if(can_reenter_corpse && mind && mind.current)
 		if(A == mind.current || (mind.current in A)) // double click your corpse or whatever holds it
 			reenter_corpse()						// (cloning scanner, body bag, closet, mech, etc)
