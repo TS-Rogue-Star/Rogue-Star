@@ -60,7 +60,7 @@
 	//RS EDIT END
 
 	if(keycheck)		//exceptions probably won't have a ckey
-		if(!M.ckey)		//We only want players, no bringing the weird stuff on the other side back
+		if(!ismob(M) || !M.ckey)		//We only want players, no bringing the weird stuff on the other side back	// RS Edit: Redgate Item Handling (Lira, December 2026)
 			return
 	if(!target)
 		if(density)
