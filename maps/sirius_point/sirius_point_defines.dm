@@ -315,8 +315,8 @@
 	icon = 'icons/obj/overmap.dmi'
 	icon_state = "barren"
 
-	skybox_icon = 'icons/skybox/skybox_rock_128.dmi'
-	skybox_icon_state = "bigrock"
+	skybox_icon = 'icons/skybox/skybox_rs.dmi'
+	skybox_icon_state = "3c"
 
 	skybox_pixel_x = 0
 	skybox_pixel_y = 0
@@ -335,7 +335,7 @@
 	space_zs = list(Z_LEVEL_MOONBASE_SATELLITE)
 
 /obj/effect/overmap/visitable/sector/virgo3x/generate_skybox(zlevel)
-	var/static/image/smallone = image(icon = 'icons/skybox/skybox_rock_128.dmi', icon_state = "bigrock")
+	var/static/image/smallone = image(icon = 'icons/skybox/skybox_rs.dmi', icon_state = "3c")
 	return smallone
 
 /obj/effect/overmap/visitable/sector/virgo3r/New(loc, ...)	//RS ADD START - Map swap related
