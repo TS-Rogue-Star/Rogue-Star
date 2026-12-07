@@ -2670,10 +2670,7 @@
 /turf/simulated/floor/tiled,
 /area/crew_quarters/kitchen)
 "brF" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/structure/prop/machine/tgmc_console1/starts_on,
+/obj/structure/reagent_dispensers/foam,
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/west)
 "brM" = (
@@ -4288,10 +4285,9 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/tcommsat/computer)
 "cqd" = (
-/obj/machinery/power/apc{
-	dir = 4
+/obj/structure/cable/yellow{
+	icon_state = "1-8"
 	},
-/obj/structure/cable,
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/powerstorage)
 "cqv" = (
@@ -8107,12 +8103,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/southeast)
-"eTr" = (
-/obj/structure/table/steel,
-/obj/item/weapon/folder/yellow,
-/obj/item/weapon/folder/yellow,
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/west)
 "eTH" = (
 /obj/effect/catwalk_plated,
 /obj/structure/disposalpipe/segment{
@@ -9360,9 +9350,9 @@
 /turf/simulated/wall/r_wall,
 /area/security/checkpoint)
 "fIF" = (
-/obj/machinery/partslathe,
+/obj/structure/reagent_dispensers/fueltank,
 /obj/structure/window/reinforced,
-/obj/effect/floor_decal/milspec/color/orange,
+/obj/effect/floor_decal/milspec/color/orange/half,
 /turf/simulated/floor/tiled,
 /area/engineering/workshop)
 "fIP" = (
@@ -10804,11 +10794,6 @@
 	},
 /turf/simulated/floor/plating/eris,
 /area/ai)
-"gIK" = (
-/obj/structure/table/steel,
-/obj/random/maintenance/clean,
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/west)
 "gIX" = (
 /obj/structure/flora/ausbushes/sparsegrass,
 /turf/simulated/floor/outdoors/grass/forest{
@@ -11010,6 +10995,15 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/obj/machinery/power/apc{
+	dir = 4
+	},
+/obj/structure/cable{
+	icon_state = "0-2"
+	},
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/powerstorage)
 "gPy" = (
@@ -11473,9 +11467,7 @@
 /area/hallway/moonbase/easthall)
 "hfc" = (
 /obj/machinery/light,
-/obj/machinery/drone_helm{
-	spacelauncher = 1
-	},
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled/techfloor,
 /area/rnd/research_foyer_auxiliary)
 "hgs" = (
@@ -11880,8 +11872,8 @@
 /area/moonbase/dorms)
 "hso" = (
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/engineeringatmos{
-	name = "Workship"
+/obj/machinery/door/airlock/glass_engineeringatmos{
+	name = "Workshop"
 	},
 /obj/structure/cable/orange{
 	icon_state = "4-8"
@@ -13177,6 +13169,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 8;
 	icon_state = "pipe-c"
+	},
+/obj/effect/floor_decal/corner/lightgrey{
+	dir = 5
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/moonbase/westhall)
@@ -16914,12 +16909,6 @@
 /obj/machinery/light,
 /turf/simulated/floor/tiled/monotile,
 /area/engineering/aft_hallway)
-"kDI" = (
-/obj/structure/bed/chair/sofa/right/orange{
-	dir = 8
-	},
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/west)
 "kDW" = (
 /turf/simulated/floor/tiled,
 /area/engineering/foyer)
@@ -19316,9 +19305,14 @@
 /turf/simulated/floor/tiled,
 /area/engineering/engineering_monitoring)
 "mbb" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/obj/machinery/alarm{
+	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/powerstorage)
@@ -19809,7 +19803,7 @@
 "mnD" = (
 /obj/machinery/autolathe,
 /obj/structure/window/reinforced,
-/obj/effect/floor_decal/milspec/color/orange,
+/obj/effect/floor_decal/milspec/color/orange/half,
 /turf/simulated/floor/tiled,
 /area/engineering/workshop)
 "mnO" = (
@@ -24568,12 +24562,9 @@
 /turf/simulated/floor/tiled/white,
 /area/medical/moonbase/traumaward)
 "pJo" = (
-/obj/machinery/light/small,
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
+/obj/structure/reagent_dispensers/fueltank,
 /turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/powerstorage)
+/area/maintenance/moonbase/level1/west)
 "pJE" = (
 /obj/structure/catwalk,
 /obj/structure/cable{
@@ -28515,6 +28506,7 @@
 	},
 /obj/item/device/geiger,
 /obj/item/device/floor_painter,
+/obj/random/powercell,
 /turf/simulated/floor/tiled,
 /area/engineering/workshop)
 "sml" = (
@@ -34999,9 +34991,7 @@
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/west)
 "wDW" = (
-/obj/machinery/drone_helm{
-	spacelauncher = 1
-	},
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled/techfloor,
 /area/medical/moonbase/accesshall)
 "wEj" = (
@@ -36450,14 +36440,13 @@
 /turf/simulated/floor/tiled/monotile,
 /area/ai_monitored/storage/eva)
 "xzB" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
+/obj/structure/table/steel,
+/obj/random/maintenance/clean,
+/obj/machinery/light/small{
+	dir = 1
 	},
 /turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/powerstorage)
+/area/maintenance/moonbase/level1/west)
 "xzP" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -37219,15 +37208,12 @@
 /area/security/checkpoint)
 "xXm" = (
 /obj/structure/cable{
-	icon_state = "2-4"
-	},
-/obj/structure/cable{
 	icon_state = "1-4"
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
 /turf/simulated/floor/plating,
@@ -39395,9 +39381,9 @@ fgg
 fgg
 fgg
 fgg
+fgg
 xeq
 xeq
-hAw
 hAw
 hAw
 hAw
@@ -39537,9 +39523,9 @@ fgg
 fgg
 fgg
 fgg
+fgg
 xeq
 feF
-eTr
 tpH
 pml
 pbG
@@ -39679,9 +39665,9 @@ fgg
 fgg
 fgg
 fgg
+fgg
 xeq
-gIK
-xnU
+xzB
 xnU
 xgK
 xnU
@@ -39811,6 +39797,7 @@ fgg
 fgg
 fgg
 fgg
+fgg
 xeq
 xeq
 hAw
@@ -39818,11 +39805,10 @@ hAw
 hAw
 hAw
 hAw
-hAw
 xeq
 xeq
 xeq
-brF
+xeq
 xnU
 xnU
 xnU
@@ -39953,9 +39939,9 @@ fgg
 fgg
 fgg
 fgg
+fgg
 xeq
 uYw
-xnU
 xnU
 xnU
 xnU
@@ -40095,10 +40081,10 @@ fgg
 fgg
 fgg
 fgg
+fgg
 xeq
 uYw
 xnU
-kDI
 ecM
 ecM
 oZv
@@ -40237,14 +40223,14 @@ fgg
 fgg
 fgg
 fgg
+fgg
 fKl
 fKl
 fKl
 fKl
 fKl
 fKl
-fKl
-fKl
+xnU
 azZ
 wGy
 wGy
@@ -40379,14 +40365,14 @@ fgg
 fgg
 fgg
 fgg
+fgg
 fKl
 cXo
 kfK
 pGi
 kfK
-pGi
-kfK
 fKl
+onb
 aSP
 nRu
 nRu
@@ -40521,14 +40507,14 @@ fgg
 fgg
 fgg
 fgg
+fgg
 fKl
 cno
 eZt
 acK
-acK
-acK
-pJo
+cqd
 fKl
+xnU
 akt
 nRu
 dOV
@@ -40663,14 +40649,14 @@ fgg
 fgg
 fgg
 fgg
+fgg
 fKl
 knq
 dJl
-ija
-ija
 sUa
 ija
 fKl
+brF
 akt
 nRu
 deL
@@ -40805,14 +40791,14 @@ fgg
 fgg
 fgg
 fgg
+fgg
 fKl
 sYU
-xzB
 mbb
 gPj
 xXm
-cqd
 fKl
+pJo
 akt
 nRu
 tSS
@@ -40947,14 +40933,14 @@ fgg
 fgg
 fgg
 fgg
-fKl
+fgg
 fKl
 fKl
 fKl
 fKl
 mht
 fKl
-fKl
+xeq
 akt
 nRu
 tSS

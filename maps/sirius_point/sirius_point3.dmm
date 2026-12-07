@@ -51,11 +51,11 @@
 /turf/simulated/floor/tiled/dark,
 /area/security/armoury)
 "aj" = (
-/obj/effect/floor_decal/industrial/warning/color/corner/yellow{
-	dir = 4
+/obj/structure/handrail{
+	dir = 8
 	},
-/turf/simulated/floor/tiled/monotile,
-/area/moonbase/engineering/shuttlepad)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "ak" = (
 /obj/machinery/shipsensors/fancy_shuttle,
 /turf/simulated/wall/fancy_shuttle/nondense{
@@ -349,13 +349,9 @@
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/moonbase/engineering)
 "bg" = (
-/obj/machinery/embedded_controller/radio/simple_docking_controller{
-	id_tag = "engineeringshuttle_docker";
-	pixel_y = 24
-	},
-/obj/structure/handrail,
-/turf/simulated/shuttle/floor/yellow,
-/area/shuttle/moonbase/engineering)
+/obj/effect/floor_decal/industrial/warning/color/yellow,
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "bh" = (
 /obj/structure/closet/emcloset,
 /turf/simulated/floor/tiled,
@@ -829,7 +825,7 @@
 /obj/effect/floor_decal/industrial/warning/color/yellow{
 	dir = 4
 	},
-/turf/simulated/floor/tiled/monotile,
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "cq" = (
 /obj/structure/table/woodentable,
@@ -972,8 +968,9 @@
 /turf/simulated/wall/r_wall,
 /area/moonbase/surface/leveltwo/west)
 "cL" = (
-/obj/machinery/camera/network/engineering,
-/turf/simulated/floor/tiled/monotile,
+/obj/effect/floor_decal/steeldecal/steel_decals5,
+/obj/effect/floor_decal/industrial/arrows,
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "cM" = (
 /obj/structure/window/reinforced{
@@ -1637,11 +1634,13 @@
 /turf/simulated/open,
 /area/crew_quarters/bar)
 "eu" = (
-/obj/effect/floor_decal/industrial/warning/color/yellow{
+/obj/machinery/light{
 	dir = 1
 	},
-/obj/machinery/light,
-/turf/simulated/floor/tiled/monotile,
+/obj/effect/floor_decal/milspec/color/orange/half{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "ev" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
@@ -1764,10 +1763,11 @@
 /turf/simulated/floor/tiled,
 /area/bridge_hallway)
 "eL" = (
-/obj/machinery/light{
-	dir = 1
+/obj/structure/closet/emcloset,
+/obj/machinery/alarm{
+	dir = 8
 	},
-/turf/simulated/floor/tiled/monotile,
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "eN" = (
 /obj/structure/bed/chair/sofa/corp/right,
@@ -1815,7 +1815,12 @@
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/groundbase/substation/sci)
 "fa" = (
-/obj/effect/floor_decal/industrial/arrows,
+/obj/machinery/embedded_controller/radio/simple_docking_controller{
+	id_tag = "engshuttle_dock";
+	pixel_y = 26;
+	tag_door = "eng_shuttle_airlock"
+	},
+/obj/machinery/hologram/holopad,
 /turf/simulated/floor/tiled/monotile,
 /area/moonbase/engineering/shuttlepad)
 "fc" = (
@@ -4709,7 +4714,10 @@
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "mh" = (
-/turf/simulated/floor/tiled/monotile,
+/obj/effect/floor_decal/milspec/color/orange/half{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "mi" = (
 /obj/machinery/atmospherics/pipe/zpipe/down/supply{
@@ -5702,10 +5710,10 @@
 /turf/simulated/open/vacuum/outdoors,
 /area/moonbase/surface/leveltwo/south)
 "oB" = (
-/obj/effect/floor_decal/industrial/warning/color/corner/yellow{
-	dir = 1
+/obj/effect/floor_decal/industrial/warning/color/yellow{
+	dir = 8
 	},
-/turf/simulated/floor/tiled/monotile,
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "oD" = (
 /obj/effect/catwalk_plated,
@@ -6195,10 +6203,8 @@
 /turf/simulated/floor/tiled/white,
 /area/medical/moonbase/upperlevel)
 "pM" = (
-/obj/structure/sign/department/engine{
-	pixel_y = 32
-	},
-/turf/simulated/floor/tiled/monotile,
+/obj/effect/floor_decal/industrial/warning/color/corner/yellow,
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "pO" = (
 /obj/structure/table/woodentable,
@@ -6673,8 +6679,11 @@
 	},
 /area/shuttle/excursion/cargo)
 "qM" = (
-/obj/machinery/light{
-	dir = 4
+/obj/structure/handrail{
+	dir = 8
+	},
+/obj/structure/closet/emergsuit_wall{
+	pixel_y = 32
 	},
 /turf/simulated/shuttle/floor/yellow,
 /area/shuttle/moonbase/engineering)
@@ -7742,7 +7751,9 @@
 /turf/simulated/floor/tiled/dark,
 /area/security/armoury)
 "tt" = (
-/obj/structure/handrail,
+/obj/machinery/camera/network/engineering{
+	dir = 1
+	},
 /turf/simulated/shuttle/floor/yellow,
 /area/shuttle/moonbase/engineering)
 "tu" = (
@@ -8264,8 +8275,11 @@
 /turf/simulated/floor/tiled/eris/steel/brown_platform,
 /area/crew_quarters/bar)
 "uV" = (
-/obj/effect/floor_decal/industrial/warning/color/corner/yellow,
-/turf/simulated/floor/tiled/monotile,
+/obj/effect/floor_decal/industrial/warning/color/corner/yellow{
+	dir = 4
+	},
+/obj/effect/floor_decal/milspec/color/orange/half,
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "uW" = (
 /obj/random/vendordrink,
@@ -8500,9 +8514,7 @@
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 1
 	},
-/obj/machinery/drone_helm{
-	spacelauncher = 1
-	},
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/pilotroom)
 "vG" = (
@@ -10019,8 +10031,11 @@
 /turf/simulated/floor/tiled/dark,
 /area/security/tactical)
 "zB" = (
-/obj/effect/floor_decal/industrial/warning/color/yellow,
-/turf/simulated/floor/tiled/monotile,
+/obj/machinery/camera/network/engineering,
+/obj/effect/floor_decal/milspec/color/orange/half{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "zD" = (
 /turf/simulated/wall/r_wall,
@@ -11405,8 +11420,15 @@
 /turf/simulated/floor/plating,
 /area/security/detectives_office)
 "DC" = (
-/obj/machinery/hologram/holopad,
-/turf/simulated/floor/tiled/monotile,
+/obj/item/device/radio/intercom{
+	dir = 1;
+	name = "Station Intercom (General)";
+	pixel_y = 24
+	},
+/obj/effect/floor_decal/milspec/color/orange/half{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "DD" = (
 /obj/structure/table/glass,
@@ -11870,12 +11892,12 @@
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
 "EH" = (
-/obj/structure/closet/emergsuit_wall{
-	dir = 1;
-	pixel_y = -32
+/obj/effect/floor_decal/industrial/warning/color/corner/yellow{
+	dir = 1
 	},
-/turf/simulated/shuttle/floor/yellow,
-/area/shuttle/moonbase/engineering)
+/obj/effect/floor_decal/milspec/color/orange/half,
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "EI" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
@@ -12002,11 +12024,12 @@
 /turf/simulated/floor/wood,
 /area/bridge/meeting_room)
 "Fb" = (
-/obj/effect/floor_decal/industrial/warning/color/yellow{
-	dir = 1
+/obj/machinery/embedded_controller/radio/simple_docking_controller{
+	id_tag = "engineeringshuttle_docker";
+	pixel_y = 24
 	},
-/turf/simulated/floor/tiled/monotile,
-/area/moonbase/engineering/shuttlepad)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "Fc" = (
 /obj/effect/floor_decal/corner/paleblue{
 	dir = 5
@@ -12156,12 +12179,11 @@
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/abandonedoffice)
 "Fq" = (
-/obj/machinery/embedded_controller/radio/simple_docking_controller{
-	id_tag = "engshuttle_dock";
-	pixel_y = 26;
-	tag_door = "eng_shuttle_airlock"
+/obj/effect/floor_decal/industrial/warning/color/yellow{
+	dir = 1
 	},
-/turf/simulated/floor/tiled/monotile,
+/obj/effect/floor_decal/milspec/color/orange/half,
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "Fr" = (
 /obj/effect/floor_decal/milspec/color/blue/half{
@@ -12712,10 +12734,7 @@
 /turf/simulated/floor/tiled/white,
 /area/security/detectives_office)
 "GX" = (
-/obj/effect/floor_decal/industrial/warning/color/yellow{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/monotile,
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "GY" = (
 /obj/structure/railing{
@@ -12754,6 +12773,7 @@
 /obj/machinery/power/apc{
 	dir = 4
 	},
+/obj/effect/floor_decal/steeldecal/steel_decals5,
 /turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "Hc" = (
@@ -14544,7 +14564,7 @@
 /obj/machinery/camera/network/engineering{
 	dir = 9
 	},
-/turf/simulated/floor/tiled/monotile,
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "LD" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -14808,15 +14828,9 @@
 /turf/simulated/floor/tiled/white,
 /area/medical/medbay_primary_storage)
 "Mf" = (
-/obj/structure/sign/department/engine{
-	pixel_y = 32
-	},
-/obj/structure/closet/emcloset,
-/obj/machinery/alarm{
-	dir = 8
-	},
+/obj/machinery/hologram/holopad,
 /turf/simulated/floor/tiled,
-/area/moonbase/engineering/shuttlepad)
+/area/crew_quarters/courtroom)
 "Mg" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -16892,10 +16906,12 @@
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/abandonedoffice)
 "Rq" = (
-/obj/machinery/light{
-	dir = 4
+/obj/structure/sign/department/engine{
+	pixel_y = 32
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/floor_decal/milspec/color/orange/half{
+	dir = 1
+	},
 /turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "Rr" = (
@@ -17709,12 +17725,12 @@
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level2/center)
 "Tp" = (
-/obj/item/device/radio/intercom{
-	dir = 1;
-	name = "Station Intercom (General)";
-	pixel_y = 24
+/obj/effect/floor_decal/industrial/warning/color/yellow{
+	dir = 1
 	},
-/turf/simulated/floor/tiled/monotile,
+/obj/machinery/light,
+/obj/effect/floor_decal/milspec/color/orange/half,
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "Tq" = (
 /obj/structure/cable{
@@ -17921,7 +17937,10 @@
 /obj/structure/sign/department/eva{
 	pixel_y = 32
 	},
-/turf/simulated/floor/tiled/monotile,
+/obj/effect/floor_decal/milspec/color/orange/half{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
 /area/moonbase/engineering/shuttlepad)
 "TV" = (
 /turf/simulated/floor/tiled/techmaint/airless{
@@ -19295,6 +19314,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/wood/alt/panel,
 /area/security/detectives_office)
+"Xt" = (
+/obj/effect/floor_decal/milspec/color/orange/half,
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "Xv" = (
 /obj/structure/flora/pottedplant/orientaltree,
 /turf/simulated/floor/wood,
@@ -21934,7 +21957,7 @@ sj
 sj
 sj
 sj
-aE
+sj
 aE
 aE
 aE
@@ -22076,7 +22099,7 @@ sj
 sj
 sj
 sj
-aE
+sj
 aE
 aE
 aE
@@ -22218,7 +22241,7 @@ sj
 sj
 sj
 sj
-aE
+sj
 aE
 aE
 aE
@@ -22350,6 +22373,7 @@ sj
 sj
 sj
 sj
+sj
 yj
 xi
 xi
@@ -22360,7 +22384,6 @@ xi
 xi
 xi
 yj
-aE
 aE
 aE
 aE
@@ -22492,17 +22515,17 @@ sj
 sj
 sj
 sj
+sj
 yj
 mh
+pM
+co
+co
+co
+co
+co
 uV
-co
-co
-co
-co
-co
-aj
 yj
-aE
 aE
 aE
 aE
@@ -22634,17 +22657,17 @@ sj
 sj
 sj
 sj
+sj
 yj
-cL
 zB
+bg
 Pk
 xk
 xk
 xk
 Pk
-Fb
+Fq
 yj
-aE
 aE
 aE
 aE
@@ -22776,17 +22799,17 @@ sj
 sj
 sj
 sj
+sj
 yj
-eL
-zB
+eu
+bg
 Pk
 lN
 RP
-EH
+tt
 Pk
-eu
+Tp
 yj
-aE
 aE
 aE
 aE
@@ -22918,17 +22941,17 @@ sj
 sj
 sj
 sj
+sj
 yj
 TU
-zB
-Pk
 bg
+Pk
+Fb
 KB
 uO
 Pk
-Fb
+Fq
 yj
-aE
 aE
 aE
 aE
@@ -23060,17 +23083,17 @@ sj
 sj
 sj
 sj
+sj
 yj
-Fq
 fa
+cL
 bf
 xs
 Nj
 uO
 Pk
-Fb
+Fq
 yj
-aE
 aE
 Mj
 Mj
@@ -23202,17 +23225,17 @@ sj
 sj
 sj
 sj
+sj
 yj
-pM
-zB
+Rq
+bg
 Pk
-tt
 qM
-uO
+aj
+aj
 Pk
-Fb
+Fq
 yj
-aE
 aE
 Mj
 aE
@@ -23344,17 +23367,17 @@ sj
 sj
 sj
 sj
+sj
 yj
-eL
-zB
-Pk
-xk
-xk
-xk
-Pk
 eu
+bg
+Pk
+xk
+xk
+xk
+Pk
+Tp
 yj
-aE
 aE
 Mj
 aE
@@ -23486,17 +23509,17 @@ sj
 sj
 sj
 sj
+sj
 yj
 mh
-zB
+bg
 Pk
 wJ
 wJ
 wJ
 Pk
-Fb
+Fq
 yj
-aE
 aE
 Mj
 aE
@@ -23628,17 +23651,17 @@ aE
 aE
 aE
 aE
+aE
 yj
-Tp
-mh
-GX
-GX
-GX
-GX
+DC
 GX
 oB
+oB
+oB
+oB
+oB
+EH
 yj
-aE
 aE
 Mj
 aE
@@ -23770,17 +23793,17 @@ aE
 aE
 aE
 aE
-yj
-mh
-mh
-mh
-mh
-mh
-LC
-mh
-mh
-yj
 aE
+yj
+mh
+GX
+GX
+GX
+LC
+GX
+GX
+Xt
+yj
 aE
 Mj
 aE
@@ -23912,10 +23935,10 @@ aE
 aE
 aE
 aE
+aE
 yj
 Bq
 Ac
-DC
 xQ
 Pb
 Eu
@@ -24054,10 +24077,10 @@ aE
 aE
 aE
 aE
+aE
 yj
-Mf
+eL
 Aw
-Rq
 WF
 Hb
 Jt
@@ -24196,9 +24219,9 @@ aE
 aE
 aE
 aE
+aE
 yj
 yj
-fB
 fB
 fB
 yj
@@ -25633,7 +25656,7 @@ dD
 fG
 vf
 EN
-RW
+Mf
 rh
 Uu
 yW

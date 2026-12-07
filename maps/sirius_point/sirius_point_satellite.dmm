@@ -656,20 +656,6 @@
 /obj/structure/cable/green,
 /turf/simulated/floor/plating,
 /area/moonbase/engineering/satellite/portstorage)
-"sc" = (
-/obj/structure/cable/cyan{
-	icon_state = "1-2"
-	},
-/obj/effect/floor_decal/industrial/warning/color{
-	dir = 4
-	},
-/obj/machinery/light/floortube{
-	dir = 8;
-	pixel_x = -4;
-	pixel_y = 1
-	},
-/turf/simulated/floor/airless,
-/area/moonbase/engineering/satellite/engineroom)
 "sA" = (
 /obj/machinery/light_switch{
 	dir = 8;
@@ -686,14 +672,6 @@
 /obj/machinery/the_singularitygen,
 /turf/simulated/floor/plating,
 /area/moonbase/engineering/satellite/starboardstorage)
-"sX" = (
-/obj/machinery/light/floortube{
-	dir = 8;
-	pixel_x = -4;
-	pixel_y = 1
-	},
-/turf/simulated/floor/airless,
-/area/moonbase/engineering/satellite/engineroom)
 "tf" = (
 /obj/machinery/light{
 	dir = 8
@@ -798,13 +776,6 @@
 /obj/structure/flora/pottedplant/subterranean,
 /turf/simulated/floor/carpet/retro_red,
 /area/moonbase/engineering/satellite/breakroom)
-"vA" = (
-/obj/machinery/light/floortube{
-	dir = 4;
-	pixel_x = 2
-	},
-/turf/simulated/floor/airless,
-/area/moonbase/engineering/satellite/engineroom)
 "vE" = (
 /obj/machinery/light{
 	dir = 8
@@ -1129,6 +1100,9 @@
 	dir = 8
 	},
 /obj/structure/cable/yellow,
+/obj/machinery/vending/tool{
+	dir = 1
+	},
 /turf/simulated/floor/plating,
 /area/moonbase/engineering/satellite/portstorage)
 "Cc" = (
@@ -1839,19 +1813,6 @@
 	},
 /obj/effect/floor_decal/milspec/color/black,
 /turf/simulated/floor/tiled,
-/area/moonbase/engineering/satellite/engineroom)
-"SE" = (
-/obj/structure/cable/cyan{
-	icon_state = "1-2"
-	},
-/obj/effect/floor_decal/industrial/warning/color{
-	dir = 8
-	},
-/obj/machinery/light/floortube{
-	dir = 4;
-	pixel_x = 2
-	},
-/turf/simulated/floor/airless,
 /area/moonbase/engineering/satellite/engineroom)
 "ST" = (
 /obj/structure/bed/chair{
@@ -11176,7 +11137,7 @@ bl
 bl
 qi
 bl
-SE
+bl
 bl
 qi
 bl
@@ -11455,7 +11416,7 @@ ak
 ah
 ak
 ff
-sX
+cX
 cX
 cX
 cX
@@ -12591,7 +12552,7 @@ ak
 ah
 ak
 ff
-vA
+cX
 cX
 cX
 cX
@@ -12880,7 +12841,7 @@ bG
 bG
 Qm
 bG
-sc
+bG
 bG
 Wv
 pa
