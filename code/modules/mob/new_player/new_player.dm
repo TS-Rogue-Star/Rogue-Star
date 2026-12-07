@@ -489,13 +489,16 @@
 		character.loc = C.loc
 
 		// AIize the character, but don't move them yet
-		character = character.AIize(move = FALSE) // Dupe of code in /datum/controller/subsystem/ticker/proc/create_characters() for non-latespawn, unify?
+		character = character.AIize(move = FALSE, source_cleanup_delay = 3 SECONDS) // Dupe of code in /datum/controller/subsystem/ticker/proc/create_characters() for non-latespawn, unify? // RS Edit: AI Join Disconnect Fix (Lira, December 2026)
 
 		AnnounceCyborg(character, rank, "has been transferred to the empty core in \the [character.loc.loc]")
 		ticker.mode.latespawn(character)
 
 		qdel(C) //Deletes empty core (really?)
-		qdel(src) //Deletes new_player
+		// RS Edit Start: AI Join Disconnect Fix (Lira, December 2026)
+		spawn(3 SECONDS)
+			qdel(src) //Deletes new_player
+		// RS Edit End
 		return
 
 	// Equip our custom items only AFTER deploying to spawn points eh?
