@@ -332,6 +332,12 @@
 		Z_LEVEL_MOONBASE_SATELLITE
 	)
 
+	space_zs = list(Z_LEVEL_MOONBASE_SATELLITE)
+
+/obj/effect/overmap/visitable/sector/virgo3x/generate_skybox(zlevel)
+	var/static/image/smallone = image(icon = 'icons/skybox/skybox_rock_128.dmi', icon_state = "bigrock")
+	return smallone
+
 /obj/effect/overmap/visitable/sector/virgo3r/New(loc, ...)	//RS ADD START - Map swap related
 	levels_for_distress += list(using_map.z_list["z_offmap1"])
 	levels_for_distress += list(using_map.z_list["z_beach"])

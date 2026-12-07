@@ -9207,13 +9207,6 @@
 	landmark_tag = "eng_surface_pad";
 	name = "Engineering Shuttlepad"
 	},
-/obj/effect/shuttle_landmark{
-	base_area = /area/moonbase/engineering/shuttlepad;
-	base_turf = /turf/simulated/floor/tiled/monotile;
-	docking_controller = "engshuttle_dock";
-	landmark_tag = "eng_surface_pad";
-	name = "Engineering Shuttlepad"
-	},
 /turf/simulated/shuttle/floor/yellow,
 /area/shuttle/moonbase/engineering)
 "xt" = (
