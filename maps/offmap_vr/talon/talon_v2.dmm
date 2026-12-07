@@ -2305,6 +2305,9 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/talon_v2/maintenance/wing_starboard)
 "gV" = (
@@ -2325,12 +2328,21 @@
 /area/talon_v2/ofd_ops)
 "gX" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(306)
+	req_one_access = list(306);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/manifold/hidden/aux,
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 4
+	},
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	dir = 8;
+	frequency = 1379;
+	master_tag = "talon_ofd";
+	pixel_y = 32;
+	req_one_access = list(301)
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/ofd_ops)
@@ -2358,7 +2370,8 @@
 /area/talon_v2/maintenance/wing_starboard)
 "hd" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /turf/simulated/floor/tiled/techfloor/grid,
@@ -2818,16 +2831,18 @@
 /turf/simulated/floor/plating,
 /area/talon_v2/engineering/port_store)
 "iD" = (
-/obj/effect/map_helper/airlock/sensor/int_sensor,
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 10
 	},
-/obj/machinery/airlock_sensor{
-	dir = 8;
-	pixel_x = 28;
-	req_one_access = list(301)
-	},
 /obj/structure/catwalk,
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	frequency = 1379;
+	master_tag = "talon_port_aft";
+	req_one_access = list(301);
+	pixel_x = 25;
+	dir = 4
+	},
 /turf/simulated/floor/plating,
 /area/talon_v2/maintenance/aft_port)
 "iE" = (
@@ -3003,7 +3018,8 @@
 "jk" = (
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -3178,6 +3194,9 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/talon_v2/maintenance/wing_port)
 "kg" = (
@@ -3213,6 +3232,14 @@
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 4
+	},
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	dir = 8;
+	frequency = 1379;
+	master_tag = "talon_starboard_fore";
+	pixel_y = -32;
+	req_one_access = list(301)
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/fore_starboard)
@@ -3756,13 +3783,6 @@
 /turf/simulated/floor/wood,
 /area/talon_v2/crew_quarters/sec_room)
 "mb" = (
-/obj/effect/map_helper/airlock/sensor/int_sensor,
-/obj/machinery/airlock_sensor{
-	dir = 8;
-	pixel_x = 28;
-	pixel_y = -28;
-	req_one_access = list(301)
-	},
 /obj/structure/sign/warning/airlock{
 	pixel_y = 32
 	},
@@ -4107,7 +4127,7 @@
 	},
 /obj/machinery/airlock_sensor{
 	pixel_y = 28;
-	req_one_access = list(301)
+	req_access = list(301)
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/fore_port)
@@ -4273,7 +4293,8 @@
 	dir = 4;
 	pixel_x = 11;
 	pixel_y = 24;
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1420
 	},
 /obj/machinery/button/remote/airlock{
 	id = "tal_shuttle_sb";
@@ -4584,13 +4605,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 6
 	},
-/obj/machinery/airlock_sensor{
-	dir = 8;
-	pixel_x = 28;
-	pixel_y = 28;
-	req_one_access = list(301)
-	},
-/obj/effect/map_helper/airlock/sensor/int_sensor,
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
@@ -5293,6 +5307,13 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/plating,
 /area/talon_v2/engineering/atmospherics)
+"rE" = (
+/obj/structure/handrail,
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/talon_v2/maintenance/wing_starboard)
 "rG" = (
 /obj/structure/table/standard,
 /obj/machinery/reagentgrinder,
@@ -5404,6 +5425,11 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/plating,
 /area/talon_v2/engineering/atmospherics)
+"sa" = (
+/obj/structure/lattice,
+/obj/structure/lattice,
+/turf/space,
+/area/space)
 "sc" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -5639,6 +5665,14 @@
 	req_one_access = list(301)
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	dir = 4;
+	frequency = 1379;
+	master_tag = "talon_starboard_fore";
+	pixel_y = 32;
+	req_one_access = list(301)
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/fore_starboard)
 "sJ" = (
@@ -5845,6 +5879,24 @@
 	},
 /turf/simulated/floor/plating,
 /area/talon_v2/maintenance/aft_starboard)
+"tr" = (
+/obj/effect/floor_decal/industrial/warning/dust/corner{
+	dir = 4
+	},
+/obj/machinery/power/pointdefense{
+	id_tag = "talon_pd"
+	},
+/obj/effect/floor_decal/industrial/warning/dust{
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/warning/dust{
+	dir = 1
+	},
+/obj/structure/cable/green{
+	icon_state = "0-4"
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/space)
 "tu" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
@@ -6538,6 +6590,11 @@
 	},
 /turf/simulated/floor/plating,
 /area/talon_v2/engineering/atmospherics)
+"vQ" = (
+/obj/effect/floor_decal/industrial/warning/dust,
+/obj/effect/floor_decal/industrial/warning/dust/corner,
+/turf/simulated/floor/reinforced/airless,
+/area/space)
 "vR" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 4
@@ -6626,10 +6683,19 @@
 /area/talon_v2/eva_storage)
 "wi" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(306)
+	req_one_access = list(306);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/structure/disposalpipe/segment,
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	dir = 4;
+	frequency = 1379;
+	master_tag = "talon_ofd";
+	pixel_y = 32;
+	req_one_access = list(301)
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/ofd_ops)
 "wm" = (
@@ -6646,12 +6712,6 @@
 /turf/simulated/floor/reinforced/airless,
 /area/talon_v2/engineering)
 "wp" = (
-/obj/effect/map_helper/airlock/sensor/ext_sensor,
-/obj/machinery/airlock_sensor{
-	pixel_x = -28;
-	pixel_y = 28;
-	req_one_access = list(301)
-	},
 /obj/structure/catwalk,
 /turf/simulated/floor/reinforced/airless,
 /area/talon_v2/maintenance/aft_port)
@@ -6814,13 +6874,6 @@
 /obj/machinery/disperser/back{
 	dir = 1
 	},
-/obj/effect/map_helper/airlock/sensor/ext_sensor,
-/obj/machinery/airlock_sensor{
-	dir = 8;
-	pixel_x = 28;
-	pixel_y = 28;
-	req_one_access = list(301)
-	},
 /turf/simulated/floor/reinforced/airless,
 /area/talon_v2/ofd_ops)
 "wQ" = (
@@ -6890,7 +6943,8 @@
 /area/talon_v2/crew_quarters/mine_room)
 "xa" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -7269,13 +7323,6 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/talon_v2/bridge)
 "yu" = (
-/obj/effect/map_helper/airlock/sensor/ext_sensor,
-/obj/machinery/airlock_sensor{
-	dir = 4;
-	pixel_x = -28;
-	pixel_y = 28;
-	req_one_access = list(301)
-	},
 /obj/structure/catwalk,
 /turf/simulated/floor/reinforced/airless,
 /area/talon_v2/maintenance/fore_starboard)
@@ -7319,7 +7366,8 @@
 /area/talon_v2/medical)
 "yz" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /turf/simulated/floor/tiled/techfloor/grid,
@@ -7531,13 +7579,6 @@
 /turf/simulated/floor/plating,
 /area/talon_v2/engineering/port_store)
 "zq" = (
-/obj/machinery/airlock_sensor{
-	dir = 8;
-	pixel_x = 28;
-	pixel_y = 28;
-	req_one_access = list(301)
-	},
-/obj/effect/map_helper/airlock/sensor/ext_sensor,
 /obj/structure/catwalk,
 /obj/structure/handrail,
 /turf/simulated/floor/reinforced/airless,
@@ -8848,8 +8889,10 @@
 /turf/simulated/floor/plating,
 /area/talon_v2/brig)
 "EB" = (
-/obj/effect/shuttle_landmark/premade/talon_v2_wing_port,
-/turf/simulated/floor/reinforced/airless,
+/obj/effect/shuttle_landmark/premade/talon_v2_wing_port{
+	docking_controller = "talon_port"
+	},
+/turf/space,
 /area/space)
 "ED" = (
 /obj/machinery/door/window/brigdoor/eastleft{
@@ -8999,12 +9042,6 @@
 /turf/simulated/floor/plating,
 /area/talon_v2/engineering/port_store)
 "Fa" = (
-/obj/effect/map_helper/airlock/sensor/ext_sensor,
-/obj/machinery/airlock_sensor{
-	pixel_x = 28;
-	pixel_y = 28;
-	req_one_access = list(301)
-	},
 /obj/structure/catwalk,
 /turf/simulated/floor/reinforced/airless,
 /area/talon_v2/maintenance/aft_starboard)
@@ -9069,6 +9106,12 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/wing_starboard)
+"Fi" = (
+/obj/structure/cable/green{
+	icon_state = "2-8"
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/space)
 "Fj" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
@@ -10409,7 +10452,12 @@
 /turf/simulated/floor/wood,
 /area/talon_v2/crew_quarters/eng_room)
 "Ji" = (
-/obj/effect/shuttle_landmark/premade/talon_v2_wing_star,
+/obj/structure/hull_corner/long_horiz{
+	dir = 6
+	},
+/obj/effect/floor_decal/industrial/warning/dust{
+	dir = 1
+	},
 /turf/simulated/floor/reinforced/airless,
 /area/space)
 "Jk" = (
@@ -10462,7 +10510,8 @@
 	dir = 1;
 	id_tag = "talon_port";
 	pixel_y = -30;
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1380
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/wing_port)
@@ -10476,7 +10525,8 @@
 /area/talon_v2/maintenance/wing_port)
 "Jr" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/int_door,
 /turf/simulated/floor/tiled/techfloor/grid,
@@ -10647,7 +10697,8 @@
 "JV" = (
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 4
@@ -10655,8 +10706,22 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	dir = 8;
+	frequency = 1379;
+	master_tag = "talon_starboard";
+	pixel_y = 32;
+	req_one_access = list(301)
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/wing_starboard)
+"JW" = (
+/obj/structure/cable/green{
+	icon_state = "2-4"
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/space)
 "JZ" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -10702,9 +10767,18 @@
 /area/talon_v2/crew_quarters/cap_room)
 "Kk" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	dir = 4;
+	frequency = 1379;
+	master_tag = "talon_port_fore";
+	pixel_y = 32;
+	req_one_access = list(301)
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/fore_port)
 "Km" = (
@@ -10926,16 +11000,18 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/shuttle/talonboat)
 "KZ" = (
-/obj/effect/map_helper/airlock/sensor/int_sensor,
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 6
 	},
-/obj/machinery/airlock_sensor{
-	dir = 4;
-	pixel_x = -28;
-	req_one_access = list(301)
-	},
 /obj/structure/catwalk,
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	frequency = 1379;
+	master_tag = "talon_starboard_aft";
+	req_one_access = list(301);
+	pixel_x = -25;
+	dir = 4
+	},
 /turf/simulated/floor/plating,
 /area/talon_v2/maintenance/aft_starboard)
 "Lc" = (
@@ -11031,14 +11107,12 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/hangar)
 "Ls" = (
+/obj/structure/handrail,
 /obj/structure/cable/green{
-	icon_state = "0-2"
+	icon_state = "1-2"
 	},
-/obj/machinery/power/pointdefense{
-	id_tag = "talon_pd"
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/space)
+/turf/simulated/floor/tiled/techmaint,
+/area/talon_v2/maintenance/wing_port)
 "Lu" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -11427,7 +11501,8 @@
 /area/talon_v2/engineering/atmospherics)
 "Mp" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/int_door,
 /turf/simulated/floor/tiled/techfloor/grid,
@@ -11520,7 +11595,8 @@
 	dir = 1;
 	id_tag = "talon_starboard";
 	pixel_y = -30;
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1380
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/wing_starboard)
@@ -11575,7 +11651,8 @@
 /area/talon_v2/crew_quarters/restrooms)
 "ML" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
 /turf/simulated/floor/tiled/techfloor/grid,
@@ -11693,6 +11770,15 @@
 "Nl" = (
 /turf/simulated/wall/shull,
 /area/talon_v2/crew_quarters/meditation)
+"Nm" = (
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/space)
 "Nn" = (
 /obj/structure/cable/green{
 	icon_state = "2-4"
@@ -11970,6 +12056,12 @@
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/talon_v2/central_hallway)
+"Oe" = (
+/obj/effect/shuttle_landmark/premade/talon_v2_wing_star{
+	docking_controller = "talon_starboard"
+	},
+/turf/space,
+/area/space)
 "Og" = (
 /obj/machinery/door/firedoor/glass/talon,
 /obj/structure/cable/green{
@@ -12087,6 +12179,9 @@
 "OB" = (
 /obj/structure/cable/green{
 	icon_state = "2-8"
+	},
+/obj/structure/cable/green{
+	icon_state = "1-2"
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/talon_v2/maintenance/wing_port)
@@ -12287,13 +12382,22 @@
 "Ph" = (
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 4
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
+	},
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	dir = 8;
+	frequency = 1379;
+	master_tag = "talon_port";
+	pixel_y = 32;
+	req_one_access = list(301)
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/wing_port)
@@ -12592,12 +12696,6 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/effect/map_helper/airlock/sensor/int_sensor,
-/obj/machinery/airlock_sensor{
-	dir = 4;
-	pixel_x = -28;
-	req_one_access = list(301)
-	},
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
@@ -12635,15 +12733,8 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/talon_v2/maintenance/wing_starboard)
 "Qo" = (
-/obj/effect/map_helper/airlock/sensor/int_sensor,
 /obj/structure/sign/warning/airlock{
 	pixel_y = 32
-	},
-/obj/machinery/airlock_sensor{
-	dir = 4;
-	pixel_x = -28;
-	pixel_y = -28;
-	req_one_access = list(301)
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/aux{
 	dir = 4
@@ -12827,11 +12918,20 @@
 /area/talon_v2/crew_quarters/bar)
 "QV" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 4
+	},
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	dir = 8;
+	frequency = 1379;
+	master_tag = "talon_port_fore";
+	pixel_y = -32;
+	req_one_access = list(301)
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/fore_port)
@@ -13150,6 +13250,13 @@
 "Sf" = (
 /obj/structure/catwalk,
 /obj/structure/handrail,
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	frequency = 1380;
+	master_tag = "talon_port_aft";
+	req_one_access = list(301);
+	pixel_y = 28
+	},
 /turf/simulated/floor/reinforced/airless,
 /area/talon_v2/maintenance/aft_port)
 "Sg" = (
@@ -13380,6 +13487,9 @@
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
+	},
+/obj/structure/cable/green{
+	icon_state = "1-8"
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/talon_v2/maintenance/wing_starboard)
@@ -13666,6 +13776,15 @@
 /obj/structure/closet/walllocker_double/survival/north,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/talonpod)
+"TQ" = (
+/obj/structure/hull_corner/long_horiz{
+	dir = 6
+	},
+/obj/structure/cable/green{
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/space)
 "TR" = (
 /obj/effect/floor_decal/industrial/warning/dust/corner{
 	dir = 4
@@ -14173,6 +14292,13 @@
 "Vz" = (
 /obj/structure/catwalk,
 /obj/structure/handrail,
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	frequency = 1380;
+	master_tag = "talon_starboard_aft";
+	req_one_access = list(301);
+	pixel_y = 28
+	},
 /turf/simulated/floor/reinforced/airless,
 /area/talon_v2/maintenance/aft_starboard)
 "VA" = (
@@ -14506,19 +14632,20 @@
 "WC" = (
 /obj/effect/map_helper/airlock/door/ext_door,
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/machinery/airlock_sensor/airlock_exterior/shuttle{
+/obj/machinery/access_button{
+	command = "cycle_exterior";
 	dir = 4;
-	name = "airlock sensor";
-	pixel_x = 4;
-	pixel_y = 28;
+	frequency = 1379;
+	master_tag = "talon_starboard";
+	pixel_y = 32;
 	req_one_access = list(301)
 	},
-/obj/effect/map_helper/airlock/sensor/ext_sensor,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/wing_starboard)
 "WF" = (
@@ -14956,13 +15083,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/aux{
 	dir = 10
 	},
-/obj/machinery/airlock_sensor{
-	dir = 4;
-	pixel_x = -28;
-	pixel_y = 28;
-	req_one_access = list(301)
-	},
-/obj/effect/map_helper/airlock/sensor/int_sensor,
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
@@ -14980,7 +15100,8 @@
 /area/talon_v2/hangar)
 "Yg" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/machinery/atmospherics/pipe/simple/hidden/aux,
@@ -15520,17 +15641,18 @@
 /area/talon_v2/ofd_ops)
 "ZJ" = (
 /obj/machinery/door/airlock/glass_external{
-	req_one_access = list(301)
+	req_one_access = list(301);
+	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
-/obj/machinery/airlock_sensor/airlock_exterior/shuttle{
-	dir = 8;
-	name = "airlock sensor";
-	pixel_x = -4;
-	pixel_y = -28;
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	dir = 4;
+	frequency = 1379;
+	master_tag = "talon_port";
+	pixel_y = -32;
 	req_one_access = list(301)
 	},
-/obj/effect/map_helper/airlock/sensor/ext_sensor,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/wing_port)
 "ZK" = (
@@ -19778,20 +19900,20 @@ aa
 aa
 aa
 aa
-tm
-tm
-tm
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 aa
 aa
 aa
@@ -19924,18 +20046,18 @@ aa
 aa
 aa
 aa
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 EB
-XP
-XP
+aa
+aa
 aa
 aa
 aa
@@ -20065,23 +20187,23 @@ aa
 aa
 aa
 aa
-tm
-tm
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-Pd
-hq
-TR
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 aa
 aa
 aa
@@ -20209,11 +20331,11 @@ aa
 aa
 aa
 aa
-Pd
-hq
-TR
-XP
-Qk
+aa
+aa
+aa
+tr
+Ji
 Av
 Yu
 jk
@@ -20352,9 +20474,9 @@ aa
 aa
 aa
 aa
-SS
-bh
-Jz
+aa
+XP
+Fi
 Jz
 Aw
 Dy
@@ -20495,7 +20617,7 @@ aa
 aa
 aa
 aa
-Up
+XP
 Qk
 Yu
 Yu
@@ -20630,14 +20752,14 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+tm
+tm
+tm
+tm
+tm
+XP
+XP
+XP
 XP
 Yu
 TA
@@ -20775,11 +20897,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-PL
+XP
+XP
+XP
+XP
+Qk
 Yu
 Yu
 rm
@@ -20915,13 +21037,13 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+XP
+Pd
+hq
+TR
+XP
+XP
+XP
 Yu
 QA
 QA
@@ -21057,17 +21179,17 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-PL
-Yu
-Yu
-OZ
+XP
+vQ
+SS
+bh
+Jz
+TQ
+Aw
+Aw
+Ls
 kf
-CY
+OT
 OB
 qV
 EL
@@ -21195,16 +21317,16 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+tm
+tm
+tm
+tm
+sa
+Wd
+Yr
+Up
+XP
+XP
 Yu
 QA
 QA
@@ -21343,9 +21465,9 @@ aa
 aa
 aa
 aa
-aa
-aa
-PL
+XP
+XP
+Qk
 Yu
 Yu
 BV
@@ -29579,9 +29701,9 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
+XP
+XP
+XP
 Xq
 Xq
 cn
@@ -29715,16 +29837,16 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-Qq
+tm
+tm
+tm
+tm
+tm
+Pd
+hq
+TR
+XP
+If
 Xq
 XZ
 XZ
@@ -29861,17 +29983,17 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-Xq
-Xq
-Iz
+XP
+vQ
+SS
+NT
+Jz
+Nm
+Dm
+Dm
+rE
 gU
-yC
+Uk
 ST
 Uk
 bK
@@ -30003,13 +30125,13 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-Qq
+XP
+Wd
+Yr
+Up
+XP
+XP
+If
 Xq
 XZ
 XZ
@@ -30147,11 +30269,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
+XP
+XP
+XP
+XP
+XP
 Xq
 Xq
 dd
@@ -30286,14 +30408,14 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+tm
+tm
+tm
+tm
+tm
+XP
+XP
+XP
 If
 Xq
 mw
@@ -30435,7 +30557,7 @@ aa
 aa
 aa
 aa
-TR
+XP
 XP
 Xq
 Xq
@@ -30576,9 +30698,9 @@ aa
 aa
 aa
 aa
-Ls
-NT
-Jz
+aa
+XP
+JW
 Us
 Dm
 Ev
@@ -30718,10 +30840,10 @@ aa
 aa
 aa
 aa
-Yr
-Up
-XP
-XP
+aa
+aa
+tr
+Fg
 Du
 Xq
 WC
@@ -30857,23 +30979,23 @@ aa
 aa
 aa
 aa
-tm
-tm
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-Wd
-Yr
-Up
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 aa
 aa
 aa
@@ -31000,18 +31122,18 @@ aa
 aa
 aa
 aa
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-Ji
-XP
-XP
-XP
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 aa
 aa
 aa
@@ -31138,20 +31260,20 @@ aa
 aa
 aa
 aa
-tm
-tm
-tm
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
-XP
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+Oe
+aa
 aa
 aa
 aa
