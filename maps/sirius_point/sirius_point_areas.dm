@@ -217,6 +217,32 @@
 
 
 /////////////////////////
+//// Engine Satellite ///
+/////////////////////////
+
+/area/moonbase/engineering/satellite
+	base_turf = /turf/space
+/area/moonbase/engineering/satellite/lobby
+	name = "Satellite Lobby"
+	lightswitch = 1
+/area/moonbase/engineering/satellite/engineroom
+	name = "Satellite Engine Room"
+	lightswitch = 1
+/area/moonbase/engineering/satellite/portstorage
+	name = "Satellite Port Storage"
+/area/moonbase/engineering/satellite/starboardstorage
+	name = "Satellite Starboard Storage"
+/area/moonbase/engineering/satellite/atmospherics
+	name = "Satellite Atmospherics"
+/area/moonbase/engineering/satellite/breakroom
+	name = "Satellite Break Room"
+	lightswitch = 1
+/area/moonbase/engineering/shuttlepad
+	name = "Engineering Shuttlepad"
+	lightswitch = 1
+
+
+/////////////////////////
 // Maintenance & Caves //
 /////////////////////////
 
