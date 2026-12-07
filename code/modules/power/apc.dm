@@ -740,6 +740,21 @@ GLOBAL_LIST_EMPTY(apcs)
 	if(istype(user,/mob/living/carbon/human))
 		var/mob/living/carbon/human/H = user
 
+		//RS ADD START
+		if(H.species.electrovore)
+			if(cell)
+				switch(user.a_intent)
+					if(I_GRAB)
+						if(H.species.organic_food_coeff == 0 && H.nutrition)
+							H.recharge_powercell(src)
+							return
+					if(I_HURT)
+						H.drain_powercell(src)
+						return
+			else
+				to_chat(user, SPAN_WARNING("There is no cell inside \the [src]..."))
+		//RS ADD END
+
 		if(H.species.can_shred(H))
 			user.setClickCooldown(user.get_attack_speed())
 			user.visible_message("<span call='warning'>[user.name] slashes at the [name]!</span>", "<span class='notice'>You slash at the [name]!</span>")
@@ -1375,6 +1390,19 @@ GLOBAL_LIST_EMPTY(apcs)
 		L.update() //For some reason it gets hung up on updating the overlay for the light fixture somewhere down the line. This fixes it.
 		CHECK_TICK
 
+//RS ADD START
+/obj/machinery/power/apc/proc/cell_drain(var/value)
+	if(!value)
+		return 0
+	if(!cell)
+		return 0
+	value = min(cell.charge,value)
+	cell.use(value)
+	cell.update_icon()
+	charging = 0
+	return value
+
+//RS ADD END
 #undef APC_UPDATE_ICON_COOLDOWN
 
 #undef APC_EXTERNAL_POWER_NOTCONNECTED
