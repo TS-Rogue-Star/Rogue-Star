@@ -3127,6 +3127,18 @@ const VoreUserPreferences = (props, context) => {
       </Section>
       <Divider />
       <Section>
+        {/* RS Add: Belly profile management */}
+        <Flex spacing={1}>
+          <Flex.Item basis="100%">
+            <Button
+              fluid
+              content={`Belly Profiles (Mapped: ${data.belly_profile ? data.belly_profile : 'None'})`}
+              icon="layer-group"
+              onClick={() => act('profilemenu')}
+            />
+          </Flex.Item>
+        </Flex>
+        {/* RS Add End */}
         <Flex spacing={1}>
           <Flex.Item basis="49%">
             <Button
