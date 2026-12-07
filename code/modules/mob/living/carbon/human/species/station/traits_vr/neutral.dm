@@ -1148,9 +1148,9 @@
 
 /datum/trait/neutral/electrovore
 	name = "Electrovore"
-	desc = "Allows you to drain power cells for nutrition."
+	desc = "Allows you to drain power cells and APCs for nutrition."
 	tutorial = "This trait allows you to consume electricity! <br> \
-		You can do this by clicking power cells in your hand on harm intent. <br> \
+		You can do this by clicking power cells in your hand on harm intent. APCs can also be used!<br> \
 		Intent-based control scheme: <br> \
 		HARM - drain power cell in hand"
 
@@ -1161,11 +1161,11 @@
 
 /datum/trait/neutral/electrovore_obligate
 	name = "Electrovore, Obligate"
-	desc = "Makes you unable to gain nutrition from anything but electricity. To compenstate, you are able to drain energy from power cells."
+	desc = "Makes you unable to gain nutrition from anything but electricity. To compenstate, you are able to drain energy from power cells and APCs."
 	tutorial = "This trait forces you to only consume electricity - you cannot have normal food anymore. Vore is, of course, an exception! <br> \
-		You can satisfy this by clicking power cells in your hand on harm intent, and you can even recharge them by using help intent! <br> \
+		You can satisfy this by clicking power cells in your hand on harm intent, and you can even recharge them by using help intent! You can also use APCs! <br> \
 		Intent-based control scheme: <br> \
-		HELP - recharge powercell in hand <br> \
+		GRAB - recharge powercell in hand <br> \
 		HARM - drain power cell in hand"
 
 	cost = 0
