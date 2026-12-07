@@ -11880,8 +11880,8 @@
 /area/moonbase/dorms)
 "hso" = (
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/engineering{
-	name = "Workshop"
+/obj/machinery/door/airlock/engineeringatmos{
+	name = "Workship"
 	},
 /obj/structure/cable/orange{
 	icon_state = "4-8"
