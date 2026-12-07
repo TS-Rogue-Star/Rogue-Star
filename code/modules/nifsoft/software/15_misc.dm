@@ -32,7 +32,7 @@
 		var/mob/living/carbon/human/H = nif.human
 		if(apc && apc.cell && apc.cell.charge > 0 && (get_dist(H,apc) <= 1) && H.nutrition < 440) // 440 vs 450, life() happens before we get here so it'll never be EXACTLY 450	//RS EDIT START
 			H.adjust_nutrition(10)
-			apc.cell_drain(150)	//RS EDIT
+			apc.cell_drain(150)	//RS EDIT END
 			return TRUE
 		else
 			nif.notify("APC charging has ended.")
