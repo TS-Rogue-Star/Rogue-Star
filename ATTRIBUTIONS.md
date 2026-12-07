@@ -87,12 +87,12 @@
 **License:** Licensed for use by Rogue Star; unlicensed for further use without permission of copyright holder<br>
 <br>
 **File**: `icons/skybox/skybox_rs.dmi`<br>
-**Icon-States:** `snowglobe`, `ground`, `internal`, `3c`<br>
+**Icon-States:** `snowglobe`, `ground`, `internal`, `3c`, `3x`<br>
 **Creator:** VerySoft<br>
 **License:** Licensed for use by Rogue Star; unlicensed for further use without permission of copyright holder<br>
 <br>
 **File**: `icons/skybox/anomaly.dmi`<br>
-**Icon-States:** `space_dog_sip`<br>
+**Icon-States:** `space_dog_sip`, `space_dog_peek`<br>
 **Creator:** VerySoft<br>
 **License:** Licensed for use by Rogue Star; unlicensed for further use without permission of copyright holder<br>
 <br>
