@@ -1,4 +1,9 @@
+///////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Planetary Turf Lighting //
+///////////////////////////////////////////////////////////////////////////
+
 var/static/list/fake_sunlight_zs = list()
+var/static/list/fake_suns_by_z // RS Add: Planetary Turf Lighting (Lira, December 2026)
 
 /obj/effect/fake_sun
 	name = "fake sun"
@@ -11,6 +16,7 @@ var/static/list/fake_sunlight_zs = list()
 	var/family = null	//Allows multipe maps that are THEORETICALLY connected to use the same settings when not in a connected Z stack
 	var/shared_settings	//Automatically set if using the family var
 	var/static/world_suns = list()	//List of all the fake_suns in the world, used for checking for family members
+	var/lighting_z // RS Add: Planetary Turf Lighting (Lira, December 2026)
 
 	var/do_sun = TRUE
 	var/do_weather = FALSE
@@ -141,14 +147,47 @@ var/static/list/fake_sunlight_zs = list()
 	sun.set_color(choice["color"])
 	sun.set_alpha(round(CLAMP01(choice["brightness"])*255,1))
 
+	// RS Edit Start: Planetary Turf Lighting (Lira, December 2026)
+	lighting_z = z
+	LAZYADDASSOCLIST(fake_suns_by_z, "[lighting_z]", src)
 	if(do_sun)
-		fake_sunlight_zs |= z
-		for(var/turf/T as anything in turfs_to_use)
-			sun.apply_to_turf(T)
+		fake_sunlight_zs |= lighting_z
+	for(var/turf/T as anything in turfs_to_use)
+		update_turf(T, TRUE)
+	// RS Edit End
 
+// RS Add: Planetary Turf Lighting (Lira, December 2026)
+/obj/effect/fake_sun/proc/update_turf(turf/T, outside)
+	if(do_sun)
+		if(outside)
+			if(!(sun in T.vis_contents))
+				sun.apply_to_turf(T)
+			else
+				T.set_luminosity(1, TRUE)
+		else if(sun in T.vis_contents)
+			sun.remove_from_turf(T)
 	if(do_weather)
-		for(var/turf/T as anything in turfs_to_use)
-			T.vis_contents += visuals
+		if(outside)
+			T.vis_contents |= visuals
+		else
+			T.vis_contents -= visuals
+
+// RS Add: Planetary Turf Lighting (Lira, December 2026)
+/obj/effect/fake_sun/Destroy()
+	world_suns -= src
+	if(lighting_z)
+		LAZYREMOVEASSOC(fake_suns_by_z, "[lighting_z]", src)
+		if(do_sun)
+			fake_sunlight_zs -= lighting_z
+			for(var/obj/effect/fake_sun/other as anything in LAZYACCESS(fake_suns_by_z, "[lighting_z]"))
+				if(other.do_sun)
+					fake_sunlight_zs |= lighting_z
+					break
+			for(var/turf/T in sun.vis_locs.Copy())
+				sun.remove_from_turf(T)
+		QDEL_NULL(sun)
+		QDEL_NULL(visuals)
+	return ..()
 
 /obj/effect/fake_sun/warm
 	name = "warm fake sun"

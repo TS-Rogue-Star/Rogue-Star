@@ -41,26 +41,26 @@
 
 	return src
 
-/mob/new_player/AIize(var/move = TRUE)
+/mob/new_player/AIize(var/move = TRUE, var/source_cleanup_delay = 0) // RS Edit: AI Join Disconnect Fix (Lira, December 2026)
 	spawning = 1
 	return ..()
 
-/mob/living/carbon/human/AIize(var/move = TRUE) // 'move' argument needs defining here too because BYOND is dumb
+/mob/living/carbon/human/AIize(var/move = TRUE, var/source_cleanup_delay = 0) // 'move' argument needs defining here too because BYOND is dumb // RS Edit: AI Join Disconnect Fix (Lira, December 2026)
 	if (transforming)
 		return
 	for(var/t in organs)
 		qdel(t)
 
 	//VOREStation Edit Start - Hologram examine flavor
-	var/mob/living/silicon/ai/O = ..(move)
+	var/mob/living/silicon/ai/O = ..(move, source_cleanup_delay) // RS Edit: AI Join Disconnect Fix (Lira, December 2026)
 	if(O)
 		O.flavor_text = O.client?.prefs?.flavor_texts["general"]
 		return O
 	//VOREStation Edit End
 
-	return ..(move)
+	return ..(move, source_cleanup_delay) // RS Edit: AI Join Disconnect Fix (Lira, December 2026)
 
-/mob/living/carbon/AIize(var/move = TRUE)
+/mob/living/carbon/AIize(var/move = TRUE, var/source_cleanup_delay = 0) // RS Edit: AI Join Disconnect Fix (Lira, December 2026)
 	if (transforming)
 		return
 	for(var/obj/item/W in src)
@@ -71,7 +71,7 @@
 	invisibility = 101
 	return ..()
 
-/mob/proc/AIize(var/move = TRUE)
+/mob/proc/AIize(var/move = TRUE, var/source_cleanup_delay = 0) // RS Edit: AI Join Disconnect Fix (Lira, December 2026)
 	if(client)
 		src << sound(null, repeat = 0, wait = 0, volume = 85, channel = 1) // stop the jams for AIs
 
@@ -137,7 +137,7 @@
 	O.add_ai_verbs()
 
 	O.rename_self("ai",1)
-	spawn(0)	// Mobs still instantly del themselves, thus we need to spawn or O will never be returned
+	spawn(source_cleanup_delay)	// Mobs still instantly del themselves, thus we need to spawn or O will never be returned // RS Edit: AI Join Disconnect Fix (Lira, December 2026)
 		qdel(src)
 	return O
 

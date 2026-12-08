@@ -102,6 +102,32 @@
 	name = "Moonstuff Crew Compartment"
 	requires_power = 1
 
+////////////////////////////////////////
+//////////// ENGINE SHUTTLE ////////////
+////////////////////////////////////////
+
+/obj/machinery/computer/shuttle_control/sp_enginesat_shuttle
+	name = "engine satellite shuttle control console"
+	shuttle_tag = "Engine Satellite Shuttle"
+	ai_control = 1
+
+/area/shuttle/moonbase/engineering
+	icon = 'icons/turf/areas_vr.dmi'
+	icon_state = "yelwhitri"
+	name = "Engine Satellite Shuttle"
+	requires_power = 0
+
+/datum/shuttle/autodock/ferry/sp_engineering
+	name = "Engine Satellite Shuttle"
+	shuttle_area = /area/shuttle/moonbase/engineering
+	warmup_time = 10	//want some warmup time so people can cancel.
+	landmark_station = "eng_surface_pad"
+	landmark_offsite = "enginesat_dock"
+	docking_controller_tag = "engineeringshuttle_docker"
+	map_specific = "Sirius Point"	//RS ADD
+
+
+
 /////Virgo Flyer/////
 // The shuttle's 'shuttle' computer
 /obj/machinery/computer/shuttle_control/explore/ccboat
