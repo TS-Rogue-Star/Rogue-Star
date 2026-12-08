@@ -360,11 +360,11 @@
 	parent_mob_type = /mob/living/simple_mob/vore/overmap/stardog
 	scanner_desc = "CONFIGURE ME"
 	var/list/cached_skybox_images = list()	//RS ADD
-	var/image/cached_skybox_image_sipp	//RS ADD
 
+//RS ADD START
 /obj/effect/overmap/visitable/ship/simplemob/stardog/build_skybox_representation(zlevel)
 	. = ..()
-	var/image/I	//RS EDIT START
+	var/image/I
 	if(using_map.name == "RascalsPass")
 		I = image(icon = skybox_icon, icon_state = "space_dog_sip")
 		I.pixel_x = 0
@@ -384,10 +384,9 @@
 		if(v.skybox_icon_state == "3c")
 			return cached_skybox_images["sip"]
 		if(v.skybox_icon_state == "3x")
-			return cached_skybox_images["peek"]	//RS EDIT END
+			return cached_skybox_images["peek"]
 	return cached_skybox_image
-
-	//RS ADD END
+//RS ADD END
 
 /datum/ai_holder/simple_mob/woof/stardog
 	hostile = FALSE
