@@ -42,10 +42,12 @@ SUBSYSTEM_DEF(planets)
 			return
 		if(istype(T, /turf/unsimulated/wall/planetary))	
 			P.planet_walls += T
-		else if(istype(T, /turf/simulated) && T.is_outdoors())
-			P.planet_floors += T
+		// RS Edit Start: Planetary Turf Lighting (Lira, December 2026)
+		else if(istype(T, /turf/simulated) && T.is_outdoors() && !P.planet_floors[T])
+			P.planet_floors[T] = TRUE
 			P.weather_holder.apply_to_turf(T)
 			P.sun_holder.apply_to_turf(T)
+		// RS Edit End
 
 /datum/controller/subsystem/planets/proc/removeTurf(var/turf/T,var/is_edge)
 	if(z_to_planet.len >= T.z)
@@ -54,7 +56,7 @@ SUBSYSTEM_DEF(planets)
 			return
 		if(istype(T, /turf/unsimulated/wall/planetary))
 			P.planet_walls -= T
-		else
+		else if(P.planet_floors[T]) // RS Edit: Planetary Turf Lighting (Lira, December 2026)
 			P.planet_floors -= T
 			P.weather_holder.remove_from_turf(T)
 			P.sun_holder.remove_from_turf(T)
