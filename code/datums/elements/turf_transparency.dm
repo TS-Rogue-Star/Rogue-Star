@@ -1,3 +1,17 @@
+///////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Planetary Turf Lighting //
+///////////////////////////////////////////////////////////////////////////
+
+/turf/var/tmp/turf/z_transparency_below // RS Add: Planetary Turf Lighting (Lira, December 2026)
+
+// RS Add: Planetary Turf Lighting (Lira, December 2026)
+/turf/proc/set_z_transparency_below(turf/new_below)
+	if(z_transparency_below && z_transparency_below != new_below)
+		vis_contents -= z_transparency_below
+	z_transparency_below = new_below
+	if(new_below)
+		vis_contents |= new_below
+
 /datum/element/turf_z_transparency
 	var/show_bottom_level = FALSE
 
@@ -22,7 +36,7 @@
 /datum/element/turf_z_transparency/Detach(datum/source)
 	. = ..()
 	var/turf/our_turf = source
-	our_turf.vis_contents.len = 0
+	our_turf.set_z_transparency_below(null) // RS Edit: Planetary Turf Lighting (Lira, December 2026)
 	UnregisterSignal(our_turf, COMSIG_TURF_MULTIZ_DEL)
 	UnregisterSignal(our_turf, COMSIG_TURF_MULTIZ_NEW)
 
@@ -30,7 +44,7 @@
 /datum/element/turf_z_transparency/proc/update_multiz(turf/our_turf, prune_on_fail = FALSE, init = FALSE)
 	var/turf/below_turf = GetBelow(our_turf)
 	if(!below_turf)
-		our_turf.vis_contents.len = 0
+		our_turf.set_z_transparency_below(null) // RS Edit: Planetary Turf Lighting (Lira, December 2026)
 		if(!show_bottom_level(our_turf) && prune_on_fail) //If we cant show whats below, and we prune on fail, change the turf to plating as a fallback
 			our_turf.ChangeTurf(/turf/simulated/floor/plating)
 			return FALSE
@@ -38,7 +52,7 @@
 			return TRUE
 	if(init)
 		below_turf?.update_icon() // So the 'ceiling-less' overlay gets added.
-		our_turf.vis_contents += below_turf
+	our_turf.set_z_transparency_below(below_turf) // RS Edit: Planetary Turf Lighting (Lira, December 2026)
 
 	if(is_blocked_turf(our_turf)) //Show girders below closed turfs
 		var/mutable_appearance/girder_underlay = mutable_appearance('icons/obj/structures.dmi', "girder", layer = TURF_LAYER-0.01)
@@ -55,7 +69,7 @@
 	if(dir != DOWN)
 		return
 
-	update_multiz(our_turf)
+	our_turf.set_z_transparency_below(GetBelow(our_turf)) // RS Edit: Planetary Turf Lighting (Lira, December 2026)
 
 /datum/element/turf_z_transparency/proc/on_multiz_turf_new(turf/our_turf, turf/below_turf, dir)
 	SIGNAL_HANDLER

@@ -1,3 +1,7 @@
+///////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Planetary Turf Lighting //
+///////////////////////////////////////////////////////////////////////////
+
 var/list/turf_edge_cache = list()
 
 /turf
@@ -68,9 +72,9 @@ var/list/turf_edge_cache = list()
 	. = ..()
 */
 
-/turf/simulated/floor/Destroy()
-	if(is_outdoors())
-		SSplanets.removeTurf(src)
+// RS Edit: Planetary Turf Lighting (Lira, December 2026)
+/turf/simulated/Destroy()
+	SSplanets.removeTurf(src)
 	return ..()
 
 
@@ -92,19 +96,48 @@ var/list/turf_edge_cache = list()
 				return TRUE
 	return FALSE
 
+// RS Add: Planetary Turf Lighting (Lira, December 2026)
+/turf/proc/set_outdoors(new_outdoors)
+	outdoors = new_outdoors
+
+// RS Add: Planetary Turf Lighting (Lira, December 2026)
+/turf/simulated/set_outdoors(new_outdoors)
+	if(outdoors == new_outdoors)
+		return
+	var/was_outdoors = is_outdoors()
+	..()
+	if(is_outdoors())
+		SSplanets.addTurf(src)
+	else
+		SSplanets.removeTurf(src)
+	refresh_outdoor_lighting(was_outdoors)
+
+// RS Add: Planetary Turf Lighting (Lira, December 2026)
+/turf/proc/refresh_outdoor_lighting(was_outdoors)
+	var/outside = is_outdoors()
+	for(var/obj/effect/fake_sun/source as anything in LAZYACCESS(fake_suns_by_z, "[z]"))
+		source.update_turf(src, outside)
+	if(was_outdoors != outside && check_for_sun())
+		for(var/direction in alldirs)
+			var/turf/neighbor = get_step(src, direction)
+			for(var/atom/movable/sun_visuals/sun in neighbor?.vis_contents)
+				sun.remove_spreads(neighbor)
+				sun.apply_spreads(neighbor)
+	if(locate(/atom/movable/sun_visuals_overlap) in vis_contents)
+		outdoors_adjacent = TRUE
+		set_luminosity(1, TRUE)
+
 /// Makes the turf explicitly outdoors.
 /turf/simulated/proc/make_outdoors()
 	if(is_outdoors()) // Already outdoors.
 		return
-	outdoors = OUTDOORS_YES
-	SSplanets.addTurf(src)
+	set_outdoors(OUTDOORS_YES) // RS Edit: Planetary Turf Lighting (Lira, December 2026)
 
 /// Makes the turf explicitly indoors.
 /turf/simulated/proc/make_indoors()
 	if(!is_outdoors()) // Already indoors.
 		return
-	outdoors = OUTDOORS_NO
-	SSplanets.removeTurf(src)
+	set_outdoors(OUTDOORS_NO) // RS Edit: Planetary Turf Lighting (Lira, December 2026)
 
 /turf/simulated/post_change()
 	..()

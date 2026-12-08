@@ -40,8 +40,8 @@
 	var/old_lighting_corner_NW = lighting_corner_NW
 	var/old_directional_opacity = directional_opacity
 	var/old_outdoors = outdoors
+	var/was_outdoors = is_outdoors() // RS Add: Planetary Turf Lighting (Lira, December 2026)
 	var/old_dangerous_objects = dangerous_objects
-	var/old_dynamic_lumcount = dynamic_lumcount
 
 	var/turf/Ab = GetAbove(src)
 	if(Ab)
@@ -63,8 +63,10 @@
 	RemoveElement(/datum/element/turf_z_transparency)
 	changing_turf = TRUE
 	qdel(src)
+	var/carried_dynamic_lumcount = dynamic_lumcount // RS Edit: Planetary Turf Lighting (Lira, December 2026)
 
 	var/turf/W = new N( locate(src.x, src.y, src.z) )
+	W.dynamic_lumcount += carried_dynamic_lumcount // RS Edit: Planetary Turf Lighting (Lira, December 2026)
 	if(ispath(N, /turf/simulated/floor))
 		if(old_fire)
 			W.fire = old_fire
@@ -93,8 +95,6 @@
 	lighting_corner_SW = old_lighting_corner_SW
 	lighting_corner_NW = old_lighting_corner_NW
 
-	dynamic_lumcount = old_dynamic_lumcount
-
 	if(SSlighting.subsystem_initialized)
 		lighting_object = old_lighting_object
 
@@ -113,4 +113,5 @@
 			space_tile.update_starlight()
 
 	if(preserve_outdoors)
-		outdoors = old_outdoors
+		W.set_outdoors(old_outdoors) // RS Edit: Planetary Turf Lighting (Lira, December 2026)
+	W.refresh_outdoor_lighting(was_outdoors) // RS Add: Planetary Turf Lighting (Lira, December 2026)
