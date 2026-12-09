@@ -1422,7 +1422,6 @@
 //Pill sprites for UIs
 /datum/asset/chem_master
 	var/assets = list()
-	var/verify = FALSE
 
 /datum/asset/chem_master/register()
 	for(var/i = 1 to 24)
@@ -1435,12 +1434,11 @@
 		register_asset(asset_name, assets[asset_name])
 
 /datum/asset/chem_master/send(client)
-	send_asset_list(client, assets, verify)
+	send_asset_list(client, assets) // RS Edit: Asset Preload Logging (Lira, December 2026)
 
 //Cloning pod sprites for UIs
 /datum/asset/cloning
 	var/assets = list()
-	var/verify = FALSE
 
 /datum/asset/cloning/register()
 	assets["pod_idle.gif"] = icon('icons/obj/cloning.dmi', "pod_idle")
@@ -1450,7 +1448,7 @@
 		register_asset(asset_name, assets[asset_name])
 
 /datum/asset/cloning/send(client)
-	send_asset_list(client, assets, verify)
+	send_asset_list(client, assets) // RS Edit: Asset Preload Logging (Lira, December 2026)
 
 // VOREStation Add
 /datum/asset/cloning/resleeving
