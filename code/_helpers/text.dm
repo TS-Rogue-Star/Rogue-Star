@@ -188,6 +188,13 @@
 /proc/sanitize_filename(t)
 	return sanitize_simple(t, list("\n"="", "\t"="", "/"="", "\\"="", "?"="", "%"="", "*"="", ":"="", "|"="", "\""="", "<"="", ">"=""))
 
+// RS Add: Sanitize a file name to only contain safe characters
+/proc/sanitize_filename_safe(t)
+	if(!istext(t))
+		return ""
+	var/static/regex/filename_bad_chars = new(@"[^a-zA-Z0-9 _'-]", "g")
+	return trim(filename_bad_chars.Replace(t, ""))
+
 /*
  * Text searches
  */

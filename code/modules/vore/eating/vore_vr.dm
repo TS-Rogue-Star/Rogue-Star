@@ -21,6 +21,11 @@ V::::::V           V::::::VO:::::::OOO:::::::ORR:::::R     R:::::REE::::::EEEEEE
 
 #define VORE_VERSION	2	//This is a Define so you don't have to worry about magic numbers.
 
+// RS Add Start: Add belly profiles
+#define VORE_FIRST_SAVE_PROFILE	"Create a profile"
+#define VORE_FIRST_SAVE_LEGACY	"Use this character's own file"
+// RS Add End
+
 //
 // Overrides/additions to stock defines go here, as well as hooks. Sort them by
 // the object they are overriding. So all /mob/living together, etc.
@@ -121,6 +126,7 @@ V::::::V           V::::::VO:::::::OOO:::::::ORR:::::R     R:::::REE::::::EEEEEE
 	var/slot
 	var/client/client
 	var/client_ckey
+	var/vore_profile	// RS Add: Name of the belly profile to use
 
 	var/ssd_vore = FALSE	//RS ADD
 	var/list/vore_whitelist_toggles = list()	//RS ADD - A list of the prefs that are dictated by whitelist
@@ -162,6 +168,81 @@ V::::::V           V::::::VO:::::::OOO:::::::ORR:::::R     R:::::REE::::::EEEEEE
 	path = "data/player_saves/[copytext(ckey,1,2)]/[ckey]/vore/[filename][slot].[ext]"
 
 
+// RS Add Start: belly profiles!
+/proc/sanitize_vore_profile_name(name)
+	if(!istext(name))
+		return ""
+	name = sanitize_filename_safe(name)
+	if(length(name) > VORE_PROFILE_NAME_MAX)
+		name = copytext(name, 1, VORE_PROFILE_NAME_MAX + 1)
+	return trim(name)
+
+/datum/vore_preferences/proc/profile_directory()
+	if(!client_ckey)
+		return null
+	return "data/player_saves/[copytext(client_ckey,1,2)]/[client_ckey]/vore/common"
+
+/datum/vore_preferences/proc/profile_file_path(profile)
+	profile = sanitize_vore_profile_name(profile)
+	var/dir = profile_directory()
+	if(!dir || !profile)
+		return null
+	return "[dir]/[profile].json"
+
+/datum/vore_preferences/proc/load_profile_path(profile)
+	var/file = profile_file_path(profile)
+	if(!file)
+		return FALSE
+	path = file
+	return TRUE
+/datum/vore_preferences/proc/list_vore_profiles()
+	var/dir = profile_directory()
+	if(!dir)
+		return list()
+	var/list/profiles = list()
+	for(var/entry in flist("[dir]/"))
+		if(copytext(entry, -5) != ".json")
+			continue
+		profiles += copytext(entry, 1, length(entry) - 4)
+	return sortList(profiles)
+
+// Map a character to a profile. Set to empty string to unmap.
+/datum/vore_preferences/proc/set_vore_profile(profile)
+	profile = sanitize_vore_profile_name(profile)
+	if(!client || !client.prefs)
+		return FALSE
+	vore_profile = profile
+	client.prefs.set_vore_profile_mapping(profile)
+	return TRUE
+
+/datum/vore_preferences/proc/prompt_vore_profile_name()
+	var/mob/user = client?.mob
+	var/raw_name = tgui_input_text(user, "Profile name (max [VORE_PROFILE_NAME_MAX] characters):", "Save Belly Profile", max_length = VORE_PROFILE_NAME_MAX)
+	if(!raw_name)
+		return ""
+	var/profile_name = sanitize_vore_profile_name(raw_name)
+	if(!profile_name)
+		tgui_alert_async(user, "That profile name contained no usable characters.", "Error!")
+		return ""
+	var/profile_file = profile_file_path(profile_name)
+	if(profile_file && fexists(profile_file))
+		if(tgui_alert(user, "A profile named '[profile_name]' already exists. Overwrite it?", "Overwrite profile?", list("Overwrite", "Cancel")) != "Overwrite")
+			return ""
+	return profile_name
+
+/datum/vore_preferences/proc/create_vore_profile_from_save()
+	var/profile_name = prompt_vore_profile_name()
+	if(!profile_name)
+		return FALSE
+	if(!save_vore_profile(profile_name))
+		tgui_alert_async(client?.mob, "ERROR: Profile '[profile_name]' failed to save!", "Error")
+		return FALSE
+	set_vore_profile(profile_name)
+	to_chat(client, "<span class='notice'>Belly profile '[profile_name]' saved and mapped to this character.</span>")
+	return TRUE
+// RS Add End
+
+
 /datum/vore_preferences/proc/load_vore()
 	if(!client || !client_ckey)
 		return FALSE //No client, how can we save?
@@ -170,12 +251,21 @@ V::::::V           V::::::VO:::::::OOO:::::::ORR:::::R     R:::::REE::::::EEEEEE
 
 	slot = client.prefs.default_slot
 
-	load_path(client_ckey,slot)
+	// RS Add Start: Belly profile support
+	vore_profile = null
+	var/mapped_profile = sanitize_vore_profile_name(client.prefs.get_vore_profile())
+	if(mapped_profile && load_profile_path(mapped_profile) && fexists(path))
+		vore_profile = mapped_profile
+	else
+		if(mapped_profile)
+			to_chat(client, "<span class='warning'>Your mapped belly profile '[mapped_profile]' could not be found, so this character's own vore file was loaded instead.</span>")
+			path = null
+		load_path(client_ckey,slot)
+	// RS Add End
 
 	if(!path)
 		return FALSE //Path couldn't be set?
-	if(!fexists(path)) //Never saved before
-		save_vore() //Make the file first
+	if(!fexists(path)) //Never saved before - RS Edit: Don't create anything - use defaults until first save
 		return TRUE
 
 	var/list/json_from_file = json_decode(file2text(path))
@@ -345,7 +435,24 @@ V::::::V           V::::::VO:::::::OOO:::::::ORR:::::R     R:::::REE::::::EEEEEE
 	return TRUE
 
 /datum/vore_preferences/proc/save_vore()
-	if(!path)
+	// RS Edit: Handle saving to profiles and legacy files
+	var/save_path = path
+	if(client && client.prefs)
+		var/profile_file = profile_file_path(client.prefs.get_vore_profile())
+		if(profile_file)
+			save_path = profile_file
+		else if(save_path && !fexists(save_path))
+			// RS Add: First save for this character - offer a named profile or the legacy file
+			var/choice = tgui_input_list(client.mob, "This is the first time bellies are being saved for this character. Save them as a profile any of your characters can use, or as this character's own vore file?", "First Belly Save", list(VORE_FIRST_SAVE_PROFILE, VORE_FIRST_SAVE_LEGACY))
+			if(choice == VORE_FIRST_SAVE_PROFILE)
+				return create_vore_profile_from_save()
+			if(!choice)
+				return FALSE	// Prompt dismissed without deciding
+	return save_vore_to_file(save_path)
+
+// RS Add: Writes the current settings to an explicit file path
+/datum/vore_preferences/proc/save_vore_to_file(save_path)
+	if(!save_path)
 		return FALSE
 
 	var/version = VORE_VERSION	//For "good times" use in the future
@@ -399,17 +506,25 @@ V::::::V           V::::::VO:::::::OOO:::::::ORR:::::R     R:::::REE::::::EEEEEE
 	//List to JSON
 	var/json_to_file = json_encode(settings_list)
 	if(!json_to_file)
-		log_debug("Saving: [path] failed jsonencode")
+		log_debug("Saving: [save_path] failed jsonencode") // RS Edit: save_path change
 		return FALSE
 
 	//Write it out
-	rustg_file_write(json_to_file, path)
+	rustg_file_write(json_to_file, save_path) // RS Edit: save_path change
 
-	if(!fexists(path))
-		log_debug("Saving: [path] failed file write")
+	if(!fexists(save_path)) // RS Edit: save_path change
+		log_debug("Saving: [save_path] failed file write") // RS Edit: save_path change
 		return FALSE
 
 	return TRUE
+
+// RS Add: Save the current settings as a named profile
+/datum/vore_preferences/proc/save_vore_profile(profile)
+	var/file = profile_file_path(profile)
+	if(!file)
+		return FALSE
+	return save_vore_to_file(file)
+// RS Add End
 
 //Can do conversions here
 /datum/vore_preferences/proc/patch_version(var/list/json_from_file,var/version)

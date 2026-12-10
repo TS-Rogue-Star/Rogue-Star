@@ -2,6 +2,7 @@
 /datum/preferences
 	var/list/vore_whitelist = list()	//A list of people we are fine with doing the vorny
 	var/vore_whitelist_preference = "Accept Both"
+	var/list/vore_profile_map = list()	// Map of character slot numbers to belly profile names
 
 /datum/preferences/proc/extra_global_path()
 	return "data/player_saves/[copytext(client_ckey, 1, 2)]/[client_ckey]/[client_ckey]-extra-global.json"
@@ -13,7 +14,8 @@
 
 	var/list/to_save = list(
 		"vore_whitelist" = vore_whitelist,
-		"vore_whitelist_preference" = vore_whitelist_preference
+		"vore_whitelist_preference" = vore_whitelist_preference,
+		"vore_profile_map" = vore_profile_map
 		)
 
 	var/json_to_file
@@ -85,6 +87,38 @@
 		vore_whitelist = load["vore_whitelist"]
 	if(load["vore_whitelist_preference"])
 		vore_whitelist_preference = load["vore_whitelist_preference"]
+
+	// Belly profile mapping
+	if(islist(load["vore_profile_map"]))
+		vore_profile_map = load["vore_profile_map"]
+
+/datum/preferences/proc/get_vore_profile()
+	if(!islist(vore_profile_map))
+		return ""
+	var/profile = vore_profile_map["[default_slot]"]
+	return istext(profile) ? profile : ""
+
+/datum/preferences/proc/set_vore_profile_mapping(profile)
+	if(!islist(vore_profile_map))
+		vore_profile_map = list()
+	if(profile)
+		vore_profile_map["[default_slot]"] = profile
+	else
+		vore_profile_map -= "[default_slot]"
+	extra_global_save()
+
+// Removes slot mappings that point at a profile. Returns how many mappings were cleared.
+/datum/preferences/proc/clear_vore_profile_mapping(profile)
+	if(!islist(vore_profile_map) || !profile)
+		return 0
+	var/cleared = 0
+	for(var/slot in vore_profile_map)
+		if(vore_profile_map[slot] == profile)
+			vore_profile_map -= slot
+			cleared++
+	if(cleared)
+		extra_global_save()
+	return cleared
 
 ///////////////////////////////////////////////////////////////
 /mob/living/proc/toggle_vore_whitelist()

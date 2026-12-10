@@ -226,6 +226,7 @@ var/list/preferences_datums = list()
 			load_path(C.ckey)
 			if(load_preferences())
 				load_character()
+			extra_global_load() // RS Add: Load here so belly profile mappings are ready before vore prefs load
 
 /datum/preferences/Destroy()
 	. = ..()

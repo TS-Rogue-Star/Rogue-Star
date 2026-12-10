@@ -659,6 +659,9 @@ var/global/list/rsui_healthbar_preview_cache = list()
 	data["trustlist_mode"] = trust_mode
 	// RS Add End
 
+	// RS Add: Belly profile mapping info
+	data["belly_profile"] = (host.client && host.client.prefs) ? sanitize_vore_profile_name(host.client.prefs.get_vore_profile()) : ""
+
 	return data
 
 // RS Add: Incorporate trustlist (Lira, September 2025)
@@ -843,6 +846,10 @@ var/global/list/rsui_healthbar_preview_cache = list()
 			else
 				to_chat(usr,"<span class='notice'>Rogue Star-specific preferences applied from active slot!</span>") // RS Edit: Change server name reference (Lira, March 2026)
 				unsaved_changes = FALSE
+			return TRUE
+		// RS Add: Belly profile management
+		if("profilemenu")
+			manage_belly_profiles(usr)
 			return TRUE
 		if("exportpanel")
 			var/mob/living/user = usr

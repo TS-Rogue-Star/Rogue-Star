@@ -4312,6 +4312,7 @@
 #include "code\modules\vore\eating\belly_obj_ch.dm"
 #include "code\modules\vore\eating\belly_obj_rs.dm"
 #include "code\modules\vore\eating\belly_obj_vr.dm"
+#include "code\modules\vore\eating\belly_profiles.dm"
 #include "code\modules\vore\eating\bellymodes_datum_vr.dm"
 #include "code\modules\vore\eating\bellymodes_vr.dm"
 #include "code\modules\vore\eating\contaminate_vr.dm"
