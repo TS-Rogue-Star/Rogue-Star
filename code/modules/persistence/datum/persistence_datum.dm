@@ -1,3 +1,7 @@
+//////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Crayon Drawing Persistence //
+//////////////////////////////////////////////////////////////////////////////
+
 // This is a set of datums instantiated by SSpersistence.
 // They basically just handle loading, processing and saving specific forms
 // of persistent data like graffiti and round to round filth.
@@ -20,12 +24,10 @@
 	if(!isnull(entries_decay_at) && !isnull(entries_expire_at))
 		entries_decay_at = round(entries_expire_at * entries_decay_at)
 
+// RS Edit: Crayon Drawing Persistence (Lira, December 2026)
 /datum/persistent/proc/Initialize()
 	if(fexists(filename))
 		var/list/tokens = json_decode(file2text(filename))
-		for(var/list/token in tokens)
-			if(!CheckTokenSanity(token))
-				tokens -= token
 		ProcessAndApplyTokens(tokens)
 
 /datum/persistent/proc/GetValidTurf(var/turf/T, var/list/token)
@@ -35,12 +37,13 @@
 /datum/persistent/proc/CheckTurfContents(var/turf/T, var/list/token)
 	return TRUE
 
+// RS Edit: Crayon Drawing Persistence (Lira, December 2026)
 /datum/persistent/proc/CheckTokenSanity(var/list/token)
 	return ( \
 		!isnull(token["x"]) && \
 		!isnull(token["y"]) && \
 		!isnull(token["z"]) && \
-		!isnull(token["age"]) && \
+		isnum(token["age"]) && \
 		token["age"] <= entries_expire_at \
 	)
 
@@ -52,6 +55,10 @@
 
 	// If it's old enough we start to trim down any textual information and scramble strings.
 	for(var/list/token in tokens)
+		// RS Edit Start: Crayon Drawing Persistence (Lira, December 2026)
+		if(!CheckTokenSanity(token))
+			continue
+		// RS Edit End
 		if(token["message"] && !isnull(entries_decay_at) && !isnull(entry_decay_weight))
 			var/_n =       token["age"]
 			var/_message = token["message"]
@@ -79,8 +86,11 @@
 /datum/persistent/proc/IsValidEntry(var/atom/entry)
 	if(!istype(entry))
 		return FALSE
-	if(GetEntryAge(entry) >= entries_expire_at)
+	// RS Edit Start: Crayon Drawing Persistence (Lira, December 2026)
+	var/entry_age = GetEntryAge(entry)
+	if(!isnum(entry_age) || entry_age >= entries_expire_at)
 		return FALSE
+	// RS Edit End
 	var/turf/T = get_turf(entry)
 	if(!T || !(T.z in using_map.persist_levels) )
 		return FALSE
