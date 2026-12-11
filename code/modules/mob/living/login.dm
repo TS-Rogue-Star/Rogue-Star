@@ -1,4 +1,5 @@
 /mob/living/Login()
+	var/unsavedVoreChanges = beginVoreSession(client.prefs_vr) // RS Add: Mechanical Vore Preferences (Lira, December 2026)
 	..()
 	//Mind updates
 	mind_initialize()	//updates the mind (or creates and initializes one if one doesn't exist)
@@ -27,6 +28,10 @@
 		verbs |= /mob/living/proc/vorebelly_printout
 		if(!vorePanel)
 			AddComponent(/datum/component/vore_panel)
+		// RS Add Start: Mechanical Vore Preferences (Lira, December 2026)
+		if(unsavedVoreChanges && vorePanel)
+			vorePanel.unsaved_changes = TRUE
+		// RS Add End
 	//VOREStation Add Start
 	if(!voice_sounds_list.len || !voice_sounds_list)
 		if(client.prefs.voice_sound)
