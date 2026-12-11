@@ -1,4 +1,8 @@
 //RS FILE
+///////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Mechanical Vore Preferences //
+///////////////////////////////////////////////////////////////////////////////
+
 /datum/preferences
 	var/list/vore_whitelist = list()	//A list of people we are fine with doing the vorny
 	var/vore_whitelist_preference = "Accept Both"
@@ -122,34 +126,151 @@
 		client.prefs.vore_whitelist_remove(choice)
 		to_chat(src, SPAN_NOTICE("[choice] was removed from the vore trust list."))
 
+/mob/living
+	var/tmp/datum/vore_preferences/activeVorePreferences
+	var/tmp/list/ssdSpontaneousTrustToggles
+	var/tmp/list/ssdSpontaneousSettings
+	var/tmp/ssdVoreSlot
+
 /mob/living/Login()
 	. = ..()
 	client.prefs.extra_global_load()
 
-/mob/living/proc/check_vore_whitelist(var/mob/living/L,var/preftype,var/mode)	//Check if preftype is something we have on whitelist, and if so, if L is on our list
-	if(!client)	//not going to have a whitelist, so just say yes
-		return TRUE
-	if(!(preftype in client.prefs_vr.vore_whitelist_toggles))	//we don't care about this pref
-		return TRUE
-	if(client.prefs.vore_whitelist_preference != WL_BOTH)
-		if(client.prefs.vore_whitelist_preference == WL_PREY && mode != WL_PREY)
+/mob/living/proc/beginVoreSession(datum/vore_preferences/prefs)
+	activeVorePreferences = prefs
+	. = restoreVorePreferences(prefs)
+	clearOfflineVorePreferences()
+
+/mob/living/proc/clearOfflineVorePreferences()
+	ssdVoreSlot = null
+	ssdSpontaneousTrustToggles = null
+	ssdSpontaneousSettings = null
+
+/mob/living/Logout()
+	if(activeVorePreferences)
+		ssdVoreSlot = ckey && ckey == player_login_key_log ? activeVorePreferences.slot : null
+		ssdSpontaneousTrustToggles = activeVorePreferences.vore_whitelist_toggles?.Copy()
+		ssdSpontaneousSettings = list()
+		for(var/pref_id in vore_trustlist_preference_map)
+			var/list/setting = vore_trustlist_preference_map[pref_id]
+			ssdSpontaneousSettings[setting["trust_key"]] = activeVorePreferences.vars[setting["client_var"]]
+	activeVorePreferences = null
+	return ..()
+
+/mob/living/proc/copyOfflineVorePreferencesTo(mob/living/new_mob)
+	if(client || !player_login_key_log || new_mob.client)
+		return FALSE
+	new_mob.player_login_key_log = player_login_key_log
+	new_mob.ssd_vore = ssd_vore
+	new_mob.ssdSpontaneousTrustToggles = ssdSpontaneousTrustToggles?.Copy()
+	new_mob.ssdSpontaneousSettings = ssdSpontaneousSettings?.Copy()
+	new_mob.ssdVoreSlot = ssdVoreSlot
+	return TRUE
+
+/mob/living/proc/prepareVoreReversion()
+	var/mob/living/original = tf_mob_holder
+	if(!original || original.client)
+		return FALSE
+	if(activeVorePreferences)
+		if(no_vore || !original.player_login_key_log || activeVorePreferences.client_ckey != original.player_login_key_log)
 			return FALSE
-		if(client.prefs.vore_whitelist_preference == WL_PRED && mode != WL_PRED)
+		if(original.ssdVoreSlot && original.ssdVoreSlot != activeVorePreferences.slot)
 			return FALSE
-	if(L.client.key in client.prefs.vore_whitelist)
+		original.clearOfflineVorePreferences()
+	else if(!copyOfflineVorePreferencesTo(original))
+		return FALSE
+	if(!no_vore)
+		original.pickup_active = original.pickup_active && pickup_active
+		syncVorePermissions(original)
+	return vorePanel?.unsaved_changes
+
+/mob/living/proc/restoreVorePreferences(datum/vore_preferences/prefs)
+	if(!ssdVoreSlot || prefs?.slot != ssdVoreSlot || prefs.client_ckey != player_login_key_log)
+		return FALSE
+	if(!islist(ssdSpontaneousSettings) || !islist(ssdSpontaneousTrustToggles))
+		return FALSE
+	var/changed = !islist(prefs.vore_whitelist_toggles) || !listequal(prefs.vore_whitelist_toggles, ssdSpontaneousTrustToggles)
+	prefs.vore_whitelist_toggles = ssdSpontaneousTrustToggles.Copy()
+	return syncVorePermissions(src, prefs) || changed
+
+/mob/living/proc/syncVorePermissions(mob/living/target, datum/vore_preferences/prefs)
+	var/static/list/permissions = list(
+		"ssd_vore", "devourable", "allowmobvore", "allownpcvore",
+		"digestable", "feeding", "absorbable", "selective_preference", "permit_healbelly",
+		"autotransferable", "allow_inbelly_spawning", "step_mechanics_pref"
+	)
+	var/changed = FALSE
+	var/datum/vore_preferences/live = target != src ? activeVorePreferences : null
+	for(var/permission in permissions)
+		if(target != src)
+			target.vars[permission] = live ? live.vars[permission] : vars[permission]
+		if(prefs && prefs.vars[permission] != vars[permission])
+			prefs.vars[permission] = vars[permission]
+			changed = TRUE
+	for(var/pref_id in vore_trustlist_preference_map)
+		var/list/setting = vore_trustlist_preference_map[pref_id]
+		var/host_var = setting["host_var"]
+		var/client_var = setting["client_var"]
+		var/enabled = live ? live.vars[client_var] : vars[host_var]
+		if(!live && ssdSpontaneousSettings && !ssdSpontaneousSettings[setting["trust_key"]])
+			enabled = FALSE
+		target.vars[host_var] = enabled
+		if(prefs && prefs.vars[client_var] != enabled)
+			prefs.vars[client_var] = enabled
+			changed = TRUE
+	return changed
+
+/proc/voreTrustKey(mob/viewer)
+	if(isliving(viewer))
+		var/mob/living/L = viewer
+		return L.client?.key || L.player_login_key_log
+	if(ismob(viewer))
+		return viewer.client?.key
+
+/mob/living/proc/check_vore_whitelist(var/mob/living/L,var/preftype,var/mode = WL_PREY)	//Check if preftype is something we have on whitelist, and if so, if L is on our list
+	return vorePreferenceTrust(preftype, voreTrustKey(L), mode) == TRUE
+
+/datum/preferences/proc/allowsVoreTrust(viewer_key, mode)
+	if(vore_whitelist_preference == WL_PREY && mode != WL_PREY)
+		return FALSE
+	if(vore_whitelist_preference == WL_PRED && mode != WL_PRED)
+		return FALSE
+	if(!viewer_key)
+		return FALSE
+	if(viewer_key in vore_whitelist)
 		return TRUE
+	var/viewer_ckey = ckey(viewer_key)
+	if(!viewer_ckey)
+		return FALSE
+	for(var/trusted_key in vore_whitelist)
+		if(ckey(trusted_key) == viewer_ckey)
+			return TRUE
 	return FALSE
+
+/mob/living/proc/vorePreferenceTrust(pref, viewer_key, role, role_pref)
+	var/list/toggles = client?.prefs_vr?.vore_whitelist_toggles
+	var/datum/preferences/owner_prefs = client?.prefs
+	if(!client)
+		if(!player_login_key_log)	//One doesn't have a client, so no chance of whitelist happening.
+			return TRUE	//not going to have a whitelist, so just say yes
+		if(!ssd_vore)
+			return FALSE
+		toggles = ssdSpontaneousTrustToggles
+		owner_prefs = preferences_datums[player_login_key_log]
+	if(!islist(toggles))
+		return null
+	if(!(pref in toggles) && !(role_pref in toggles))	//we don't care about this pref
+		return TRUE
+	return owner_prefs?.allowsVoreTrust(viewer_key, role)
 
 /proc/check_vore_whitelist_pair(var/mob/living/pred,var/mob/living/prey,var/preftype)
 	if(!pred || !prey)
 		return TRUE
 	if(preftype == SPONT_PRED || preftype == SPONT_PREY)
-		if(prey.check_vore_whitelist(pred,SPONT_PREY,WL_PREY) && pred.check_vore_whitelist(prey,SPONT_PRED,WL_PRED))
-			return TRUE
-
-	else if(prey.check_vore_whitelist(pred,preftype,WL_PREY) && pred.check_vore_whitelist(prey,preftype,WL_PRED))
-		return TRUE
-	return FALSE
+		preftype = null
+	if(prey.vorePreferenceTrust(preftype, voreTrustKey(pred), WL_PREY, SPONT_PREY) != TRUE)
+		return FALSE
+	return pred.vorePreferenceTrust(preftype, voreTrustKey(prey), WL_PRED, SPONT_PRED) == TRUE
 
 /mob/living/proc/adjust_vore_whitelist_toggles()
 	set name = "Vore Trust List Toggles"
@@ -194,8 +315,15 @@
 /proc/npc_vore_check(var/mob/living/pred, var/mob/living/prey)
 	return !(iscarbon(pred) && !isnull(pred.get_AI_stance()) && !prey.allownpcvore)
 
+/mob/living/proc/acceptsSpontaneousPredator(mob/pred)
+	if(isanimal(pred) && !allowmobvore)
+		return FALSE
+	// RS Add Start
+	return npc_vore_check(pred, src)
+	// RS Add End
+
 /proc/spont_pref_check(var/mob/living/pred,var/mob/living/prey,var/preftype,var/allow_self_compare = FALSE)
-	if(!preftype)
+	if(!pred || !prey || !preftype)
 		return FALSE
 	if(!allow_self_compare && pred == prey)
 		return FALSE
@@ -209,113 +337,66 @@
 			return FALSE
 
 	if(preftype == MICRO_PICKUP)
-		if(!pred.pickup_pref || !pred.pickup_active || !prey.pickup_pref || !prey.pickup_active)
-			return FALSE
-		if(!prey.check_vore_whitelist(pred,MICRO_PICKUP))
-			return FALSE
-		return TRUE
+		return pred.pickup_pref && pred.pickup_active && prey.incomingVorePreferenceState(MICRO_PICKUP, voreTrustKey(pred)) == TRUE
 
 	if(preftype == RESIZING)
-		if(!prey.resizable)	//Only check the prey since the pred won't be getting resized, and they might like to resize someone else
-			return FALSE
-		if(!prey.check_vore_whitelist(pred,RESIZING))
-			return FALSE
-		return TRUE
+		return prey.incomingVorePreferenceState(RESIZING, voreTrustKey(pred)) == TRUE	//Only check the prey since the pred won't be getting resized, and they might like to resize someone else
 
 	if(preftype == SPONT_TF)
-		if(!pred.allow_spontaneous_tf || !prey.allow_spontaneous_tf)
+		return pred.allow_spontaneous_tf && prey.incomingVorePreferenceState(SPONT_TF, voreTrustKey(pred)) == TRUE
+
+	if(!pred.spontaneousVoreEnabled(SPONT_PRED) || !prey.spontaneousVoreEnabled(SPONT_PREY))	//Both of these always need to be true for any of the other spont vore checks to go through
+		return FALSE
+	if(!prey.acceptsSpontaneousPredator(pred))
+		return FALSE
+	if(preftype != SPONT_PRED && preftype != SPONT_PREY)
+		if(!pred.spontaneousVoreEnabled(preftype) || !prey.spontaneousVoreEnabled(preftype))
 			return FALSE
-		if(!prey.check_vore_whitelist(pred,SPONT_TF))
-			return FALSE
-		return TRUE
+	return check_vore_whitelist_pair(pred, prey, preftype)	//Now let's check the whitelist for the preference, finally!!!
 
-	if(!pred.vore_selected)
+/mob/living/proc/mechanicalPreferenceState(enabled, pref, viewer_key, role, role_state = TRUE)
+	if(!enabled || !role_state)
 		return FALSE
+	var/trusted = vorePreferenceTrust(pref, viewer_key, role)
+	if(isnull(trusted))
+		return "Unavailable"
+	return trusted ? role_state : FALSE
 
-	if(!prey.devourable)
-		return FALSE
-	if(isanimal(pred) && !prey.allowmobvore)
-		return FALSE
-	// RS Add Start
-	if(!npc_vore_check(pred, prey))
-		return FALSE
-	// RS Add End
-	if(!pred.can_be_drop_pred || !prey.can_be_drop_prey)	//Both of these always need to be true for any of the other spont vore checks to go through
-		return FALSE
-	if(!pred.client || !prey.client)	//One doesn't have a client, so no chance of whitelist happening.
-		return TRUE
-	if(!check_vore_whitelist_pair(pred,prey,preftype))	//Now let's check the whitelist for the preference, finally!!!
-		return FALSE
+/mob/living/proc/incomingVorePreferenceState(pref, viewer_key)
+	return mechanicalPreferenceState(spontaneousVoreEnabled(pref), pref, viewer_key, WL_PREY)
 
-	switch(preftype)
+/mob/living/proc/spontaneousVoreEnabled(pref)
+	if(ssdSpontaneousSettings && !ssdSpontaneousSettings[pref])
+		return FALSE
+	var/datum/vore_preferences/prefs = client?.prefs_vr
+	switch(pref)
+		if(MICRO_PICKUP)
+			return pickup_pref && pickup_active && (!prefs || prefs.pickup_pref)
+		if(RESIZING)
+			return resizable && (!prefs || prefs.resizable)
+		if(SPONT_TF)
+			return allow_spontaneous_tf && (!prefs || prefs.allow_spontaneous_tf)
 		if(SPONT_PREY)	//Only test this on the prey
-			if(prey.client)
-				if(!prey.client.prefs_vr.can_be_drop_prey)
-					return FALSE
+			return devourable && can_be_drop_prey && (!prefs || prefs.can_be_drop_prey)
 		if(SPONT_PRED)	//Only test this on the pred
-			if(pred.client)
-				if(!pred.client.prefs_vr.can_be_drop_pred)
-					return FALSE
-
+			return vore_selected && can_be_drop_pred && (!prefs || prefs.can_be_drop_pred)
 		if(DROP_VORE)
-			if(prey.client)
-				if(!prey.client.prefs_vr.drop_vore)
-					return FALSE
-			if(pred.client)
-				if(!pred.client.prefs_vr.drop_vore)
-					return FALSE
-
+			return drop_vore && (!prefs || prefs.drop_vore)
 		if(STUMBLE_VORE)
-			if(prey.client)
-				if(!prey.client.prefs_vr.stumble_vore)
-					return FALSE
-			if(pred.client)
-				if(!pred.client.prefs_vr.stumble_vore)
-					return FALSE
-
+			return stumble_vore && (!prefs || prefs.stumble_vore)
 		// Seperate out from stumble vore (Lira, September 2026)
 		if(BUCKLE_VORE)
-			if(prey.client)
-				if(!prey.client.prefs_vr.buckle_vore)
-					return FALSE
-			if(pred.client)
-				if(!pred.client.prefs_vr.buckle_vore)
-					return FALSE
-
+			return buckle_vore && (!prefs || prefs.buckle_vore)
 		if(SLIP_VORE)
-			if(prey.client)
-				if(!prey.client.prefs_vr.slip_vore)
-					return FALSE
-			if(pred.client)
-				if(!pred.client.prefs_vr.slip_vore)
-					return FALSE
-
+			return slip_vore && (!prefs || prefs.slip_vore)
 		if(THROW_VORE)
-			if(prey.client)
-				if(!prey.client.prefs_vr.throw_vore)
-					return FALSE
-			if(pred.client)
-				if(!pred.client.prefs_vr.throw_vore)
-					return FALSE
-
+			return throw_vore && (!prefs || prefs.throw_vore)
 		if(FOOD_VORE)
-			if(prey.client)
-				if(!prey.client.prefs_vr.food_vore)
-					return FALSE
-			if(pred.client)
-				if(!pred.client.prefs_vr.food_vore)
-					return FALSE
-
+			return food_vore && (!prefs || prefs.food_vore)
 		// Add emote spont vore (Lira, February 2026)
 		if(EMOTE_VORE)
-			if(prey.client)
-				if(!prey.client.prefs_vr.emote_vore)
-					return FALSE
-			if(pred.client)
-				if(!pred.client.prefs_vr.emote_vore)
-					return FALSE
-
-	return TRUE
+			return emote_vore && (!prefs || prefs.emote_vore)
+	return FALSE
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 
