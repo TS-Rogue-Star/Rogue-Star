@@ -280,7 +280,7 @@
 				if(!permitted)
 					continue
 
-				if(G.slot && !(G.slot in equipped_slots))
+				if(G.slot && G.slot != "implant" && !(G.slot in equipped_slots))
 					// RS Add: Character Designer - Species and Prosthetics (Lira, August 2026)
 					if(shoe_hater && G.slot == slot_shoes)
 						continue
