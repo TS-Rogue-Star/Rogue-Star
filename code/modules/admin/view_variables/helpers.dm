@@ -60,7 +60,7 @@
 		<option value='?_src_=vars;[HrefToken()];addorgan=\ref[src]'>Add Organ</option>
 		<option value='?_src_=vars;[HrefToken()];remorgan=\ref[src]'>Remove Organ</option>
 
-		<option value='?_src_=vars;[HrefToken()];fix_nano=\ref[src]'>Fix NanoUI</option>
+		<option value='?_src_=vars;[HrefToken()];fix_nano=\ref[src]'>Refresh UI Assets</option><!-- RS Edit: Asset Preload Logging (Lira, December 2026) -->
 
 		<option value='?_src_=vars;[HrefToken()];addverb=\ref[src]'>Add Verb</option>
 		<option value='?_src_=vars;[HrefToken()];remverb=\ref[src]'>Remove Verb</option>

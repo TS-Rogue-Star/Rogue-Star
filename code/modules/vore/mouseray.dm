@@ -87,7 +87,7 @@
 	if(!istype(M))
 		return
 	if(target != firer)	//If you shot yourself, you probably want to be TFed so don't bother with prefs.
-		if(!(M.allow_spontaneous_tf && M.check_vore_whitelist(firer,SPONT_TF,WL_PREY)) && !tf_admin_pref_override)	//RS EDIT
+		if(M.incomingVorePreferenceState(SPONT_TF, voreTrustKey(firer)) != TRUE && !tf_admin_pref_override)	//RS EDIT
 			return
 	if(M.tf_mob_holder)
 		M.revert_mob_tf()
@@ -168,6 +168,7 @@
 	var/datum/mind/original_mind = mind
 	var/old_ckey = ckey
 	// RS Add End
+	var/unsavedVoreChanges = prepareVoreReversion() // RS Add: Mechanical Vore Preferences (Lira, December 2026)
 	tf_mob_holder = null
 	// RS Edit Start: Mind tracking (Lira, October 2025)
 	if(original_mind)
@@ -175,6 +176,10 @@
 	else if(old_ckey)
 		ourmob.ckey = old_ckey
 	// RS Edit End
+	// RS Add Start: Mechanical Vore Preferences (Lira, December 2026)
+	if(unsavedVoreChanges && ourmob.vorePanel)
+		ourmob.vorePanel.unsaved_changes = TRUE
+	// RS Add End
 	var/turf/get_dat_turf = get_turf(src)
 	ourmob.loc = get_dat_turf
 	ourmob.forceMove(get_dat_turf)
@@ -210,6 +215,10 @@
 /mob/living/proc/copy_vore_prefs_to_mob(var/mob/living/new_mob)
 	//For primarily copying vore preference settings from a carbon mob to a simplemob
 	//It can be used for other things, but be advised, if you're using it to put a simplemob into a carbon mob, you're gonna be overriding a bunch of prefs
+	// RS Add Start: Mechanical Vore Preferences (Lira, December 2026)
+	if(!copyOfflineVorePreferencesTo(new_mob))
+		new_mob.ssd_vore = ssd_vore
+	// RS Add End
 	new_mob.ooc_notes = ooc_notes
 	new_mob.ooc_notes_likes = ooc_notes_likes
 	new_mob.ooc_notes_dislikes = ooc_notes_dislikes
@@ -217,6 +226,7 @@
 	new_mob.devourable = devourable
 	new_mob.absorbable = absorbable
 	new_mob.feeding = feeding
+	new_mob.autotransferable = autotransferable // RS Add: Mechanical Vore Preferences (Lira, December 2026)
 	new_mob.can_be_drop_prey = can_be_drop_prey
 	new_mob.can_be_drop_pred = can_be_drop_pred
 	new_mob.allow_inbelly_spawning = allow_inbelly_spawning
@@ -234,11 +244,13 @@
 	new_mob.glowy_belly = glowy_belly
 	new_mob.slip_vore = slip_vore
 	new_mob.throw_vore = throw_vore
+	new_mob.emote_vore = emote_vore // RS Add: Mechanical Vore Preferences (Lira, December 2026)
 	new_mob.food_vore = food_vore
 	new_mob.spont_belly_prefs = islist(spont_belly_prefs) ? spont_belly_prefs.Copy() : list() // RS Add: Spont prefs (Lira, January 2026)
 	new_mob.resizable = resizable
 	new_mob.show_vore_fx = show_vore_fx
 	new_mob.step_mechanics_pref = step_mechanics_pref
+	new_mob.pickup_active = new_mob.pickup_active && pickup_active // RS Add: Mechanical Vore Preferences (Lira, December 2026)
 	new_mob.pickup_pref = pickup_pref
 	new_mob.vore_taste = vore_taste
 	new_mob.vore_smell = vore_smell
@@ -292,7 +304,7 @@
 	if(!istype(M))
 		return
 	if(target != firer)	//If you shot yourself, you probably want to be TFed so don't bother with prefs.
-		if(!(M.allow_spontaneous_tf && M.check_vore_whitelist(firer,SPONT_TF,WL_PREY)) && !tf_admin_pref_override)	//RS EDIT
+		if(M.incomingVorePreferenceState(SPONT_TF, voreTrustKey(firer)) != TRUE && !tf_admin_pref_override)	//RS EDIT
 			firer.visible_message("<span class='warning'>\The [src] buzzes impolitely.</span>")
 			return
 	if(M.tf_mob_holder)

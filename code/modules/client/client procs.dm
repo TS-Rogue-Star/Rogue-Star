@@ -151,7 +151,12 @@
 		to_chat(src, "<span class='danger'>An error has been detected in how your client is receiving resources. Attempting to correct.... (If you keep seeing these messages you might want to close byond and reconnect)</span>")
 		src << browse("...", "window=asset_cache_browser")
 		return
-	if (href_list["asset_cache_preload_data"])
+	// RS Add Start: Asset Preload Logging (Lira, December 2026)
+	if(href_list["asset_preload_report"])
+		receive_asset_preload_report(href_list["asset_preload_report"], href_list["manifest"], href_list["baseline"], href_list["changes"], href_list["checked"], href_list["history"])
+		return
+	// RS Add End
+	if (byond_version < 516 && href_list["asset_cache_preload_data"]) // RS Edit: Asset Preload Logging (Lira, December 2026)
 		asset_cache_preload_data(href_list["asset_cache_preload_data"])
 		return
 
@@ -312,6 +317,7 @@
 	//DISCONNECT//
 	//////////////
 /client/Del()
+	interrupt_asset_preload("disconnected", FALSE) // RS Add: Asset Preload Logging (Lira, December 2026)
 	QDEL_NULL(etching) // RS Add: Food Memories (Lira, November 2026)
 	cleanup_instrument_audio() // RS Add: Browser-based instrument audio (Lira, March 2026)
 	if(holder)
@@ -485,14 +491,16 @@
 	return inactivity / 10
 
 //send resources to the client. It's here in its own proc so we can move it around easiliy if need be
-/client/proc/send_resources()
+// RS Edit: Asset Preload Logging (Lira, December 2026)
+/client/proc/send_resources(rescan = FALSE)
 	spawn (10) //removing this spawn causes all clients to not get verbs.
 
 		//load info on what assets the client has
-		src << browse('code/modules/asset_cache/validate_assets.html', "window=asset_cache_browser")
+		if(byond_version < 516)
+			src << browse('code/modules/asset_cache/validate_assets.html', "window=asset_cache_browser")
 
 		//Precache the client with all other assets slowly, so as to not block other browse() calls
-		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(getFilesSlow), src, SSassets.preload, FALSE), 5 SECONDS)
+		addtimer(CALLBACK(src, PROC_REF(preload_assets), rescan), 5 SECONDS)
 
 /mob/proc/MayRespawn()
 	return 0

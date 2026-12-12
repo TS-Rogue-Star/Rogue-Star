@@ -308,14 +308,14 @@ var/world_time_day
 	switch(world_time_season)
 		if("winter")
 			if(prob(99))
-				ChangeTurf(/turf/simulated/floor/outdoors/ice)
+				ChangeTurf(/turf/simulated/floor/outdoors/ice, preserve_outdoors = TRUE) // RS Edit: Seasonal Ice Indoor Fix (Lira, December 2026)
 
 /turf/simulated/floor/water/deep/seasonal/Initialize()
 	. = ..()
 	switch(world_time_season)
 		if("winter")
 			if(prob(75))
-				ChangeTurf(/turf/simulated/floor/outdoors/ice)
+				ChangeTurf(/turf/simulated/floor/outdoors/ice, preserve_outdoors = TRUE) // RS Edit: Seasonal Ice Indoor Fix (Lira, December 2026)
 
 /turf/simulated/floor/outdoors/grass/seasonal/preset/Initialize()
 	color = null
