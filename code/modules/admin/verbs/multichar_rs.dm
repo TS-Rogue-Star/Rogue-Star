@@ -10,10 +10,10 @@
 /client/proc/rebuild_multichar_state_from_teleops()
 	if(multichar_list && multichar_list.len)
 		return FALSE
-	if(!isliving(mob))
+	if(!isliving(mob) || !length(teleop_bodies)) // RS Edit: Teleop Registry (Lira, December 2026)
 		return FALSE
 	var/list/linked_mobs = list()
-	for(var/mob/living/L in living_mob_list)
+	for(var/mob/living/L in (living_mob_list & teleop_bodies)) // RS Edit: Teleop Registry (Lira, December 2026)
 		if(L.teleop == mob)
 			linked_mobs += L
 	if(!linked_mobs.len)
@@ -92,7 +92,7 @@
 
 	RegisterSignal(choice,COMSIG_PARENT_QDELETING,PROC_REF(multichar_deleted),TRUE)
 	multichar_list |= choice
-	choice.teleop = mob
+	choice.setTeleop(mob) // RS Edit: Teleop Registry (Lira, December 2026)
 	log_debug("MULTICHAR: [src] registered [choice] - [choice.type] to multichar")
 
 //Unregister char
@@ -101,7 +101,7 @@
 		to_chat(mob,SPAN_DANGER("[L] has been UNREGISTERED from multichar."))
 		UnregisterSignal(L, COMSIG_PARENT_QDELETING)
 		multichar_list -= L
-		L.teleop = null
+		L.setTeleop(null) // RS Edit: Teleop Registry (Lira, December 2026)
 		if(multichar_last == L)
 			update_last_multichar(null)
 		return
@@ -138,9 +138,9 @@
 			unregister_multichar(L)
 			continue
 		if(L.client == src)
-			L.teleop = null
+			L.setTeleop(null) // RS Edit: Teleop Registry (Lira, December 2026)
 			continue
-		L.teleop = mob
+		L.setTeleop(mob) // RS Edit: Teleop Registry (Lira, December 2026)
 	if(holder && !multichar_pet_mode)
 		multichar.toggle_visible()
 	else

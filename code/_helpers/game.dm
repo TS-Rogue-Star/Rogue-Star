@@ -400,11 +400,23 @@
 						mobs |= M
 
 	// RS Add: Allow multichar characters to hear in containers (Lira, January 2026)
-	for(var/mob/living/M in living_mob_list)
-		if(!M || M.client || !M.teleop || !M.teleop.client)
+	// RS Edit Start: Teleop Registry (Lira, December 2026)
+	var/list/teleopPositions
+	for(var/mob/living/M in teleop_bodies)
+		if(!M || M.client || !M.teleop?.client)
 			continue
-		if(get_turf(M) in hearturfs)
-			mobs |= M
+		if(!(get_turf(M) in hearturfs) || (M in mobs))
+			continue
+		var/position = teleop_bodies[M]
+		if(!position || position > length(living_mob_list) || living_mob_list[position] != M)
+			position = living_mob_list.Find(M)
+			teleop_bodies[M] = position
+		if(position)
+			LAZYADD(teleopPositions, position)
+	if(teleopPositions)
+		for(var/position in sortTim(teleopPositions))
+			mobs += living_mob_list[position]
+	// RS Edit End
 
 	// RS ADD START
 	for(var/mob/living/M in GLOB.npc_workers)

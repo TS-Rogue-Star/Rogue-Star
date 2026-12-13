@@ -91,7 +91,7 @@ GLOBAL_LIST_EMPTY(available_ai_shells)
 	mind.transfer_to(mainframe)
 	deployed = FALSE
 	update_icon()
-	mainframe.teleop = null
+	mainframe.setTeleop(null) // RS Edit: Teleop Registry (Lira, December 2026)
 	mainframe.deployed_shell = null
 	SetName("[modtype] AI Shell [num2text(ident)]")
 //	undeployment_action.Remove(src)
