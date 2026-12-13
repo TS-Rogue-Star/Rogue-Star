@@ -12100,9 +12100,6 @@
 /obj/structure/cable/green{
 	icon_state = "2-8"
 	},
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
 /turf/simulated/floor/tiled/techmaint,
 /area/talon_v2/maintenance/wing_port)
 "OD" = (
@@ -13407,9 +13404,6 @@
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
-	},
-/obj/structure/cable/green{
-	icon_state = "1-8"
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/talon_v2/maintenance/wing_starboard)
@@ -21109,7 +21103,7 @@ Yu
 Yu
 OZ
 kf
-OT
+CY
 OB
 qV
 EL
@@ -29913,7 +29907,7 @@ Xq
 Xq
 Iz
 gU
-Uk
+yC
 ST
 Uk
 bK
