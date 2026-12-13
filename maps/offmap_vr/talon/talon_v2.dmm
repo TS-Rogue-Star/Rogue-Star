@@ -2681,15 +2681,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/talon_v2/maintenance/aft_port)
-"id" = (
-/obj/structure/cable/green{
-	icon_state = "0-2"
-	},
-/obj/machinery/power/pointdefense{
-	id_tag = "talon_pd"
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/space)
 "ie" = (
 /obj/structure/hull_corner/long_horiz{
 	dir = 5
@@ -8504,10 +8495,11 @@
 /turf/simulated/wall/shull,
 /area/talon_v2/secure_storage)
 "Df" = (
-/obj/effect/shuttle_landmark/premade/talon_v2_wing_star{
-	docking_controller = "talon_starboard";
-	base_area = /area/space;
-	base_turf = /turf/space
+/obj/structure/cable/green{
+	icon_state = "0-2"
+	},
+/obj/machinery/power/pointdefense{
+	id_tag = "talon_pd"
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/space)
@@ -10383,6 +10375,14 @@
 /obj/effect/catwalk_plated/techmaint,
 /turf/simulated/floor/plating,
 /area/talon_v2/central_hallway/fore)
+"IX" = (
+/obj/effect/shuttle_landmark/premade/talon_v2_wing_star{
+	docking_controller = "talon_starboard";
+	base_area = /area/space;
+	base_turf = /turf/space
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/space)
 "IY" = (
 /obj/structure/sign/warning/moving_parts{
 	pixel_y = -32
@@ -10473,8 +10473,7 @@
 	dir = 1;
 	id_tag = "talon_port";
 	pixel_y = -30;
-	req_one_access = list(301);
-	frequency = 1380
+	req_one_access = list(301)
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/wing_port)
@@ -11545,8 +11544,7 @@
 	dir = 1;
 	id_tag = "talon_starboard";
 	pixel_y = -30;
-	req_one_access = list(301);
-	frequency = 1380
+	req_one_access = list(301)
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/wing_starboard)
@@ -30624,7 +30622,7 @@ aa
 aa
 aa
 aa
-id
+Df
 NT
 Jz
 Us
@@ -31056,7 +31054,7 @@ XP
 XP
 XP
 XP
-Df
+IX
 XP
 XP
 XP
