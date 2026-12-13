@@ -95,7 +95,7 @@
 		deployed_shell = target
 		target.deploy_init(src)
 		mind.transfer_to(target)
-		teleop = target // So the AI 'hears' messages near its core.
+		setTeleop(target) // So the AI 'hears' messages near its core. // RS Edit: Teleop Registry (Lira, December 2026)
 		target.post_deploy()
 
 /mob/living/silicon/ai/proc/deploy_to_shell_act()

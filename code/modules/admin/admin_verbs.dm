@@ -81,7 +81,7 @@
 			togglebuildmode(ghost)
 		// RS Edit End
 		if(body)
-			body.teleop = ghost
+			body.setTeleop(ghost) // RS Edit: Teleop Registry (Lira, December 2026)
 			if(!body.key)
 				body.key = "@[key]"	//Haaaaaaaack. But the people have spoken. If it breaks; blame adminbus
 		feedback_add_details("admin_verb","O") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!

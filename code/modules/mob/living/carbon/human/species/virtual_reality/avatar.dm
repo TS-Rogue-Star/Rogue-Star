@@ -76,7 +76,7 @@
 
 	// Link the two mobs for client transfer
 	avatar.vr_holder = src
-	src.teleop = avatar
+	setTeleop(avatar) // RS Edit: Teleop Registry (Lira, December 2026)
 	src.vr_link = avatar // Can't reuse vr_holder so that death can automatically eject users from VR
 
 	// Move the mind
@@ -114,7 +114,7 @@
 
 	// Maintain a link with the mob, but don't use teleop
 	vr_holder.vr_link = src
-	vr_holder.teleop = null
+	vr_holder.setTeleop(null) // RS Edit: Teleop Registry (Lira, December 2026)
 
 	if(istype(vr_holder.loc, /obj/machinery/vr_sleeper))
 		var/obj/machinery/vr_sleeper/V = vr_holder.loc
