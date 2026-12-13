@@ -241,6 +241,10 @@
 	log_message("[src.name] created.")
 	loc.Entered(src)
 	mechas_list += src //global mech list
+	// RS Add Start: Turret Optimization (Lira, December 2026)
+	if(isturf(loc))
+		SEND_SIGNAL(loc, COMSIG_TURF_MECHA_APPEARED, src)
+	// RS Add End
 	return
 
 /obj/mecha/Exit(atom/movable/O)
@@ -693,6 +697,10 @@
 
 /obj/mecha/Moved(atom/old_loc, direction, forced = FALSE)
 	. = ..()
+	// RS Add Start: Turret Optimization (Lira, December 2026)
+	if(loc != old_loc && isturf(loc))
+		SEND_SIGNAL(loc, COMSIG_TURF_MECHA_APPEARED, src)
+	// RS Add End
 	MoveAction()
 
 /obj/mecha/proc/MoveAction() //Allows mech equipment to do an action once the mech moves

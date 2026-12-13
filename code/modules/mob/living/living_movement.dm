@@ -274,6 +274,10 @@ default behaviour is:
 
 /mob/living/Moved(var/atom/oldloc, direct, forced, movetime)
 	. = ..()
+	// RS Add Start: Turret Optimization (Lira, December 2026)
+	if(loc != oldloc && isturf(loc))
+		SEND_SIGNAL(loc, COMSIG_TURF_LIVING_APPEARED, src)
+	// RS Add End
 	handle_footstep(loc)
 	// Begin VOREstation edit
 	if(is_shifted)
