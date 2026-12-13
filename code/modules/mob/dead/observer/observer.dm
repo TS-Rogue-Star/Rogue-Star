@@ -463,7 +463,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 	ManualFollow(M || jumpable_mobs()[mobname])
 
-/mob/observer/dead/forceMove(atom/destination)
+/mob/observer/dead/forceMove(atom/destination, direction, movetime) // RS Edit: Ghost Follow Timing (Lira, December 2026)
 	if(client?.holder)
 		return ..()
 
@@ -568,7 +568,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	following = null
 	stop_orbit()
 
-/mob/proc/update_following()
+/mob/proc/update_following(followGlide) // RS Edit: Ghost Follow Timing (Lira, December 2026)
 	. = get_turf(src)
 	for(var/mob/observer/dead/M in following_mobs)
 		if(!.)
@@ -578,7 +578,12 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 			following_mobs -= M
 		else
 			if(M.loc != .)
-				M.forceMove(.)
+				// RS Add Start: Ghost Follow Timing (Lira, December 2026)
+				var/followTime
+				if(followGlide > 0 && followGlide != initial(M.glide_size))
+					followTime = TICKS2DS(WORLD_ICON_SIZE / followGlide)
+				// RS Add End
+				M.forceMove(., null, followTime) // RS Edit: Ghost Follow Timing (Lira, December 2026)
 
 /mob
 	var/list/following_mobs = list()
@@ -597,9 +602,9 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	observer_mob_list -= src
 	return ..()
 
-/mob/Moved(atom/old_loc, direction, forced = FALSE)
+/mob/Moved(atom/old_loc, direction, forced = FALSE, movetime) // RS Edit: Ghost Follow Timing (Lira, December 2026)
 	. = ..()
-	update_following()
+	update_following(glide_size) // RS Edit: Ghost Follow Timing (Lira, December 2026)
 
 /mob/Life()
 	// to catch teleports etc which directly set loc
