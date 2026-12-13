@@ -270,7 +270,7 @@
 /turf/simulated/mineral/floor/cave/moonbase,
 /area/moonbase/basement/caves/level2)
 "agr" = (
-/obj/deployable_teleporter,
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled/techfloor,
 /area/rnd/research_foyer_auxiliary)
 "agC" = (
@@ -11471,7 +11471,6 @@
 /area/hallway/moonbase/easthall)
 "hfc" = (
 /obj/machinery/light,
-/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled/techfloor,
 /area/rnd/research_foyer_auxiliary)
 "hgs" = (
@@ -37447,6 +37446,7 @@
 /obj/structure/sign/painting/public{
 	pixel_y = -30
 	},
+/obj/deployable_teleporter,
 /turf/simulated/floor/tiled/techfloor,
 /area/rnd/research_foyer_auxiliary)
 "yhh" = (
@@ -40093,7 +40093,7 @@ fgg
 fgg
 xeq
 uYw
-xnU
+spz
 ecM
 ecM
 oZv

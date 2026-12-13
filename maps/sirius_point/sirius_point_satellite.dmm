@@ -129,6 +129,7 @@
 /obj/machinery/the_singularitygen/tesla{
 	anchored = 1
 	},
+/obj/effect/floor_decal/industrial/warning/color/tile/red,
 /turf/simulated/floor/airless,
 /area/moonbase/engineering/satellite/engineroom)
 "dG" = (
@@ -255,6 +256,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-8"
 	},
+/obj/effect/floor_decal/industrial/stand_clear,
 /turf/simulated/floor/tiled/monotile,
 /area/moonbase/engineering/satellite/engineroom)
 "hP" = (
@@ -576,8 +578,10 @@
 	dir = 8
 	},
 /obj/machinery/power/emitter{
-	dir = 4;
-	anchored = 1
+	anchored = 1;
+	icon_state = "emitter1";
+	state = 1;
+	dir = 4
 	},
 /turf/simulated/floor/airless,
 /area/moonbase/engineering/satellite/engineroom)
@@ -747,6 +751,9 @@
 "uR" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
+	},
+/obj/effect/floor_decal/industrial/warning/color{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/moonbase/engineering/satellite/engineroom)
@@ -934,7 +941,9 @@
 /turf/simulated/floor/plating,
 /area/moonbase/engineering/satellite/starboardstorage)
 "yG" = (
-/turf/simulated/wall,
+/turf/simulated/wall{
+	can_open = 1
+	},
 /area/moonbase/engineering/satellite/breakroom)
 "yS" = (
 /obj/machinery/firealarm{
@@ -1100,16 +1109,16 @@
 	dir = 8
 	},
 /obj/structure/cable/yellow,
-/obj/machinery/vending/tool{
-	dir = 1
-	},
+/obj/structure/reagent_dispensers/fueltank,
 /turf/simulated/floor/plating,
 /area/moonbase/engineering/satellite/portstorage)
 "Cc" = (
 /obj/machinery/alarm{
 	dir = 8
 	},
-/obj/structure/reagent_dispensers/fueltank,
+/obj/machinery/vending/tool{
+	dir = 1
+	},
 /turf/simulated/floor/plating,
 /area/moonbase/engineering/satellite/portstorage)
 "CJ" = (
@@ -1687,6 +1696,9 @@
 /turf/simulated/floor/tiled,
 /area/moonbase/engineering/satellite/engineroom)
 "PR" = (
+/obj/effect/floor_decal/industrial/warning/color{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/monotile,
 /area/moonbase/engineering/satellite/engineroom)
 "PV" = (
@@ -1735,8 +1747,10 @@
 	dir = 4
 	},
 /obj/machinery/power/emitter{
-	dir = 8;
-	anchored = 1
+	anchored = 1;
+	icon_state = "emitter1";
+	state = 1;
+	dir = 8
 	},
 /turf/simulated/floor/airless,
 /area/moonbase/engineering/satellite/engineroom)
@@ -1943,8 +1957,10 @@
 	dir = 4
 	},
 /obj/machinery/power/emitter{
-	dir = 8;
-	anchored = 1
+	anchored = 1;
+	icon_state = "emitter1";
+	state = 1;
+	dir = 8
 	},
 /turf/simulated/floor/airless,
 /area/moonbase/engineering/satellite/engineroom)
@@ -11283,7 +11299,7 @@ cX
 cX
 cX
 cX
-ZJ
+cX
 IW
 MN
 gZ
@@ -11425,7 +11441,7 @@ cX
 cX
 cX
 cX
-cX
+ZJ
 bs
 Ps
 gJ
@@ -12561,7 +12577,7 @@ cX
 cX
 cX
 cX
-cX
+ZJ
 bs
 Ps
 ia
@@ -12703,7 +12719,7 @@ cX
 cX
 cX
 cX
-ZJ
+cX
 bs
 gH
 ia
