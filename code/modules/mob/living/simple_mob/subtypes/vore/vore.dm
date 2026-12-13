@@ -31,6 +31,7 @@
 	can_be_drop_pred = client.prefs_vr.can_be_drop_pred
 	throw_vore = client.prefs_vr.throw_vore
 	food_vore = client.prefs_vr.food_vore
+	emote_vore = client.prefs_vr.emote_vore // RS Add: Mechanical Vore Preferences (Lira, December 2026)
 	allow_inbelly_spawning = client.prefs_vr.allow_inbelly_spawning
 	allow_spontaneous_tf = client.prefs_vr.allow_spontaneous_tf
 	digest_leave_remains = client.prefs_vr.digest_leave_remains

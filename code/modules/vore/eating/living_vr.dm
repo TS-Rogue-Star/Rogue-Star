@@ -1,3 +1,7 @@
+///////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Mechanical Vore Preferences //
+///////////////////////////////////////////////////////////////////////////////
+
 ///////////////////// Mob Living /////////////////////
 /mob/living
 	var/showvoreprefs = TRUE			// Determines if the mechanical vore preferences button will be displayed on the mob or not.
@@ -1320,54 +1324,80 @@
 	//RS ADD END
 	return ..()
 
+// RS Edit: Mechanical Vore Preferences (Lira, December 2026)
 /mob/living/proc/display_voreprefs(mob/user)	//Called by Topic() calls on instances of /mob/living (and subtypes) containing vore_prefs as an argument
 	if(!user)
 		CRASH("display_voreprefs() was called without an associated user.")
-	var/dispvoreprefs = "<b>[src]'s mechanical preferences</b><br><br><br>"
-	if(client && client.prefs)
+	if(user.client)
+		var/datum/component/mechanical_vore_preferences/panel = LoadComponent(/datum/component/mechanical_vore_preferences)
+		panel.tgui_interact(user)
+
+// RS Add: Mechanical Vore Preferences (Lira, December 2026)
+/datum/component/mechanical_vore_preferences/tgui_state(mob/user)
+	return GLOB.tgui_always_state
+
+// RS Add: Mechanical Vore Preferences (Lira, December 2026)
+/datum/component/mechanical_vore_preferences/tgui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "MechanicalVorePreferences", "[parent]'s Mechanical Preferences")
+		ui.set_autoupdate(FALSE)
+		ui.open()
+
+// RS Add: Mechanical Vore Preferences (Lira, December 2026)
+/datum/component/mechanical_vore_preferences/tgui_data(mob/user)
+	var/mob/living/target = parent
+	return target.mechanicalPreferenceData(voreTrustKey(user), user)
+
+// RS Edit: Mechanical Vore Preferences (Lira, December 2026)
+/mob/living/proc/mechanicalPreferenceData(viewer_key, mob/viewer)
+	var/list/warnings = list()
+	if(client?.prefs)
 		if("CHAT_OOC" in client.prefs.preferences_disabled)
-			dispvoreprefs += "<font color='red'><b>OOC DISABLED</b></font><br>"
+			warnings += "OOC disabled"
 		if("CHAT_LOOC" in client.prefs.preferences_disabled)
-			dispvoreprefs += "<font color='red'><b>LOOC DISABLED</b></font><br>"
-	dispvoreprefs += "<u><b>-VORE PREFERENCES-</b></u><br>"
-	dispvoreprefs += "<b>Devourable:</b> [devourable ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Healbelly permission:</b> [permit_healbelly ? "<font color='green'>Allowed</font>" : "<font color='red'>Disallowed</font>"]<br>"
+			warnings += "LOOC disabled"
+
+	var/list/vore = list("Devourable" = !!devourable, "Healbelly permission" = !!permit_healbelly)
 	if(player_login_key_log)
-		dispvoreprefs += "<b>SSD Vore:</b> [ssd_vore ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Digestable:</b> [digestable ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Feedable:</b> [feeding ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Autotransferable:</b> [autotransferable ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>" //RS Add || Chomp Port 3200
-	dispvoreprefs += "<b>Absorption Permission:</b> [absorbable ? "<font color='green'>Allowed</font>" : "<font color='red'>Disallowed</font>"]<br>"
-	dispvoreprefs += "<b>Leaves Remains:</b> [digest_leave_remains ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Mob Vore:</b> [allowmobvore ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>NPC Vore:</b> [allownpcvore ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"	// RS Add
-	dispvoreprefs += "<b>Selective Mode Pref:</b> [src.selective_preference]<br>"
+		vore["SSD Vore"] = !!ssd_vore
+	vore["Digestible"] = !!digestable
+	vore["Feedable"] = !!feeding
+	vore["Autotransferable"] = !!autotransferable //RS Add || Chomp Port 3200
+	vore["Absorption permission"] = !!absorbable
+	vore["Leaves remains"] = !!digest_leave_remains
+	vore["Mob Vore"] = !!allowmobvore
+	vore["NPC Vore"] = !!allownpcvore	// RS Add
+	vore["Selective mode"] = selective_preference
 	if(ishuman(src))	//RS ADD START
 		var/mob/living/carbon/human/H = src
-		dispvoreprefs += "<b>Stripping:</b> [H.allow_stripping ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-		dispvoreprefs += "<b>Contamination:</b> [H.allow_contaminate ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"	//RS ADD END
-	dispvoreprefs += "<u><b>-SPONTANEOUS PREFERENCES-</b></u><br>"
+		vore["Stripping"] = !!H.allow_stripping
+		vore["Contamination"] = !!H.allow_contaminate	//RS ADD END
+
 	//RS EDIT START
-	dispvoreprefs += "<b>Spontaneous vore prey:</b> [(spont_pref_check(src,user,SPONT_PREY,TRUE)) ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Spontaneous vore pred:</b> [(spont_pref_check(user,src,SPONT_PRED,TRUE)) ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Drop Vore:</b> [(spont_pref_check(user,src,DROP_VORE,TRUE)) ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Slip Vore:</b> [(spont_pref_check(user,src,SLIP_VORE,TRUE)) ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Throw vore:</b> [(spont_pref_check(user,src,THROW_VORE,TRUE)) ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Stumble Vore:</b> [(spont_pref_check(user,src,STUMBLE_VORE,TRUE)) ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Buckle Vore:</b> [(spont_pref_check(user,src,BUCKLE_VORE,TRUE)) ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Food Vore:</b> [(spont_pref_check(user,src,FOOD_VORE,TRUE)) ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Emote Vore:</b> [(spont_pref_check(user,src,EMOTE_VORE,TRUE)) ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<u><b>-OTHER PREFERENCES-</b></u><br>"
-	dispvoreprefs += "<b>Size changing:</b> [(spont_pref_check(user,src,RESIZING,TRUE)) ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Inbelly Spawning:</b> [allow_inbelly_spawning ? "<font color='green'>Allowed</font>" : "<font color='red'>Disallowed</font>"]<br>"
-	dispvoreprefs += "<b>Spontaneous transformation:</b> [(spont_pref_check(user,src,SPONT_TF,TRUE)) ? "<font color='green'>Enabled</font>" : "<font color='red'>Disabled</font>"]<br>"
-	dispvoreprefs += "<b>Can be stepped on/over:</b> [step_mechanics_pref ? "<font color='green'>Allowed</font>" : "<font color='red'>Disallowed</font>"]<br>"
-	dispvoreprefs += "<b>Can be picked up:</b> [(spont_pref_check(user,src,MICRO_PICKUP,TRUE)) ? "<font color='green'>Allowed</font>" : "<font color='red'>Disallowed</font>"]<br>"
+	var/pred = mechanicalPreferenceState(spontaneousVoreEnabled(SPONT_PRED), SPONT_PRED, viewer_key, WL_PRED)
+	var/viewer_allowed = viewer == src || acceptsSpontaneousPredator(viewer)
+	var/prey = mechanicalPreferenceState(viewer_allowed && spontaneousVoreEnabled(SPONT_PREY), SPONT_PREY, viewer_key, WL_PREY)
+	var/static/list/methods = list(DROP_VORE, SLIP_VORE, THROW_VORE, STUMBLE_VORE, BUCKLE_VORE, FOOD_VORE, EMOTE_VORE)
+	var/list/spontaneous = list()
+	for(var/method in methods)
+		var/enabled = spontaneousVoreEnabled(method)
+		spontaneous += list(list(
+			"label" = method,
+			"pred" = mechanicalPreferenceState(enabled, method, viewer_key, WL_PRED, pred),
+			"prey" = mechanicalPreferenceState(enabled, method, viewer_key, WL_PREY, prey)
+		))
+
+	var/list/other = list(
+		"Size changing" = incomingVorePreferenceState(RESIZING, viewer_key),
+		"Inbelly spawning" = !!allow_inbelly_spawning,
+		"Spontaneous transformation" = incomingVorePreferenceState(SPONT_TF, viewer_key),
+		"Can be stepped on/over" = !!step_mechanics_pref,
+		"Can be picked up" = incomingVorePreferenceState(MICRO_PICKUP, viewer_key)
+	)
 	//RS EDIT END
-	dispvoreprefs += "<b>Global Vore Privacy is:</b> [eating_privacy_global ? "Subtle" : "Loud"]<br>"
-	user << browse("<html><head><title>Vore prefs: [src]</title></head><body><center>[dispvoreprefs]</center></body></html>", "window=[name]mvp;size=300x600;can_resize=1;can_minimize=0")
-	onclose(user, "[name]")
-	return
+	other["Global vore privacy"] = eating_privacy_global ? "Subtle" : "Loud"
+	return list("name" = name, "warnings" = warnings, "pred" = pred, "prey" = prey, "spontaneous" = spontaneous, "vore" = vore, "other" = other)
 
 // Full screen belly overlays!
 /obj/screen/fullscreen/belly

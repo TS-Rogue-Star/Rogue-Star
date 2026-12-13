@@ -411,7 +411,7 @@ var/global/datum/controller/subsystem/ticker/ticker
 			// Snowflakey AI treatment
 			if(J?.mob_type & JOB_SILICON_AI)
 				player.close_spawn_windows()
-				player.AIize(move = TRUE)
+				player.AIize(move = TRUE, source_cleanup_delay = 3 SECONDS) // RS Edit: AI Join Disconnect Fix (Lira, December 2026)
 				continue
 
 			var/mob/living/carbon/human/new_char = player.create_character()

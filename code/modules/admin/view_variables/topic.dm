@@ -522,12 +522,14 @@
 			to_chat(usr, "This can only be done on mobs with clients")
 			return
 
-		H.client.send_resources()
+		// RS Edit Start: Asset Preload Logging (Lira, December 2026)
+		H.client.send_resources(rescan = TRUE)
 
-		to_chat(usr, "Resource files sent")
-		to_chat(H, "Your NanoUI Resource files have been refreshed")
+		to_chat(usr, "UI asset refresh requested.")
+		to_chat(H, "An administrator requested a refresh of your UI assets.")
 
-		log_admin("[key_name(usr)] resent the NanoUI resource files to [key_name(H)] ")
+		log_admin("[key_name(usr)] requested a UI asset refresh for [key_name(H)]")
+		// RS Edit End
 
 	else if(href_list["regenerateicons"])
 		if(!check_rights(0))	return
