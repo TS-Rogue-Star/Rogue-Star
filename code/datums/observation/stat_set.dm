@@ -23,6 +23,10 @@ GLOBAL_DATUM_INIT(stat_set_event, /decl/observ/stat_set, new)
 	var/msg	//RS ADD
 	if(stat != old_stat)
 		GLOB.stat_set_event.raise_event(src, old_stat, new_stat)
+		// RS Add Start: Turret Optimization (Lira, December 2026)
+		if(old_stat == DEAD && isturf(loc))
+			SEND_SIGNAL(loc, COMSIG_TURF_LIVING_APPEARED, src)
+		// RS Add End
 		if(isbelly(src.loc))	//RS ADD
 			var/obj/belly/ourbelly = src.loc
 			if(stat == CONSCIOUS)	//RS EDIT START

@@ -1222,6 +1222,13 @@ window "mainwindow"
 		anchor2 = -1,-1
 		is-visible = false
 		saved-params = ""
+	// RS Add Start: Asset Preload Logging (Lira, December 2026)
+	elem "asset_preload_report"
+		type = BROWSER
+		pos = 0,0
+		size = 1x1
+		is-visible = false
+	// RS Add End
 	elem "hotkey_toggle"
 		type = BUTTON
 		pos = 560,420

@@ -1,3 +1,7 @@
+//////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Crayon Drawing Persistence //
+//////////////////////////////////////////////////////////////////////////////
+
 /obj/effect/decal/cleanable/crayon
 	name = "rune"
 	desc = "A rune drawn in crayon."
@@ -5,27 +9,46 @@
 	plane = DIRTY_PLANE
 	layer = DIRTY_LAYER
 	anchored = TRUE
+	// RS Add Start: Crayon Drawing Persistence (Lira, December 2026)
+	var/drawing_state
+	var/main_color
+	var/shade_color
+	var/map_drawing = FALSE
+	// RS Add End
 
-/obj/effect/decal/cleanable/crayon/New(location,main = "#FFFFFF",shade = "#000000",var/type = "rune")
-	..()
+// RS Edit: Crayon Drawing Persistence (Lira, December 2026)
+/obj/effect/decal/cleanable/crayon/New(location, main = "#FFFFFF", shade = "#000000", drawtype = "rune", _age = 0)
+	..(location, _age)
 	loc = location
 
-	name = type
-	desc = "A [type] drawn in crayon."
+	name = drawtype
+	desc = "A [drawtype] drawn in crayon."
 
-	switch(type)
+	switch(drawtype)
 		if("rune")
-			type = "rune[rand(1,6)]"
+			drawtype = "rune[rand(1,6)]"
 		if("graffiti")
-			type = pick("amyjon","face","matt","revolution","engie","guy","end","dwarf","uboa")
+			drawtype = pick("amyjon","face","matt","revolution","engie","guy","end","dwarf","uboa")
 
-	var/icon/mainOverlay = new/icon('icons/effects/crayondecal.dmi',"[type]",2.1)
-	var/icon/shadeOverlay = new/icon('icons/effects/crayondecal.dmi',"[type]s",2.1)
+	setDrawing(drawtype, main, shade)
+	add_hiddenprint(usr)
 
-	mainOverlay.Blend(main,ICON_ADD)
-	shadeOverlay.Blend(shade,ICON_ADD)
+// RS Add: Crayon Drawing Persistence (Lira, December 2026)
+/obj/effect/decal/cleanable/crayon/Initialize(mapload, _age)
+	map_drawing = mapload
+	return ..()
 
+// RS Edit: Crayon Drawing Persistence (Lira, December 2026)
+/obj/effect/decal/cleanable/crayon/proc/setDrawing(state, main, shade)
+	drawing_state = state
+	main_color = main
+	shade_color = shade
+
+	var/icon/mainOverlay = new/icon('icons/effects/crayondecal.dmi', drawing_state, 2.1)
+	var/icon/shadeOverlay = new/icon('icons/effects/crayondecal.dmi', "[drawing_state]s", 2.1)
+	mainOverlay.Blend(main_color, ICON_ADD)
+	shadeOverlay.Blend(shade_color, ICON_ADD)
+
+	cut_overlays()
 	add_overlay(mainOverlay)
 	add_overlay(shadeOverlay)
-
-	add_hiddenprint(usr)
