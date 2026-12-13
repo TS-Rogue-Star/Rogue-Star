@@ -1,6 +1,8 @@
 //////////////////////////////////////////////////////////////////////////////////////
 // Updated by Lira for Rogue Star September 2026: Turret Target Search Optimization //
 //////////////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Turret Optimization /////////////////
+//////////////////////////////////////////////////////////////////////////////////////
 /*		Portable Turrets:
 		Constructed from metal, a gun of choice, and a prox sensor.
 		This code is slightly more documented than normal, as requested by XSI on IRC.
@@ -34,6 +36,7 @@
 #define TURRET_PRIORITY_TARGET 2
 #define TURRET_SECONDARY_TARGET 1
 #define TURRET_NOT_TARGET 0
+#define TURRET_SCAN_RANGE 7 // RS Add: Turret Optimization (Lira, December 2026)
 
 /obj/machinery/porta_turret
 	name = "turret"
@@ -41,6 +44,14 @@
 	icon = 'icons/obj/turrets.dmi'
 	icon_state = "turret_cover_normal"
 	anchored = TRUE
+	// RS Add Start: Turret Optimization (Lira, December 2026)
+	processing_on_demand = TRUE
+	var/turf/watchCenter
+	var/list/watchedTurfs
+	var/list/visibleTurfs
+	var/list/unobstructedTurfs
+	var/visibilityDirty = FALSE
+	// RS Add End
 
 	density = FALSE
 	use_power = TRUE				//this turret uses and requires power
@@ -258,7 +269,7 @@
 	if(L.invisibility >= INVISIBILITY_LEVEL_ONE) // Cannot see him. see_invisible is a mob-var
 		return TURRET_NOT_TARGET
 
-	if(get_dist(src, L) > 7)	//if it's too far away, why bother?
+	if(get_dist(src, L) > TURRET_SCAN_RANGE)	//if it's too far away, why bother? // RS Edit: Turret Optimization (Lira, December 2026)
 		return TURRET_NOT_TARGET
 
 	if(!(L in check_trajectory(L, src)))	//check if we have true line of sight
@@ -299,6 +310,7 @@
 	return ..()
 
 /obj/machinery/porta_turret/Destroy()
+	clearTurretWatch() // RS Add: Turret Optimization (Lira, December 2026)
 	qdel(spark_system)
 	spark_system = null
 	return ..()
@@ -481,14 +493,17 @@
 				check_all = !check_all
 			if("authdown")
 				check_down = !check_down
+	wake_processing() // RS Add: Turret Optimization (Lira, December 2026)
 
 /obj/machinery/porta_turret/power_change()
 	if(powered())
 		stat &= ~NOPOWER
+		wake_processing() // RS Add: Turret Optimization (Lira, December 2026)
 		update_icon()
 	else
 		spawn(rand(0, 15))
 			stat |= NOPOWER
+			wake_processing() // RS Add: Turret Optimization (Lira, December 2026)
 			update_icon()
 
 
@@ -586,8 +601,10 @@
 		emagged = TRUE
 		controllock = TRUE
 		enabled = FALSE //turns off the turret temporarily
+		wake_processing() // RS Add: Turret Optimization (Lira, December 2026)
 		sleep(60) //6 seconds for the traitor to gtfo of the area before the turret decides to ruin his shit
 		enabled = TRUE //turns it back on. The cover popUp() popDown() are automatically called in process(), no need to define it here
+		wake_processing() // RS Add: Turret Optimization (Lira, December 2026)
 		return 1
 
 /obj/machinery/porta_turret/take_damage(var/force)
@@ -597,6 +614,7 @@
 			return
 
 	health -= force
+	wake_processing() // RS Add: Turret Optimization (Lira, December 2026)
 	if(force > 5 && prob(45))
 		spark_system.start()
 	if(health <= 0)
@@ -632,9 +650,11 @@
 			emagged = TRUE
 
 		enabled=0
+		wake_processing() // RS Add: Turret Optimization (Lira, December 2026)
 		spawn(rand(60,600))
 			if(!enabled)
 				enabled = TRUE
+				wake_processing() // RS Add: Turret Optimization (Lira, December 2026)
 
 	..()
 
@@ -647,9 +667,11 @@
 	if(prob(75)) // Superior alien technology, I guess.
 		return
 	enabled = FALSE
+	wake_processing() // RS Add: Turret Optimization (Lira, December 2026)
 	spawn(rand(1 MINUTE, 2 MINUTES))
 		if(!enabled)
 			enabled = TRUE
+			wake_processing() // RS Add: Turret Optimization (Lira, December 2026)
 
 /obj/machinery/porta_turret/ex_act(severity)
 	switch (severity)
@@ -673,34 +695,158 @@
 /obj/machinery/porta_turret/proc/has_targeting_checks()
 	return check_access || check_all
 
+GLOBAL_DATUM_INIT(turret_watch, /datum/turret_watch, new) // RS Add: Turret Optimization (Lira, December 2026)
+
+// RS Add: Turret Optimization (Lira, December 2026)
+/datum/turret_watch
+	var/list/watchers = list()
+	var/list/entryWatchers = list()
+	var/list/wakeSignals = list(COMSIG_TURF_LIVING_APPEARED, COMSIG_TURF_MECHA_APPEARED)
+
+// RS Add: Turret Optimization (Lira, December 2026)
+/datum/turret_watch/proc/addTurret(obj/machinery/porta_turret/turret)
+	for(var/turf/T as anything in turret.watchedTurfs)
+		var/list/nearby = watchers[T]
+		if(!nearby)
+			watchers[T] = nearby = list()
+			RegisterSignal(T, COMSIG_TURF_VISIBILITY_CHANGED, PROC_REF(onTurretVisibilityChange))
+			RegisterSignal(T, COMSIG_PARENT_QDELETING, PROC_REF(onWatchedTurfDeleted))
+		nearby += turret
+
+// RS Add: Turret Optimization (Lira, December 2026)
+/datum/turret_watch/proc/removeTurret(obj/machinery/porta_turret/turret)
+	updateEntryWatchers(turret, null)
+	for(var/turf/T as anything in turret.watchedTurfs)
+		var/list/nearby = watchers[T]
+		if(!nearby)
+			continue
+		nearby -= turret
+		if(!nearby.len)
+			watchers -= T
+			UnregisterSignal(T, COMSIG_TURF_VISIBILITY_CHANGED)
+			UnregisterSignal(T, COMSIG_PARENT_QDELETING)
+
+// RS Add: Turret Optimization (Lira, December 2026)
+/datum/turret_watch/proc/updateEntryWatchers(obj/machinery/porta_turret/turret, list/visible)
+	var/list/previous = turret.visibleTurfs
+	if(previous)
+		for(var/turf/T as anything in previous - visible)
+			var/list/nearby = entryWatchers[T]
+			if(!nearby)
+				continue
+			nearby -= turret
+			if(!nearby.len)
+				entryWatchers -= T
+				UnregisterSignal(T, wakeSignals)
+	if(visible)
+		for(var/turf/T as anything in visible - previous)
+			var/list/nearby = entryWatchers[T]
+			if(!nearby)
+				entryWatchers[T] = nearby = list()
+				RegisterSignal(T, wakeSignals, PROC_REF(onTurretEntry))
+			nearby += turret
+	turret.visibleTurfs = visible
+	turret.visibilityDirty = FALSE
+
+// RS Add: Turret Optimization (Lira, December 2026)
+/datum/turret_watch/proc/affectsTurretView(obj/machinery/porta_turret/turret, turf/source)
+	if(source == turret.watchCenter || turret.unobstructedTurfs[source])
+		return TRUE
+	for(var/turf/T as anything in RANGE_TURFS(1, source))
+		if(!IS_OPAQUE_TURF(T) && turret.unobstructedTurfs[T])
+			return TRUE
+	return FALSE
+
+// RS Add: Turret Optimization (Lira, December 2026)
+/datum/turret_watch/proc/onTurretVisibilityChange(turf/source, lightChanged = FALSE)
+	SIGNAL_HANDLER
+	for(var/obj/machinery/porta_turret/turret as anything in watchers[source])
+		if(turret.visibilityDirty || (!lightChanged && !affectsTurretView(turret, source)))
+			continue
+		turret.visibilityDirty = TRUE
+		turret.wake_processing()
+
+// RS Add: Turret Optimization (Lira, December 2026)
+/datum/turret_watch/proc/onTurretEntry(turf/source, atom/movable/entrant)
+	SIGNAL_HANDLER
+	if(!isliving(entrant) && !istype(entrant, /obj/mecha))
+		return
+	for(var/obj/machinery/porta_turret/turret as anything in entryWatchers[source])
+		if(!(turret.datum_flags & DF_ISPROCESSING))
+			turret.wake_processing()
+
+// RS Add: Turret Optimization (Lira, December 2026)
+/datum/turret_watch/proc/onWatchedTurfDeleted(turf/source)
+	SIGNAL_HANDLER
+	for(var/obj/machinery/porta_turret/turret as anything in watchers[source])
+		turret.watchCenter = null
+		turret.wake_processing()
+	entryWatchers -= source
+	watchers -= source
+
+// RS Add: Turret Optimization (Lira, December 2026)
+/obj/machinery/porta_turret/Moved(atom/old_loc, direction, forced = FALSE)
+	. = ..()
+	if(loc != old_loc && !QDELETED(src))
+		clearTurretWatch()
+		wake_processing()
+
+// RS Add: Turret Optimization (Lira, December 2026)
+/obj/machinery/porta_turret/proc/clearTurretWatch()
+	if(!watchedTurfs)
+		return
+	GLOB.turret_watch.removeTurret(src)
+	watchedTurfs = null
+	unobstructedTurfs = null
+	watchCenter = null
+
+// RS Add: Turret Optimization (Lira, December 2026)
+/obj/machinery/porta_turret/proc/watchTurretRange(list/visible)
+	if(!watchedTurfs)
+		watchCenter = loc
+		watchedTurfs = RANGE_TURFS(TURRET_SCAN_RANGE, watchCenter)
+		GLOB.turret_watch.addTurret(src)
+	unobstructedTurfs = list()
+	for(var/turf/T in dview(world.view, watchCenter))
+		unobstructedTurfs[T] = TRUE
+	if(isnull(visible))
+		visible = oview(world.view, src)
+	var/list/tiles = list()
+	for(var/turf/T in visible)
+		tiles += T
+	GLOB.turret_watch.updateEntryWatchers(src, tiles)
+
 // RS Edit: Turret Target Search Optimization (Lira, September 2026)
 /obj/machinery/porta_turret/process()
 	//the main machinery process
 
-	if(stat & (NOPOWER|BROKEN))
+	if(stat & (NOPOWER|BROKEN) || !enabled)
 		//if the turret has no power or is broken, make the turret pop down if it hasn't already
+		//if the turret is off, make it pop down
+		clearTurretWatch()
 		popDown()
+		if(!raising)
+			return PROCESS_KILL
 		return
 
-	if(!enabled)
-		//if the turret is off, make it pop down
-		popDown()
-		return
+	var/checking = has_targeting_checks()
+	if(watchedTurfs && (!checking || !watchCenter || watchCenter != loc))
+		clearTurretWatch()
+	var/nearby = FALSE
+	var/list/visible
 
 	var/list/targets = list()			//list of primary targets
 	var/list/secondarytargets = list()	//targets that are least important
 
-	if(has_targeting_checks())
-		var/list/seenturfs
+	if(checking)
 		for(var/mob/M as anything in living_mob_list)
-			if(M.z != z || get_dist(src, M) > 7)
+			if(M.z != z || get_dist(src, M) > TURRET_SCAN_RANGE)
 				continue
-			if(isnull(seenturfs))
-				seenturfs = list()
-				for(var/turf/T in oview(world.view, src))
-					seenturfs += T
-			if(!(get_turf(M) in seenturfs)) // Skip
+			if(isnull(visible))
+				visible = oview(world.view, src)
+			if(!(get_turf(M) in visible)) // Skip
 				continue
+			nearby = TRUE
 			switch(assess_living(M))
 				if(TURRET_PRIORITY_TARGET)
 					targets += M
@@ -708,13 +854,14 @@
 					secondarytargets += M
 
 		for(var/obj/mecha/M as anything in mechas_list)
-			if(M.z != z || (!M.occupant && !check_all))
+			if(M.z != z || get_dist(src, M) > TURRET_SCAN_RANGE)
 				continue
-			if(isnull(seenturfs))
-				seenturfs = list()
-				for(var/turf/T in oview(world.view, src))
-					seenturfs += T
-			if(!(get_turf(M) in seenturfs)) // Skip
+			if(isnull(visible))
+				visible = oview(world.view, src)
+			if(!(get_turf(M) in visible)) // Skip
+				continue
+			nearby = TRUE
+			if(!M.occupant && !check_all)
 				continue
 			switch(assess_mecha(M))
 				if(TURRET_PRIORITY_TARGET)
@@ -728,6 +875,15 @@
 	if(auto_repair && (health < maxhealth))
 		use_power(20000)
 		health = min(health+1, maxhealth) // 1HP for 20kJ
+
+	if(nearby || raised || raising || (auto_repair && health < maxhealth))
+		return
+	if(checking)
+		if(!isturf(loc))
+			return
+		watchTurretRange(visible)
+		addtimer(CALLBACK(src, PROC_REF(wake_processing)), rand(15 SECONDS, 20 SECONDS), TIMER_UNIQUE | TIMER_NO_HASH_WAIT)
+	return PROCESS_KILL
 
 /obj/machinery/porta_turret/proc/assess_living(var/mob/living/L)
 	if(!istype(L))
@@ -745,7 +901,7 @@
 	if(L.stat == DEAD && !emagged)		//if the perp is dead, no need to bother really
 		return TURRET_NOT_TARGET	//move onto next potential victim!
 
-	if(get_dist(src, L) > 7)	//if it's too far away, why bother?
+	if(get_dist(src, L) > TURRET_SCAN_RANGE)	//if it's too far away, why bother? // RS Edit: Turret Optimization (Lira, December 2026)
 		return TURRET_NOT_TARGET
 
 	if(!(L in check_trajectory(L, src)))	//check if we have true line of sight
@@ -1157,3 +1313,4 @@
 #undef TURRET_PRIORITY_TARGET
 #undef TURRET_SECONDARY_TARGET
 #undef TURRET_NOT_TARGET
+#undef TURRET_SCAN_RANGE // RS Add: Turret Optimization (Lira, December 2026)
