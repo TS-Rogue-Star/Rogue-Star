@@ -7148,6 +7148,12 @@
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/talon_v2/workroom)
+"xU" = (
+/obj/effect/shuttle_landmark/premade/talon_v2_wing_star{
+	docking_controller = "talon_starboard"
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/space)
 "xV" = (
 /obj/machinery/atmospherics/pipe/simple/visible{
 	dir = 4
@@ -8494,15 +8500,6 @@
 "Dd" = (
 /turf/simulated/wall/shull,
 /area/talon_v2/secure_storage)
-"Df" = (
-/obj/structure/cable/green{
-	icon_state = "0-2"
-	},
-/obj/machinery/power/pointdefense{
-	id_tag = "talon_pd"
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/space)
 "Dg" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -8858,9 +8855,7 @@
 /area/talon_v2/brig)
 "EB" = (
 /obj/effect/shuttle_landmark/premade/talon_v2_wing_port{
-	docking_controller = "talon_port";
-	base_area = /area/space;
-	base_turf = /turf/space
+	docking_controller = "talon_port"
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/space)
@@ -10375,14 +10370,6 @@
 /obj/effect/catwalk_plated/techmaint,
 /turf/simulated/floor/plating,
 /area/talon_v2/central_hallway/fore)
-"IX" = (
-/obj/effect/shuttle_landmark/premade/talon_v2_wing_star{
-	docking_controller = "talon_starboard";
-	base_area = /area/space;
-	base_turf = /turf/space
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/space)
 "IY" = (
 /obj/structure/sign/warning/moving_parts{
 	pixel_y = -32
@@ -13590,6 +13577,15 @@
 "Tt" = (
 /turf/simulated/wall/rshull,
 /area/shuttle/talonboat)
+"Tu" = (
+/obj/structure/cable/green{
+	icon_state = "0-2"
+	},
+/obj/machinery/power/pointdefense{
+	id_tag = "talon_pd"
+	},
+/turf/simulated/floor/reinforced/airless,
+/area/space)
 "Tw" = (
 /obj/effect/floor_decal/emblem/talon,
 /turf/simulated/floor/tiled/techfloor,
@@ -30622,7 +30618,7 @@ aa
 aa
 aa
 aa
-Df
+Tu
 NT
 Jz
 Us
@@ -31054,7 +31050,7 @@ XP
 XP
 XP
 XP
-IX
+xU
 XP
 XP
 XP
