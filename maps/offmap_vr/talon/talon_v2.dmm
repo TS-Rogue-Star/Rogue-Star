@@ -2305,9 +2305,6 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
 /turf/simulated/floor/tiled/techmaint,
 /area/talon_v2/maintenance/wing_starboard)
 "gV" = (
@@ -2487,15 +2484,6 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/plating,
 /area/talon_v2/engineering/atmospherics)
-"hx" = (
-/obj/structure/hull_corner/long_horiz{
-	dir = 6
-	},
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/space)
 "hz" = (
 /obj/machinery/power/pointdefense{
 	id_tag = "talon_pd"
@@ -2694,20 +2682,11 @@
 /turf/simulated/floor/plating,
 /area/talon_v2/maintenance/aft_port)
 "id" = (
-/obj/effect/floor_decal/industrial/warning/dust/corner{
-	dir = 4
+/obj/structure/cable/green{
+	icon_state = "0-2"
 	},
 /obj/machinery/power/pointdefense{
 	id_tag = "talon_pd"
-	},
-/obj/effect/floor_decal/industrial/warning/dust{
-	dir = 4
-	},
-/obj/effect/floor_decal/industrial/warning/dust{
-	dir = 1
-	},
-/obj/structure/cable/green{
-	icon_state = "0-4"
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/space)
@@ -3221,9 +3200,6 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
 /turf/simulated/floor/tiled/techmaint,
 /area/talon_v2/maintenance/wing_port)
 "kg" = (
@@ -3373,11 +3349,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/talon_v2/crew_quarters/bar)
-"kE" = (
-/obj/effect/floor_decal/industrial/warning/dust,
-/obj/effect/floor_decal/industrial/warning/dust/corner,
-/turf/simulated/floor/reinforced/airless,
-/area/space)
 "kG" = (
 /obj/structure/cable/green{
 	icon_state = "2-8"
@@ -7186,15 +7157,6 @@
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/talon_v2/workroom)
-"xU" = (
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/space)
 "xV" = (
 /obj/machinery/atmospherics/pipe/simple/visible{
 	dir = 4
@@ -8542,11 +8504,10 @@
 /turf/simulated/wall/shull,
 /area/talon_v2/secure_storage)
 "Df" = (
-/obj/structure/hull_corner/long_horiz{
-	dir = 6
-	},
-/obj/effect/floor_decal/industrial/warning/dust{
-	dir = 1
+/obj/effect/shuttle_landmark/premade/talon_v2_wing_star{
+	docking_controller = "talon_starboard";
+	base_area = /area/space;
+	base_turf = /turf/space
 	},
 /turf/simulated/floor/reinforced/airless,
 /area/space)
@@ -8909,7 +8870,7 @@
 	base_area = /area/space;
 	base_turf = /turf/space
 	},
-/turf/space,
+/turf/simulated/floor/reinforced/airless,
 /area/space)
 "ED" = (
 /obj/machinery/door/window/brigdoor/eastleft{
@@ -9708,12 +9669,6 @@
 /obj/machinery/disposal/wall,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/engineering)
-"Hd" = (
-/obj/structure/cable/green{
-	icon_state = "2-8"
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/space)
 "Hf" = (
 /obj/structure/cable/green{
 	icon_state = "1-2"
@@ -10428,11 +10383,6 @@
 /obj/effect/catwalk_plated/techmaint,
 /turf/simulated/floor/plating,
 /area/talon_v2/central_hallway/fore)
-"IX" = (
-/obj/structure/lattice,
-/obj/structure/lattice,
-/turf/space,
-/area/space)
 "IY" = (
 /obj/structure/sign/warning/moving_parts{
 	pixel_y = -32
@@ -10473,13 +10423,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/talon_v2/crew_quarters/eng_room)
-"Ji" = (
-/obj/structure/handrail,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/tiled/techmaint,
-/area/talon_v2/maintenance/wing_starboard)
 "Jk" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -11120,12 +11063,6 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/hangar)
-"Ls" = (
-/obj/structure/cable/green{
-	icon_state = "2-4"
-	},
-/turf/simulated/floor/reinforced/airless,
-/area/space)
 "Lu" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -13655,13 +13592,6 @@
 "Tt" = (
 /turf/simulated/wall/rshull,
 /area/shuttle/talonboat)
-"Tu" = (
-/obj/structure/handrail,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/tiled/techmaint,
-/area/talon_v2/maintenance/wing_port)
 "Tw" = (
 /obj/effect/floor_decal/emblem/talon,
 /turf/simulated/floor/tiled/techfloor,
@@ -14963,14 +14893,6 @@
 	},
 /turf/simulated/floor/wood,
 /area/talon_v2/crew_quarters/meditation)
-"XN" = (
-/obj/effect/shuttle_landmark/premade/talon_v2_wing_star{
-	docking_controller = "talon_starboard";
-	base_area = /area/space;
-	base_turf = /turf/space
-	},
-/turf/space,
-/area/space)
 "XO" = (
 /obj/machinery/oxygen_pump{
 	dir = 1;
@@ -19904,20 +19826,20 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+tm
+tm
+tm
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
 aa
 aa
 aa
@@ -20050,18 +19972,18 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
 EB
-aa
-aa
+XP
+XP
 aa
 aa
 aa
@@ -20191,23 +20113,23 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+tm
+tm
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+Pd
+hq
+TR
 aa
 aa
 aa
@@ -20335,11 +20257,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-id
-Df
+Pd
+hq
+TR
+XP
+Qk
 Av
 Yu
 jk
@@ -20478,9 +20400,9 @@ aa
 aa
 aa
 aa
-aa
-XP
-Hd
+SS
+bh
+Jz
 Jz
 Aw
 Dy
@@ -20620,8 +20542,8 @@ aa
 aa
 aa
 aa
-XP
-XP
+aa
+Up
 Qk
 Yu
 Yu
@@ -20757,13 +20679,13 @@ aa
 aa
 aa
 aa
-tm
-tm
-tm
-tm
-XP
-XP
-XP
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 XP
 Yu
 TA
@@ -20901,11 +20823,11 @@ aa
 aa
 aa
 aa
-XP
-XP
-XP
-XP
-Qk
+aa
+aa
+aa
+aa
+PL
 Yu
 Yu
 rm
@@ -21041,13 +20963,13 @@ aa
 aa
 aa
 aa
-XP
-Pd
-hq
-TR
-XP
-XP
-XP
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 Yu
 QA
 QA
@@ -21183,15 +21105,15 @@ aa
 aa
 aa
 aa
-XP
-kE
-SS
-bh
-Jz
-hx
-Aw
-Aw
-Tu
+aa
+aa
+aa
+aa
+aa
+PL
+Yu
+Yu
+OZ
 kf
 OT
 OB
@@ -21322,15 +21244,15 @@ aa
 aa
 aa
 aa
-tm
-tm
-tm
-IX
-Wd
-Yr
-Up
-XP
-XP
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 Yu
 QA
 QA
@@ -21469,9 +21391,9 @@ aa
 aa
 aa
 aa
-XP
-XP
-Qk
+aa
+aa
+PL
 Yu
 Yu
 BV
@@ -29705,9 +29627,9 @@ aa
 aa
 aa
 aa
-XP
-XP
-XP
+aa
+aa
+aa
 Xq
 Xq
 cn
@@ -29842,15 +29764,15 @@ aa
 aa
 aa
 aa
-tm
-tm
-tm
-tm
-Pd
-hq
-TR
-XP
-If
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+Qq
 Xq
 XZ
 XZ
@@ -29987,15 +29909,15 @@ aa
 aa
 aa
 aa
-XP
-kE
-SS
-NT
-Jz
-xU
-Dm
-Dm
-Ji
+aa
+aa
+aa
+aa
+aa
+aa
+Xq
+Xq
+Iz
 gU
 Uk
 ST
@@ -30129,13 +30051,13 @@ aa
 aa
 aa
 aa
-XP
-Wd
-Yr
-Up
-XP
-XP
-If
+aa
+aa
+aa
+aa
+aa
+aa
+Qq
 Xq
 XZ
 XZ
@@ -30273,11 +30195,11 @@ aa
 aa
 aa
 aa
-XP
-XP
-XP
-XP
-XP
+aa
+aa
+aa
+aa
+aa
 Xq
 Xq
 dd
@@ -30413,13 +30335,13 @@ aa
 aa
 aa
 aa
-tm
-tm
-tm
-tm
-XP
-XP
-XP
+aa
+aa
+aa
+aa
+aa
+aa
+aa
 If
 Xq
 mw
@@ -30560,8 +30482,8 @@ aa
 aa
 aa
 aa
-XP
-XP
+aa
+TR
 XP
 Xq
 Xq
@@ -30702,9 +30624,9 @@ aa
 aa
 aa
 aa
-aa
-XP
-Ls
+id
+NT
+Jz
 Us
 Dm
 Ev
@@ -30844,10 +30766,10 @@ aa
 aa
 aa
 aa
-aa
-aa
-id
-Fg
+Yr
+Up
+XP
+XP
 Du
 Xq
 WC
@@ -30983,23 +30905,23 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+tm
+tm
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+Wd
+Yr
+Up
 aa
 aa
 aa
@@ -31126,18 +31048,18 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+Df
+XP
+XP
+XP
 aa
 aa
 aa
@@ -31264,20 +31186,20 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-XN
-aa
+tm
+tm
+tm
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
+XP
 aa
 aa
 aa
