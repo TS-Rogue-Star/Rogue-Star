@@ -219,6 +219,11 @@
 
 ///from base of turf/ChangeTurf(): (path, list/new_baseturfs, flags, list/transferring_comps)
 #define COMSIG_TURF_CHANGE "turf_change"
+// RS Add Start: Turret Optimization (Lira, December 2026)
+#define COMSIG_TURF_VISIBILITY_CHANGED "turf_visibility_changed"
+#define COMSIG_TURF_LIVING_APPEARED "turf_living_appeared"
+#define COMSIG_TURF_MECHA_APPEARED "turf_mecha_appeared"
+// RS Add End
 #define COMSIG_TURF_ATMOS_CHANGED "turf_atmos_changed" // RS Add: Room Atmosphere Processing (Lira, October 2026)
 ///from base of atom/has_gravity(): (atom/asker, list/forced_gravities)
 #define COMSIG_TURF_HAS_GRAVITY "turf_has_gravity"

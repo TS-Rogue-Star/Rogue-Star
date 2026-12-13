@@ -100,7 +100,11 @@
 		if(check_for_sun()) //If another system handles our lighting, don't interfere
 			return
 
-	luminosity = new_luminosity
+	// RS Edit Start: Turret Optimization (Lira, December 2026)
+	if(luminosity != new_luminosity)
+		luminosity = new_luminosity
+		SEND_SIGNAL(src, COMSIG_TURF_VISIBILITY_CHANGED, TRUE)
+	// RS Edit End
 
 ///Checks planets and fake_suns to see if our turf should be handled by either
 /turf/proc/check_for_sun()
@@ -114,6 +118,7 @@
 	if(opacity)
 		directional_opacity = ALL_CARDINALS
 		if(. != directional_opacity)
+			SEND_SIGNAL(src, COMSIG_TURF_VISIBILITY_CHANGED) // RS Add: Turret Optimization (Lira, December 2026)
 			reconsider_lights()
 		return
 	directional_opacity = NONE
@@ -123,6 +128,7 @@
 		else //If fulltile and opaque, then the whole tile blocks view, no need to continue checking.
 			directional_opacity = ALL_CARDINALS
 			break
+	SEND_SIGNAL(src, COMSIG_TURF_VISIBILITY_CHANGED) // RS Add: Turret Optimization (Lira, December 2026)
 	if(. != directional_opacity && (. == ALL_CARDINALS || directional_opacity == ALL_CARDINALS))
 		reconsider_lights() //The lighting system only cares whether the tile is fully concealed from all directions or not.
 

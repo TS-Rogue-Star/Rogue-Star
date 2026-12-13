@@ -48,6 +48,10 @@
 		dead_mob_list += src
 	else
 		living_mob_list += src
+		// RS Add Start: Turret Optimization (Lira, December 2026)
+		if(isliving(src) && isturf(loc))
+			SEND_SIGNAL(loc, COMSIG_TURF_LIVING_APPEARED, src)
+		// RS Add End
 	lastarea = get_area(src)
 	set_focus(src) // VOREStation Add - Key Handling
 	hook_vr("mob_new",list(src)) //VOREStation Code
