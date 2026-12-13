@@ -193,30 +193,39 @@
 	time_till_despawn = 10 SECONDS
 	spawnpoint_type = /datum/spawnpoint/tram
 
+// RS Edit: Departures Optimization (Lira, December 2026)
 /obj/machinery/cryopod/robot/door/tram/process()
 	if(emergency_shuttle.online() || emergency_shuttle.returned())
 		// Transform into a door!  But first despawn anyone inside
 		time_till_despawn = 0
 		..()
+		if(departure_in_progress)
+			return
 		var/turf/T = get_turf(src)
 		var/obj/machinery/door/airlock/glass_external/door = new(T)
 		door.req_access = null
 		door.req_one_access = null
 		qdel(src)
+		return
 	// Otherwise just operate normally
 	return ..()
 
+// RS Edit: Departures Optimization (Lira, December 2026)
 /obj/machinery/cryopod/robot/door/tram/Bumped(var/atom/movable/AM)
 	if(!ishuman(AM))
 		return
 
-	var/mob/living/carbon/human/user = AM
+	var/mob/living/carbon/human/passenger = AM
+	var/client/passenger_client = passenger.client
+	if(!passenger_client)
+		return
 
-	var/choice = tgui_alert(usr, "Do you want to depart via the tram? Your character will leave the round.","Departure",list("Yes","No"))
-	if(user && Adjacent(user) && choice == "Yes")
-		var/mob/observer/dead/newghost = user.ghostize()
-		newghost.timeofdeath = world.time
-		despawn_occupant(user)
+	var/choice = tgui_alert(passenger, "Do you want to depart via the tram? Your character will leave the round.", "Departure", list("Yes", "No"))
+	if(choice != "Yes" || QDELETED(src) || QDELETED(passenger) || passenger_client?.mob != passenger || !Adjacent(passenger))
+		return
+
+	if(!despawn_occupant(passenger, ghost_first = TRUE, start_respawn_timer = TRUE))
+		to_chat(passenger, span_warning("The tram could not accept your departure."))
 //
 // Holodorms
 //

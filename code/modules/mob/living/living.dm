@@ -39,7 +39,10 @@
 		buckled.unbuckle_mob(src, TRUE)
 	//VOREStation Addition Start
 	if(tf_mob_holder && tf_mob_holder.loc == src)
+		var/unsavedVoreChanges = prepareVoreReversion()
 		tf_mob_holder.ckey = ckey
+		if(unsavedVoreChanges && tf_mob_holder.vorePanel)
+			tf_mob_holder.vorePanel.unsaved_changes = TRUE
 		if(isbelly(loc))
 			tf_mob_holder.loc = loc
 			tf_mob_holder.forceMove(loc)

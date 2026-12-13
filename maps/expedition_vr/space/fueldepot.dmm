@@ -1258,6 +1258,10 @@
 /obj/machinery/atmospherics/pipe/manifold/visible/fuel,
 /turf/simulated/shuttle/plating/airless,
 /area/tether_away/fueldepot)
+"Bi" = (
+/obj/effect/landmark/drone_landsite,
+/turf/space,
+/area/space)
 "BA" = (
 /obj/machinery/atmospherics/pipe/simple/visible/aux{
 	dir = 8
@@ -9941,7 +9945,7 @@ bN
 aC
 aa
 aa
-aa
+Bi
 aa
 aa
 aa

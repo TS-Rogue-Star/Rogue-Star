@@ -19,13 +19,62 @@ const BODY_MARKING_CHUNK_ENTRY_CAP = 16;
 const BODY_MARKING_CHUNK_OVERHEAD = 256;
 
 export const isBodyMarkingPartEnabled = (value: unknown) =>
-  value !== false && value !== 0 && value !== '0';
+  !!value && value !== '0';
+
+export const buildHiddenBodyPartsMapForMarkings = (
+  defs: Record<string, BodyMarkingDefinition>,
+  entries: Record<string, BodyMarkingEntry>,
+  orderedIds: string[],
+  missingFeet: string[]
+): Record<string, boolean> => {
+  const hidden: Record<string, boolean> = {};
+  for (const markId of orderedIds || []) {
+    const def = defs[markId];
+    const entry = entries[markId];
+    if (!def || !entry) {
+      continue;
+    }
+    const hideList = def.hide_body_parts;
+    if (!Array.isArray(hideList) || !hideList.length) {
+      continue;
+    }
+    for (const partId of def.body_parts || []) {
+      if (!partId || hideList.indexOf(partId) === -1) {
+        continue;
+      }
+      const partState = entry?.[partId] as BodyMarkingPartState;
+      if (!isBodyMarkingPartEnabled(partState?.on)) {
+        continue;
+      }
+      hidden[partId] = true;
+    }
+  }
+  for (const foot of missingFeet) {
+    delete hidden[foot];
+  }
+  return hidden;
+};
 
 export const deepCopyMarkings = (value?: Record<string, BodyMarkingEntry>) =>
   JSON.parse(JSON.stringify(value || {}));
 
 export const cloneEntry = <T extends unknown>(entry?: T): T =>
   JSON.parse(JSON.stringify(entry || ({} as T)));
+
+export const createDefaultBodyMarkingEntry = (
+  definition: BodyMarkingDefinition
+): BodyMarkingEntry => {
+  const entry = cloneEntry<BodyMarkingEntry>(definition.default_entry);
+  for (const partId of definition.body_parts || []) {
+    const part = entry[partId];
+    if (part && typeof part === 'object') {
+      part.on ??= true;
+    } else {
+      entry[partId] = { on: true };
+    }
+  }
+  return entry;
+};
 
 const buildStableSignatureValue = (value: unknown): string => {
   if (!value || typeof value !== 'object') {

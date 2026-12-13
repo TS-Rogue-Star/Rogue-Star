@@ -315,6 +315,10 @@
 /obj/effect/fake_sun,
 /turf/simulated/flesh,
 /area/redgate/stardog/flesh_abyss)
+"EN" = (
+/obj/effect/landmark/drone_landsite,
+/turf/simulated/floor/outdoors/fur/woof/no_trees,
+/area/redgate/stardog/outside)
 "Fb" = (
 /turf/simulated/floor/flesh/mover{
 	dir = 5
@@ -525,6 +529,10 @@
 "Xv" = (
 /turf/simulated/floor/outdoors/fur/woof,
 /area/redgate/stardog/outside)
+"XY" = (
+/obj/effect/landmark/drone_landsite,
+/turf/simulated/floor/flesh,
+/area/redgate/stardog/flesh_abyss/no_spawn)
 "Yt" = (
 /turf/simulated/floor/flesh/mover{
 	dir = 6
@@ -2955,7 +2963,7 @@ KL
 KL
 KL
 gb
-gb
+XY
 gb
 KL
 KL
@@ -10392,7 +10400,7 @@ yM
 Nh
 Tv
 hS
-hS
+EN
 Xv
 Xv
 Xv

@@ -742,6 +742,10 @@
 	},
 /turf/space,
 /area/space)
+"uK" = (
+/obj/effect/landmark/drone_landsite,
+/turf/space,
+/area/space)
 "Fi" = (
 /obj/effect/overmap/visitable/sector/common_gateway/carpfarm,
 /turf/space,
@@ -3682,7 +3686,7 @@ aa
 aa
 aa
 aa
-aa
+uK
 aa
 aa
 aa
@@ -18533,7 +18537,7 @@ aa
 aa
 aa
 aa
-aa
+uK
 aa
 aa
 ac

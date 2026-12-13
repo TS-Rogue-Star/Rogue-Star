@@ -320,6 +320,11 @@
 /obj/item/weapon/stock_parts/capacitor,
 /turf/simulated/floor/plating,
 /area/groundbase/engineering/satellite/portstorage)
+"kb" = (
+/obj/structure/lattice,
+/obj/effect/landmark/drone_launcher,
+/turf/space,
+/area/space)
 "kv" = (
 /obj/effect/decal/cleanable/cobweb2,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
@@ -1451,6 +1456,12 @@
 	},
 /turf/space,
 /area/groundbase/engineering/satellite/engineroom)
+"LF" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Engineering Satelite"
+	},
+/turf/space,
+/area/space)
 "LT" = (
 /obj/effect/floor_decal/milspec/color/orange/half,
 /obj/structure/closet/walllocker/emerglocker/south,
@@ -10020,7 +10031,7 @@ TX
 TX
 TX
 TX
-TX
+LF
 TX
 TX
 TX
@@ -11306,7 +11317,7 @@ Xw
 Qz
 TH
 gI
-Xj
+kb
 TX
 TX
 TX

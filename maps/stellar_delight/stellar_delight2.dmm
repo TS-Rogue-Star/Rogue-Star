@@ -3499,6 +3499,8 @@
 /obj/structure/closet/walllocker_double/medical/north,
 /obj/item/weapon/storage/box/body_record_disk,
 /obj/item/device/retail_scanner/medical,
+/obj/item/weapon/gun/launcher/syringe,
+/obj/item/weapon/storage/box/syringegun,
 /turf/simulated/floor/tiled/eris/white/bluecorner,
 /area/medical/cmostore)
 "hj" = (
@@ -8884,6 +8886,7 @@
 /obj/item/weapon/tool/screwdriver,
 /obj/structure/table/reinforced,
 /obj/machinery/light,
+/obj/machinery/recharger,
 /turf/simulated/floor/tiled/eris/white/bluecorner,
 /area/medical/cmostore)
 "ta" = (
@@ -10410,13 +10413,6 @@
 	},
 /turf/simulated/wall/bay/r_wall/steel,
 /area/stellardelight/deck2/port)
-"wC" = (
-/obj/machinery/recharger,
-/obj/item/weapon/storage/box/syringegun,
-/obj/item/weapon/gun/launcher/syringe,
-/obj/structure/table/reinforced,
-/turf/simulated/floor/tiled/eris/white/bluecorner,
-/area/medical/cmostore)
 "wD" = (
 /obj/structure/cable/orange{
 	icon_state = "4-8"
@@ -11361,7 +11357,7 @@
 /turf/simulated/floor/tiled/eris/steel/cargo,
 /area/quartermaster/storage)
 "yE" = (
-/obj/structure/medical_stand,
+/obj/deployable_teleporter,
 /turf/simulated/floor/tiled/eris/white/bluecorner,
 /area/medical/cmostore)
 "yF" = (
@@ -12233,9 +12229,7 @@
 /turf/simulated/floor/airless,
 /area/stellardelight/deck2/exterior)
 "AG" = (
-/obj/item/clothing/suit/straight_jacket,
-/obj/item/clothing/mask/muzzle,
-/obj/structure/table/reinforced,
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled/eris/white/bluecorner,
 /area/medical/cmostore)
 "AI" = (
@@ -19531,6 +19525,12 @@
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/engineering/atmos/monitoring)
+"Qs" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Deck 2"
+	},
+/turf/space,
+/area/space)
 "Qt" = (
 /obj/structure/cable/orange{
 	icon_state = "4-8"
@@ -20648,6 +20648,10 @@
 "Ta" = (
 /turf/simulated/floor/tiled/eris/cafe,
 /area/crew_quarters/kitchen)
+"Tb" = (
+/obj/effect/landmark/drone_launcher,
+/turf/space,
+/area/space)
 "Tc" = (
 /obj/structure/cable/orange{
 	icon_state = "1-2"
@@ -21234,12 +21238,11 @@
 	pixel_y = 5
 	},
 /obj/item/weapon/storage/secure/briefcase/ml3m_pack_med{
-	pixel_y = 1;
-	pixel_x = 2
+	pixel_x = 2;
+	pixel_y = 1
 	},
 /obj/item/weapon/storage/continuous_medigun_box{
-	pixel_x = -2;
-	pixel_y = 0
+	pixel_x = -2
 	},
 /turf/simulated/floor/tiled/eris/white/bluecorner,
 /area/medical/cmostore)
@@ -23565,12 +23568,15 @@
 	},
 /obj/item/weapon/storage/box/rxglasses,
 /obj/item/device/glasses_kit,
+/obj/item/clothing/suit/straight_jacket,
+/obj/item/clothing/mask/muzzle,
 /turf/simulated/floor/tiled/eris/white/bluecorner,
 /area/medical/cmostore)
 "Zw" = (
 /obj/machinery/camera/network/medbay{
 	dir = 8
 	},
+/obj/structure/medical_stand,
 /turf/simulated/floor/tiled/eris/white/bluecorner,
 /area/medical/cmostore)
 "Zx" = (
@@ -31480,7 +31486,7 @@ NL
 ZG
 Jh
 Jh
-Jh
+Qs
 Jh
 Jh
 Jh
@@ -33657,7 +33663,7 @@ Jh
 Jh
 Jh
 Jh
-Jh
+Tb
 Xc
 oJ
 LP
@@ -33867,7 +33873,7 @@ Vb
 Vb
 vG
 Kf
-wC
+Kf
 QP
 cK
 Vk

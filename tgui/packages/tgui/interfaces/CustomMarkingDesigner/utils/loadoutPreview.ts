@@ -10,7 +10,10 @@ import type {
 } from '../../../utils/character-preview';
 import type { EquipmentGearRecipes } from '../types';
 import type { BasicTilePreviewEntry } from '../BasicAppearanceTab';
-import { splitPreviewOverlayLayers } from './previewLayers';
+import {
+  filterMarkingHiddenShoes,
+  splitPreviewOverlayLayers,
+} from './previewLayers';
 
 export type LoadoutGalleryRenderer = (
   recipes: EquipmentGearRecipes,
@@ -22,7 +25,8 @@ let nextPreparedBase = 0;
 export const prepareLoadoutGalleryPreview = (
   preview: PreviewDirectionEntry[],
   renderAppearance: LoadoutGalleryRenderer,
-  applyMarkings: (preview: PreviewDirectionEntry[]) => PreviewDirectionEntry[]
+  applyMarkings: (preview: PreviewDirectionEntry[]) => PreviewDirectionEntry[],
+  markingHiddenParts?: Record<string, boolean>
 ): ((
   ...args: Parameters<LoadoutGalleryRenderer>
 ) => BasicTilePreviewEntry[]) => {
@@ -52,9 +56,10 @@ export const prepareLoadoutGalleryPreview = (
   return (recipes, onUpdated, priority) =>
     renderAppearance(recipes, onUpdated, priority).map((appearance) => {
       const base = bases.get(appearance.dir) || appearance;
-      const overlays = splitPreviewOverlayLayers(
-        appearance.layers || []
-      ).overlay;
+      const overlays = filterMarkingHiddenShoes(
+        splitPreviewOverlayLayers(appearance.layers || []).overlay,
+        markingHiddenParts
+      );
       const layers = (base.layers || []).flatMap((layer) =>
         layer.key === marker.key ? overlays : [layer]
       );

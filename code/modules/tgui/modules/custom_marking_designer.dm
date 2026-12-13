@@ -25,6 +25,8 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Updated by Lira for Rogue Star September 2026: Character Designer - Misc Settings ///////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star November 2026: Character Designer - Load Optimization ////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #define CUSTOM_MARKING_DEFAULT_WIDTH 32
 #define CUSTOM_MARKING_DEFAULT_HEIGHT 32
@@ -2504,31 +2506,54 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	if(!prefs)
 		return null
 	var/list/signature = list(
-		"species" = prefs.species,
-		"custom_base" = prefs.custom_base,
-		"gender" = prefs.biological_gender,
-		"identifying_gender" = prefs.identifying_gender,
-		"age" = prefs.age,
-		"tail_style" = prefs.tail_style,
-		"digitigrade" = prefs.digitigrade,
-		"backbag" = prefs.backbag,
-		"pdachoice" = prefs.pdachoice,
-		"underwear" = prefs.all_underwear?.Copy(),
-		"underwear_metadata" = prefs.all_underwear_metadata?.Copy(),
-		"shoe_hater" = prefs.shoe_hater,
+		"outfit" = get_occupation_context_signature(),
 		"job_civilian_low" = prefs.job_civilian_low,
 		"job_civilian_high" = prefs.job_civilian_high,
 		"job_talon_high" = prefs.job_talon_high,
 		"job_medsci_high" = prefs.job_medsci_high,
 		"job_engsec_high" = prefs.job_engsec_high,
-		"player_alt_titles" = prefs.player_alt_titles?.Copy(),
-		"gear" = prefs.gear?.Copy()
+		"player_alt_titles" = prefs.player_alt_titles?.Copy()
 	)
 	return md5(json_encode(signature))
 
-/datum/tgui_module/custom_marking_designer/proc/get_static_gear_recipe_mannequin()
-	if(!istype(gear_recipe_mannequin))
+/datum/tgui_module/custom_marking_designer/proc/get_gear_body_signature()
+	var/list/traits = prefs.pos_traits + prefs.neu_traits + prefs.neg_traits
+	var/list/trait_settings = list()
+	for(var/trait in traits)
+		trait_settings += list(list("[trait]", traits[trait]))
+	var/list/organs = list()
+	for(var/part in prefs.organ_data)
+		var/status = prefs.organ_data[part]
+		if(status)
+			organs[part] = list(status, status == "cyborg" ? prefs.rlimb_data?[part] : null)
+	return md5(json_encode(list(
+		prefs.default_slot, prefs.species, prefs.custom_base, prefs.custom_species, prefs.real_name, prefs.age,
+		prefs.size_multiplier, prefs.weight_vr, prefs.disabilities, prefs.r_eyes, prefs.g_eyes, prefs.b_eyes,
+		prefs.b_type, prefs.blood_color, prefs.blood_reagents, organs, trait_settings
+	)))
+
+/datum/tgui_module/custom_marking_designer/proc/get_gear_appearance_signature()
+	return md5(json_encode(list(get_mannequin_appearance_data(), prefs.biological_gender, prefs.identifying_gender, prefs.digitigrade)))
+
+/datum/tgui_module/custom_marking_designer/proc/get_gear_dressing_signature()
+	return md5(json_encode(list(get_gear_appearance_signature(), prefs.backbag, prefs.pdachoice, prefs.all_underwear, prefs.all_underwear_metadata)))
+
+/datum/tgui_module/custom_marking_designer/proc/get_prepared_gear_mannequin(list/equipment_layers)
+	if(!prefs)
+		return null
+	if(QDELETED(gear_recipe_mannequin) || gear_mannequin_body_signature != get_gear_body_signature())
+		QDEL_NULL(gear_recipe_mannequin)
+		gear_mannequin_body_signature = null
 		gear_recipe_mannequin = new /mob/living/carbon/human/dummy/mannequin/custom_marking_gear(null)
+		copy_preferences_to_mannequin_without_marking(gear_recipe_mannequin)
+		gear_mannequin_body_signature = get_gear_body_signature()
+		gear_mannequin_dressing_signature = get_gear_dressing_signature()
+		return gear_recipe_mannequin
+	reset_mannequin_equipment(gear_recipe_mannequin, equipment_layers)
+	if(gear_mannequin_dressing_signature != get_gear_dressing_signature())
+		gear_mannequin_dressing_signature = null
+		copy_preferences_to_mannequin_without_marking(gear_recipe_mannequin, dressing_only = TRUE)
+		gear_mannequin_dressing_signature = get_gear_dressing_signature()
 	return gear_recipe_mannequin
 
 /datum/tgui_module/custom_marking_designer/proc/resolve_static_gear_appearance_asset(icon_source, icon_state, dir)
@@ -2723,16 +2748,12 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	var/list/cached_recipes = static_gear_recipe_cache[cache_key]
 	if(islist(cached_recipes))
 		return cached_recipes
-	var/mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin = get_static_gear_recipe_mannequin()
-	if(!istype(mannequin))
-		return null
 	var/static/list/gear_layers = list(
 		6, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 23, 25, 26, 27
 	)
 	var/static/list/equipment_layers = list(6, 20)
 	var/list/dirs = islist(direction_order) && direction_order.len ? direction_order : list(NORTH, SOUTH, EAST, WEST)
-	reset_mannequin_equipment(mannequin, gear_layers)
-	copy_preferences_to_mannequin_without_marking(mannequin)
+	var/mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin = get_prepared_gear_mannequin(gear_layers)
 	mannequin.update_underwear()
 	var/list/tail_override = apply_preview_tail_override(mannequin)
 	var/list/equipment_by_dir = list()
@@ -2767,36 +2788,19 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	return result
 
 /datum/tgui_module/custom_marking_designer/proc/build_species_preview_gear_recipes(species_id, mob/user, preview_icon_base = null)
-	if(!prefs || !istext(species_id) || !length(species_id))
+	var/datum/tgui_module/custom_marking_designer/renderer = get_species_preview_renderer(species_id, user, preview_icon_base)
+	if(!renderer)
 		return null
-	var/datum/species/preview_species = GLOB.all_species?[species_id]
-	if(!istype(preview_species))
-		return null
-	var/resolved_icon_base = resolve_species_icon_base(species_id, preview_icon_base)
-	var/icon_base_changed = istext(resolved_icon_base) && length(resolved_icon_base) && resolved_icon_base != prefs.custom_base
-	var/requires_override = species_id != prefs.species || icon_base_changed
-	if(!requires_override)
-		return build_static_gear_preview_recipes()
-	var/original_biological_gender = prefs.biological_gender
-	var/original_identifying_gender = prefs.identifying_gender
-	var/original_age = prefs.age
-	var/original_real_name = prefs.real_name
-	var/list/restore = apply_preview_species_override(species_id, user, FALSE, preview_icon_base)
-	if(!islist(restore))
-		return null
-	var/resolved_biological_gender = resolve_species_allowed_biological_gender(preview_species, prefs.biological_gender)
-	if(resolved_biological_gender != prefs.biological_gender)
-		prefs.set_biological_gender(resolved_biological_gender)
-	prefs.sanitize_body_styles()
-	if(isnum(preview_species.min_age) && isnum(preview_species.max_age))
-		prefs.age = max(min(prefs.age, preview_species.max_age), preview_species.min_age)
-	var/list/recipes = build_static_gear_preview_recipes()
-	restore_preview_species_override(restore)
-	prefs.biological_gender = original_biological_gender
-	prefs.identifying_gender = original_identifying_gender
-	prefs.age = original_age
-	prefs.real_name = original_real_name
-	return recipes
+	var/datum/preferences/preview = renderer.prefs
+	if(species_id != prefs.species || preview.custom_base != prefs.custom_base)
+		var/datum/species/target = GLOB.all_species[species_id]
+		var/resolved_gender = resolve_species_allowed_biological_gender(target, preview.biological_gender)
+		if(resolved_gender != preview.biological_gender)
+			preview.set_biological_gender(resolved_gender)
+		preview.sanitize_body_styles()
+		if(isnum(target.min_age) && isnum(target.max_age))
+			preview.age = clamp(preview.age, target.min_age, target.max_age)
+	return renderer.build_static_gear_preview_recipes()
 
 /datum/tgui_module/custom_marking_designer/proc/get_shared_static_preview_signature(digitigrade)
 	if(!prefs)
@@ -2812,6 +2816,13 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		"gear" = get_static_gear_preview_signature()
 	)
 	return md5(json_encode(signature))
+
+/datum/tgui_module/custom_marking_designer/proc/get_preview_amputated_parts()
+	var/list/parts = list()
+	for(var/part in prefs?.organ_data)
+		if(prefs.organ_data[part] == "amputated")
+			parts += part
+	return parts
 
 /datum/tgui_module/custom_marking_designer/proc/build_shared_static_preview_source_bundle(digitigrade = FALSE)
 	if(!can_use_shared_static_preview_sources(digitigrade))
@@ -2842,6 +2853,7 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		if(override_status == "amputated" || override_status == "cyborg")
 			has_limb_overrides = TRUE
 			break
+	var/list/amputated_parts = has_limb_overrides ? get_preview_amputated_parts() : null
 	var/list/gear_recipes = build_static_gear_preview_recipes()
 	var/list/equipment_gear_by_dir = gear_recipes?["equipment"]
 	var/list/job_gear_by_dir = gear_recipes?["job"]
@@ -2887,6 +2899,8 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		if(!has_limb_overrides)
 			sources += list(entry)
 			continue
+		if(length(amputated_parts))
+			entry["amputated_parts"] = amputated_parts
 		var/list/hidden_body_parts = entry["hidden_body_parts"]
 		hidden_body_parts = islist(hidden_body_parts) ? hidden_body_parts.Copy() : list()
 		var/list/marking_excluded_parts = entry["marking_excluded_parts"]
@@ -3281,9 +3295,7 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	return options
 
 /datum/tgui_module/custom_marking_designer/proc/build_species_payload(mob/user, preview_species_id = null, preview_icon_base_id = null)
-	var/list/yield_context = custom_marking_begin_manual_yield()
 	if(!prefs)
-		custom_marking_end_manual_yield(yield_context)
 		return null
 	var/list/payload = list()
 	var/list/definitions = list()
@@ -3362,7 +3374,6 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		payload["icon_base_options"] = icon_base_options
 	payload["custom_species"] = custom_species_name
 	payload["custom_species_max_length"] = MAX_NAME_LEN
-	custom_marking_end_manual_yield(yield_context)
 	return payload
 
 // TGUI module for editing and previewing custom markings
@@ -3411,6 +3422,8 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	var/body_reference_build_in_progress = FALSE // Prevent overlapping stripped mannequin rebuilds
 	var/list/body_reference_pending_request // Latest pending stripped mannequin rebuild request
 	var/preview_payload_build_in_progress = FALSE
+	var/active_requests = 0
+	var/disposal_requested = FALSE
 	var/reference_asset_token_counter = 0 // Asset token generator
 	var/list/reference_asset_signature_cache
 	var/list/reference_asset_pending_icons
@@ -3421,6 +3434,10 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	var/shared_static_preview_failure_reason
 	var/list/shared_static_preview_reported_failures
 	var/mob/living/carbon/human/dummy/mannequin/custom_marking_gear/gear_recipe_mannequin
+	var/datum/preferences/designer_preview/mannequin_preferences
+	var/datum/tgui_module/custom_marking_designer/species_preview/species_preview_renderer
+	var/gear_mannequin_body_signature
+	var/gear_mannequin_dressing_signature
 	var/list/static_gear_recipe_cache
 	var/list/static_gear_reported_failures
 	var/list/basic_appearance_definition_context_cache
@@ -3494,18 +3511,41 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 
 // Finalize edits and refresh previews when the UI closes
 /datum/tgui_module/custom_marking_designer/tgui_close(mob/user)
-	occupation_preview_generation++
 	var/saved = save_marking_changes(mark_dirty, TRUE)
 	. = ..()
 	if(saved && prefs && user)
 		prefs.skip_custom_marking_cache_invalidation_once = TRUE
 		prefs.ShowChoices(user)
-	if(prefs)
+	if(QDELETED(src) || length(SStgui.open_uis_by_src[REF(src)]) > 1)
+		return .
+	occupation_preview_generation++
+	if(prefs?.custom_marking_designer_ui == src)
 		prefs.custom_marking_designer_ui = null
 		prefs.close_custom_marking_designer_loading()
-	static_manifest_client_ready = FALSE
-	reset_body_marking_chunk_state()
+	request_disposal()
 	return .
+
+/datum/tgui_module/custom_marking_designer/proc/request_disposal()
+	disposal_requested = TRUE
+	if(!active_requests)
+		qdel(src)
+
+/datum/tgui_module/custom_marking_designer/proc/finish_request()
+	active_requests--
+	if(disposal_requested && !active_requests)
+		qdel(src)
+
+/datum/tgui_module/custom_marking_designer/proc/run_background_preview(datum/callback/build)
+	set waitfor = FALSE
+	if(disposal_requested || QDELETED(src))
+		return
+	active_requests++
+	try
+		build.Invoke()
+	catch(var/exception/error)
+		finish_request()
+		throw error
+	finish_request()
 
 /datum/tgui_module/custom_marking_designer/Destroy()
 	if(static_atlas_wait_timer)
@@ -3513,12 +3553,15 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		static_atlas_wait_timer = null
 	static_atlas_wait_user = null
 	static_manifest_client_ready = FALSE
-	prefs?.close_custom_marking_designer_loading()
 	if(prefs?.custom_marking_designer_ui == src)
 		prefs.custom_marking_designer_ui = null
+		prefs.close_custom_marking_designer_loading()
 	reset_body_marking_chunk_state()
 	if(islist(sessions))
 		QDEL_LIST_ASSOC_VAL(sessions)
+	species_preview_renderer?.request_disposal()
+	species_preview_renderer = null
+	QDEL_NULL(mannequin_preferences)
 	if(gear_recipe_mannequin)
 		qdel(gear_recipe_mannequin)
 		gear_recipe_mannequin = null
@@ -3648,29 +3691,56 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		return "negative"
 	return "neutral"
 
-/datum/tgui_module/custom_marking_designer/proc/resolve_trait_catalog(category_id)
-	if(!prefs || !istext(category_id))
+/datum/tgui_module/custom_marking_designer/proc/resolve_trait_catalog(category_id, datum/preferences/character = prefs)
+	if(!character || !istext(category_id))
 		return null
 	switch(category_id)
 		if("positive")
-			return positive_traits_map[prefs.species]
+			return positive_traits_map[character.species]
 		if("neutral")
-			return neutral_traits_map[prefs.species]
+			return neutral_traits_map[character.species]
 		if("negative")
-			return negative_traits_map[prefs.species]
+			return negative_traits_map[character.species]
 	return null
 
-/datum/tgui_module/custom_marking_designer/proc/resolve_selected_traits(category_id)
-	if(!prefs || !istext(category_id))
+/datum/tgui_module/custom_marking_designer/proc/resolve_selected_traits(category_id, datum/preferences/character = prefs)
+	if(!character || !istext(category_id))
 		return null
 	switch(category_id)
 		if("positive")
-			return prefs.pos_traits
+			return character.pos_traits
 		if("neutral")
-			return prefs.neu_traits
+			return character.neu_traits
 		if("negative")
-			return prefs.neg_traits
+			return character.neg_traits
 	return null
+
+/datum/tgui_module/custom_marking_designer/proc/get_compatible_species_traits(category_id, list/removed_paths = null, datum/preferences/character = prefs)
+	var/list/selected = resolve_selected_traits(category_id, character)
+	var/list/compatible = islist(selected) ? selected.Copy() : list()
+	var/list/catalog = resolve_trait_catalog(category_id, character)
+	for(var/trait_path in selected)
+		var/datum/trait/trait = all_traits[trait_path]
+		if((trait_path in catalog) && !resolve_trait_anatomy_restriction(trait, character))
+			continue
+		compatible -= trait_path
+		if(islist(removed_paths))
+			removed_paths |= trait_path
+	return compatible
+
+/datum/tgui_module/custom_marking_designer/proc/reconcile_traits_for_species(list/removed_names)
+	prefs.dirty_synth = !!prefs.organ_data?[O_BRAIN]
+	prefs.gross_meatbag = !prefs.dirty_synth
+	var/list/removed_paths = list()
+	prefs.pos_traits = get_compatible_species_traits("positive", removed_paths)
+	prefs.neu_traits = get_compatible_species_traits("neutral", removed_paths)
+	prefs.neg_traits = get_compatible_species_traits("negative", removed_paths)
+	for(var/trait_path in removed_paths)
+		var/datum/trait/trait = all_traits[trait_path]
+		if(istype(trait))
+			trait.remove_pref(prefs)
+		if(islist(removed_names))
+			removed_names += trait?.name || "[trait_path]"
 
 /datum/tgui_module/custom_marking_designer/proc/repair_character_trait_preferences()
 	if(!prefs)
@@ -3722,10 +3792,10 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	payload["trait_icon_scale_x"] = scale["icon_scale_x"]
 	payload["trait_icon_scale_y"] = scale["icon_scale_y"]
 
-/datum/tgui_module/custom_marking_designer/proc/resolve_trait_anatomy_restriction(datum/trait/trait)
-	if(!prefs || !istype(trait))
+/datum/tgui_module/custom_marking_designer/proc/resolve_trait_anatomy_restriction(datum/trait/trait, datum/preferences/character = prefs)
+	if(!character || !istype(trait))
 		return "Trait data is unavailable."
-	var/is_synthetic = !!prefs.organ_data?[O_BRAIN]
+	var/is_synthetic = !!character.organ_data?[O_BRAIN]
 	if(is_synthetic && !(trait.can_take & SYNTHETICS))
 		return "Available to organic characters only."
 	if(!is_synthetic && !(trait.can_take & ORGANICS))
@@ -5649,8 +5719,8 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	if(istext(resolved_known_revision) && length(resolved_known_revision))
 		resolved_known_revision = text2num(resolved_known_revision)
 	var/revision_matches = isnum(resolved_known_revision) && isnum(bundle_revision) && resolved_known_revision == bundle_revision
-	var/signature_matches = istext(known_signature) && length(known_signature) && known_signature == bundle_signature
-	if(revision_matches || signature_matches)
+	var/has_known_signature = istext(known_signature) && length(known_signature)
+	if(has_known_signature ? (known_signature == bundle_signature) : revision_matches)
 		return FALSE
 	payload[sources_key] = bundle["dirs"]
 	payload[registry_key] = bundle["asset_registry"]
@@ -5685,9 +5755,7 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 
 // Build the payload for the standard body markings tab (Lira, December 2025)
 /datum/tgui_module/custom_marking_designer/proc/build_body_markings_payload(known_definition_revision = null, known_preview_revision = null, known_preview_signature = null, preview_only = FALSE)
-	var/list/yield_context = custom_marking_begin_manual_yield()
 	if(!prefs)
-		custom_marking_end_manual_yield(yield_context)
 		return null
 	var/list/payload = list()
 	payload["species_id"] = prefs.species
@@ -5716,11 +5784,8 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 			for(var/mark in filtered_body_markings)
 				order += mark
 		payload["order"] = order
-	var/list/preview_bundle = null
-	var/old_body_markings = prefs.body_markings
-	prefs.body_markings = null
-	preview_bundle = build_stripped_preview_source_bundle(!!prefs.digitigrade)
-	prefs.body_markings = old_body_markings
+	var/datum/tgui_module/custom_marking_designer/species_preview/renderer = get_stripped_preview_renderer()
+	var/list/preview_bundle = renderer.build_stripped_preview_source_bundle(!!prefs.digitigrade)
 	append_preview_bundle_delta(payload, preview_bundle, null, known_preview_revision, known_preview_signature)
 	payload["preview_width"] = get_preview_canvas_width()
 	payload["preview_height"] = get_preview_canvas_height()
@@ -5728,7 +5793,6 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	if(islist(canvas_backgrounds_live) && canvas_backgrounds_live.len)
 		payload["canvas_backgrounds"] = canvas_backgrounds_live
 		payload["default_canvas_background"] = "default"
-	custom_marking_end_manual_yield(yield_context)
 	return payload
 
 // Check if the current species can use digitigrade legs (Lira, December 2025)
@@ -6290,31 +6354,6 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	var/list/models = catalog?["models"]
 	return islist(models) && models.len
 
-/datum/tgui_module/custom_marking_designer/proc/apply_neutral_preview_prosthetic_state()
-	if(!prefs)
-		return null
-	var/list/restore = list(
-		"organ_data" = prefs.organ_data,
-		"rlimb_data" = prefs.rlimb_data,
-		"synth_color" = prefs.synth_color
-	)
-	var/list/neutral_organ_data = islist(prefs.organ_data) ? prefs.organ_data.Copy() : list()
-	var/list/neutral_rlimb_data = islist(prefs.rlimb_data) ? prefs.rlimb_data.Copy() : list()
-	for(var/part_id in BP_ALL)
-		neutral_organ_data[part_id] = null
-		neutral_rlimb_data[part_id] = null
-	prefs.organ_data = neutral_organ_data
-	prefs.rlimb_data = neutral_rlimb_data
-	prefs.synth_color = FALSE
-	return restore
-
-/datum/tgui_module/custom_marking_designer/proc/restore_preview_prosthetic_state(list/restore)
-	if(!prefs || !islist(restore))
-		return
-	prefs.organ_data = restore["organ_data"]
-	prefs.rlimb_data = restore["rlimb_data"]
-	prefs.synth_color = restore["synth_color"]
-
 /datum/tgui_module/custom_marking_designer/proc/build_basic_appearance_definition_context()
 	if(!prefs)
 		return null
@@ -6431,35 +6470,39 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	payload["definition_data"] = context["definition_data"]
 	return TRUE
 
-/datum/tgui_module/custom_marking_designer/proc/build_basic_preview_variant_bundles(digitigrade_value, digitigrade_allowed, biological_gender, list/possible_genders)
-	if(!prefs)
-		return null
-	var/original_biological_gender = prefs.biological_gender
-	var/original_identifying_gender = prefs.identifying_gender
-	var/original_digitigrade = prefs.digitigrade
-	prefs.biological_gender = biological_gender
-	if(biological_gender != original_biological_gender)
-		prefs.identifying_gender = biological_gender
-	prefs.digitigrade = digitigrade_value
+/datum/tgui_module/custom_marking_designer/species_preview/proc/build_basic_preview_variant_bundles(digitigrade_value, digitigrade_allowed, neutral_prosthetics, biological_gender = null, list/possible_genders = null)
+	var/datum/preferences/designer_preview/preview = prefs
+	preview.strip_sprite_accessories()
+	if(neutral_prosthetics)
+		preview.organ_data = SANITIZE_LIST(preview.organ_data)
+		preview.rlimb_data = SANITIZE_LIST(preview.rlimb_data)
+		for(var/part_id in BP_ALL)
+			preview.organ_data[part_id] = null
+			preview.rlimb_data[part_id] = null
+		preview.synth_color = FALSE
+	if(isnull(possible_genders))
+		possible_genders = build_basic_biological_gender_options()
+		biological_gender = resolve_basic_biological_gender(possible_genders, preview.biological_gender)
+	if(biological_gender != preview.biological_gender)
+		preview.biological_gender = biological_gender
+		preview.identifying_gender = biological_gender
+	preview.digitigrade = digitigrade_value
 	var/list/preview_bundle = build_stripped_preview_source_bundle(digitigrade_value)
 	var/list/preview_bundle_alt = null
 	if(digitigrade_allowed)
-		prefs.digitigrade = !digitigrade_value
+		preview.digitigrade = !digitigrade_value
 		preview_bundle_alt = build_stripped_preview_source_bundle(!digitigrade_value)
 	var/alternate_gender = resolve_basic_alternate_preview_gender(possible_genders, biological_gender)
 	var/list/preview_bundle_gender_alt = null
 	var/list/preview_bundle_gender_alt_digitigrade = null
 	if(!isnull(alternate_gender))
-		prefs.biological_gender = alternate_gender
-		prefs.identifying_gender = alternate_gender
-		prefs.digitigrade = digitigrade_value
+		preview.biological_gender = alternate_gender
+		preview.identifying_gender = alternate_gender
+		preview.digitigrade = digitigrade_value
 		preview_bundle_gender_alt = build_stripped_preview_source_bundle(digitigrade_value)
 		if(digitigrade_allowed)
-			prefs.digitigrade = !digitigrade_value
+			preview.digitigrade = !digitigrade_value
 			preview_bundle_gender_alt_digitigrade = build_stripped_preview_source_bundle(!digitigrade_value)
-	prefs.biological_gender = original_biological_gender
-	prefs.identifying_gender = original_identifying_gender
-	prefs.digitigrade = original_digitigrade
 	return list(
 		"primary" = preview_bundle,
 		"alternate" = preview_bundle_alt,
@@ -6553,9 +6596,7 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 
 // Build payload for the basic appearance tab (Lira, December 2025)
 /datum/tgui_module/custom_marking_designer/proc/build_basic_appearance_payload(preview_digitigrade = null, preview_only = FALSE, known_definition_revision = null, known_preview_revision = null, known_preview_signature = null, known_preview_revision_alt = null, known_preview_signature_alt = null, known_preview_revision_gender_alt = null, known_preview_signature_gender_alt = null, known_preview_revision_gender_alt_digitigrade = null, known_preview_signature_gender_alt_digitigrade = null)
-	var/list/yield_context = custom_marking_begin_manual_yield()
 	if(!prefs)
-		custom_marking_end_manual_yield(yield_context)
 		return null
 	var/list/payload = list()
 	payload["species_id"] = prefs.species
@@ -6625,40 +6666,12 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	append_basic_appearance_definitions(payload, known_definition_revision)
 	var/can_compose_prosthetics = can_compose_prosthetics_from_static_catalog()
 	payload["prosthetic_context"] = can_compose_prosthetics ? build_basic_prosthetic_context() : null
-	var/original_digitigrade = prefs.digitigrade
-	var/original_hair = prefs.h_style
-	var/original_grad = prefs.grad_style
-	var/original_facial = prefs.f_style
-	var/original_ears = prefs.ear_style
-	var/original_horns = prefs.ear_secondary_style
-	var/original_tail = prefs.tail_style
-	var/original_wing = prefs.wing_style
-	var/original_body_markings = prefs.body_markings
-	var/list/prosthetic_restore = can_compose_prosthetics ? apply_neutral_preview_prosthetic_state() : null
-	prefs.h_style = null
-	prefs.grad_style = null
-	prefs.f_style = "Shaved"
-	prefs.ear_style = null
-	prefs.ear_secondary_style = null
-	prefs.wing_style = null
-	prefs.tail_style = "hide species-sprite tail"
-	prefs.body_markings = null
-	var/list/preview_bundles = build_basic_preview_variant_bundles(digitigrade_value, digitigrade_allowed, biological_gender, possible_genders)
+	var/datum/tgui_module/custom_marking_designer/species_preview/renderer = get_stripped_preview_renderer()
+	var/list/preview_bundles = renderer.build_basic_preview_variant_bundles(digitigrade_value, digitigrade_allowed, can_compose_prosthetics, biological_gender, possible_genders)
 	var/list/preview_bundle = preview_bundles?["primary"]
 	var/list/preview_bundle_alt = preview_bundles?["alternate"]
 	var/list/preview_bundle_gender_alt = preview_bundles?["gender_alternate"]
 	var/list/preview_bundle_gender_alt_digitigrade = preview_bundles?["gender_alternate_digitigrade"]
-	prefs.body_markings = original_body_markings
-	prefs.h_style = original_hair
-	prefs.grad_style = original_grad
-	prefs.f_style = original_facial
-	prefs.ear_style = original_ears
-	prefs.ear_secondary_style = original_horns
-	prefs.tail_style = original_tail
-	prefs.wing_style = original_wing
-	prefs.digitigrade = original_digitigrade
-	if(islist(prosthetic_restore))
-		restore_preview_prosthetic_state(prosthetic_restore)
 	append_preview_bundle_delta(payload, preview_bundle, null, known_preview_revision, known_preview_signature)
 	append_preview_bundle_delta(payload, preview_bundle_alt, "alt", known_preview_revision_alt, known_preview_signature_alt)
 	append_preview_bundle_delta(payload, preview_bundle_gender_alt, "gender_alt", known_preview_revision_gender_alt, known_preview_signature_gender_alt)
@@ -6669,7 +6682,6 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	if(islist(canvas_backgrounds_live) && canvas_backgrounds_live.len)
 		payload["canvas_backgrounds"] = canvas_backgrounds_live
 		payload["default_canvas_background"] = "default"
-	custom_marking_end_manual_yield(yield_context)
 	return payload
 
 // Normalize a part key from incoming params
@@ -6708,9 +6720,18 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		SStgui.update_uis(src, custom)
 
 // Handle interactive actions from the TGUI frontend
-/datum/tgui_module/custom_marking_designer/tgui_act(action, params)
-	if(..())
+/datum/tgui_module/custom_marking_designer/tgui_act(action, params, datum/tgui/ui)
+	if(..() || disposal_requested)
 		return TRUE
+	active_requests++
+	try
+		. = handle_designer_action(action, params, ui)
+	catch(var/exception/error)
+		finish_request()
+		throw error
+	finish_request()
+
+/datum/tgui_module/custom_marking_designer/proc/handle_designer_action(action, params, datum/tgui/requesting_ui)
 	var/handled = TRUE
 	if(action == "export_character_json")
 		send_character_export(usr, params?["request_id"])
@@ -6954,26 +6975,32 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 			var/lower_preview = lowertext(preview_only_raw)
 			if(lower_preview in list("1", "true", "yes", "on"))
 				preview_only = TRUE
-		var/list/species_override = null
+		var/datum/tgui_module/custom_marking_designer/renderer = src
 		var/preview_species = params?["species"]
 		var/preview_icon_base = params?["icon_base"]
 		var/override_species = (istext(preview_species) && length(preview_species)) ? preview_species : prefs?.species
+		var/list/body_payload
 		acquire_preview_payload_build_lock()
-		if(preview_only && istext(override_species) && length(override_species))
-			species_override = apply_preview_species_override(override_species, usr, FALSE, preview_icon_base)
-		if(body_markings_refresh_pending)
-			if(mark)
-				register_custom_marking_style(mark, FALSE)
-			invalidate_reference_payload_caches()
-			body_markings_refresh_pending = FALSE
-		var/list/body_payload = build_body_markings_payload(
-			params?["known_definition_revision"],
-			params?["known_preview_revision"],
-			params?["known_preview_signature"],
-			preview_only
-		)
-		if(islist(species_override))
-			restore_preview_species_override(species_override)
+		var/list/yield_context = custom_marking_begin_manual_yield()
+		try
+			if(preview_only && istext(override_species) && length(override_species))
+				renderer = get_species_preview_renderer(override_species, usr, preview_icon_base) || get_species_preview_renderer(prefs.species, usr, prefs.custom_base)
+			if(body_markings_refresh_pending)
+				if(mark)
+					register_custom_marking_style(mark, FALSE)
+				invalidate_reference_payload_caches()
+				body_markings_refresh_pending = FALSE
+			body_payload = renderer?.build_body_markings_payload(
+				params?["known_definition_revision"],
+				params?["known_preview_revision"],
+				params?["known_preview_signature"],
+				preview_only
+			)
+		catch(var/exception/error)
+			custom_marking_end_manual_yield(yield_context)
+			release_preview_payload_build_lock()
+			throw error
+		custom_marking_end_manual_yield(yield_context)
 		release_preview_payload_build_lock()
 		if(islist(body_payload))
 			var/list/update = list("body_markings_payload" = body_payload)
@@ -7003,28 +7030,34 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 					digi_override = TRUE
 				else if(lower in list("0", "false", "no", "off"))
 					digi_override = FALSE
-		var/list/species_override = null
+		var/datum/tgui_module/custom_marking_designer/renderer = src
 		var/preview_species = params?["species"]
 		var/preview_icon_base = params?["icon_base"]
 		var/override_species = (istext(preview_species) && length(preview_species)) ? preview_species : prefs?.species
+		var/list/basic_payload
 		acquire_preview_payload_build_lock()
-		if(preview_only && istext(override_species) && length(override_species))
-			species_override = apply_preview_species_override(override_species, usr, FALSE, preview_icon_base)
-		var/list/basic_payload = build_basic_appearance_payload(
-			digi_override,
-			preview_only,
-			params?["known_definition_revision"],
-			params?["known_preview_revision"],
-			params?["known_preview_signature"],
-			params?["known_alt_preview_revision"],
-			params?["known_alt_preview_signature"],
-			params?["known_gender_alt_preview_revision"],
-			params?["known_gender_alt_preview_signature"],
-			params?["known_gender_alt_digitigrade_preview_revision"],
-			params?["known_gender_alt_digitigrade_preview_signature"]
-		)
-		if(islist(species_override))
-			restore_preview_species_override(species_override)
+		var/list/yield_context = custom_marking_begin_manual_yield()
+		try
+			if(preview_only && istext(override_species) && length(override_species))
+				renderer = get_species_preview_renderer(override_species, usr, preview_icon_base) || get_species_preview_renderer(prefs.species, usr, prefs.custom_base)
+			basic_payload = renderer?.build_basic_appearance_payload(
+				digi_override,
+				preview_only,
+				params?["known_definition_revision"],
+				params?["known_preview_revision"],
+				params?["known_preview_signature"],
+				params?["known_alt_preview_revision"],
+				params?["known_alt_preview_signature"],
+				params?["known_gender_alt_preview_revision"],
+				params?["known_gender_alt_preview_signature"],
+				params?["known_gender_alt_digitigrade_preview_revision"],
+				params?["known_gender_alt_digitigrade_preview_signature"]
+			)
+		catch(var/exception/error)
+			custom_marking_end_manual_yield(yield_context)
+			release_preview_payload_build_lock()
+			throw error
+		custom_marking_end_manual_yield(yield_context)
 		release_preview_payload_build_lock()
 		if(islist(basic_payload))
 			var/list/update = list("basic_appearance_payload" = basic_payload)
@@ -7037,8 +7070,13 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	else if(action == "save_basic_appearance")
 		var/close_ui = params?["close"]
 		var/identity_context_before = build_identity_context_signature()
+		var/basic_updated
 		acquire_preview_payload_build_lock()
-		var/basic_updated = apply_basic_appearance_payload(params)
+		try
+			basic_updated = apply_basic_appearance_payload(params)
+		catch(var/exception/error)
+			release_preview_payload_build_lock()
+			throw error
 		release_preview_payload_build_lock()
 		if(basic_updated)
 			traits_revision++
@@ -7054,49 +7092,79 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		SStgui.close_uis(src)
 		return FALSE
 	else if(action == "load_species")
+		var/mob/user = requesting_ui.user
+		var/list/species_payload
+		var/exception/build_error
 		acquire_preview_payload_build_lock()
-		var/list/species_payload = build_species_payload(usr, params?["preview_species"], params?["preview_icon_base"])
+		var/list/yield_context = custom_marking_begin_manual_yield()
+		try
+			species_payload = build_species_payload(user, params?["preview_species"], params?["preview_icon_base"])
+		catch(var/exception/error)
+			build_error = error
+		custom_marking_end_manual_yield(yield_context)
 		release_preview_payload_build_lock()
-		if(islist(species_payload))
-			var/list/update = list("species_payload" = species_payload)
-			var/datum/tgui/active_ui = SStgui.get_open_ui(usr, src)
-			if(active_ui)
-				active_ui.send_update(update)
-			else
-				SStgui.update_uis(src, update)
+		if(!QDELETED(requesting_ui))
+			if(islist(species_payload?["species"]))
+				requesting_ui.send_update(list("species_payload" = species_payload))
+			else if(istext(params?["request_id"]))
+				requesting_ui.send_update(list("species_load_failed_request_id" = params["request_id"]))
+		if(build_error)
+			throw build_error
 		return TRUE
 	else if(action == "save_species")
+		var/mob/user = requesting_ui.user
 		var/close_ui = params?["close"]
+		var/list/removed_traits = list()
+		var/species_updated
+		var/list/species_save_result
+		var/exception/build_error
 		acquire_preview_payload_build_lock()
-		var/previous_species = prefs?.species
-		var/previous_icon_base = prefs?.custom_base
-		var/identity_context_before = build_identity_context_signature()
-		var/species_updated = apply_species_payload(params, usr)
-		var/list/species_save_result = build_species_save_result_if_needed(species_updated, close_ui, params)
+		try
+			var/previous_species = prefs?.species
+			var/previous_icon_base = prefs?.custom_base
+			var/identity_context_before = build_identity_context_signature()
+			species_updated = apply_species_payload(params, user, removed_traits)
+			if(species_updated)
+				if(prefs?.species != previous_species || prefs?.custom_base != previous_icon_base)
+					traits_revision++
+				if(identity_context_before != build_identity_context_signature())
+					identity_revision++
+			if(removed_traits.len)
+				to_chat(user, SPAN_NOTICE("Saved [prefs.species]. Removed incompatible traits: [html_encode(english_list(removed_traits))]."))
+			species_save_result = build_species_save_result_if_needed(species_updated, close_ui)
+			if(species_save_result)
+				if(removed_traits.len)
+					species_save_result["removed_traits"] = removed_traits
+				append_species_save_appearance(species_save_result, params)
+		catch(var/exception/error)
+			build_error = error
 		release_preview_payload_build_lock()
-		if(species_updated)
-			if(prefs?.species != previous_species || prefs?.custom_base != previous_icon_base)
-				traits_revision++
-			if(identity_context_before != build_identity_context_signature())
-				identity_revision++
+		if(build_error)
+			if(!species_save_result)
+				throw build_error
+			species_save_result["appearance_reload_required"] = TRUE
+		if(species_updated && close_ui)
 			refresh_preferences_window_if_visible(TRUE)
-			if(close_ui)
-				SStgui.close_uis(src)
-				return FALSE
+			SStgui.close_uis(src)
+			return FALSE
 		var/list/update = islist(species_save_result) ? list(
 			"species_save_result" = species_save_result,
+			"traits_revision" = traits_revision,
+			"traits_species" = prefs?.species,
 			"identity_revision" = identity_revision,
 			"equipment_context_signature" = get_equipment_context_signature(),
 			"occupation_context_signature" = get_occupation_context_signature(),
 			"loadout_context_signature" = get_loadout_context_signature()
 		) : null
-		var/datum/tgui/active_ui = SStgui.get_open_ui(usr, src)
-		if(active_ui && islist(update))
-			active_ui.send_update(update)
-		else if(islist(update))
-			SStgui.update_uis(src, update)
-		else
+		if(removed_traits.len)
+			append_traits_preview_scale(update)
+		if(!QDELETED(requesting_ui) && islist(update))
+			requesting_ui.send_update(update)
+		if(species_updated)
+			refresh_preferences_window_if_visible(TRUE)
+		if(build_error)
 			SStgui.update_uis(src)
+			throw build_error
 		return TRUE
 	else if(action == "close_species")
 		SStgui.close_uis(src)
@@ -7109,7 +7177,11 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		var/body_updated = FALSE
 		if(islist(save_payload))
 			acquire_preview_payload_build_lock()
-			body_updated = apply_body_marking_payload(save_payload)
+			try
+				body_updated = apply_body_marking_payload(save_payload)
+			catch(var/exception/error)
+				release_preview_payload_build_lock()
+				throw error
 			release_preview_payload_build_lock()
 		if(body_updated)
 			refresh_preferences_window_if_visible(TRUE)
@@ -7310,68 +7382,44 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	prefs.sanitize_body_styles()
 	return TRUE
 
-/datum/tgui_module/custom_marking_designer/proc/apply_preview_species_override(species_id, mob/user, allow_unselectable = FALSE, preview_icon_base = null)
-	if(!prefs)
-		return null
-	if(!istext(species_id) || !length(species_id))
-		return null
-	var/datum/species/override = GLOB.all_species?[species_id]
-	if(!istype(override))
-		return null
-	if(!allow_unselectable && user && !is_species_selectable(user, override))
-		return null
-	var/resolved_icon_base = resolve_species_icon_base(species_id, preview_icon_base)
-	var/icon_base_changed = istext(resolved_icon_base) && length(resolved_icon_base) && resolved_icon_base != prefs.custom_base
-	if(species_id == prefs.species && !icon_base_changed)
-		return null
-	var/list/restore = list(
-		"species" = prefs.species,
-		"custom_base" = prefs.custom_base,
-		"custom_species" = prefs.custom_species,
-		"h_style" = prefs.h_style,
-		"grad_style" = prefs.grad_style,
-		"f_style" = prefs.f_style,
-		"ear_style" = prefs.ear_style,
-		"ear_secondary_style" = prefs.ear_secondary_style,
-		"ear_secondary_colors" = islist(prefs.ear_secondary_colors) ? prefs.ear_secondary_colors.Copy() : prefs.ear_secondary_colors,
-		"tail_style" = prefs.tail_style,
-		"wing_style" = prefs.wing_style,
-		"body_markings" = islist(prefs.body_markings) ? prefs.body_markings.Copy() : prefs.body_markings,
-		"digitigrade" = prefs.digitigrade
-	)
-	prefs.species = species_id
-	if(icon_base_changed)
-		prefs.custom_base = resolved_icon_base
-	if(species_id != SPECIES_CUSTOM)
-		prefs.custom_species = null
-	return restore
+/datum/tgui_module/custom_marking_designer/species_preview/New()
+	..(new /datum/preferences/designer_preview, null, "species", TRUE)
 
-/datum/tgui_module/custom_marking_designer/proc/restore_preview_species_override(list/restore)
-	if(!prefs || !islist(restore))
-		return
-	prefs.species = restore["species"]
-	prefs.custom_base = restore["custom_base"]
-	prefs.custom_species = restore["custom_species"]
-	prefs.h_style = restore["h_style"]
-	prefs.grad_style = restore["grad_style"]
-	prefs.f_style = restore["f_style"]
-	prefs.ear_style = restore["ear_style"]
-	prefs.ear_secondary_style = restore["ear_secondary_style"]
-	var/restored_ear_secondary_colors = restore["ear_secondary_colors"]
-	if(islist(restored_ear_secondary_colors))
-		var/list/restored_ear_secondary_colors_list = restored_ear_secondary_colors
-		prefs.ear_secondary_colors = restored_ear_secondary_colors_list.Copy()
-	else
-		prefs.ear_secondary_colors = restored_ear_secondary_colors
-	prefs.tail_style = restore["tail_style"]
-	prefs.wing_style = restore["wing_style"]
-	var/restored_body_markings = restore["body_markings"]
-	if(islist(restored_body_markings))
-		var/list/restored_body_markings_list = restored_body_markings
-		prefs.body_markings = restored_body_markings_list.Copy()
-	else
-		prefs.body_markings = restored_body_markings
-	prefs.digitigrade = restore["digitigrade"]
+/datum/tgui_module/custom_marking_designer/species_preview/Destroy()
+	QDEL_NULL(prefs)
+	return ..()
+
+/datum/tgui_module/custom_marking_designer/proc/get_appearance_preview_renderer(include_body_markings = TRUE)
+	if(!species_preview_renderer)
+		species_preview_renderer = new
+	var/datum/preferences/designer_preview/preview = species_preview_renderer.prefs
+	preview.read_appearance(prefs, include_body_markings)
+	species_preview_renderer.mark = mark
+	if(!islist(static_gear_recipe_cache))
+		static_gear_recipe_cache = list()
+	species_preview_renderer.static_gear_recipe_cache = static_gear_recipe_cache
+	return species_preview_renderer
+
+/datum/tgui_module/custom_marking_designer/proc/get_stripped_preview_renderer()
+	return get_appearance_preview_renderer(FALSE)
+
+/datum/tgui_module/custom_marking_designer/species_preview/get_stripped_preview_renderer()
+	prefs.body_markings = null
+	return src
+
+/datum/tgui_module/custom_marking_designer/proc/get_species_preview_renderer(species_id, mob/user, preview_icon_base, allow_unselectable = FALSE)
+	var/datum/species/target = GLOB.all_species?[species_id]
+	if(!prefs || !istype(target) || (!allow_unselectable && user && species_id != prefs.species && !is_species_selectable(user, target)))
+		return null
+	var/datum/tgui_module/custom_marking_designer/species_preview/renderer = get_appearance_preview_renderer()
+	var/datum/preferences/designer_preview/preview = renderer.prefs
+	preview.species = species_id
+	var/icon_base = resolve_species_icon_base(species_id, preview_icon_base)
+	if(icon_base)
+		preview.custom_base = icon_base
+	if(species_id != prefs.species && species_id != SPECIES_CUSTOM)
+		preview.custom_species = null
+	return renderer
 
 /datum/tgui_module/custom_marking_designer/proc/get_species_preview_mannequin()
 	var/key = get_reference_mannequin_key()
@@ -7384,13 +7432,12 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		return null
 	if(!istext(species_id) || !length(species_id))
 		return null
-	var/list/restore = apply_preview_species_override(species_id, user, TRUE, preview_icon_base)
-	if(!islist(restore) && species_id != prefs.species)
-		return null
+	var/datum/tgui_module/custom_marking_designer/renderer = get_species_preview_renderer(species_id, user, preview_icon_base, TRUE)
+	return renderer?.build_current_species_body_preview_sources()
+
+/datum/tgui_module/custom_marking_designer/proc/build_current_species_body_preview_sources()
 	var/mob/living/carbon/human/dummy/mannequin/mannequin = get_species_preview_mannequin()
 	if(!mannequin)
-		if(islist(restore))
-			restore_preview_species_override(restore)
 		return null
 	var/original_ignore_hide = mannequin.ignore_sprite_accessory_body_hide
 	var/original_disable = mannequin.disable_vore_layers
@@ -7449,38 +7496,10 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	mannequin.disable_vore_layers = original_disable
 	mannequin.delete_inventory(TRUE)
 	mannequin.ImmediateOverlayUpdate()
-	if(islist(restore))
-		restore_preview_species_override(restore)
 	return preview_sources
 
 /datum/tgui_module/custom_marking_designer/proc/copy_species_sprite_to_mannequin(mob/living/carbon/human/dummy/mannequin/mannequin)
-	if(!prefs || !mannequin)
-		return
-	var/original_hair = prefs.h_style
-	var/original_grad = prefs.grad_style
-	var/original_facial = prefs.f_style
-	var/original_ears = prefs.ear_style
-	var/original_horns = prefs.ear_secondary_style
-	var/original_tail = prefs.tail_style
-	var/original_wing = prefs.wing_style
-	var/original_body_markings = prefs.body_markings
-	prefs.h_style = null
-	prefs.grad_style = null
-	prefs.f_style = "Shaved"
-	prefs.ear_style = null
-	prefs.ear_secondary_style = null
-	prefs.tail_style = "hide species-sprite tail"
-	prefs.wing_style = null
-	prefs.body_markings = null
-	copy_preferences_to_mannequin_without_marking(mannequin)
-	prefs.h_style = original_hair
-	prefs.grad_style = original_grad
-	prefs.f_style = original_facial
-	prefs.ear_style = original_ears
-	prefs.ear_secondary_style = original_horns
-	prefs.tail_style = original_tail
-	prefs.wing_style = original_wing
-	prefs.body_markings = original_body_markings
+	copy_preferences_to_mannequin_without_marking(mannequin, species_sprite = TRUE)
 
 /datum/tgui_module/custom_marking_designer/proc/build_species_save_body_marking_state()
 	var/list/markings = list()
@@ -7567,63 +7586,23 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 /datum/tgui_module/custom_marking_designer/proc/build_species_save_preview_source_bundles()
 	if(!prefs)
 		return null
-	var/original_digitigrade = prefs.digitigrade
-	var/original_hair = prefs.h_style
-	var/original_grad = prefs.grad_style
-	var/original_facial = prefs.f_style
-	var/original_ears = prefs.ear_style
-	var/original_horns = prefs.ear_secondary_style
-	var/original_tail = prefs.tail_style
-	var/original_wing = prefs.wing_style
-	var/original_body_markings = prefs.body_markings
-	var/list/prosthetic_restore = can_compose_prosthetics_from_static_catalog() ? apply_neutral_preview_prosthetic_state() : null
-	prefs.h_style = null
-	prefs.grad_style = null
-	prefs.f_style = "Shaved"
-	prefs.ear_style = null
-	prefs.ear_secondary_style = null
-	prefs.tail_style = "hide species-sprite tail"
-	prefs.wing_style = null
-	prefs.body_markings = null
 	var/digitigrade_allowed = is_digitigrade_allowed()
-	var/digitigrade_value = digitigrade_allowed ? !!original_digitigrade : FALSE
-	var/list/possible_genders = build_basic_biological_gender_options()
-	var/biological_gender = resolve_basic_biological_gender(possible_genders, prefs.biological_gender)
-	var/list/preview_bundles = build_basic_preview_variant_bundles(digitigrade_value, digitigrade_allowed, biological_gender, possible_genders)
-	prefs.digitigrade = original_digitigrade
-	prefs.h_style = original_hair
-	prefs.grad_style = original_grad
-	prefs.f_style = original_facial
-	prefs.ear_style = original_ears
-	prefs.ear_secondary_style = original_horns
-	prefs.tail_style = original_tail
-	prefs.wing_style = original_wing
-	prefs.body_markings = original_body_markings
-	if(islist(prosthetic_restore))
-		restore_preview_prosthetic_state(prosthetic_restore)
-	return preview_bundles
+	var/datum/tgui_module/custom_marking_designer/species_preview/renderer = get_stripped_preview_renderer()
+	return renderer.build_basic_preview_variant_bundles(digitigrade_allowed && !!prefs.digitigrade, digitigrade_allowed, can_compose_prosthetics_from_static_catalog())
 
-/datum/tgui_module/custom_marking_designer/proc/build_species_save_result_if_needed(species_updated, close_ui, list/known_payload_state = null)
-	if(species_updated && close_ui)
+/datum/tgui_module/custom_marking_designer/proc/build_species_save_result_if_needed(species_updated, close_ui)
+	if(!prefs || (species_updated && close_ui))
 		return null
-	return build_species_save_result_payload(known_payload_state, species_updated)
+	var/list/result = build_species_save_body_marking_state()
+	result["revision"] = ++species_save_result_revision
+	result["accepted"] = !!species_updated
+	result["species_id"] = prefs.species
+	result["custom_base"] = prefs.custom_base
+	result["custom_species"] = istext(prefs.custom_species) ? html_decode(prefs.custom_species) : null
+	return result
 
-/datum/tgui_module/custom_marking_designer/proc/build_species_save_result_payload(list/known_payload_state = null, accepted = TRUE)
-	if(!prefs)
-		return null
-	species_save_result_revision++
-	var/list/body_state = build_species_save_body_marking_state()
-	var/list/result = list(
-		"revision" = species_save_result_revision,
-		"accepted" = !!accepted,
-		"species_id" = prefs.species,
-		"custom_base" = prefs.custom_base,
-		"custom_species" = istext(prefs.custom_species) ? html_decode(prefs.custom_species) : null,
-		"body_markings" = body_state["body_markings"],
-		"persist_markings" = body_state["persist_markings"],
-		"order" = body_state["order"],
-		"basic_appearance" = build_species_save_basic_appearance_payload(known_payload_state?["known_basic_definition_revision"])
-	)
+/datum/tgui_module/custom_marking_designer/proc/append_species_save_appearance(list/result, list/known_payload_state)
+	result["basic_appearance"] = build_species_save_basic_appearance_payload(known_payload_state?["known_basic_definition_revision"])
 	var/list/body_definition_payload = list()
 	append_body_marking_definition_delta(body_definition_payload, known_payload_state?["known_body_definition_revision"])
 	result["body_definition_revision"] = body_definition_payload["definition_revision"]
@@ -7663,9 +7642,8 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		known_payload_state?["known_body_gender_alt_digitigrade_preview_revision"],
 		known_payload_state?["known_body_gender_alt_digitigrade_preview_signature"]
 	)
-	return result
 
-/datum/tgui_module/custom_marking_designer/proc/apply_species_payload(list/params, mob/user)
+/datum/tgui_module/custom_marking_designer/proc/apply_species_payload(list/params, mob/user, list/removed_traits = null)
 	if(!prefs)
 		return FALSE
 	if(!islist(params))
@@ -7698,7 +7676,6 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	if(istext(resolved_icon_base) && length(resolved_icon_base))
 		prefs.custom_base = resolved_icon_base
 	if(prev_species != prefs.species)
-		prefs.reconcile_languages_for_species()
 		var/resolved_biological_gender = resolve_species_allowed_biological_gender(new_species, prefs.biological_gender)
 		if(resolved_biological_gender != prefs.biological_gender)
 			prefs.set_biological_gender(resolved_biological_gender)
@@ -7726,6 +7703,8 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 				prefs.rlimb_data[organ] = null
 			while(null in prefs.rlimb_data)
 				prefs.rlimb_data -= null
+		reconcile_traits_for_species(removed_traits)
+		prefs.reconcile_languages_for_species()
 		prune_body_markings_for_current_species()
 		prefs.real_name = sanitize_name(prefs.real_name, prefs.species)
 		if(!prefs.real_name)
@@ -7904,6 +7883,9 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		"dir" = dir,
 		"label" = direction_label(dir)
 	)
+	var/list/amputated_parts = get_preview_amputated_parts()
+	if(amputated_parts.len)
+		entry["amputated_parts"] = amputated_parts
 	var/list/payload = get_reference_payload_entry(dir, use_stripped_reference)
 	if(islist(payload))
 		var/list/part_assets = payload["part_assets"]
@@ -8076,16 +8058,11 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		return null
 	return md5(json_encode(sanitized))
 
-// Build a hashable payload describing the preview sprite context
-/datum/tgui_module/custom_marking_designer/proc/get_reference_signature()
-	if(!prefs)
-		return ""
+/datum/tgui_module/custom_marking_designer/proc/get_mannequin_appearance_data()
 	var/list/payload = list(
 		"species" = prefs.species,
 		"custom_species" = prefs.custom_species,
 		"custom_base" = prefs.custom_base,
-		"gender" = prefs.biological_gender,
-		"digitigrade" = prefs.digitigrade,
 		"s_tone" = prefs.s_tone,
 		"r_skin" = prefs.r_skin,
 		"g_skin" = prefs.g_skin,
@@ -8118,7 +8095,22 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 			list(prefs.r_ears, prefs.g_ears, prefs.b_ears),
 			list(prefs.r_ears2, prefs.g_ears2, prefs.b_ears2),
 			list(prefs.r_ears3, prefs.g_ears3, prefs.b_ears3)
-		),
+		)
+	)
+	if(islist(prefs.ear_secondary_colors))
+		payload["ear_secondary_colors"] = prefs.ear_secondary_colors.Copy()
+	if(islist(prefs.body_descriptors))
+		payload["descriptors"] = prefs.body_descriptors.Copy()
+	return payload
+
+// Build a hashable payload describing the preview sprite context
+/datum/tgui_module/custom_marking_designer/proc/get_reference_signature()
+	if(!prefs)
+		return ""
+	var/list/payload = get_mannequin_appearance_data()
+	payload += list(
+		"gender" = prefs.biological_gender,
+		"digitigrade" = prefs.digitigrade,
 		"preview_overlay_rev" = 1,
 		"job_pref_high" = list(
 			"civilian" = prefs.job_civilian_high,
@@ -8132,10 +8124,6 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 		"custom_marking_id" = mark?.id,
 		"body_markings" = get_body_marking_cache_signature()
 	)
-	if(islist(prefs.ear_secondary_colors))
-		payload["ear_secondary_colors"] = prefs.ear_secondary_colors.Copy()
-	if(islist(prefs.body_descriptors))
-		payload["descriptors"] = prefs.body_descriptors.Copy()
 	return json_encode(payload)
 
 // Trigger a queued mannequin rebuild after the current one finishes
@@ -8145,7 +8133,7 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	var/list/pending = reference_pending_request
 	reference_pending_request = null
 	spawn(0)
-		ensure_reference_payload_bundle(pending["width"], pending["height"])
+		run_background_preview(CALLBACK(src, PROC_REF(ensure_reference_payload_bundle), pending["width"], pending["height"]))
 
 // Trigger a queued stripped mannequin rebuild after the current one finishes (Lira, December 2025)
 /datum/tgui_module/custom_marking_designer/proc/process_pending_body_reference_build()
@@ -8154,7 +8142,7 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	var/list/pending = body_reference_pending_request
 	body_reference_pending_request = null
 	spawn(0)
-		ensure_reference_payload_bundle(pending["width"], pending["height"], TRUE)
+		run_background_preview(CALLBACK(src, PROC_REF(ensure_reference_payload_bundle), pending["width"], pending["height"], TRUE))
 
 // Ensure cached reference payloads exist for each direction at the requested size
 /datum/tgui_module/custom_marking_designer/proc/ensure_reference_payload_bundle(width, height, use_stripped_reference = FALSE)
@@ -8426,17 +8414,102 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 	return updated
 
 // Copy preferences to the mannequin while excluding the current custom marking
-/datum/tgui_module/custom_marking_designer/proc/copy_preferences_to_mannequin_without_marking(mob/living/carbon/human/dummy/mannequin/mannequin)
+/datum/tgui_module/custom_marking_designer/proc/copy_preferences_to_mannequin_without_marking(mob/living/carbon/human/dummy/mannequin/mannequin, dressing_only = FALSE, species_sprite = FALSE)
 	if(!prefs || !mannequin)
 		return
-	var/list/original_body_markings = prefs.body_markings
-	var/list/temp_body_markings = prune_custom_body_markings(original_body_markings)
-	if(temp_body_markings)
-		prefs.body_markings = temp_body_markings
-	prefs.copy_to(mannequin, FALSE, FALSE)
-	if(temp_body_markings)
-		prefs.body_markings = original_body_markings
+	if(!mannequin_preferences)
+		mannequin_preferences = new
+	var/datum/preferences/designer_preview/preview = mannequin_preferences
+	preview.read_appearance(prefs)
+	if(species_sprite)
+		preview.strip_sprite_accessories()
+	else if(istype(mannequin, /mob/living/carbon/human/dummy/mannequin/custom_marking_gear))
+		preview.body_markings = null
+	else if(!dressing_only)
+		var/list/pruned = prune_custom_body_markings(preview.body_markings)
+		if(islist(pruned))
+			preview.body_markings = pruned
+	if(!preview.player_setup)
+		preview.player_setup = new(preview)
+	var/datum/category_group/player_setup_category/general = preview.player_setup.categories_by_name["General"]
+	var/datum/category_item/player_setup_item/general/body/body = general.items_by_name["Body"]
+	var/datum/category_item/player_setup_item/general/equipment/clothing = general.items_by_name["Clothing"]
+	if(dressing_only)
+		body.sanitize_appearance_styles()
+		body.copy_appearance_to_mob(mannequin)
+	else
+		body.sanitize_character()
+		mannequin.set_species(preview.species, null, FALSE)
+		mannequin.real_name = preview.real_name
+		mannequin.name = preview.real_name
+		if(mannequin.dna)
+			mannequin.dna.real_name = preview.real_name
+		mannequin.age = preview.age
+		body.copy_to_mob(mannequin)
+		mannequin.weight = preview.weight_vr
+		mannequin.fuzzy = preview.fuzzy
+		mannequin.offset_override = preview.offset_override
+		mannequin.resize(preview.size_multiplier, animate = FALSE, ignore_prefs = TRUE)
+		var/list/traits = get_compatible_species_traits("positive", character = preview)
+		traits += get_compatible_species_traits("neutral", character = preview)
+		traits += get_compatible_species_traits("negative", character = preview)
+		mannequin.custom_species = preview.custom_species
+		var/icon_base = resolve_species_icon_base(preview.species, preview.custom_base)
+		mannequin.species.produceCopy(traits, mannequin, icon_base || preview.custom_base)
+		mannequin.species.blood_color = preview.blood_color
+		mannequin.species.blood_reagents = preview.blood_reagents
+		mannequin.force_update_organs()
+		if(islist(mannequin.descriptors))
+			mannequin.descriptors = preview.body_descriptors.Copy()
+	mannequin.identifying_gender = preview.identifying_gender
+	clothing.sanitize_character()
+	clothing.copy_to_mob(mannequin)
 	ensure_default_tail_style(mannequin)
+
+/datum/preferences/designer_preview/New()
+	return
+
+/datum/preferences/designer_preview/proc/strip_sprite_accessories()
+	h_style = null
+	grad_style = null
+	f_style = "Shaved"
+	ear_style = null
+	ear_secondary_style = null
+	tail_style = "hide species-sprite tail"
+	wing_style = null
+	body_markings = null
+
+/datum/preferences/designer_preview/proc/read_appearance(datum/preferences/source, include_body_markings = TRUE)
+	var/static/list/fields = list(
+		"species", "custom_base", "custom_species", "biological_gender", "identifying_gender", "real_name", "age",
+		"client", "client_ckey", "default_slot", "organ_data", "rlimb_data", "body_descriptors",
+		"pos_traits", "neu_traits", "neg_traits", "digitigrade", "size_multiplier", "weight_vr", "fuzzy", "offset_override",
+		"disabilities", "b_type", "blood_color", "blood_reagents", "s_tone", "r_skin", "g_skin", "b_skin",
+		"r_eyes", "g_eyes", "b_eyes", "synth_color", "synth_markings", "r_synth", "g_synth", "b_synth",
+		"h_style", "r_hair", "g_hair", "b_hair", "grad_style", "r_grad", "g_grad", "b_grad",
+		"f_style", "r_facial", "g_facial", "b_facial", "ear_secondary_style", "ear_secondary_colors",
+		"ear_style", "r_ears", "g_ears", "b_ears", "r_ears2", "g_ears2", "b_ears2", "r_ears3", "g_ears3", "b_ears3",
+		"tail_style", "r_tail", "g_tail", "b_tail", "r_tail2", "g_tail2", "b_tail2", "r_tail3", "g_tail3", "b_tail3",
+		"wing_style", "r_wing", "g_wing", "b_wing", "r_wing2", "g_wing2", "b_wing2", "r_wing3", "g_wing3", "b_wing3",
+		"all_underwear", "all_underwear_metadata", "backbag", "pdachoice", "shoe_hater", "gear", "player_alt_titles",
+		"job_civilian_low", "job_civilian_high", "job_talon_high", "job_medsci_high", "job_engsec_high"
+	)
+	for(var/field in fields)
+		var/value = source.vars[field]
+		vars[field] = islist(value) ? copy_appearance_list(value) : value
+	body_markings = include_body_markings ? source.body_markings : null
+	if(islist(body_markings))
+		body_markings = copy_appearance_list(body_markings)
+
+/datum/preferences/designer_preview/proc/copy_appearance_list(list/source)
+	var/list/result = source.Copy()
+	for(var/i = 1 to source.len)
+		var/key = source[i]
+		if(islist(key))
+			result[i] = copy_appearance_list(key)
+		else if(!isnum(key) && !isnull(key) && islist(source[key]))
+			result[key] = copy_appearance_list(source[key])
+	return result
 
 // Remove the edited custom marking from a mannequin before baking previews (Lira, December 2025)
 /datum/tgui_module/custom_marking_designer/proc/strip_custom_marking_from_mannequin(mob/living/carbon/human/dummy/mannequin/mannequin)
@@ -8481,7 +8554,9 @@ var/global/custom_marking_static_source_digest_complete = TRUE
 			continue
 		var/datum/sprite_accessory/marking/entry_style = body_marking_styles_list?[key]
 		if(!istype(entry_style))
-			entry_style = pruned[key]?["datum"]
+			var/list/entry = pruned[key]
+			if(islist(entry))
+				entry_style = entry["datum"]
 		var/is_custom = istype(entry_style, /datum/sprite_accessory/marking/custom)
 		if(!is_custom && istext(style_name) && key == style_name)
 			is_custom = TRUE

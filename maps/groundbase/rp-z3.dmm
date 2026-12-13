@@ -50,15 +50,6 @@
 	outdoors = 1
 	},
 /area/groundbase/medical/patio)
-"aK" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/floor_decal/steeldecal/steel_decals5,
-/turf/simulated/floor/tiled,
-/area/groundbase/civilian/pilot)
 "aM" = (
 /obj/structure/table/bench/marble,
 /obj/effect/landmark/start/medical,
@@ -164,7 +155,6 @@
 	},
 /area/groundbase/level3/se)
 "bT" = (
-/obj/machinery/portable_atmospherics/canister/oxygen,
 /turf/simulated/floor/tiled,
 /area/groundbase/civilian/pilot)
 "bX" = (
@@ -632,9 +622,6 @@
 /area/shuttle/groundbase/exploration)
 "hE" = (
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
@@ -1700,10 +1687,8 @@
 /turf/simulated/floor/outdoors/sidewalk/slab,
 /area/groundbase/exploration/shuttlepad)
 "sf" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
 /obj/machinery/light,
+/obj/machinery/portable_atmospherics/canister/oxygen,
 /turf/simulated/floor/tiled,
 /area/groundbase/civilian/pilot)
 "sj" = (
@@ -4136,11 +4121,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
 /obj/effect/floor_decal/steeldecal/steel_decals5{
 	dir = 4
+	},
+/obj/structure/cable/yellow{
+	icon_state = "2-4"
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/civilian/pilot)
@@ -4303,6 +4288,8 @@
 /obj/machinery/alarm{
 	dir = 8
 	},
+/obj/machinery/power/apc,
+/obj/structure/cable/yellow,
 /turf/simulated/floor/tiled,
 /area/groundbase/civilian/pilot)
 "Pf" = (
@@ -4502,7 +4489,7 @@
 /turf/simulated/wall,
 /area/groundbase/medical/patient1)
 "Rg" = (
-/obj/structure/table/steel,
+/obj/deployable_teleporter,
 /turf/simulated/floor/tiled,
 /area/groundbase/civilian/pilot)
 "Ri" = (
@@ -5034,13 +5021,14 @@
 /turf/simulated/floor,
 /area/groundbase/medical/patient2)
 "Vr" = (
+/obj/structure/closet/walllocker_double{
+	dir = 8;
+	name = "misc equipment cabinet";
+	pixel_x = -32
+	},
+/obj/item/weapon/storage/box/nifsofts_pilot,
+/obj/item/device/multitool/station_buffered,
 /obj/structure/table/steel,
-/obj/machinery/power/apc{
-	dir = 8
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
 /turf/simulated/floor/tiled,
 /area/groundbase/civilian/pilot)
 "Vw" = (
@@ -5062,9 +5050,6 @@
 	},
 /area/groundbase/medical/patio)
 "VO" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/floor_decal/steeldecal/steel_decals5,
@@ -5105,10 +5090,10 @@
 /turf/simulated/floor/carpet,
 /area/groundbase/medical/cmo)
 "Wi" = (
-/obj/structure/table/steel,
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
+/obj/structure/table/steel,
 /turf/simulated/floor/tiled,
 /area/groundbase/civilian/pilot)
 "Wk" = (
@@ -5250,15 +5235,8 @@
 /turf/simulated/floor/outdoors/sidewalk/slab/virgo3c,
 /area/groundbase/level3/nw)
 "Xv" = (
-/obj/structure/closet/walllocker_double{
-	dir = 8;
-	name = "misc equipment cabinet";
-	pixel_x = -32
-	},
-/obj/item/weapon/storage/box/nifsofts_pilot,
-/obj/item/device/multitool/station_buffered,
-/obj/structure/table/steel,
-/turf/simulated/floor/tiled,
+/obj/machinery/drone_helm,
+/turf/simulated/floor/tiled/monotile,
 /area/groundbase/civilian/pilot)
 "Xz" = (
 /turf/simulated/floor/tiled/dark,
@@ -20038,7 +20016,7 @@ eG
 kj
 ke
 hE
-aK
+VO
 QH
 Ej
 Wt

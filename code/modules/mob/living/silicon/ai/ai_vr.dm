@@ -9,7 +9,7 @@
 	add_language(LANGUAGE_DRUDAKAR,		1)
 	add_language(LANGUAGE_TAVAN,		1)	
 
-/mob/AIize(var/move = TRUE)
+/mob/AIize(var/move = TRUE, var/source_cleanup_delay = 0) // RS Edit: AI Join Disconnect Fix (Lira, December 2026)
 	. = ..()
 	add_language(LANGUAGE_BIRDSONG,		1)
 	add_language(LANGUAGE_SAGARU,		1)

@@ -26,7 +26,9 @@
 "af" = (
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/structure/window/reinforced/full,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/security/main)
 "ag" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -49,20 +51,11 @@
 /turf/simulated/floor/tiled/dark,
 /area/security/armoury)
 "aj" = (
-/obj/machinery/power/emitter{
-	anchored = 1;
-	dir = 1;
-	icon_state = "emitter1";
-	state = 1
+/obj/structure/handrail{
+	dir = 8
 	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/green{
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "ak" = (
 /obj/machinery/shipsensors/fancy_shuttle,
 /turf/simulated/wall/fancy_shuttle/nondense{
@@ -71,9 +64,6 @@
 /area/shuttle/excursion/cockpit)
 "al" = (
 /obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/monotile,
@@ -125,7 +115,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/moonbase/pilotroom)
 "ar" = (
@@ -163,7 +152,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/patient_a)
 "az" = (
@@ -214,7 +202,7 @@
 /turf/simulated/floor/tiled,
 /area/crew_quarters/courtroom)
 "aG" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/stoutbush,
 /obj/machinery/firealarm,
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -246,9 +234,6 @@
 /obj/machinery/camera/network/medbay{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "aL" = (
@@ -270,9 +255,6 @@
 	dir = 4
 	},
 /obj/machinery/light,
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled/eris/techmaint_cargo,
 /area/rnd/xenobiology)
 "aQ" = (
@@ -312,17 +294,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/security/main)
-"aW" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/plating,
-/area/lawoffice/moonbase/iaatwo)
 "aX" = (
 /turf/simulated/floor/glass/reinforced/vacuum/outdoors,
 /area/moonbase/surface/leveltwo/east)
@@ -371,15 +342,16 @@
 	},
 /area/crew_quarters/bar)
 "bf" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 8
+/obj/machinery/door/airlock/engineering{
+	name = "Engine Satellite Shuttle"
 	},
-/turf/simulated/floor/tiled/monotile,
-/area/engineering/engine_room)
+/obj/effect/map_helper/airlock/door/simple,
+/turf/simulated/floor/tiled/steel_ridged,
+/area/shuttle/moonbase/engineering)
 "bg" = (
-/obj/effect/floor_decal/industrial/warning/color/red,
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/obj/effect/floor_decal/industrial/warning/color/yellow,
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "bh" = (
 /obj/structure/closet/emcloset,
 /turf/simulated/floor/tiled,
@@ -392,7 +364,6 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/rnd/research)
 "bk" = (
@@ -429,8 +400,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/plating,
 /area/lawoffice/moonbase/iaatwo)
 "bo" = (
@@ -652,7 +621,6 @@
 	},
 /obj/machinery/requests_console/preset/ce{
 	pixel_x = 28;
-	pixel_y = 0;
 	dir = 8
 	},
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
@@ -667,7 +635,6 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cockpit)
 "bN" = (
@@ -706,27 +673,13 @@
 	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
-"bT" = (
-/obj/machinery/camera/network/engineering{
-	dir = 9
-	},
-/obj/structure/closet/firecloset/full/atmos,
-/turf/simulated/floor/plating,
-/area/engineering/engine_room)
 "bU" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/minitree,
 /obj/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/medical/moonbase/upperlevel)
-"bV" = (
-/obj/structure/railing{
-	dir = 1
-	},
-/obj/structure/lattice,
-/turf/simulated/open,
-/area/engineering/engine_room)
 "bW" = (
 /obj/effect/floor_decal/steeldecal/steel_decals10{
 	dir = 10
@@ -850,8 +803,6 @@
 	name = "External Vent";
 	id = "xenopen2vent"
 	},
-/obj/item/decoration/tinsel/halloween,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
 "cl" = (
@@ -866,17 +817,16 @@
 	},
 /turf/simulated/floor/plating,
 /area/crew_quarters/moonbase/abandonedoffice)
-"cm" = (
-/obj/structure/flora/ausbushes/ppflowers,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
-/area/hallway/arrival/moonbase/main)
 "cn" = (
 /obj/structure/table/fancyblack,
 /turf/simulated/floor/wood,
 /area/bridge/meeting_room)
 "co" = (
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/obj/effect/floor_decal/industrial/warning/color/yellow{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "cq" = (
 /obj/structure/table/woodentable,
 /obj/item/device/flashlight/lamp/green,
@@ -912,13 +862,6 @@
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/bridge/meeting_room)
-"cv" = (
-/obj/effect/floor_decal/steeldecal/steel_decals5{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled,
-/area/hallway/arrival/moonbase/dockingbays)
 "cw" = (
 /obj/effect/floor_decal/corner/paleblue{
 	dir = 10
@@ -934,9 +877,6 @@
 	},
 /obj/effect/floor_decal/milspec/color/orange/half{
 	dir = 4
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
 	},
 /turf/simulated/floor/tiled,
 /area/engineering/aft_hallway)
@@ -1028,11 +968,10 @@
 /turf/simulated/wall/r_wall,
 /area/moonbase/surface/leveltwo/west)
 "cL" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/monotile,
-/area/engineering/engine_room)
+/obj/effect/floor_decal/steeldecal/steel_decals5,
+/obj/effect/floor_decal/industrial/arrows,
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "cM" = (
 /obj/structure/window/reinforced{
 	dir = 4;
@@ -1047,7 +986,6 @@
 /obj/machinery/atmospherics/pipe/zpipe/down/supply,
 /obj/machinery/atmospherics/pipe/zpipe/down/scrubbers,
 /obj/structure/disposalpipe/down,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/monotile,
 /area/rnd/research)
 "cN" = (
@@ -1087,7 +1025,6 @@
 	dir = 4;
 	id = "bridgelockdown"
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/bridge_hallway)
 "cS" = (
@@ -1209,8 +1146,10 @@
 "df" = (
 /obj/structure/window/reinforced/full,
 /obj/structure/flora/ausbushes/pointybush,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0;
+	edge_blending_priority = 0
+	},
 /area/medical/moonbase/traumaward)
 "dg" = (
 /obj/structure/disposalpipe/trunk{
@@ -1235,9 +1174,6 @@
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
-	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "dm" = (
@@ -1284,21 +1220,11 @@
 	},
 /obj/structure/table/steel,
 /obj/item/weapon/storage/box/nifsofts_pilot,
-/obj/item/device/cataloguer/compact,
-/obj/item/device/cataloguer/compact,
 /obj/machinery/camera/network/exploration,
+/obj/item/weapon/paper/dockingcodes/sp,
+/obj/item/weapon/folder/red,
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/pilotroom)
-"dw" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full{
-	id = "cmooffice"
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/plating,
-/area/crew_quarters/heads/cmo)
 "dx" = (
 /obj/effect/floor_decal/milspec/color/red,
 /obj/item/clothing/mask/gas{
@@ -1320,9 +1246,6 @@
 	pixel_y = -3
 	},
 /obj/structure/table/rack/shelf/steel,
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled/dark,
 /area/security/tactical)
 "dy" = (
@@ -1340,7 +1263,6 @@
 /obj/effect/floor_decal/milspec/color/emerald/half{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "dB" = (
@@ -1354,7 +1276,6 @@
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/briefing_room)
 "dC" = (
@@ -1363,14 +1284,12 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "medpsych"
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/medical/psych)
 "dD" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/courtroom)
 "dE" = (
@@ -1426,9 +1345,6 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "dK" = (
@@ -1444,12 +1360,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
-"dL" = (
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
-	},
-/turf/simulated/floor/water/pool,
-/area/crew_quarters/captain/moonbase/bedroom)
 "dM" = (
 /obj/structure/table/darkglass,
 /obj/item/weapon/storage/briefcase,
@@ -1479,8 +1389,6 @@
 /obj/structure/grille,
 /obj/structure/window/reinforced/full/dome,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/garland/halloween/short,
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
 "dS" = (
@@ -1508,9 +1416,6 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/heads/hos)
@@ -1620,8 +1525,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/tinsel/halloween,
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/plating,
 /area/security/main)
 "eh" = (
@@ -1664,7 +1567,6 @@
 /obj/item/weapon/folder/white_rd,
 /obj/item/weapon/folder/white_rd,
 /obj/machinery/keycard_auth{
-	pixel_x = 0;
 	pixel_y = 26
 	},
 /turf/simulated/floor/carpet/purple,
@@ -1701,9 +1603,6 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/moonbase/abandonedoffice)
 "eo" = (
@@ -1716,25 +1615,8 @@
 /obj/machinery/power/apc/hyper{
 	dir = 8
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/dockingbays)
-"ep" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/plating,
-/area/security/tactical)
 "eq" = (
 /obj/effect/floor_decal/emblem/siriuspoint{
 	dir = 4
@@ -1752,14 +1634,14 @@
 /turf/simulated/open,
 /area/crew_quarters/bar)
 "eu" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/machinery/camera/network/engineering{
+/obj/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/obj/effect/floor_decal/milspec/color/orange/half{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "ev" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
@@ -1780,23 +1662,6 @@
 /obj/effect/catwalk_plated/dark,
 /turf/simulated/floor/plating/eris,
 /area/security/main)
-"ex" = (
-/obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/maintenance,
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/steel_ridged,
-/area/maintenance/moonbase/level2/west)
 "ey" = (
 /turf/simulated/floor/carpet/purple,
 /area/maintenance/moonbase/level2/center)
@@ -1808,7 +1673,7 @@
 /turf/simulated/floor/airless/moonbaseplating/outdoors,
 /area/moonbase/surface/leveltwo/north)
 "eB" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/stoutbush,
 /obj/item/device/radio/intercom{
 	dir = 8;
 	pixel_x = -24
@@ -1873,7 +1738,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/security/briefing_room)
 "eI" = (
@@ -1899,25 +1763,12 @@
 /turf/simulated/floor/tiled,
 /area/bridge_hallway)
 "eL" = (
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
+/obj/structure/closet/emcloset,
+/obj/machinery/alarm{
+	dir = 8
 	},
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
-"eM" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level2/center)
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "eN" = (
 /obj/structure/bed/chair/sofa/corp/right,
 /turf/simulated/floor/carpet/purple,
@@ -1963,18 +1814,15 @@
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/groundbase/substation/sci)
-"eY" = (
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
-	},
-/turf/simulated/floor/plating,
-/area/engineering/engine_room)
 "fa" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/universal{
-	dir = 4
+/obj/machinery/embedded_controller/radio/simple_docking_controller{
+	id_tag = "engshuttle_dock";
+	pixel_y = 26;
+	tag_door = "eng_shuttle_airlock"
 	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/obj/machinery/hologram/holopad,
+/turf/simulated/floor/tiled/monotile,
+/area/moonbase/engineering/shuttlepad)
 "fc" = (
 /obj/machinery/computer/ship/sensors/adv,
 /obj/effect/floor_decal/fancy_shuttle{
@@ -2000,9 +1848,6 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/captain/moonbase/office)
@@ -2067,7 +1912,6 @@
 /obj/machinery/firealarm{
 	dir = 8
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/dockingbays)
 "fj" = (
@@ -2110,8 +1954,7 @@
 /obj/structure/bed/padded,
 /obj/item/weapon/bedsheet/medical,
 /obj/structure/sign/painting/public{
-	pixel_x = 30;
-	pixel_y = 0
+	pixel_x = 30
 	},
 /turf/simulated/floor/carpet/tealcarpet,
 /area/medical/patient_b)
@@ -2129,15 +1972,8 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cargo)
-"fs" = (
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
-/turf/simulated/floor/tiled/steel,
-/area/maintenance/moonbase/level2/center)
 "ft" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -2197,9 +2033,6 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cockpit)
 "fy" = (
@@ -2228,12 +2061,23 @@
 /turf/simulated/floor/carpet/purple,
 /area/rnd/rdoffice)
 "fB" = (
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/obj/machinery/door/firedoor/glass,
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/moonbase/engineering/shuttlepad)
 "fC" = (
 /obj/structure/flora/ausbushes/brflowers,
 /obj/structure/window/reinforced/full,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/rnd/workshop)
 "fD" = (
 /obj/structure/toilet{
@@ -2244,13 +2088,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/crew_quarters/captain/moonbase/bedroom)
-"fE" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/plating,
-/area/rnd/workshop)
 "fF" = (
 /obj/machinery/embedded_controller/radio/airlock/docking_port_multi{
 	dir = 4;
@@ -2262,8 +2099,7 @@
 	},
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1;
-	frequency = 1380;
-	id_tag = null
+	frequency = 1380
 	},
 /obj/effect/map_helper/airlock/atmos/chamber_pump,
 /obj/machinery/light/small{
@@ -2296,17 +2132,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/crew_quarters/courtroom)
-"fL" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full/dome,
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 2
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/garland/halloween/short,
-/turf/simulated/floor/plating,
-/area/crew_quarters/bar)
 "fM" = (
 /turf/simulated/wall/r_wall,
 /area/rnd/research_foyer)
@@ -2326,7 +2151,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
 "fR" = (
@@ -2375,18 +2199,9 @@
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 1
 	},
-/obj/structure/table/steel,
-/obj/item/weapon/folder/red,
-/obj/item/weapon/folder/red,
-/obj/item/weapon/paper/dockingcodes/sp,
+/obj/deployable_teleporter,
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/pilotroom)
-"fW" = (
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
-	},
-/turf/simulated/floor/reinforced,
-/area/quartermaster/storage)
 "fX" = (
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/carpet/oracarpet,
@@ -2419,9 +2234,6 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "gc" = (
@@ -2436,8 +2248,9 @@
 "gd" = (
 /obj/structure/flora/ausbushes/lavendergrass,
 /obj/structure/window/reinforced/full,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/security/main)
 "ge" = (
 /obj/structure/cable/cyan{
@@ -2457,22 +2270,10 @@
 /obj/machinery/firealarm,
 /obj/machinery/button/windowtint/multitint{
 	id = "capoffice";
-	pixel_x = 0;
 	pixel_y = 24
 	},
 /turf/simulated/floor/wood,
 /area/crew_quarters/captain/moonbase/office)
-"gh" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/crew_quarters/moonbase/pilotroom)
 "gi" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -2496,7 +2297,9 @@
 "gk" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/window/reinforced/full,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/rnd/workshop)
 "gm" = (
 /obj/effect/floor_decal/milspec/color/blue,
@@ -2511,18 +2314,12 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "go" = (
 /obj/effect/map_effect/interval/effect_emitter/steam,
 /obj/machinery/light{
 	dir = 1
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
 	},
 /turf/simulated/floor/water/pool,
 /area/crew_quarters/captain/moonbase/bedroom)
@@ -2547,28 +2344,10 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/maintenance/moonbase/level2/center)
-"gs" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/effect/floor_decal/milspec/monotile/moonbase,
-/obj/effect/floor_decal/milspec/monotile/moonbase,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level2/center)
 "gt" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/cable/pink{
 	icon_state = "4-8"
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/tactical)
@@ -2605,16 +2384,6 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cargo)
-"gw" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full/dome,
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 2
-	},
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/crew_quarters/bar)
 "gA" = (
 /turf/simulated/wall/r_wall,
 /area/moonbase/surface/leveltwo/east)
@@ -2638,18 +2407,13 @@
 	id = "armoryaccess";
 	name = "Armory"
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/dark,
 /area/security/armoury)
 "gE" = (
 /obj/structure/cable/pink{
 	icon_state = "32-2"
 	},
-/obj/machinery/atmospherics/pipe/zpipe/down/scrubbers{
-	dir = 2
-	},
+/obj/machinery/atmospherics/pipe/zpipe/down/scrubbers,
 /obj/machinery/atmospherics/pipe/zpipe/down/supply,
 /obj/structure/disposalpipe/down{
 	dir = 2
@@ -2657,7 +2421,7 @@
 /turf/simulated/floor/tiled/monotile,
 /area/security/main)
 "gF" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/stoutbush,
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 5
 	},
@@ -2671,10 +2435,6 @@
 	dir = 4
 	},
 /obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/tinsel/halloween{
 	dir = 8
 	},
 /turf/simulated/floor/plating,
@@ -2704,15 +2464,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
-"gJ" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full{
-	id = "hos"
-	},
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/plating,
-/area/crew_quarters/heads/hos)
 "gK" = (
 /obj/structure/cable{
 	icon_state = "2-4"
@@ -2775,9 +2526,6 @@
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/steel_ridged,
@@ -2879,9 +2627,6 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/workshop)
 "hd" = (
@@ -2958,13 +2703,8 @@
 	dir = 4
 	},
 /obj/structure/lattice,
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/open,
 /area/medical/moonbase/traumaward)
-"hj" = (
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled,
-/area/crew_quarters/courtroom)
 "hk" = (
 /obj/effect/floor_decal/corner/lightgrey{
 	dir = 5
@@ -3012,7 +2752,6 @@
 	},
 /obj/structure/table/woodentable,
 /obj/structure/flora/pottedplant/small{
-	pixel_x = 0;
 	pixel_y = 12
 	},
 /turf/simulated/floor/tiled/eris/steel/brown_platform,
@@ -3057,18 +2796,8 @@
 "hv" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4;
-	pixel_x = 12
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/hallway/moonbase/northhall)
-"hw" = (
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/monotile,
-/area/rnd/xenobiology)
 "hy" = (
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level2/west)
@@ -3082,7 +2811,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/quartermaster/storage)
 "hA" = (
@@ -3188,25 +2916,14 @@
 	pixel_x = -32
 	},
 /obj/machinery/requests_console/preset/hos{
-	pixel_x = 0;
 	pixel_y = 28
 	},
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/machinery/keycard_auth{
-	pixel_x = 28;
-	pixel_y = 0
+	pixel_x = 28
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/crew_quarters/heads/hos)
-"hN" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "hO" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -3341,8 +3058,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/sign/department/xenolab{
-	pixel_x = -32;
-	pixel_y = 0
+	pixel_x = -32
 	},
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled,
@@ -3389,9 +3105,6 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cargo)
 "if" = (
@@ -3427,15 +3140,11 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
 	},
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/dockingbays)
@@ -3462,21 +3171,10 @@
 "in" = (
 /obj/effect/floor_decal/milspec/color/blue/half,
 /obj/machinery/status_display{
-	pixel_y = -32;
-	pixel_x = 0
+	pixel_y = -32
 	},
 /turf/simulated/floor/tiled,
 /area/bridge_hallway)
-"io" = (
-/obj/machinery/field_generator{
-	anchored = 1;
-	state = 1
-	},
-/obj/effect/floor_decal/industrial/warning/color/red{
-	dir = 9
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "ip" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -3487,7 +3185,6 @@
 /obj/machinery/door/airlock/angled_tgmc{
 	req_one_access = list(19,43,67)
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/general)
 "iq" = (
@@ -3500,7 +3197,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/security/moonbase/legal)
 "ir" = (
@@ -3586,14 +3282,12 @@
 "iC" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4;
-	frequency = 1380;
-	id_tag = null
+	frequency = 1380
 	},
 /obj/effect/map_helper/airlock/atmos/chamber_pump,
 /obj/effect/map_helper/airlock/sensor/chamber_sensor,
 /obj/machinery/airlock_sensor{
 	frequency = 1380;
-	id_tag = null;
 	pixel_y = -25
 	},
 /obj/machinery/embedded_controller/radio/airlock/docking_port{
@@ -3624,11 +3318,6 @@
 /obj/structure/railing/grey,
 /turf/simulated/floor/water/indoors,
 /area/bridge_hallway)
-"iF" = (
-/obj/effect/map_helper/airlock/atmos/chamber_pump,
-/obj/machinery/atmospherics/unary/vent_pump/high_volume,
-/turf/simulated/floor/tiled/eris/dark/danger,
-/area/engineering/engine_room)
 "iG" = (
 /obj/machinery/door/firedoor/glass,
 /obj/effect/map_helper/airlock/door/int_door,
@@ -3643,7 +3332,6 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
@@ -3651,9 +3339,6 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/eris/dark/danger,
@@ -3669,12 +3354,6 @@
 /area/security/moonbase/legal)
 "iJ" = (
 /obj/machinery/light,
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
-	},
 /turf/simulated/open,
 /area/engineering/aft_hallway)
 "iK" = (
@@ -3763,28 +3442,8 @@
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/rnd/xenobiology)
-"iV" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
-/turf/simulated/floor/plating,
-/area/engineering/engine_room)
 "iW" = (
 /obj/structure/lattice,
 /obj/machinery/atmospherics/unary/vent_pump/on{
@@ -3823,7 +3482,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
 "jb" = (
@@ -3871,8 +3529,7 @@
 	},
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1;
-	frequency = 1380;
-	id_tag = null
+	frequency = 1380
 	},
 /obj/effect/map_helper/airlock/atmos/chamber_pump,
 /obj/machinery/light/small{
@@ -3933,11 +3590,9 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "medpsych"
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
 	},
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
 /area/medical/psych)
 "jl" = (
 /turf/simulated/wall/fancy_shuttle/window{
@@ -3950,13 +3605,11 @@
 "jo" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1;
-	frequency = 1380;
-	id_tag = null
+	frequency = 1380
 	},
 /obj/machinery/airlock_sensor{
 	dir = 4;
 	frequency = 1380;
-	id_tag = null;
 	pixel_x = -25
 	},
 /obj/effect/map_helper/airlock/atmos/chamber_pump,
@@ -3971,8 +3624,7 @@
 /obj/item/device/radio/intercom{
 	dir = 1;
 	name = "Station Intercom (General)";
-	pixel_y = 22;
-	pixel_x = 0
+	pixel_y = 22
 	},
 /turf/simulated/floor/carpet/tealcarpet,
 /area/crew_quarters/heads/cmo)
@@ -3992,6 +3644,9 @@
 /obj/machinery/light{
 	dir = 8
 	},
+/obj/structure/closet/secure_closet/pilot,
+/obj/item/weapon/tank/jetpack/carbondioxide,
+/obj/item/device/cataloguer/compact,
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/pilotroom)
 "ju" = (
@@ -4025,25 +3680,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/white,
 /area/medical/moonbase/upperlevel)
-"jy" = (
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/machinery/door/firedoor/glass/hidden/steel{
-	dir = 1
-	},
-/obj/effect/floor_decal/milspec/color/orange/corner{
-	dir = 8
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
-"jz" = (
-/obj/effect/floor_decal/milspec/color/red/half,
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
-/turf/simulated/floor/tiled/dark,
-/area/security/main)
 "jA" = (
 /obj/effect/floor_decal/milspec/color/emerald/half,
 /obj/structure/table/reinforced,
@@ -4068,7 +3704,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/heads/chief)
 "jD" = (
@@ -4084,17 +3719,6 @@
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/crew_quarters/captain/moonbase/office)
-"jG" = (
-/obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/glass_external,
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/effect/map_helper/airlock/door/int_door,
-/obj/machinery/atmospherics/pipe/manifold/hidden,
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled/steel_ridged,
-/area/engineering/engine_room)
 "jH" = (
 /obj/structure/table/steel,
 /obj/item/weapon/storage/toolbox/mechanical{
@@ -4141,18 +3765,6 @@
 	},
 /turf/simulated/floor/tiled/milspec,
 /area/quartermaster/storage)
-"jO" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/machinery/door/firedoor/glass/hidden/steel{
-	dir = 2
-	},
-/obj/effect/floor_decal/milspec/color/orange/corner{
-	dir = 4
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "jP" = (
 /obj/effect/floor_decal/steeldecal/steel_decals5{
 	dir = 4
@@ -4189,7 +3801,6 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/checkpoint2)
 "jS" = (
@@ -4224,15 +3835,11 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/dockingbays)
@@ -4299,24 +3906,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/ward)
-"kf" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/plating,
-/area/crew_quarters/coffee_shop)
-"kg" = (
-/obj/effect/floor_decal/industrial/warning/color/red{
-	dir = 1
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "kh" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
@@ -4327,7 +3916,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/hallway/arrival/moonbase/dockingbays)
 "ki" = (
@@ -4396,17 +3984,6 @@
 	},
 /turf/simulated/floor/tiled/eris/steel/bar_light,
 /area/crew_quarters/moonbase/maintbar)
-"kt" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/plating,
-/area/crew_quarters/coffee_shop)
 "kv" = (
 /obj/structure/railing/grey{
 	dir = 1
@@ -4427,7 +4004,6 @@
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full/dome,
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
 "kz" = (
@@ -4505,7 +4081,6 @@
 /obj/structure/cable{
 	icon_state = "32-2"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/monotile,
 /area/security/moonbase/legal)
 "kJ" = (
@@ -4594,7 +4169,7 @@
 	pixel_x = 4;
 	pixel_y = 38
 	},
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/stoutbush,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
@@ -4614,7 +4189,6 @@
 	frequency = 1379;
 	master_tag = "xenobio_airlock_control";
 	name = "Xenobiology Access Button";
-	req_access = null;
 	req_one_access = list(47,55);
 	pixel_y = 24
 	},
@@ -4628,9 +4202,6 @@
 	dir = 8
 	},
 /obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/steel_ridged,
@@ -4657,13 +4228,11 @@
 /obj/effect/map_helper/airlock/sensor/chamber_sensor,
 /obj/machinery/airlock_sensor{
 	frequency = 1380;
-	id_tag = null;
 	pixel_y = -25
 	},
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8;
-	frequency = 1380;
-	id_tag = null
+	frequency = 1380
 	},
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/dockingbays)
@@ -4765,7 +4334,6 @@
 	dir = 8
 	},
 /obj/structure/window/reinforced,
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/security/moonbase/legal)
 "lk" = (
@@ -4796,6 +4364,10 @@
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 10
 	},
+/obj/machinery/alarm{
+	dir = 4
+	},
+/obj/item/device/cataloguer/compact,
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/pilotroom)
 "lo" = (
@@ -4819,12 +4391,8 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/dockingbays)
@@ -4845,8 +4413,7 @@
 /obj/structure/bed/padded,
 /obj/item/weapon/bedsheet/medical,
 /obj/structure/sign/painting/public{
-	pixel_x = -30;
-	pixel_y = 0
+	pixel_x = -30
 	},
 /turf/simulated/floor/carpet/tealcarpet,
 /area/medical/patient_a)
@@ -4924,15 +4491,6 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cockpit)
-"lE" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/effect/floor_decal/milspec/color/orange/corner{
-	dir = 8
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "lF" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
@@ -4977,14 +4535,11 @@
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "lN" = (
-/obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/glass_external,
-/obj/effect/map_helper/airlock/door/ext_door,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
+/obj/structure/closet/emergsuit_wall{
+	pixel_y = 32
 	},
-/turf/simulated/floor/tiled/steel_ridged,
-/area/engineering/engine_room)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "lO" = (
 /obj/structure/railing/grey{
 	dir = 8
@@ -5030,23 +4585,6 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cargo)
-"lT" = (
-/obj/machinery/power/smes/buildable{
-	RCon_tag = "Engine - Core";
-	charge = 2e+006;
-	input_attempt = 1;
-	input_level = 200000;
-	name = "Engine";
-	output_level = 250000
-	},
-/obj/structure/cable/green{
-	icon_state = "0-8"
-	},
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/simulated/floor/plating,
-/area/engineering/engine_room)
 "lU" = (
 /obj/structure/table/hardwoodtable,
 /obj/machinery/chemical_dispenser/bar_alc/full{
@@ -5078,7 +4616,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/moonbase/pilotroom)
 "lX" = (
@@ -5099,7 +4636,6 @@
 "lY" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/hallway/arrival/moonbase/dockingbays)
 "lZ" = (
@@ -5178,26 +4714,23 @@
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "mh" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
 /obj/effect/floor_decal/milspec/color/orange/half{
-	dir = 8
+	dir = 1
 	},
 /turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/area/moonbase/engineering/shuttlepad)
 "mi" = (
-/obj/structure/railing{
-	dir = 8
-	},
 /obj/machinery/atmospherics/pipe/zpipe/down/supply{
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/zpipe/down/scrubbers{
 	dir = 1
 	},
-/obj/machinery/camera/network/engineering{
-	dir = 9
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/structure/cable/orange{
+	icon_state = "32-1"
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/engineering/aft_hallway)
@@ -5246,12 +4779,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/rnd/workshop)
-"mp" = (
-/obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/maintenance,
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled/steel_ridged,
-/area/maintenance/moonbase/level2/center)
 "mq" = (
 /obj/structure/table/glass,
 /obj/item/weapon/folder/yellow,
@@ -5265,7 +4792,6 @@
 /obj/effect/floor_decal/milspec/color/emerald/half{
 	dir = 1
 	},
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/tiled,
 /area/rnd/research_foyer)
 "ms" = (
@@ -5374,21 +4900,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/security/armoury)
-"mB" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "mC" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -5399,19 +4910,6 @@
 /obj/structure/table/steel_reinforced,
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/general)
-"mD" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level2/center)
 "mE" = (
 /turf/simulated/floor/tiled,
 /area/security/moonbase/legal)
@@ -5448,13 +4946,10 @@
 /area/rnd/xenobiology)
 "mM" = (
 /obj/machinery/door/firedoor/glass,
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/moonbase/upperlevel)
 "mN" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/stoutbush,
 /obj/machinery/light{
 	dir = 8
 	},
@@ -5502,9 +4997,6 @@
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/steel_ridged,
@@ -5578,8 +5070,7 @@
 	dir = 8
 	},
 /obj/structure/sign/department/armory{
-	pixel_x = -32;
-	pixel_y = 0
+	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/security/main)
@@ -5604,8 +5095,7 @@
 /obj/item/modular_computer/console/preset/command,
 /obj/item/device/radio/intercom/department/security{
 	dir = 1;
-	pixel_y = 35;
-	pixel_x = 0
+	pixel_y = 35
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/crew_quarters/heads/hos)
@@ -5619,7 +5109,7 @@
 /turf/simulated/floor/tiled/dark,
 /area/security/main)
 "nj" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/minitree,
 /obj/machinery/light{
 	dir = 4
 	},
@@ -5632,7 +5122,6 @@
 /obj/machinery/firealarm{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "nl" = (
@@ -5658,16 +5147,6 @@
 /obj/structure/bed/chair/wheelchair,
 /turf/simulated/floor/tiled/white,
 /area/medical/medbay_primary_storage)
-"nn" = (
-/obj/machinery/field_generator{
-	anchored = 1;
-	state = 1
-	},
-/obj/effect/floor_decal/industrial/warning/color/red{
-	dir = 10
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "no" = (
 /obj/machinery/door/airlock/command{
 	req_one_access = null
@@ -5694,7 +5173,6 @@
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/security/briefing_room)
 "nr" = (
@@ -5702,7 +5180,6 @@
 	req_one_access = list(5)
 	},
 /obj/machinery/door/firedoor/glass,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/ward)
 "ns" = (
@@ -5743,21 +5220,6 @@
 /obj/machinery/computer/timeclock/premade/east,
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
-"ny" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
-/turf/simulated/floor/plating,
-/area/hallway/moonbase/central)
 "nz" = (
 /obj/machinery/door/window/brigdoor/eastleft{
 	req_access = null
@@ -5768,12 +5230,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
-"nC" = (
-/obj/structure/cable/green{
-	icon_state = "2-4"
-	},
-/turf/simulated/floor/plating,
-/area/engineering/engine_room)
 "nD" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel,
 /obj/structure/fuel_port{
@@ -5945,18 +5401,6 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/general)
-"nS" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/garland/halloween/short,
-/turf/simulated/floor/plating,
-/area/crew_quarters/coffee_shop)
 "nT" = (
 /obj/machinery/suit_cycler/pilot,
 /obj/effect/floor_decal/fancy_shuttle{
@@ -5966,7 +5410,6 @@
 /area/shuttle/excursion/cargo)
 "nU" = (
 /obj/item/weapon/storage/firstaid/mkIhypokit{
-	pixel_x = 0;
 	pixel_y = 10
 	},
 /obj/item/weapon/storage/firstaid/mkIhypokit{
@@ -6000,7 +5443,6 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/moonbase/pilotroom)
 "nW" = (
@@ -6030,9 +5472,6 @@
 	name = "Research";
 	req_one_access = list(47)
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/research)
 "nY" = (
@@ -6048,7 +5487,6 @@
 	id_tint = "cmooffice";
 	req_one_access = list(40)
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/heads/cmo)
 "ob" = (
@@ -6114,12 +5552,6 @@
 	},
 /turf/simulated/floor/wood/alt/panel,
 /area/security/detectives_office)
-"oi" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden{
-	dir = 4
-	},
-/turf/simulated/wall/r_wall,
-/area/engineering/engine_room)
 "oj" = (
 /obj/structure/railing{
 	dir = 1
@@ -6156,8 +5588,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/sign/painting/public{
-	pixel_x = -30;
-	pixel_y = 0
+	pixel_x = -30
 	},
 /turf/simulated/floor/carpet/purple,
 /area/rnd/rdoffice)
@@ -6174,7 +5605,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/research)
 "op" = (
@@ -6272,38 +5702,23 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/heads/cmo)
-"oz" = (
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/wall/r_wall,
-/area/rnd/research)
 "oA" = (
 /obj/structure/catwalk,
 /obj/structure/lattice,
 /turf/simulated/open/vacuum/outdoors,
 /area/moonbase/surface/leveltwo/south)
 "oB" = (
-/obj/machinery/airlock_sensor/airlock_exterior{
-	dir = 1;
-	pixel_x = 0;
-	pixel_y = -24
+/obj/effect/floor_decal/industrial/warning/color/yellow{
+	dir = 8
 	},
-/obj/effect/map_helper/airlock/sensor/ext_sensor,
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "oD" = (
 /obj/effect/catwalk_plated,
 /turf/simulated/open,
 /area/hallway/moonbase/central)
-"oE" = (
-/obj/machinery/power/tesla_coil/collector,
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "oF" = (
 /obj/structure/cable/cyan{
 	icon_state = "2-8"
@@ -6381,18 +5796,11 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/plating,
 /area/crew_quarters/moonbase/pilotroom)
 "oN" = (
 /obj/machinery/gateway{
 	dir = 9
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/ai_monitored/storage/emergency/eva)
@@ -6424,17 +5832,6 @@
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/crew_quarters/heads/hos)
-"oT" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/plating,
-/area/security/detectives_office)
 "oU" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_medical/polarized{
@@ -6454,21 +5851,8 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/psych)
-"oV" = (
-/obj/effect/floor_decal/milspec/color/red/half{
-	dir = 8
-	},
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled/dark,
-/area/security/main)
 "oW" = (
 /obj/structure/cable/cyan{
 	icon_state = "2-8"
@@ -6513,9 +5897,6 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
-	},
 /turf/simulated/floor/tiled/eris/techmaint_cargo,
 /area/rnd/xenobiology)
 "pb" = (
@@ -6526,7 +5907,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/hallway/arrival/moonbase/main)
 "pc" = (
@@ -6663,7 +6043,6 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/general)
 "pr" = (
@@ -6672,9 +6051,6 @@
 	network = list("Xenobiology")
 	},
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
-	},
 /turf/simulated/floor/tiled/eris/techmaint_cargo,
 /area/rnd/xenobiology)
 "ps" = (
@@ -6782,12 +6158,6 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cargo)
-"pG" = (
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "pH" = (
 /obj/machinery/atmospherics/portables_connector/fuel{
 	dir = 4
@@ -6833,12 +6203,9 @@
 /turf/simulated/floor/tiled/white,
 /area/medical/moonbase/upperlevel)
 "pM" = (
-/obj/machinery/power/tesla_coil,
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/obj/effect/floor_decal/industrial/warning/color/corner/yellow,
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "pO" = (
 /obj/structure/table/woodentable,
 /obj/effect/floor_decal/milspec/color/blue,
@@ -6889,7 +6256,6 @@
 	frequency = 1379;
 	master_tag = "xenobio_airlock_control";
 	name = "Xenobiology Access Button";
-	req_access = null;
 	req_one_access = list(47,55);
 	pixel_y = 24
 	},
@@ -6903,9 +6269,6 @@
 	dir = 8
 	},
 /obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
@@ -6945,9 +6308,6 @@
 	},
 /obj/effect/floor_decal/milspec/color/emerald/half,
 /obj/effect/floor_decal/milspec/hatchmarks,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "pV" = (
@@ -6996,9 +6356,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/moonbase/serverroom)
 "qb" = (
@@ -7043,14 +6400,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/crew_quarters/captain/moonbase/bedroom)
-"qg" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full/dome,
-/obj/item/decoration/garland/halloween/short,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/plating,
-/area/crew_quarters/bar)
 "qh" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
@@ -7096,9 +6445,6 @@
 /area/rnd/rdoffice)
 "ql" = (
 /obj/machinery/door/firedoor/glass,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/research_foyer)
 "qm" = (
@@ -7126,7 +6472,6 @@
 /area/crew_quarters/moonbase/abandonedoffice)
 "qo" = (
 /obj/structure/sign/warning/vacuum{
-	pixel_x = 0;
 	pixel_y = 32
 	},
 /turf/simulated/floor/glass/reinforced/vacuum/outdoors,
@@ -7193,9 +6538,6 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/general)
 "qw" = (
@@ -7256,16 +6598,10 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/floor/tiled/eris/techmaint_cargo,
 /area/rnd/xenobiology)
 "qE" = (
 /obj/machinery/door/firedoor/glass,
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/main)
 "qG" = (
@@ -7305,15 +6641,12 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 2
 	},
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/orientaltree,
 /turf/simulated/floor/carpet/blue,
 /area/medical/psych)
 "qJ" = (
 /obj/effect/floor_decal/milspec/color/emerald/half{
 	dir = 10
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
 	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
@@ -7346,15 +6679,14 @@
 	},
 /area/shuttle/excursion/cargo)
 "qM" = (
-/obj/machinery/light/floortube{
-	pixel_x = 0;
-	pixel_y = -5
+/obj/structure/handrail{
+	dir = 8
 	},
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
+/obj/structure/closet/emergsuit_wall{
+	pixel_y = 32
 	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "qN" = (
 /obj/structure/table/steel,
 /obj/item/device/integrated_circuit_printer,
@@ -7437,7 +6769,6 @@
 /obj/machinery/door/blast/shutters{
 	id = "arrivalscheckpoint"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/plating,
 /area/security/checkpoint2)
 "qU" = (
@@ -7483,28 +6814,11 @@
 	fancy_shuttle_tag = "explo"
 	},
 /area/shuttle/excursion/cargo)
-"qX" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
-/turf/simulated/floor/plating,
-/area/engineering/engine_room)
 "qY" = (
 /obj/effect/floor_decal/steeldecal/steel_decals5,
 /obj/machinery/item_bank{
 	dir = 8;
-	pixel_x = 26;
-	pixel_y = 0
+	pixel_x = 26
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
@@ -7515,7 +6829,6 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 4
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
 "ra" = (
@@ -7526,19 +6839,8 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/detectives_office)
-"rb" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "rc" = (
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 8
@@ -7594,7 +6896,6 @@
 	id_tint = "rdoffice";
 	req_access = list(30)
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/rdoffice)
 "rj" = (
@@ -7610,9 +6911,6 @@
 	},
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/general)
@@ -7682,11 +6980,8 @@
 "rt" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
+/obj/structure/cable/orange{
+	icon_state = "1-2"
 	},
 /turf/simulated/floor/tiled,
 /area/engineering/aft_hallway)
@@ -7748,9 +7043,6 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/ai_monitored/storage/emergency/eva)
@@ -7856,9 +7148,6 @@
 	locked = 1;
 	req_access = list(39)
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
 "rO" = (
@@ -7884,7 +7173,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/security/moonbase/legal)
 "rQ" = (
@@ -7919,7 +7207,7 @@
 /turf/simulated/floor/tiled/dark,
 /area/security/tactical)
 "rT" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/minitree,
 /turf/simulated/floor/carpet/tealcarpet,
 /area/crew_quarters/heads/cmo)
 "rU" = (
@@ -7960,18 +7248,8 @@
 /obj/structure/railing/grey{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/monotile,
 /area/security/moonbase/legal)
-"sc" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/effect/floor_decal/milspec/color/orange/half{
-	dir = 4
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "sd" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
@@ -7982,7 +7260,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level2/west)
 "se" = (
@@ -8009,7 +7286,6 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "hos"
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/heads/hos)
 "sh" = (
@@ -8098,12 +7374,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/medbay_primary_storage)
-"sw" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled,
-/area/crew_quarters/courtroom)
 "sx" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
@@ -8131,14 +7401,10 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "patient2"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/plating,
 /area/medical/patient_b)
 "sC" = (
 /obj/structure/displaycase,
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/floor/wood,
 /area/crew_quarters/captain/moonbase/office)
 "sD" = (
@@ -8174,7 +7440,6 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/tiled,
 /area/crew_quarters/courtroom)
 "sG" = (
@@ -8199,16 +7464,6 @@
 /obj/structure/bed/chair/comfy,
 /turf/simulated/floor/wood,
 /area/crew_quarters/coffee_shop)
-"sK" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/floor_decal/milspec/color/orange/half{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "sL" = (
 /obj/structure/table/darkglass,
 /obj/machinery/computer/skills,
@@ -8266,7 +7521,7 @@
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "sS" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/stoutbush,
 /obj/item/device/radio/intercom{
 	dir = 1;
 	name = "Station Intercom (General)";
@@ -8317,9 +7572,6 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/carpet/blue2,
 /area/crew_quarters/heads/hos)
 "sY" = (
@@ -8360,7 +7612,6 @@
 	name = "fancy table"
 	},
 /obj/machinery/requests_console/preset/rd{
-	pixel_x = 0;
 	pixel_y = 28
 	},
 /turf/simulated/floor/carpet/purple,
@@ -8384,9 +7635,6 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/rdoffice)
 "tf" = (
@@ -8407,11 +7655,6 @@
 	},
 /turf/simulated/floor/tiled/eris/steel/bar_light,
 /area/crew_quarters/moonbase/maintbar)
-"ti" = (
-/obj/structure/grille,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "tj" = (
 /obj/structure/table/woodentable,
 /turf/simulated/floor/carpet/oracarpet,
@@ -8440,12 +7683,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled/dark,
 /area/security/armoury)
-"tn" = (
-/obj/structure/cable/yellow{
-	icon_state = "2-8"
-	},
-/turf/simulated/floor/tiled/monotile,
-/area/engineering/engine_room)
 "to" = (
 /obj/effect/floor_decal/steeldecal/steel_decals10{
 	dir = 10
@@ -8514,14 +7751,11 @@
 /turf/simulated/floor/tiled/dark,
 /area/security/armoury)
 "tt" = (
-/obj/structure/cable/green{
-	icon_state = "1-8"
-	},
-/obj/effect/floor_decal/milspec/color/orange/corner{
+/obj/machinery/camera/network/engineering{
 	dir = 1
 	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "tu" = (
 /obj/machinery/portable_atmospherics/hydroponics,
 /turf/simulated/floor/tiled/monotile,
@@ -8576,7 +7810,6 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/heads/cmo)
 "tA" = (
@@ -8585,7 +7818,6 @@
 	dir = 9
 	},
 /obj/structure/sign/department/conference_room{
-	pixel_x = 0;
 	pixel_y = 32
 	},
 /turf/simulated/floor/tiled,
@@ -8623,12 +7855,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
-"tF" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "tG" = (
 /obj/effect/floor_decal/techfloor/orange{
 	dir = 5
@@ -8722,11 +7948,9 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/main)
 "tR" = (
@@ -8797,7 +8021,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level2/east)
 "ug" = (
@@ -8819,12 +8042,6 @@
 /obj/structure/bed/chair,
 /turf/simulated/floor/tiled/dark,
 /area/lawoffice/moonbase/iaatwo)
-"ui" = (
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 6
-	},
-/turf/simulated/wall/r_wall,
-/area/engineering/engine_room)
 "uj" = (
 /obj/machinery/light,
 /turf/simulated/floor/wood,
@@ -8832,9 +8049,6 @@
 "uk" = (
 /obj/machinery/light{
 	dir = 4
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
 	},
 /turf/simulated/floor/reinforced,
 /area/quartermaster/storage)
@@ -8857,9 +8071,6 @@
 /obj/machinery/door/blast/regular{
 	id = "exploeva"
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/monotile,
 /area/ai_monitored/storage/emergency/eva)
 "up" = (
@@ -8869,13 +8080,6 @@
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/crew_quarters/captain/moonbase/bedroom)
-"uq" = (
-/obj/machinery/light/floortube{
-	dir = 1;
-	pixel_y = 6
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "us" = (
 /obj/machinery/alarm,
 /turf/simulated/floor/tiled/steel_dirty,
@@ -8890,7 +8094,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/security/checkpoint2)
 "uu" = (
@@ -8932,7 +8135,6 @@
 /obj/effect/floor_decal/emblem/siriuspoint{
 	dir = 5
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
 "uy" = (
@@ -8947,12 +8149,6 @@
 "uA" = (
 /obj/machinery/gateway{
 	dir = 5
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
 	},
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/ai_monitored/storage/emergency/eva)
@@ -9014,11 +8210,6 @@
 	},
 /turf/simulated/open/vacuum/outdoors,
 /area/moonbase/surface/leveltwo/south)
-"uL" = (
-/obj/structure/flora/ausbushes/lavendergrass,
-/obj/structure/window/reinforced/full,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
-/area/security/main)
 "uM" = (
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
@@ -9036,15 +8227,11 @@
 	},
 /area/shuttle/excursion/cargo)
 "uO" = (
-/obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/glass_external,
-/obj/effect/map_helper/airlock/door/int_door,
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 5
+/obj/structure/handrail{
+	dir = 1
 	},
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled/steel_ridged,
-/area/engineering/engine_room)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "uQ" = (
 /obj/structure/bed/chair/sofa/corp{
 	dir = 4
@@ -9071,7 +8258,7 @@
 /turf/simulated/floor/carpet/tealcarpet,
 /area/crew_quarters/heads/cmo)
 "uT" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/stoutbush,
 /obj/structure/disposalpipe/trunk{
 	dir = 4
 	},
@@ -9083,17 +8270,17 @@
 "uU" = (
 /obj/structure/table/woodentable,
 /obj/structure/flora/pottedplant/smallcactus{
-	pixel_x = 0;
 	pixel_y = 12
 	},
 /turf/simulated/floor/tiled/eris/steel/brown_platform,
 /area/crew_quarters/bar)
 "uV" = (
-/obj/effect/floor_decal/industrial/warning/color/red{
-	dir = 8
+/obj/effect/floor_decal/industrial/warning/color/corner/yellow{
+	dir = 4
 	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/obj/effect/floor_decal/milspec/color/orange/half,
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "uW" = (
 /obj/random/vendordrink,
 /turf/simulated/floor/carpet,
@@ -9154,19 +8341,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/white,
 /area/medical/moonbase/upperlevel)
-"vh" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/hallway/arrival/moonbase/teleporter)
 "vi" = (
 /obj/machinery/button/remote/blast_door{
 	dir = 8;
@@ -9180,16 +8354,10 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cargo)
 "vj" = (
 /obj/effect/floor_decal/milspec/color/red/half,
-/obj/structure/closet/secure_closet/pilot,
-/obj/item/weapon/tank/jetpack/carbondioxide,
-/obj/machinery/alarm{
-	dir = 1
-	},
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/pilotroom)
 "vl" = (
@@ -9235,12 +8403,6 @@
 	},
 /turf/simulated/floor/tiled/eris/steel/brown_platform,
 /area/crew_quarters/bar)
-"vq" = (
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "vr" = (
 /obj/structure/table/steel,
 /obj/machinery/recharger,
@@ -9264,9 +8426,6 @@
 	dir = 1;
 	req_one_access = list(5);
 	name = "Medbay"
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/moonbase/upperlevel)
@@ -9292,11 +8451,10 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cargo)
 "vx" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/orientaltree,
 /turf/simulated/floor/carpet/blue2,
 /area/bridge/meeting_room)
 "vy" = (
@@ -9324,15 +8482,6 @@
 	fancy_shuttle_tag = "explo"
 	},
 /area/shuttle/excursion/cargo)
-"vB" = (
-/obj/machinery/power/terminal{
-	dir = 1
-	},
-/obj/structure/cable/yellow{
-	icon_state = "0-2"
-	},
-/turf/simulated/floor/plating,
-/area/engineering/engine_room)
 "vC" = (
 /obj/machinery/door/blast/regular{
 	dir = 4
@@ -9365,11 +8514,7 @@
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 1
 	},
-/obj/structure/table/steel,
-/obj/item/weapon/paper_bin{
-	pixel_y = 4
-	},
-/obj/item/weapon/pen,
+/obj/machinery/drone_helm,
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/pilotroom)
 "vG" = (
@@ -9413,9 +8558,6 @@
 	},
 /obj/machinery/disposal/wall/cleaner{
 	dir = 8
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/crew_quarters/captain/moonbase/bedroom)
@@ -9477,10 +8619,6 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4;
-	pixel_x = 12
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/hallway/moonbase/northhall)
@@ -9544,27 +8682,12 @@
 	dir = 8
 	},
 /obj/random/paicard{
-	pixel_x = 0;
 	pixel_y = 6
 	},
 /turf/simulated/floor/outdoors/newdirt{
 	outdoors = 0
 	},
 /area/crew_quarters/bar)
-"wa" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/structure/cable/green{
-	icon_state = "0-4"
-	},
-/obj/machinery/power/emitter{
-	anchored = 1;
-	icon_state = "emitter1";
-	state = 1
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "wb" = (
 /obj/effect/landmark/arrivals,
 /obj/machinery/atmospherics/pipe/simple/hidden,
@@ -9699,9 +8822,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/tactical)
 "wu" = (
@@ -9817,9 +8937,11 @@
 	},
 /area/crew_quarters/bar)
 "wJ" = (
-/obj/machinery/power/grounding_rod,
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/obj/structure/shuttle/engine/propulsion{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/steel_ridged,
+/area/shuttle/moonbase/engineering)
 "wK" = (
 /obj/item/clothing/mask/breath,
 /obj/item/clothing/mask/breath,
@@ -9875,10 +8997,9 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "medpsych"
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
 	},
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
 /area/medical/psych)
 "wO" = (
 /obj/structure/cable/cyan{
@@ -9931,9 +9052,7 @@
 /turf/simulated/floor/tiled/monotile,
 /area/ai_monitored/storage/emergency/eva)
 "wU" = (
-/obj/structure/cable/cyan{
-	icon_state = "0-1"
-	},
+/obj/structure/cable/cyan,
 /obj/machinery/power/apc{
 	dir = 4
 	},
@@ -9950,26 +9069,6 @@
 	},
 /turf/simulated/floor/carpet/tealcarpet,
 /area/crew_quarters/heads/cmo)
-"xa" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	icon_state = "2-8"
-	},
-/obj/effect/map_helper/airlock/sensor/chamber_sensor,
-/obj/machinery/airlock_sensor{
-	pixel_x = 0;
-	pixel_y = 24
-	},
-/obj/effect/map_helper/airlock/atmos/chamber_pump,
-/obj/machinery/atmospherics/unary/vent_pump/high_volume{
-	dir = 1;
-	frequency = 1380;
-	id_tag = null
-	},
-/turf/simulated/floor/tiled/eris/dark/danger,
-/area/engineering/engine_room)
 "xb" = (
 /obj/effect/floor_decal/milspec/color/red,
 /obj/item/weapon/gun/projectile/shotgun/pump{
@@ -10048,17 +9147,15 @@
 /turf/simulated/floor/carpet/tealcarpet,
 /area/medical/patient_b)
 "xi" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/obj/machinery/door/blast/regular,
+/turf/simulated/floor/tiled/monotile,
+/area/moonbase/engineering/shuttlepad)
 "xk" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/obj/structure/shuttle/window,
+/obj/structure/grille,
+/obj/machinery/door/firedoor/glass,
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "xm" = (
 /obj/structure/railing/grey,
 /obj/structure/railing/grey{
@@ -10112,21 +9209,18 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/ward)
 "xs" = (
-/obj/machinery/field_generator{
-	anchored = 1;
-	state = 1
+/obj/effect/shuttle_landmark{
+	base_area = /area/moonbase/engineering/shuttlepad;
+	base_turf = /turf/simulated/floor/tiled/monotile;
+	docking_controller = "engshuttle_dock";
+	landmark_tag = "eng_surface_pad";
+	name = "Engineering Shuttlepad"
 	},
-/obj/effect/floor_decal/industrial/warning/color/red{
-	dir = 6
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "xt" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -10142,23 +9236,6 @@
 /obj/structure/table/glass,
 /turf/simulated/floor/tiled/dark,
 /area/crew_quarters/moonbase/abandonedoffice/solgov)
-"xv" = (
-/obj/machinery/field_generator{
-	anchored = 1;
-	state = 1
-	},
-/obj/effect/floor_decal/industrial/warning/color/red{
-	dir = 5
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
-"xw" = (
-/obj/machinery/door/firedoor/glass/hidden/steel{
-	dir = 1
-	},
-/obj/effect/floor_decal/milspec/color/orange/corner,
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "xx" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -10187,15 +9264,6 @@
 	},
 /turf/simulated/open/vacuum/outdoors,
 /area/moonbase/surface/leveltwo/south)
-"xA" = (
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
-/turf/simulated/floor/plating,
-/area/engineering/engine_room)
 "xB" = (
 /obj/item/weapon/folder{
 	pixel_x = -4
@@ -10216,15 +9284,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/crew_quarters/courtroom)
-"xC" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full{
-	id = "medpsych"
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/plating,
-/area/medical/psych)
 "xD" = (
 /obj/machinery/smartfridge/secure/virology,
 /obj/effect/floor_decal/corner/lime/full{
@@ -10248,7 +9307,6 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cockpit)
 "xF" = (
@@ -10272,8 +9330,10 @@
 "xI" = (
 /obj/structure/flora/ausbushes/lavendergrass,
 /obj/structure/window/reinforced/full,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0;
+	edge_blending_priority = 0
+	},
 /area/medical/moonbase/traumaward)
 "xK" = (
 /obj/structure/railing{
@@ -10311,11 +9371,11 @@
 /turf/simulated/open,
 /area/rnd/research)
 "xQ" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
 	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/turf/simulated/floor/tiled/monotile,
+/area/moonbase/engineering/shuttlepad)
 "xR" = (
 /obj/structure/bed/padded,
 /turf/simulated/floor/carpet/blue,
@@ -10357,11 +9417,12 @@
 "xV" = (
 /obj/structure/window/reinforced/full,
 /obj/structure/flora/ausbushes/ywflowers,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/medical/medbay_primary_storage)
 "xW" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/minitree,
 /turf/simulated/floor/carpet/green,
 /area/crew_quarters/coffee_shop)
 "xX" = (
@@ -10378,15 +9439,11 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/dockingbays)
@@ -10480,11 +9537,8 @@
 /turf/simulated/floor/carpet/sblucarpet,
 /area/security/briefing_room)
 "yj" = (
-/obj/effect/floor_decal/milspec/color/orange/half{
-	dir = 8
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/turf/simulated/wall/r_wall,
+/area/moonbase/engineering/shuttlepad)
 "yk" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
@@ -10493,7 +9547,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/medical/medbay_primary_storage)
 "yl" = (
@@ -10521,7 +9574,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/coffee_shop)
 "yo" = (
@@ -10558,9 +9610,6 @@
 "yt" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/hallway/arrival/moonbase/main)
 "yu" = (
@@ -10588,9 +9637,6 @@
 	dir = 1
 	},
 /obj/structure/table/glass,
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "yx" = (
@@ -10603,13 +9649,11 @@
 /obj/effect/map_helper/airlock/sensor/chamber_sensor,
 /obj/machinery/airlock_sensor{
 	frequency = 1380;
-	id_tag = null;
 	pixel_y = -25
 	},
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 8;
-	frequency = 1380;
-	id_tag = null
+	frequency = 1380
 	},
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/dockingbays)
@@ -10642,7 +9686,6 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "cmooffice"
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/heads/cmo)
 "yE" = (
@@ -10669,17 +9712,6 @@
 	},
 /turf/simulated/floor/carpet/tealcarpet,
 /area/medical/patient_a)
-"yH" = (
-/obj/structure/cable/green{
-	icon_state = "1-2"
-	},
-/obj/machinery/camera/network/engineering{
-	dir = 8
-	},
-/obj/effect/map_helper/airlock/atmos/chamber_pump,
-/obj/machinery/atmospherics/unary/vent_pump/high_volume,
-/turf/simulated/floor/tiled/eris/dark/danger,
-/area/engineering/engine_room)
 "yI" = (
 /obj/item/device/tape/random,
 /obj/item/device/tape/random,
@@ -10691,26 +9723,17 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/crew_quarters/courtroom)
 "yJ" = (
 /obj/structure/railing/grey,
 /turf/simulated/mineral/floor/vacuum/moonbase/outdoors,
 /area/moonbase/surface/leveltwo/north)
-"yK" = (
-/obj/effect/floor_decal/milspec/color/emerald/half,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/tiled,
-/area/rnd/research_foyer)
 "yL" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 1;
 	req_one_access = list(1)
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/main)
@@ -10744,16 +9767,6 @@
 /obj/structure/disposalpipe/junction,
 /turf/simulated/floor/tiled/white,
 /area/medical/moonbase/upperlevel)
-"yR" = (
-/obj/effect/floor_decal/steeldecal/steel_decals5{
-	dir = 4
-	},
-/obj/machinery/firealarm{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled,
-/area/hallway/arrival/moonbase/dockingbays)
 "yS" = (
 /obj/machinery/computer/ship/engines/adv,
 /obj/effect/floor_decal/fancy_shuttle{
@@ -10769,7 +9782,6 @@
 	id_tint = "headmeetingroom";
 	name = "Meeting Room"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/bridge/meeting_room)
 "yU" = (
@@ -10857,8 +9869,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween/short,
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/solars)
 "ze" = (
@@ -10884,12 +9894,8 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/dockingbays)
@@ -10900,9 +9906,6 @@
 "zh" = (
 /obj/machinery/light{
 	dir = 1
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/eris/techmaint_cargo,
 /area/rnd/xenobiology)
@@ -10942,7 +9945,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/moonbase/traumaward)
 "zo" = (
@@ -10988,7 +9990,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/bridge_hallway)
 "zu" = (
@@ -11002,22 +10003,6 @@
 	},
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cargo)
-"zw" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/effect/map_helper/airlock/atmos/chamber_pump,
-/obj/machinery/embedded_controller/radio/airlock/airlock_controller{
-	pixel_y = 24;
-	id_tag = "engine_airlock"
-	},
-/obj/machinery/atmospherics/unary/vent_pump/high_volume{
-	dir = 1;
-	frequency = 1380;
-	id_tag = null
-	},
-/turf/simulated/floor/tiled/eris/dark/danger,
-/area/engineering/engine_room)
 "zx" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -11037,37 +10022,26 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
-"zz" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 1
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "zA" = (
 /obj/structure/table/rack/steel,
 /obj/effect/floor_decal/milspec/color/red,
 /obj/item/device/personal_shield_generator/security,
 /obj/item/device/personal_shield_generator/security,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/floor/tiled/dark,
 /area/security/tactical)
 "zB" = (
-/obj/machinery/the_singularitygen/tesla{
-	anchored = 1
+/obj/machinery/camera/network/engineering,
+/obj/effect/floor_decal/milspec/color/orange/half{
+	dir = 1
 	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "zD" = (
 /turf/simulated/wall/r_wall,
 /area/crew_quarters/heads/cmo)
 "zE" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/stoutbush,
 /obj/machinery/firealarm{
 	dir = 4
 	},
@@ -11130,9 +10104,6 @@
 /obj/machinery/camera/network/security{
 	dir = 1
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/dark,
 /area/security/main)
 "zM" = (
@@ -11186,9 +10157,6 @@
 	network = list("Xenobiology")
 	},
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
 /turf/simulated/floor/tiled/eris/techmaint_cargo,
 /area/rnd/xenobiology)
 "zS" = (
@@ -11203,7 +10171,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/lawoffice/moonbase/iaatwo)
 "zU" = (
@@ -11263,21 +10230,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
-"Aa" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
-/turf/simulated/floor/plating,
-/area/engineering/engine_room)
 "Ab" = (
 /obj/structure/table/woodentable,
 /obj/item/weapon/book/manual/security_space_law,
@@ -11294,14 +10246,11 @@
 /turf/simulated/floor/carpet/blue2,
 /area/crew_quarters/heads/hos)
 "Ac" = (
-/obj/structure/particle_accelerator/particle_emitter/center{
-	dir = 8
-	},
-/obj/effect/floor_decal/industrial/warning/color/red{
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/monotile,
-/area/engineering/engine_room)
+/area/moonbase/engineering/shuttlepad)
 "Ad" = (
 /obj/structure/railing/grey{
 	dir = 4
@@ -11342,12 +10291,6 @@
 	},
 /turf/simulated/floor/carpet/sblucarpet,
 /area/security/briefing_room)
-"Ai" = (
-/obj/structure/cable/green{
-	icon_state = "2-4"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "Ak" = (
 /obj/effect/floor_decal/milspec/color/red,
 /obj/structure/table/rack/steel,
@@ -11361,23 +10304,6 @@
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/medical/moonbase/upperlevel)
-"Am" = (
-/obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/maintenance,
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/steel_ridged,
-/area/maintenance/moonbase/level2/center)
-"An" = (
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "Aq" = (
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 4
@@ -11422,9 +10348,6 @@
 /obj/structure/railing/grey{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/floor/tiled/monotile,
 /area/hallway/moonbase/northhall)
 "Av" = (
@@ -11435,12 +10358,14 @@
 /turf/simulated/floor/tiled/dark,
 /area/crew_quarters/moonbase/abandonedoffice/solgov)
 "Aw" = (
-/obj/structure/particle_accelerator/power_box{
-	dir = 8
+/obj/machinery/camera/network/engineering{
+	dir = 9
 	},
-/obj/effect/floor_decal/industrial/warning/color/tile,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
 /turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/area/moonbase/engineering/shuttlepad)
 "Ax" = (
 /obj/effect/landmark/arrivals,
 /turf/simulated/floor/tiled,
@@ -11452,16 +10377,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/security/main)
-"AA" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full{
-	id = "rdoffice"
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/plating,
-/area/rnd/rdoffice)
 "AB" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/aux,
 /obj/structure/cable/cyan{
@@ -11471,16 +10386,8 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/general)
-"AF" = (
-/obj/structure/particle_accelerator/fuel_chamber{
-	dir = 8
-	},
-/obj/effect/floor_decal/industrial/warning/color/tile,
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "AG" = (
 /obj/machinery/recharge_station,
 /turf/simulated/floor/plating,
@@ -11511,13 +10418,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level2/west)
-"AM" = (
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
-/obj/machinery/camera/network/engineering,
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "AN" = (
 /obj/machinery/light_construct{
 	dir = 8
@@ -11559,13 +10459,6 @@
 "AV" = (
 /turf/simulated/wall/r_wall,
 /area/crew_quarters/medical_restroom)
-"AW" = (
-/obj/structure/particle_accelerator/end_cap{
-	dir = 8
-	},
-/obj/effect/floor_decal/industrial/warning/color/tile,
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "AX" = (
 /obj/machinery/computer/rdservercontrol,
 /obj/machinery/light{
@@ -11710,14 +10603,12 @@
 /turf/simulated/open,
 /area/crew_quarters/bar)
 "Bq" = (
-/obj/structure/particle_accelerator/particle_emitter/right{
+/obj/effect/floor_decal/steeldecal/steel_decals5{
 	dir = 8
 	},
-/obj/effect/floor_decal/industrial/warning/color/red{
-	dir = 5
-	},
-/turf/simulated/floor/tiled/monotile,
-/area/engineering/engine_room)
+/obj/machinery/computer/shuttle_control/sp_enginesat_shuttle,
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "Br" = (
 /obj/structure/table/rack,
 /obj/item/weapon/tank/jetpack,
@@ -11737,9 +10628,6 @@
 /obj/item/weapon/card/id/gold/captain/spare,
 /obj/machinery/camera/network/command{
 	dir = 4
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/crew_quarters/captain/moonbase/bedroom)
@@ -11798,9 +10686,6 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/milspec/hatchmarks,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "By" = (
@@ -11819,10 +10704,6 @@
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/bridge/meeting_room)
-"BA" = (
-/obj/structure/grille,
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "BB" = (
 /obj/effect/floor_decal/steeldecal/steel_decals5{
 	dir = 1
@@ -11886,8 +10767,7 @@
 /area/hallway/arrival/moonbase/teleporter)
 "BI" = (
 /obj/structure/sign/painting/public{
-	pixel_x = -30;
-	pixel_y = 0
+	pixel_x = -30
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/hallway/moonbase/central)
@@ -11945,22 +10825,6 @@
 /obj/structure/railing,
 /turf/simulated/open,
 /area/crew_quarters/bar)
-"BP" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/plating,
-/area/hallway/moonbase/central)
 "BQ" = (
 /obj/structure/table/rack/steel,
 /obj/item/ammo_magazine/ammo_box/b12g/beanbag,
@@ -12055,8 +10919,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/sign/painting/public{
-	pixel_x = -30;
-	pixel_y = 0
+	pixel_x = -30
 	},
 /turf/simulated/floor/tiled,
 /area/security/moonbase/legal)
@@ -12064,12 +10927,10 @@
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/rnd/workshop)
 "Cd" = (
 /obj/structure/sign/painting/public{
-	pixel_x = 0;
 	pixel_y = -30
 	},
 /obj/structure/disposalpipe/segment{
@@ -12080,22 +10941,6 @@
 "Ce" = (
 /turf/simulated/floor/tiled/old_tile,
 /area/maintenance/moonbase/level2/center)
-"Cg" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled,
-/area/hallway/arrival/moonbase/dockingbays)
-"Ch" = (
-/obj/effect/floor_decal/industrial/warning/color/red,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/tiled/monotile,
-/area/engineering/engine_room)
 "Ci" = (
 /obj/effect/floor_decal/steeldecal/steel_decals9{
 	dir = 4
@@ -12134,9 +10979,6 @@
 "Cn" = (
 /obj/effect/floor_decal/milspec/color/orange/half{
 	dir = 4
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
 	},
 /turf/simulated/floor/tiled,
 /area/engineering/aft_hallway)
@@ -12187,18 +11029,6 @@
 "Cv" = (
 /turf/simulated/wall/r_wall,
 /area/security/main)
-"Cw" = (
-/obj/effect/floor_decal/milspec/color/blue/half{
-	dir = 4
-	},
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
-	},
-/turf/simulated/floor/tiled,
-/area/crew_quarters/courtroom)
 "Cx" = (
 /obj/machinery/firealarm,
 /turf/simulated/floor/tiled/white,
@@ -12215,13 +11045,9 @@
 	base_turf = /turf/simulated/floor/reinforced/airless/outdoors
 	})
 "Cz" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full/dome,
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/garland/halloween/short,
-/turf/simulated/floor/plating,
-/area/crew_quarters/bar)
+/obj/structure/flora/pottedplant/stoutbush,
+/turf/simulated/floor/carpet/blue2,
+/area/bridge/meeting_room)
 "CA" = (
 /turf/simulated/wall/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
@@ -12257,7 +11083,9 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/security/main)
 "CF" = (
 /obj/effect/floor_decal/milspec/color/emerald/half{
@@ -12271,16 +11099,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/ai_monitored/storage/emergency/eva)
-"CG" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full{
-	id = "ceoffice"
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/garland/halloween/short,
-/turf/simulated/floor/plating,
-/area/crew_quarters/heads/chief)
 "CI" = (
 /turf/simulated/wall/r_wall,
 /area/bridge_hallway)
@@ -12308,9 +11126,6 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/floor/tiled,
 /area/security/moonbase/legal)
 "CM" = (
@@ -12376,7 +11191,6 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "patient1"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/plating,
 /area/medical/patient_a)
 "CS" = (
@@ -12409,23 +11223,6 @@
 /obj/structure/prop/machine/comm_tower/starts_on,
 /turf/simulated/floor/airless/outdoors,
 /area/moonbase/surface/leveltwo/east)
-"CX" = (
-/obj/structure/cable/green{
-	icon_state = "1-4"
-	},
-/obj/machinery/airlock_sensor/airlock_interior{
-	pixel_x = 32;
-	pixel_y = 24
-	},
-/obj/effect/map_helper/airlock/sensor/int_sensor,
-/obj/effect/floor_decal/steeldecal/steel_decals5{
-	dir = 1
-	},
-/obj/structure/cable/green{
-	icon_state = "1-8"
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "CY" = (
 /turf/simulated/floor/tiled/eris/steel/brown_platform,
 /area/crew_quarters/bar)
@@ -12472,23 +11269,8 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "rdoffice"
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/rnd/rdoffice)
-"Dg" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/effect/floor_decal/milspec/monotile/moonbase,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level2/center)
 "Dh" = (
 /obj/machinery/atmospherics/pipe/zpipe/down/scrubbers,
 /obj/machinery/atmospherics/pipe/zpipe/down/supply,
@@ -12635,18 +11417,19 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/security/detectives_office)
 "DC" = (
-/obj/structure/particle_accelerator/particle_emitter/left{
-	dir = 8
+/obj/item/device/radio/intercom{
+	dir = 1;
+	name = "Station Intercom (General)";
+	pixel_y = 24
 	},
-/obj/effect/floor_decal/industrial/warning/color/red{
-	dir = 6
+/obj/effect/floor_decal/milspec/color/orange/half{
+	dir = 1
 	},
-/turf/simulated/floor/tiled/monotile,
-/area/engineering/engine_room)
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "DD" = (
 /obj/structure/table/glass,
 /obj/machinery/light{
@@ -12693,8 +11476,6 @@
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
-/obj/item/decoration/tinsel/halloween,
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/plating,
 /area/hallway/arrival/moonbase/teleporter)
 "DI" = (
@@ -12800,9 +11581,6 @@
 "DS" = (
 /obj/machinery/light{
 	dir = 8
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/eris/techmaint_cargo,
 /area/rnd/xenobiology)
@@ -12928,10 +11706,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/security/main)
-"Eg" = (
-/obj/machinery/particle_accelerator/control_box,
-/turf/simulated/floor/tiled/monotile,
-/area/engineering/engine_room)
 "Eh" = (
 /turf/simulated/floor/airless/outdoors,
 /area/moonbase/surface/leveltwo/south)
@@ -12973,9 +11747,6 @@
 /obj/effect/map_helper/airlock/door/int_door,
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cargo)
@@ -13064,8 +11835,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/garland/halloween/short,
 /turf/simulated/floor/plating,
 /area/hallway/arrival/moonbase/teleporter)
 "Ex" = (
@@ -13082,7 +11851,6 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "headmeetingroom"
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/bridge/meeting_room)
 "EA" = (
@@ -13095,9 +11863,6 @@
 /area/hallway/arrival/moonbase/dockingbays)
 "ED" = (
 /obj/machinery/door/firedoor/glass,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/research)
 "EE" = (
@@ -13124,17 +11889,21 @@
 /obj/structure/grille,
 /obj/structure/window/reinforced/full/dome,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
 "EH" = (
-/obj/machinery/power/tesla_coil/collector,
-/obj/structure/cable/yellow,
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/obj/effect/floor_decal/industrial/warning/color/corner/yellow{
+	dir = 1
+	},
+/obj/effect/floor_decal/milspec/color/orange/half,
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "EI" = (
-/turf/simulated/wall/r_wall,
-/area/engineering/engine_room)
+/obj/machinery/door/firedoor/glass,
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/turf/simulated/floor/plating,
+/area/engineering/aft_hallway)
 "EJ" = (
 /obj/structure/bed/chair/office/light{
 	dir = 4
@@ -13202,17 +11971,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/moonbase/traumaward)
-"ER" = (
-/obj/item/device/radio/intercom{
-	dir = 4;
-	name = "Station Intercom (General)";
-	pixel_x = 24
-	},
-/obj/effect/floor_decal/milspec/color/orange/half{
-	dir = 4
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "ES" = (
 /turf/simulated/wall/fancy_shuttle/nondense{
 	fancy_shuttle_tag = "spboat"
@@ -13266,17 +12024,12 @@
 /turf/simulated/floor/wood,
 /area/bridge/meeting_room)
 "Fb" = (
-/obj/machinery/power/emitter{
-	anchored = 1;
-	dir = 1;
-	icon_state = "emitter1";
-	state = 1
+/obj/machinery/embedded_controller/radio/simple_docking_controller{
+	id_tag = "engineeringshuttle_docker";
+	pixel_y = 24
 	},
-/obj/structure/cable/green{
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "Fc" = (
 /obj/effect/floor_decal/corner/paleblue{
 	dir = 5
@@ -13328,7 +12081,6 @@
 	dir = 4
 	},
 /obj/structure/lattice,
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/open,
 /area/medical/moonbase/traumaward)
 "Fg" = (
@@ -13341,9 +12093,6 @@
 /obj/structure/bed/chair/sofa/corp/corner,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/crew_quarters/captain/moonbase/bedroom)
@@ -13430,11 +12179,12 @@
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/abandonedoffice)
 "Fq" = (
-/obj/effect/floor_decal/industrial/warning/color/red{
-	dir = 4
+/obj/effect/floor_decal/industrial/warning/color/yellow{
+	dir = 1
 	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/obj/effect/floor_decal/milspec/color/orange/half,
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "Fr" = (
 /obj/effect/floor_decal/milspec/color/blue/half{
 	dir = 4
@@ -13447,7 +12197,6 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/crew_quarters/courtroom)
 "Ft" = (
@@ -13458,8 +12207,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/plating,
 /area/lawoffice/moonbase/iaaone)
 "Fu" = (
@@ -13491,22 +12238,8 @@
 /obj/machinery/light,
 /turf/simulated/floor/tiled/dark,
 /area/security/tactical)
-"FC" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full/dome,
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 1
-	},
-/obj/item/decoration/garland/halloween/short,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/plating,
-/area/crew_quarters/bar)
 "FD" = (
 /obj/structure/railing/grey,
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled/monotile,
 /area/hallway/moonbase/westhall)
 "FE" = (
@@ -13587,21 +12320,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
-"FR" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
-/turf/simulated/floor/plating,
-/area/hallway/moonbase/central)
 "FS" = (
 /obj/machinery/button/remote/blast_door{
 	dir = 4;
@@ -13612,7 +12330,6 @@
 /obj/effect/floor_decal/milspec/color/emerald/half{
 	dir = 8
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "FT" = (
@@ -13647,7 +12364,6 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/shuttle/spboat/aft{
 	base_turf = /turf/simulated/floor/reinforced/airless/outdoors
@@ -13728,13 +12444,6 @@
 "Gj" = (
 /turf/simulated/floor/glass/reinforced,
 /area/crew_quarters/bar)
-"Gm" = (
-/obj/effect/floor_decal/milspec/color/red/half{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled/dark,
-/area/security/main)
 "Go" = (
 /obj/machinery/gateway{
 	dir = 10
@@ -13769,20 +12478,6 @@
 	},
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level2/east)
-"Gr" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/garland/halloween/short,
-/turf/simulated/floor/plating,
-/area/quartermaster/storage)
 "Gs" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -13792,7 +12487,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/dockingbays)
 "Gu" = (
@@ -13804,12 +12498,10 @@
 "Gv" = (
 /obj/effect/floor_decal/steeldecal/steel_decals5,
 /obj/effect/floor_decal/emblem/siriuspoint,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
 "Gw" = (
 /obj/structure/sign/warning/vacuum{
-	pixel_x = 0;
 	pixel_y = 32
 	},
 /turf/simulated/floor/glass/reinforced/vacuum/outdoors,
@@ -13841,18 +12533,6 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/hallway/arrival/moonbase/teleporter)
-"GD" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "GE" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -13878,7 +12558,6 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/general)
 "GG" = (
@@ -13908,12 +12587,10 @@
 	pixel_x = 32
 	},
 /obj/machinery/requests_console/preset/cmo{
-	pixel_x = 0;
 	pixel_y = 28
 	},
 /obj/machinery/keycard_auth{
-	pixel_x = -27;
-	pixel_y = 0
+	pixel_x = -27
 	},
 /turf/simulated/floor/carpet/tealcarpet,
 /area/crew_quarters/heads/cmo)
@@ -13981,9 +12658,6 @@
 /area/hallway/moonbase/central)
 "GQ" = (
 /obj/structure/closet/firecloset/full/atmos,
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled,
 /area/storage/emergency_storage/emergency5)
 "GR" = (
@@ -14037,9 +12711,6 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
 "GV" = (
@@ -14063,18 +12734,8 @@
 /turf/simulated/floor/tiled/white,
 /area/security/detectives_office)
 "GX" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/engineering/engine_room)
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "GY" = (
 /obj/structure/railing{
 	dir = 8
@@ -14101,14 +12762,20 @@
 "Hb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/floor_decal/steeldecal/steel_decals5,
 /obj/machinery/light_switch{
 	pixel_x = 23;
 	pixel_y = -24;
 	dir = 1
 	},
+/obj/structure/cable/orange{
+	icon_state = "0-2"
+	},
+/obj/machinery/power/apc{
+	dir = 4
+	},
+/obj/effect/floor_decal/steeldecal/steel_decals5,
 /turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/area/moonbase/engineering/shuttlepad)
 "Hc" = (
 /obj/structure/table/rack/steel,
 /obj/item/clothing/gloves/arm_guard/laserproof,
@@ -14127,9 +12794,6 @@
 /obj/machinery/camera/network/research/xenobio,
 /obj/effect/floor_decal/industrial/warning/color{
 	dir = 1
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/eris/techmaint_cargo,
 /area/rnd/xenobiology)
@@ -14184,16 +12848,12 @@
 /area/bridge_hallway)
 "Hn" = (
 /obj/machinery/suit_cycler/exploration,
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled/techfloor,
 /area/ai_monitored/storage/emergency/eva)
 "Ho" = (
 /obj/machinery/light{
 	dir = 4
 	},
-/obj/item/weapon/carved_pumpkin,
 /turf/simulated/floor/tiled/dark,
 /area/crew_quarters/moonbase/abandonedoffice/solgov)
 "Hp" = (
@@ -14219,7 +12879,7 @@
 /turf/simulated/floor/carpet/purple,
 /area/rnd/rdoffice)
 "Hq" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/stoutbush,
 /obj/item/device/radio/intercom{
 	dir = 1;
 	name = "Station Intercom (General)";
@@ -14251,7 +12911,6 @@
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/glass_medical,
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/medbay_primary_storage)
 "Hu" = (
@@ -14271,19 +12930,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
-"Hv" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/effect/catwalk_plated,
-/obj/structure/disposalpipe/segment,
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
-	},
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level2/center)
 "Hw" = (
 /obj/effect/floor_decal/steeldecal/steel_decals5{
 	dir = 8
@@ -14344,12 +12990,10 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/main)
 "HC" = (
@@ -14387,10 +13031,6 @@
 	},
 /turf/simulated/floor,
 /area/maintenance/groundbase/substation/sci)
-"HI" = (
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled,
-/area/hallway/arrival/moonbase/main)
 "HJ" = (
 /obj/structure/cable/green{
 	icon_state = "2-8"
@@ -14434,7 +13074,6 @@
 /obj/structure/cable/green{
 	icon_state = "4-8"
 	},
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/tiled,
 /area/shuttle/spboat/aft{
 	base_turf = /turf/simulated/floor/reinforced/airless/outdoors
@@ -14463,7 +13102,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/engineering/aft_hallway)
 "HT" = (
@@ -14509,9 +13147,6 @@
 /obj/effect/floor_decal/milspec/color/emerald/half{
 	dir = 6
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "HZ" = (
@@ -14519,11 +13154,9 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "medpsych"
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
 	},
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
 /area/medical/psych)
 "Ib" = (
 /obj/structure/window/reinforced,
@@ -14536,12 +13169,6 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/quartermaster/storage)
-"Ig" = (
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
-/turf/simulated/floor/tiled/white,
-/area/crew_quarters/captain/moonbase/bedroom)
 "Ih" = (
 /obj/structure/railing/grey{
 	dir = 8
@@ -14561,9 +13188,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/storage/emergency_storage/emergency5)
@@ -14622,7 +13246,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
 "It" = (
@@ -14648,12 +13271,6 @@
 "Ix" = (
 /turf/simulated/floor/carpet/tealcarpet,
 /area/medical/patient_a)
-"Iy" = (
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 5
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "IA" = (
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/carpet/tealcarpet,
@@ -14666,9 +13283,7 @@
 /area/storage/emergency_storage/emergency5)
 "ID" = (
 /obj/machinery/power/apc,
-/obj/structure/cable/white{
-	icon_state = "0-1"
-	},
+/obj/structure/cable/white,
 /turf/simulated/floor/carpet/purple,
 /area/rnd/rdoffice)
 "IE" = (
@@ -14733,9 +13348,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/ai_monitored/storage/emergency/eva)
@@ -14854,12 +13466,6 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/moonbase/upperlevel)
-"IW" = (
-/obj/structure/cable/green{
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "IX" = (
 /obj/machinery/light{
 	dir = 1
@@ -14916,7 +13522,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/medbay_primary_storage)
 "Jh" = (
@@ -14969,8 +13574,7 @@
 	pixel_y = -3
 	},
 /obj/item/device/gps/security{
-	pixel_x = -2;
-	pixel_y = 0
+	pixel_x = -2
 	},
 /obj/item/device/gps/security{
 	pixel_x = 1;
@@ -14979,9 +13583,6 @@
 /obj/item/device/gps/security{
 	pixel_x = 4;
 	pixel_y = 6
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/security/tactical)
@@ -15004,21 +13605,18 @@
 /obj/effect/floor_decal/milspec/color/blue/half{
 	dir = 10
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
 /turf/simulated/floor/tiled,
 /area/bridge_hallway)
 "Jt" = (
 /obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/engineering{
-	name = "Workshop"
-	},
+/obj/machinery/door/airlock/glass_engineeringatmos,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
+/obj/structure/cable/orange{
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/tiled/steel_ridged,
-/area/engineering/engine_room)
+/area/engineering/aft_hallway)
 "Ju" = (
 /obj/effect/floor_decal/milspec/color/emerald/half{
 	dir = 8
@@ -15076,7 +13674,6 @@
 	dir = 4;
 	id = "GatewayShutter"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/eris/white/gray_platform,
 /area/ai_monitored/storage/emergency/eva)
 "JE" = (
@@ -15151,8 +13748,10 @@
 /area/hallway/arrival/moonbase/dockingbays)
 "JJ" = (
 /obj/structure/window/reinforced/full,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/obj/structure/flora/ausbushes/leafybush,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/medical/medbay_primary_storage)
 "JK" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -15185,7 +13784,6 @@
 /obj/machinery/airlock_sensor{
 	dir = 8;
 	frequency = 1380;
-	id_tag = null;
 	pixel_x = 25;
 	pixel_y = 2
 	},
@@ -15203,7 +13801,6 @@
 /area/crew_quarters/coffee_shop)
 "JP" = (
 /obj/structure/sign/painting/public{
-	pixel_x = 0;
 	pixel_y = -30
 	},
 /turf/simulated/floor/carpet/blue2,
@@ -15211,9 +13808,6 @@
 "JQ" = (
 /obj/structure/railing/grey{
 	dir = 1
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/hallway/moonbase/westhall)
@@ -15273,7 +13867,6 @@
 /turf/simulated/floor/tiled,
 /area/rnd/research)
 "JZ" = (
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/briefing_room)
 "Ka" = (
@@ -15309,7 +13902,6 @@
 /obj/effect/floor_decal/emblem/siriuspoint{
 	dir = 9
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
 "Kf" = (
@@ -15399,7 +13991,6 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/shuttle/spboat/fore{
 	base_turf = /turf/simulated/floor/reinforced/airless/outdoors
@@ -15426,9 +14017,6 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
@@ -15476,9 +14064,6 @@
 	name = "Research";
 	req_one_access = list(47)
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/research_foyer)
 "Kw" = (
@@ -15507,21 +14092,14 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/medical_restroom)
 "KB" = (
-/obj/machinery/power/tesla_coil,
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
+/obj/structure/bed/chair/bay/comfy{
+	dir = 8
 	},
-/obj/structure/cable/yellow{
-	icon_state = "0-4"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "KC" = (
 /obj/machinery/computer/message_monitor,
 /obj/machinery/firealarm,
@@ -15563,7 +14141,6 @@
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/medical/ward)
 "KH" = (
@@ -15656,7 +14233,6 @@
 /obj/machinery/door/blast/shutters{
 	id = "arrivalscheckpoint"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/dark,
 /area/security/checkpoint2)
 "KR" = (
@@ -15721,9 +14297,6 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/detectives_office)
 "KY" = (
@@ -15758,13 +14331,6 @@
 "La" = (
 /turf/simulated/wall/r_wall,
 /area/rnd/workshop)
-"Lb" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/tiled/eris/steel/brown_platform,
-/area/crew_quarters/bar)
 "Lc" = (
 /obj/structure/disposalpipe/segment{
 	dir = 8;
@@ -15812,9 +14378,6 @@
 	dir = 4
 	},
 /obj/machinery/light,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled,
 /area/security/moonbase/legal)
 "Lg" = (
@@ -15829,17 +14392,6 @@
 /area/shuttle/spboat/aft{
 	base_turf = /turf/simulated/floor/reinforced/airless/outdoors
 	})
-"Li" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/hallway/arrival/moonbase/teleporter)
 "Lj" = (
 /obj/structure/table/reinforced,
 /obj/item/weapon/forensics/sample_kit,
@@ -15873,7 +14425,6 @@
 /obj/machinery/door/blast/shutters{
 	id = "arrivalscheckpoint"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/dark,
 /area/security/checkpoint2)
 "Ln" = (
@@ -15904,7 +14455,6 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/tiled,
 /area/crew_quarters/courtroom)
 "Lq" = (
@@ -15916,18 +14466,12 @@
 /obj/machinery/embedded_controller/radio/simple_docking_controller{
 	frequency = 1380;
 	id_tag = "cargo_bay";
-	pixel_y = 21;
-	req_one_access = null;
-	tag_door = null;
-	pixel_x = 0
+	pixel_y = 21
 	},
 /turf/simulated/floor/tiled/milspec,
 /area/quartermaster/storage)
 "Ls" = (
 /obj/structure/railing/grey,
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled/monotile,
 /area/hallway/moonbase/northhall)
 "Lt" = (
@@ -15979,7 +14523,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/lawoffice/moonbase/iaaone)
 "Lw" = (
@@ -16018,15 +14561,11 @@
 /turf/simulated/floor/carpet/blue2,
 /area/bridge/meeting_room)
 "LC" = (
-/obj/structure/lattice,
-/obj/structure/railing{
-	dir = 1
+/obj/machinery/camera/network/engineering{
+	dir = 9
 	},
-/obj/structure/cable/yellow{
-	icon_state = "32-1"
-	},
-/turf/simulated/open,
-/area/engineering/engine_room)
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "LD" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -16053,13 +14592,11 @@
 "LF" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 1;
-	frequency = 1380;
-	id_tag = null
+	frequency = 1380
 	},
 /obj/machinery/airlock_sensor{
 	dir = 8;
 	frequency = 1380;
-	id_tag = null;
 	pixel_x = 25
 	},
 /obj/effect/map_helper/airlock/atmos/chamber_pump,
@@ -16080,7 +14617,6 @@
 	dir = 4
 	},
 /obj/effect/shuttle_landmark/shuttle_initializer/spboat{
-	docking_controller = "sp_west_landing";
 	base_area = /area/moonbase/surface/leveltwo/east;
 	base_turf = /turf/simulated/floor/reinforced/airless/outdoors
 	},
@@ -16140,9 +14676,6 @@
 /obj/effect/floor_decal/milspec/color/red,
 /obj/structure/dispenser/oxygen,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/floor/tiled/dark,
 /area/security/tactical)
 "LO" = (
@@ -16172,9 +14705,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/hallway/arrival/moonbase/main)
 "LR" = (
@@ -16185,7 +14715,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level2/west)
 "LS" = (
@@ -16270,9 +14799,6 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/maintenance/moonbase/level2/center)
 "Mb" = (
@@ -16289,17 +14815,6 @@
 /area/shuttle/spboat/aft{
 	base_turf = /turf/simulated/floor/reinforced/airless/outdoors
 	})
-"Mc" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/plating,
-/area/lawoffice/moonbase/iaaone)
 "Md" = (
 /obj/structure/cable/cyan{
 	icon_state = "1-4"
@@ -16313,14 +14828,9 @@
 /turf/simulated/floor/tiled/white,
 /area/medical/medbay_primary_storage)
 "Mf" = (
-/obj/effect/floor_decal/steeldecal/steel_decals5{
-	dir = 1
-	},
-/obj/structure/cable/green{
-	icon_state = "4-8"
-	},
+/obj/machinery/hologram/holopad,
 /turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/area/crew_quarters/courtroom)
 "Mg" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -16343,8 +14853,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/garland/halloween/short,
 /turf/simulated/floor/plating,
 /area/hallway/arrival/moonbase/teleporter)
 "Mj" = (
@@ -16402,7 +14910,6 @@
 	dir = 8
 	},
 /obj/structure/closet/emcloset,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
 "Ms" = (
@@ -16430,7 +14937,6 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/courtroom)
 "Mv" = (
@@ -16475,7 +14981,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/space)
 "My" = (
@@ -16542,7 +15047,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/rnd/rdoffice)
 "MH" = (
@@ -16572,7 +15076,6 @@
 	},
 /obj/structure/window/reinforced,
 /obj/structure/lattice,
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/open,
 /area/medical/moonbase/traumaward)
 "MM" = (
@@ -16637,10 +15140,6 @@
 	},
 /turf/simulated/floor/carpet/blue2,
 /area/lawoffice/moonbase/iaaone)
-"MS" = (
-/obj/structure/lattice,
-/turf/simulated/open,
-/area/engineering/engine_room)
 "MU" = (
 /obj/structure/bed/chair/comfy{
 	dir = 8
@@ -16648,9 +15147,6 @@
 /turf/simulated/floor/carpet/blue2,
 /area/hallway/moonbase/central)
 "MV" = (
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/open,
 /area/security/main)
 "MX" = (
@@ -16661,16 +15157,6 @@
 /obj/structure/disposalpipe/trunk,
 /turf/simulated/floor/tiled,
 /area/rnd/workshop)
-"MY" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full{
-	id = "headmeetingroom"
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/garland/halloween/short,
-/turf/simulated/floor/plating,
-/area/bridge/meeting_room)
 "MZ" = (
 /obj/effect/floor_decal/milspec/color/emerald/half{
 	dir = 4
@@ -16691,7 +15177,6 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
 "Nb" = (
@@ -16730,7 +15215,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/patient_b)
 "Nf" = (
@@ -16754,18 +15238,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/rnd/research)
-"Ng" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/decoration/garland/halloween,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/security/checkpoint2)
 "Nh" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
@@ -16774,11 +15246,8 @@
 /turf/simulated/open,
 /area/crew_quarters/bar)
 "Nj" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "Nk" = (
 /obj/structure/closet/crate,
 /obj/fiftyspawner/steel,
@@ -16856,7 +15325,6 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/hallway/arrival/moonbase/teleporter)
 "Ns" = (
@@ -16949,9 +15417,6 @@
 	},
 /obj/machinery/power/apc{
 	dir = 1
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
@@ -17145,8 +15610,9 @@
 /area/bridge_hallway)
 "Oe" = (
 /obj/structure/flora/ausbushes/genericbush,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/hallway/arrival/moonbase/main)
 "Of" = (
 /obj/machinery/light{
@@ -17187,18 +15653,6 @@
 	},
 /turf/simulated/open,
 /area/hallway/moonbase/central)
-"Ok" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/decoration/garland/halloween/short,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/solars)
 "Ol" = (
 /obj/structure/bed/chair{
 	dir = 4
@@ -17265,7 +15719,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/medical/virology)
 "Ot" = (
@@ -17294,9 +15747,6 @@
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/shuttle/spboat/aft{
@@ -17329,13 +15779,6 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled,
-/area/rnd/xenobiology)
-"OD" = (
-/obj/effect/catwalk_plated,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/plating/eris,
 /area/rnd/xenobiology)
 "OE" = (
 /obj/structure/bed/chair/sofa/corp/left{
@@ -17395,9 +15838,6 @@
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/shuttle/spboat/aft{
@@ -17517,9 +15957,6 @@
 /obj/structure/railing/grey{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/open,
 /area/bridge_hallway)
 "OW" = (
@@ -17544,7 +15981,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/security/detectives_office)
 "OZ" = (
@@ -17572,8 +16008,11 @@
 /obj/machinery/firealarm{
 	dir = 1
 	},
+/obj/effect/floor_decal/steeldecal/steel_decals5{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/area/moonbase/engineering/shuttlepad)
 "Pc" = (
 /obj/structure/prop/machine/nt_biocan,
 /turf/simulated/floor/airless/outdoors,
@@ -17581,8 +16020,9 @@
 "Pf" = (
 /obj/structure/window/reinforced/full,
 /obj/structure/flora/ausbushes/brflowers,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/medical/medbay_primary_storage)
 "Ph" = (
 /obj/machinery/portable_atmospherics/canister/oxygen,
@@ -17611,14 +16051,8 @@
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cockpit)
 "Pk" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-8"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/turf/simulated/shuttle/wall,
+/area/shuttle/moonbase/engineering)
 "Pl" = (
 /obj/structure/railing/grey{
 	dir = 4
@@ -17638,7 +16072,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/minitree,
 /turf/simulated/floor/tiled/white,
 /area/medical/ward)
 "Po" = (
@@ -17652,7 +16086,6 @@
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "explo"
 	},
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/tiled/steel,
 /area/shuttle/excursion/cockpit)
 "Pp" = (
@@ -17727,9 +16160,6 @@
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 1
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/courtroom)
 "Pv" = (
@@ -17777,7 +16207,6 @@
 /obj/structure/disposalpipe/down{
 	dir = 1
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/monotile,
 /area/rnd/research)
 "Pz" = (
@@ -17787,7 +16216,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
 "PA" = (
@@ -17824,9 +16252,6 @@
 /obj/effect/floor_decal/industrial/warning/color{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
 /turf/simulated/floor/tiled/eris/techmaint_cargo,
 /area/rnd/xenobiology)
 "PE" = (
@@ -17844,12 +16269,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
-"PF" = (
-/obj/effect/floor_decal/industrial/warning/color/red{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/monotile,
-/area/engineering/engine_room)
 "PH" = (
 /obj/machinery/door/firedoor/glass,
 /obj/effect/map_helper/airlock/door/ext_door,
@@ -17864,15 +16283,11 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
 	},
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/dockingbays)
@@ -17882,9 +16297,6 @@
 /area/hydroponics)
 "PK" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/floor/tiled,
 /area/security/moonbase/legal)
 "PL" = (
@@ -18002,9 +16414,6 @@
 /obj/machinery/alarm{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled,
 /area/storage/emergency_storage/emergency5)
 "Qa" = (
@@ -18036,7 +16445,6 @@
 /obj/structure/cable/white{
 	icon_state = "1-2"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/workshop)
 "Qd" = (
@@ -18084,9 +16492,6 @@
 /obj/structure/bed/chair/comfy{
 	dir = 4
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/carpet/blue2,
 /area/crew_quarters/heads/hos)
 "Qk" = (
@@ -18116,24 +16521,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/security/checkpoint2)
-"Qm" = (
-/obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/glass,
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled/steel_ridged,
-/area/hallway/arrival/moonbase/main)
-"Qn" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full,
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/garland/halloween/short,
-/turf/simulated/floor/plating,
-/area/quartermaster/storage)
 "Qp" = (
 /obj/structure/window/reinforced{
 	dir = 1
@@ -18144,13 +16531,13 @@
 "Qq" = (
 /obj/structure/window/reinforced/full,
 /obj/structure/flora/ausbushes/sparsegrass,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/medical/medbay_primary_storage)
 "Qr" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/hallway/arrival/moonbase/teleporter)
 "Qs" = (
@@ -18166,22 +16553,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
-"Qu" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full{
-	id = "capoffice"
-	},
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/item/decoration/garland/halloween,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/crew_quarters/captain/moonbase/office)
 "Qv" = (
 /obj/structure/cable/pink{
 	icon_state = "2-4"
@@ -18233,8 +16604,9 @@
 "Qz" = (
 /obj/structure/window/reinforced/full,
 /obj/structure/flora/ausbushes/ppflowers,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/medical/medbay_primary_storage)
 "QA" = (
 /turf/simulated/floor/glass/reinforced/vacuum/outdoors,
@@ -18261,8 +16633,9 @@
 /area/maintenance/groundbase/substation/sci)
 "QF" = (
 /obj/structure/flora/ausbushes/ppflowers,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/hallway/arrival/moonbase/main)
 "QG" = (
 /obj/machinery/light,
@@ -18302,7 +16675,7 @@
 /turf/simulated/floor/tiled/eris/cafe,
 /area/security/main)
 "QM" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/stoutbush,
 /obj/machinery/light{
 	dir = 4
 	},
@@ -18320,7 +16693,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/captain/moonbase/office)
 "QP" = (
@@ -18329,9 +16701,6 @@
 /area/moonbase/surface/leveltwo/west)
 "QQ" = (
 /obj/machinery/door/firedoor/glass,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/courtroom)
 "QR" = (
@@ -18355,7 +16724,9 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/security/main)
 "QW" = (
 /obj/machinery/newscaster{
@@ -18376,8 +16747,6 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "headmeetingroom"
 	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/plating,
 /area/bridge_hallway)
 "Ra" = (
@@ -18390,7 +16759,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/plating,
 /area/hallway/arrival/moonbase/main)
 "Rb" = (
@@ -18443,7 +16811,6 @@
 "Rf" = (
 /obj/structure/flora/ausbushes/brflowers,
 /obj/structure/window/basic/full,
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/outdoors/grass/forest{
 	outdoors = 0
 	},
@@ -18451,14 +16818,12 @@
 "Rg" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume{
 	dir = 4;
-	frequency = 1380;
-	id_tag = null
+	frequency = 1380
 	},
 /obj/effect/map_helper/airlock/atmos/chamber_pump,
 /obj/effect/map_helper/airlock/sensor/chamber_sensor,
 /obj/machinery/airlock_sensor{
 	frequency = 1380;
-	id_tag = null;
 	pixel_y = -25
 	},
 /obj/machinery/embedded_controller/radio/airlock/docking_port{
@@ -18541,17 +16906,14 @@
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/abandonedoffice)
 "Rq" = (
-/obj/machinery/door/firedoor/glass,
-/obj/machinery/door/airlock/glass_external,
-/obj/structure/cable/green{
-	icon_state = "4-8"
+/obj/structure/sign/department/engine{
+	pixel_y = 32
 	},
-/obj/effect/map_helper/airlock/door/ext_door,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
+/obj/effect/floor_decal/milspec/color/orange/half{
+	dir = 1
 	},
-/turf/simulated/floor/tiled/steel_ridged,
-/area/engineering/engine_room)
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "Rr" = (
 /obj/effect/landmark{
 	name = "JoinLateGateway"
@@ -18591,7 +16953,6 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
@@ -18599,9 +16960,6 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/eris/dark/danger,
@@ -18779,9 +17137,6 @@
 	dir = 9;
 	network = list("Xenobiology")
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = 32
-	},
 /turf/simulated/floor/tiled/eris/techmaint_cargo,
 /area/rnd/xenobiology)
 "RO" = (
@@ -18795,14 +17150,14 @@
 /turf/simulated/floor/tiled/dark,
 /area/security/checkpoint2)
 "RP" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
+/obj/machinery/computer/shuttle_control/sp_enginesat_shuttle{
+	dir = 4
 	},
-/obj/structure/cable/yellow{
-	icon_state = "2-4"
+/obj/machinery/light{
+	dir = 8
 	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/moonbase/engineering)
 "RQ" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -18862,12 +17217,6 @@
 "RW" = (
 /turf/simulated/floor/tiled,
 /area/crew_quarters/courtroom)
-"RX" = (
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
-/turf/simulated/open,
-/area/medical/moonbase/traumaward)
 "RY" = (
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/plating/eris,
@@ -18875,12 +17224,6 @@
 "RZ" = (
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level2/east)
-"Sa" = (
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
-/turf/simulated/floor/reinforced,
-/area/quartermaster/storage)
 "Sb" = (
 /obj/item/clothing/suit/armor/pcarrier/explorer,
 /obj/item/clothing/suit/armor/pcarrier/explorer,
@@ -18913,12 +17256,6 @@
 	},
 /turf/simulated/open,
 /area/engineering/aft_hallway)
-"Sd" = (
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 10
-	},
-/turf/simulated/wall/r_wall,
-/area/engineering/engine_room)
 "Se" = (
 /turf/simulated/floor/carpet/sblucarpet,
 /area/security/briefing_room)
@@ -18930,7 +17267,6 @@
 	icon_state = "1-2"
 	},
 /obj/effect/catwalk_plated/dark,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/plating/eris,
 /area/security/main)
 "Sh" = (
@@ -18940,21 +17276,18 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
 "Si" = (
 /obj/structure/window/reinforced/full,
 /obj/structure/flora/ausbushes/pointybush,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/medical/medbay_primary_storage)
 "Sk" = (
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 1
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/security/main)
@@ -19004,12 +17337,10 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/main)
 "Sn" = (
@@ -19024,7 +17355,6 @@
 /turf/simulated/floor,
 /area/maintenance/groundbase/substation/sci)
 "Sq" = (
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/moonbase/traumaward)
 "Sr" = (
@@ -19128,7 +17458,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/ai_monitored/storage/emergency/eva)
 "SI" = (
@@ -19228,9 +17557,6 @@
 /obj/structure/cable{
 	icon_state = "32-2"
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
 /turf/simulated/floor/tiled/monotile,
 /area/bridge_hallway)
 "SU" = (
@@ -19250,7 +17576,6 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/hallway/arrival/moonbase/dockingbays)
 "SW" = (
@@ -19267,16 +17592,12 @@
 /obj/machinery/door/airlock/glass,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/courtroom)
 "SZ" = (
 /obj/structure/window/reinforced{
 	dir = 4;
 	pixel_x = 4
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
 	},
 /turf/simulated/open,
 /area/security/main)
@@ -19404,15 +17725,13 @@
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level2/center)
 "Tp" = (
+/obj/effect/floor_decal/industrial/warning/color/yellow{
+	dir = 1
+	},
 /obj/machinery/light,
-/obj/machinery/alarm{
-	dir = 4
-	},
-/obj/effect/floor_decal/milspec/color/orange/half{
-	dir = 10
-	},
+/obj/effect/floor_decal/milspec/color/orange/half,
 /turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/area/moonbase/engineering/shuttlepad)
 "Tq" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -19462,15 +17781,6 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
-"Tx" = (
-/obj/machinery/door/firedoor/glass/hidden/steel{
-	dir = 1
-	},
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "Tz" = (
 /obj/structure/table/reinforced,
 /obj/item/device/reagent_scanner,
@@ -19521,32 +17831,12 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/quartermaster/storage)
-"TE" = (
-/obj/structure/table/rack{
-	dir = 8;
-	layer = 2.6
-	},
-/obj/item/clothing/shoes/magboots,
-/obj/item/clothing/shoes/magboots,
-/obj/item/clothing/mask/breath,
-/obj/item/clothing/mask/breath,
-/obj/item/clothing/suit/space/void/exploration,
-/obj/item/clothing/suit/space/void/exploration,
-/obj/item/clothing/head/helmet/space/void/exploration,
-/obj/item/clothing/head/helmet/space/void/exploration,
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/ai_monitored/storage/emergency/eva)
 "TG" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/minitree,
 /obj/structure/sign/painting/public{
-	pixel_x = 30;
-	pixel_y = 0
+	pixel_x = 30
 	},
 /turf/simulated/floor/carpet/tealcarpet,
 /area/crew_quarters/heads/cmo)
@@ -19605,7 +17895,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/security/evidence_storage)
 "TR" = (
@@ -19645,11 +17934,14 @@
 /turf/simulated/floor/tiled,
 /area/rnd/workshop)
 "TU" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
+/obj/structure/sign/department/eva{
+	pixel_y = 32
 	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
+/obj/effect/floor_decal/milspec/color/orange/half{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "TV" = (
 /turf/simulated/floor/tiled/techmaint/airless{
 	outdoors = 1
@@ -19685,16 +17977,6 @@
 /obj/effect/landmark/start/iaa,
 /turf/simulated/floor/carpet/blue2,
 /area/lawoffice/moonbase/iaatwo)
-"Ua" = (
-/obj/machinery/camera/network/research/xenobio{
-	dir = 5;
-	network = list("Xenobiology")
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
-/turf/simulated/floor/tiled/eris/techmaint_cargo,
-/area/rnd/xenobiology)
 "Uc" = (
 /obj/effect/floor_decal/steeldecal/steel_decals5{
 	dir = 4
@@ -19702,7 +17984,6 @@
 /obj/machinery/alarm{
 	dir = 8
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/dockingbays)
 "Ud" = (
@@ -19710,7 +17991,6 @@
 /obj/machinery/door/airlock{
 	req_access = list(20)
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/captain/moonbase/bedroom)
 "Ue" = (
@@ -19747,7 +18027,6 @@
 	dir = 8
 	},
 /obj/structure/lattice,
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/open,
 /area/medical/moonbase/traumaward)
 "Ui" = (
@@ -19785,7 +18064,6 @@
 /obj/item/weapon/folder/blue_captain,
 /obj/item/weapon/folder/blue_captain,
 /obj/machinery/requests_console/preset/captain{
-	pixel_x = 0;
 	pixel_y = 28
 	},
 /obj/item/weapon/paper/dockingcodes/sp,
@@ -19802,9 +18080,6 @@
 	locked = 1;
 	req_access = list(39)
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
 "Un" = (
@@ -19814,13 +18089,6 @@
 	},
 /obj/machinery/light{
 	dir = 4
-	},
-/turf/simulated/floor/tiled,
-/area/crew_quarters/moonbase/pilotroom)
-"Uo" = (
-/obj/effect/floor_decal/milspec/color/red/half,
-/obj/machinery/alarm{
-	dir = 1
 	},
 /turf/simulated/floor/tiled,
 /area/crew_quarters/moonbase/pilotroom)
@@ -19840,9 +18108,6 @@
 /obj/structure/table/glass,
 /obj/item/weapon/towel/random,
 /obj/item/weapon/towel/random,
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
 /turf/simulated/floor/tiled/white,
 /area/crew_quarters/captain/moonbase/bedroom)
 "Ur" = (
@@ -19862,10 +18127,6 @@
 	dir = 8
 	},
 /obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/tinsel/halloween{
 	dir = 4
 	},
 /turf/simulated/floor/plating,
@@ -19891,7 +18152,7 @@
 /turf/simulated/floor/carpet/blue2,
 /area/medical/moonbase/upperlevel)
 "Uz" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/stoutbush,
 /obj/machinery/firealarm,
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -19903,16 +18164,6 @@
 /obj/item/weapon/storage/box/donut,
 /turf/simulated/floor/carpet/sblucarpet,
 /area/security/briefing_room)
-"UB" = (
-/obj/machinery/light/floortube{
-	dir = 1;
-	pixel_y = 6
-	},
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "UC" = (
 /obj/machinery/alarm/angled,
 /obj/effect/floor_decal/fancy_shuttle{
@@ -19968,12 +18219,10 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/main)
 "UO" = (
@@ -20086,9 +18335,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/security/evidence_storage)
 "UZ" = (
@@ -20107,21 +18353,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/crew_quarters/moonbase/abandonedoffice/solgov)
-"Vc" = (
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/machinery/power/apc/hyper{
-	dir = 8
-	},
-/obj/structure/cable/green{
-	icon_state = "0-4"
-	},
-/obj/effect/floor_decal/milspec/color/orange/half{
-	dir = 9
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "Ve" = (
 /obj/structure/table/darkglass,
 /obj/item/weapon/storage/briefcase,
@@ -20227,18 +18458,8 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/hallway/arrival/moonbase/main)
-"Vp" = (
-/obj/machinery/status_display{
-	pixel_x = 32
-	},
-/obj/effect/floor_decal/milspec/color/orange/half{
-	dir = 4
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "Vr" = (
 /obj/effect/floor_decal/steeldecal/steel_decals5{
 	dir = 4
@@ -20246,17 +18467,8 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/tiled,
 /area/security/moonbase/legal)
-"Vs" = (
-/obj/machinery/door/firedoor/glass/hidden/steel{
-	dir = 2
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "Vt" = (
 /obj/effect/floor_decal/corner/paleblue{
 	dir = 6
@@ -20281,7 +18493,9 @@
 /area/medical/moonbase/upperlevel)
 "Vu" = (
 /obj/structure/flora/ausbushes/lavendergrass,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/hallway/arrival/moonbase/main)
 "Vv" = (
 /obj/machinery/door/firedoor/glass/hidden/shuttle,
@@ -20323,13 +18537,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
 /area/hydroponics)
-"VB" = (
-/obj/machinery/light/floortube{
-	pixel_x = 0;
-	pixel_y = -5
-	},
-/turf/simulated/floor/airless/outdoors,
-/area/engineering/engine_room)
 "VC" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -20365,34 +18572,12 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled/dark,
 /area/security/armoury)
-"VH" = (
-/obj/effect/floor_decal/steeldecal/steel_decals5{
-	dir = 8
-	},
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/tiled,
-/area/hallway/arrival/moonbase/dockingbays)
 "VI" = (
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
 /turf/simulated/floor/reinforced,
 /area/quartermaster/storage)
-"VJ" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/machinery/door/firedoor/glass/hidden/steel{
-	dir = 2
-	},
-/obj/effect/floor_decal/milspec/color/orange/corner{
-	dir = 1
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "VK" = (
 /obj/machinery/door/firedoor/glass,
 /obj/machinery/door/airlock/gold{
@@ -20404,7 +18589,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/captain/moonbase/bedroom)
 "VL" = (
@@ -20432,8 +18616,7 @@
 	dir = 4
 	},
 /obj/structure/sign/department/armory{
-	pixel_x = -32;
-	pixel_y = 0
+	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/security/main)
@@ -20471,36 +18654,14 @@
 "VT" = (
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/window/basic/full,
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/outdoors/grass/forest{
 	outdoors = 0
 	},
 /area/crew_quarters/moonbase/pilotroom)
-"VU" = (
-/obj/machinery/hologram/holopad,
-/obj/machinery/camera/network/engineering{
-	dir = 1
-	},
-/obj/effect/floor_decal/milspec/color/orange/half,
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "VV" = (
 /obj/structure/prop/machine/comm_tower/starts_on,
 /turf/simulated/floor/airless/outdoors,
 /area/moonbase/surface/leveltwo/west)
-"VW" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/obj/structure/window/reinforced{
-	dir = 4
-	},
-/obj/structure/window/reinforced{
-	dir = 8
-	},
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/plating,
-/area/maintenance/moonbase/level1/solars)
 "VX" = (
 /turf/simulated/floor/glass/reinforced/vacuum/outdoors,
 /area/moonbase/surface/leveltwo/west)
@@ -20525,21 +18686,11 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/main)
-"Wb" = (
-/obj/machinery/atmospherics/pipe/simple/hidden,
-/turf/simulated/wall/r_wall,
-/area/engineering/engine_room)
-"Wc" = (
-/obj/item/weapon/carved_pumpkin,
-/turf/simulated/floor/plating,
-/area/crew_quarters/moonbase/abandonedoffice/solgov)
 "Wd" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
@@ -20549,9 +18700,6 @@
 	},
 /obj/structure/window/reinforced{
 	dir = 4
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/plating,
 /area/security/tactical)
@@ -20563,7 +18711,6 @@
 	dir = 4;
 	pixel_x = -27
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "Wf" = (
@@ -20580,7 +18727,6 @@
 /area/crew_quarters/heads/chief)
 "Wg" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/universal,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled,
 /area/hallway/arrival/moonbase/main)
 "Wh" = (
@@ -20694,9 +18840,6 @@
 /area/medical/medbay_primary_storage)
 "Wt" = (
 /obj/structure/prop/rock/small/water,
-/obj/item/decoration/garland/halloween{
-	pixel_y = 32
-	},
 /turf/simulated/floor/water/indoors,
 /area/bridge_hallway)
 "Wu" = (
@@ -20774,7 +18917,6 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "ceoffice"
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/heads/chief)
 "WA" = (
@@ -20795,9 +18937,6 @@
 	},
 /obj/machinery/camera/network/civilian{
 	dir = 1
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
 	},
 /turf/simulated/floor/tiled,
 /area/security/moonbase/legal)
@@ -20853,17 +18992,12 @@
 /turf/simulated/floor/tiled/white,
 /area/medical/medbay_primary_storage)
 "WF" = (
-/obj/structure/cable/yellow{
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 6
+	dir = 10
 	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
-/area/engineering/engine_room)
+/area/moonbase/engineering/shuttlepad)
 "WG" = (
 /obj/machinery/door/window/brigdoor/eastright{
 	req_access = null
@@ -20940,9 +19074,6 @@
 	},
 /obj/structure/cable/pink{
 	icon_state = "4-8"
-	},
-/obj/item/decoration/tinsel/halloween{
-	dir = 8
 	},
 /turf/simulated/floor/tiled/dark,
 /area/security/main)
@@ -21028,7 +19159,6 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/storage/emergency_storage/emergency5)
 "WY" = (
@@ -21047,16 +19177,8 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
-"Xb" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "Xd" = (
 /obj/structure/closet/emergsuit_wall{
 	pixel_y = 32
@@ -21080,13 +19202,11 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/maintenance/moonbase/level1/solars)
 "Xi" = (
 /obj/structure/table/darkglass,
 /obj/item/weapon/folder/red{
-	pixel_x = 0;
 	pixel_y = 4
 	},
 /turf/simulated/floor/carpet/sblucarpet,
@@ -21171,8 +19291,9 @@
 "Xp" = (
 /obj/structure/flora/ausbushes/lavendergrass,
 /obj/structure/window/reinforced/full,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/medical/medbay_primary_storage)
 "Xq" = (
 /obj/machinery/door/firedoor/glass,
@@ -21181,7 +19302,6 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/bar)
 "Xr" = (
@@ -21194,19 +19314,14 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/wood/alt/panel,
 /area/security/detectives_office)
+"Xt" = (
+/obj/effect/floor_decal/milspec/color/orange/half,
+/turf/simulated/floor/tiled,
+/area/moonbase/engineering/shuttlepad)
 "Xv" = (
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
+/obj/structure/flora/pottedplant/orientaltree,
 /turf/simulated/floor/wood,
 /area/crew_quarters/captain/moonbase/office)
-"Xw" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden{
-	dir = 1
-	},
-/turf/simulated/wall/r_wall,
-/area/engineering/engine_room)
 "Xx" = (
 /obj/machinery/atmospherics/portables_connector/aux{
 	dir = 1
@@ -21279,8 +19394,10 @@
 "XJ" = (
 /obj/structure/window/reinforced/full,
 /obj/structure/flora/ausbushes/ywflowers,
-/obj/item/decoration/garland/halloween,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0;
+	edge_blending_priority = 0
+	},
 /area/medical/moonbase/traumaward)
 "XL" = (
 /turf/simulated/mineral/floor/vacuum/moonbase/outdoors,
@@ -21316,8 +19433,9 @@
 "XQ" = (
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/structure/window/reinforced/full,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/outdoors/grass/sif/forest/halloween,
+/turf/simulated/floor/outdoors/grass/forest{
+	outdoors = 0
+	},
 /area/rnd/workshop)
 "XU" = (
 /obj/machinery/power/smes/buildable/point_of_interest,
@@ -21424,7 +19542,6 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/weapon/carved_pumpkin/candled,
 /turf/simulated/floor/plating,
 /area/crew_quarters/moonbase/pilotroom)
 "Yl" = (
@@ -21444,18 +19561,8 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment,
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/bridge_hallway)
-"Yo" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 8
-	},
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "Yp" = (
 /turf/simulated/wall/r_wall,
 /area/security/checkpoint2)
@@ -21508,15 +19615,6 @@
 "Yx" = (
 /turf/simulated/wall/r_wall,
 /area/medical/ward)
-"Yy" = (
-/obj/machinery/door/blast/regular{
-	dir = 4;
-	name = "External Vent";
-	id = "xenopen2vent"
-	},
-/obj/item/decoration/tinsel/halloween,
-/turf/simulated/floor/reinforced,
-/area/rnd/xenobiology)
 "Yz" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -21533,12 +19631,6 @@
 	},
 /turf/simulated/floor/plating/eris,
 /area/bridge_hallway)
-"YC" = (
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
-/turf/simulated/floor/water/pool,
-/area/crew_quarters/captain/moonbase/bedroom)
 "YD" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -21644,7 +19736,6 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/bridge_hallway)
 "YR" = (
@@ -21661,22 +19752,8 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/item/weapon/carved_pumpkin/candled,
-/obj/item/decoration/tinsel/halloween{
-	dir = 4
-	},
 /turf/simulated/floor/plating,
 /area/hallway/moonbase/northhall)
-"YT" = (
-/obj/machinery/door/firedoor/glass,
-/obj/structure/grille,
-/obj/structure/window/reinforced/polarized/full{
-	id = "hos"
-	},
-/obj/item/decoration/tinsel/halloween,
-/obj/item/weapon/carved_pumpkin/candled,
-/turf/simulated/floor/plating,
-/area/crew_quarters/heads/hos)
 "YU" = (
 /turf/simulated/wall/r_wall,
 /area/rnd/rdoffice)
@@ -21729,7 +19806,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/orientaltree,
 /turf/simulated/floor/carpet/blue,
 /area/medical/psych)
 "Zd" = (
@@ -21877,21 +19954,8 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/security/checkpoint2)
-"Zq" = (
-/obj/effect/floor_decal/milspec/color/blue/half{
-	dir = 8
-	},
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/item/decoration/garland/halloween{
-	pixel_x = -32
-	},
-/turf/simulated/floor/tiled,
-/area/crew_quarters/courtroom)
 "Zr" = (
 /obj/machinery/access_button{
 	command = "cycle_exterior";
@@ -21905,11 +19969,9 @@
 /obj/machinery/door/airlock/glass_external{
 	frequency = 1380;
 	icon_state = "door_locked";
-	id_tag = null;
 	locked = 1;
 	name = "Docking Port Airlock"
 	},
-/obj/item/decoration/tinsel/halloween,
 /turf/simulated/floor/tiled/eris/dark/danger,
 /area/hallway/arrival/moonbase/main)
 "Zs" = (
@@ -21959,16 +20021,6 @@
 	},
 /turf/simulated/floor/glass/reinforced/vacuum/outdoors,
 /area/moonbase/surface/leveltwo/west)
-"ZB" = (
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/tiled,
-/area/engineering/engine_room)
 "ZC" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -21979,7 +20031,7 @@
 /turf/simulated/floor/wood,
 /area/bridge/meeting_room)
 "ZD" = (
-/obj/item/weapon/carved_pumpkin/candled,
+/obj/structure/flora/pottedplant/orientaltree,
 /turf/simulated/floor/carpet/blue2,
 /area/crew_quarters/captain/moonbase/bedroom)
 "ZF" = (
@@ -22057,14 +20109,10 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
-/obj/item/decoration/garland/halloween,
 /turf/simulated/floor/plating,
 /area/crew_quarters/heads/hos)
 "ZP" = (
 /obj/machinery/light,
-/obj/item/decoration/garland/halloween{
-	pixel_y = -32
-	},
 /turf/simulated/floor/tiled/eris/techmaint_cargo,
 /area/rnd/xenobiology)
 "ZQ" = (
@@ -23894,22 +21942,22 @@ sj
 sj
 sj
 sj
-ti
-BA
-BA
-BA
-BA
-BA
-BA
-BA
-BA
-BA
-BA
-BA
-BA
-BA
-ti
-aE
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
 aE
 aE
 aE
@@ -24036,22 +22084,22 @@ sj
 sj
 sj
 sj
-BA
-Ai
-vq
-vq
-vq
-vq
-vq
-vq
-vq
-vq
-vq
-vq
-vq
-IW
-BA
-aE
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
 aE
 aE
 aE
@@ -24178,22 +22226,22 @@ sj
 sj
 sj
 sj
-BA
-xi
-co
-wJ
-co
-co
-co
-co
-co
-co
-co
-wJ
-co
-xi
-BA
-aE
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
+sj
 aE
 aE
 aE
@@ -24320,22 +22368,22 @@ sj
 sj
 sj
 sj
-BA
+sj
+sj
+sj
+sj
+sj
+sj
+yj
 xi
-co
-co
-uq
-co
-co
-co
-co
-co
-VB
-co
-co
 xi
-BA
-aE
+xi
+xi
+xi
+xi
+xi
+xi
+yj
 aE
 aE
 aE
@@ -24462,22 +22510,22 @@ sj
 sj
 sj
 sj
-BA
-wa
+sj
+sj
+sj
+sj
+sj
+sj
+yj
+mh
+pM
 co
 co
 co
-io
+co
+co
 uV
-uV
-uV
-nn
-co
-co
-co
-aj
-BA
-aE
+yj
 aE
 aE
 aE
@@ -24604,22 +22652,22 @@ sj
 sj
 sj
 sj
-BA
-xi
-co
-co
-pM
-kg
-co
-co
-co
+sj
+sj
+sj
+sj
+sj
+sj
+yj
+zB
 bg
-pM
-co
-co
-xi
-BA
-aE
+Pk
+xk
+xk
+xk
+Pk
+Fq
+yj
 aE
 aE
 aE
@@ -24746,22 +22794,22 @@ sj
 sj
 sj
 sj
-BA
-AM
-co
-oE
-hN
-kg
-co
-zB
-co
-bg
-RP
-EH
-co
+sj
+sj
+sj
+sj
+sj
+sj
+yj
 eu
-BA
-aE
+bg
+Pk
+lN
+RP
+tt
+Pk
+Tp
+yj
 aE
 aE
 aE
@@ -24888,22 +22936,22 @@ sj
 sj
 sj
 sj
-BA
-xi
-co
-co
-KB
-kg
-co
-co
-co
+sj
+sj
+sj
+sj
+sj
+sj
+yj
+TU
 bg
+Pk
+Fb
 KB
-co
-co
-xi
-BA
-aE
+uO
+Pk
+Fq
+yj
 aE
 aE
 aE
@@ -25030,22 +23078,22 @@ sj
 sj
 sj
 sj
-BA
-wa
-co
-co
-Nj
-xv
-Fq
-Fq
-Fq
+sj
+sj
+sj
+sj
+sj
+sj
+yj
+fa
+cL
+bf
 xs
 Nj
-co
-co
-Fb
-BA
-aE
+uO
+Pk
+Fq
+yj
 aE
 Mj
 Mj
@@ -25172,22 +23220,22 @@ sj
 sj
 sj
 sj
-BA
-xi
-co
-co
-UB
-co
-pM
-co
-pM
-co
+sj
+sj
+sj
+sj
+sj
+sj
+yj
+Rq
+bg
+Pk
 qM
-co
-co
-co
-BA
-aE
+aj
+aj
+Pk
+Fq
+yj
 aE
 Mj
 aE
@@ -25314,22 +23362,22 @@ sj
 sj
 sj
 sj
-BA
-xi
-co
-co
-pG
-TU
-eL
-An
+sj
+sj
+sj
+sj
+sj
+sj
+yj
+eu
+bg
 Pk
-TU
 xk
-co
-co
-co
-BA
-aE
+xk
+xk
+Pk
+Tp
+yj
 aE
 Mj
 aE
@@ -25456,22 +23504,22 @@ sj
 sj
 sj
 sj
-BA
-xi
-co
+sj
+sj
+sj
+sj
+sj
+sj
+yj
+mh
+bg
+Pk
 wJ
-co
-co
-co
-Nj
-co
-co
-co
 wJ
-co
-co
-BA
-aE
+wJ
+Pk
+Fq
+yj
 aE
 Mj
 aE
@@ -25598,22 +23646,22 @@ sj
 sj
 sj
 sj
-ti
-xi
-oB
-EI
-EI
-qX
-Aa
-iV
-Aa
-qX
-EI
-EI
-co
-co
-BA
 aE
+aE
+aE
+aE
+aE
+aE
+yj
+DC
+GX
+oB
+oB
+oB
+oB
+oB
+EH
+yj
 aE
 Mj
 aE
@@ -25740,22 +23788,22 @@ sj
 sj
 sj
 sj
-EI
-Rq
-lN
-EI
-Vc
-yj
-PF
-tn
-Ch
-mh
-Tp
-EI
-co
-co
-ti
 aE
+aE
+aE
+aE
+aE
+aE
+yj
+mh
+GX
+GX
+GX
+LC
+GX
+GX
+Xt
+yj
 aE
 Mj
 aE
@@ -25882,18 +23930,18 @@ sj
 sj
 sj
 sj
-ui
-zw
-iF
-uO
-Mf
-fB
+aE
+aE
+aE
+aE
+aE
+aE
+yj
 Bq
 Ac
-DC
 xQ
 Pb
-EI
+Eu
 EI
 EI
 Eu
@@ -26024,15 +24072,15 @@ sj
 sj
 sj
 sj
-Xw
-xa
-yH
-jG
-CX
-fB
-fB
+aE
+aE
+aE
+aE
+aE
+aE
+yj
+eL
 Aw
-fB
 WF
 Hb
 Jt
@@ -26048,7 +24096,7 @@ aE
 Wz
 Wz
 Wz
-CG
+Wz
 Wz
 Wz
 Wz
@@ -26135,7 +24183,7 @@ bm
 bm
 pA
 zd
-VW
+zd
 zd
 pA
 bm
@@ -26166,20 +24214,20 @@ sj
 sj
 sj
 sj
-Sd
-Wb
-Wb
-oi
-sK
-Iy
-Eg
-AF
+sj
+aE
+aE
+aE
+aE
+aE
+yj
+yj
 fB
-GD
-VU
-EI
-EI
-EI
+fB
+yj
+Eu
+Eu
+Eu
 Eu
 Eu
 aE
@@ -26275,11 +24323,11 @@ bm
 bm
 bm
 bm
-Ok
+Xg
 zI
 Wq
 Zs
-Ok
+Xg
 bm
 bm
 bm
@@ -26308,21 +24356,21 @@ sj
 sj
 sj
 sj
-EI
-nC
-xA
-jy
-tt
-fa
-fB
-AW
-fB
-mB
-lE
-VJ
-LC
-MS
-EI
+sj
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
 aE
 aE
 Mj
@@ -26345,7 +24393,7 @@ no
 Mo
 CS
 rq
-Wc
+on
 on
 LV
 Mj
@@ -26450,28 +24498,28 @@ sj
 sj
 sj
 sj
-EI
-lT
-vB
-Tx
-tF
-zz
-Yo
-Xb
-ZB
-rb
-fB
-Vs
-bV
-MS
-EI
+sj
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
 aE
 aE
 Mj
 aE
 aE
 aE
-CG
+Wz
 NL
 Fz
 Fz
@@ -26592,21 +24640,21 @@ sj
 sj
 sj
 sj
-EI
-bT
-eY
-xw
-Vp
-bf
-bf
-sc
-cL
-cL
-ER
-jO
-bV
-MS
-EI
+sj
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
 aE
 aE
 Mj
@@ -26701,11 +24749,11 @@ bm
 bm
 bm
 bm
-Ok
+Xg
 Pa
 MO
 hR
-Ok
+Xg
 bm
 bm
 bm
@@ -26734,21 +24782,21 @@ aE
 aE
 aE
 aE
-EI
-EI
-EI
-EI
-EI
-GX
-GX
-GX
-GX
-GX
-EI
-EI
-EI
-EI
-EI
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
+aE
 aE
 aE
 Mj
@@ -27127,11 +25175,11 @@ bm
 bm
 bm
 bm
-Ok
+Xg
 kb
 ZZ
 BZ
-Ok
+Xg
 bm
 bm
 bm
@@ -27185,7 +25233,7 @@ yI
 aF
 re
 vQ
-Zq
+Ya
 IE
 IE
 Ya
@@ -27199,7 +25247,7 @@ md
 MR
 Fi
 IZ
-Mc
+Ft
 Mj
 aE
 aE
@@ -27271,7 +25319,7 @@ bm
 bm
 pA
 zd
-VW
+zd
 zd
 pA
 bm
@@ -27323,7 +25371,7 @@ Mj
 dD
 fy
 kS
-sw
+Dd
 Dd
 pO
 vs
@@ -27341,7 +25389,7 @@ mO
 rp
 yB
 Ck
-Mc
+Ft
 Mj
 aE
 aE
@@ -27483,7 +25531,7 @@ Cm
 au
 mf
 Fi
-Mc
+Ft
 Mj
 aE
 aE
@@ -27608,7 +25656,7 @@ dD
 fG
 vf
 EN
-RW
+Mf
 rh
 Uu
 yW
@@ -27891,7 +25939,7 @@ aE
 dD
 iP
 wx
-hj
+RW
 RW
 Uu
 Xf
@@ -28037,7 +26085,7 @@ Fr
 SI
 mu
 gm
-Cw
+SO
 Gf
 Gf
 SO
@@ -28051,7 +26099,7 @@ Dx
 EZ
 Gy
 Fn
-aW
+bn
 Mj
 aE
 aE
@@ -28158,7 +26206,7 @@ ld
 jA
 qj
 em
-Ua
+nY
 Ed
 Tl
 Za
@@ -28193,7 +26241,7 @@ Yf
 TH
 iQ
 hX
-aW
+bn
 Mj
 aE
 aE
@@ -28335,7 +26383,7 @@ uh
 fI
 TZ
 Gy
-aW
+bn
 Mj
 Mj
 Mj
@@ -28569,7 +26617,7 @@ bm
 cU
 aS
 US
-Yy
+ck
 nY
 DS
 Ed
@@ -28579,7 +26627,7 @@ mQ
 XW
 qj
 Bx
-hw
+ld
 al
 pU
 qj
@@ -28711,7 +26759,7 @@ bm
 cU
 aS
 US
-Yy
+ck
 Ed
 Ed
 Ed
@@ -28853,7 +26901,7 @@ bm
 cU
 aS
 US
-Yy
+ck
 Ed
 dE
 Ed
@@ -28861,16 +26909,16 @@ Bf
 XN
 CJ
 Lk
-OD
+Lk
 Lk
 pi
 Qf
 Lk
-OD
+Lk
 Lk
 Yt
 Lk
-OD
+Lk
 Lk
 xT
 cN
@@ -28995,7 +27043,7 @@ bm
 cU
 aS
 US
-Yy
+ck
 Ed
 Ed
 Za
@@ -29317,7 +27365,7 @@ GW
 Rk
 IS
 Sk
-jz
+Dq
 Xy
 NT
 hp
@@ -29589,7 +27637,7 @@ qj
 VX
 VX
 VX
-oT
+OY
 Jp
 am
 VL
@@ -29865,7 +27913,7 @@ UG
 UG
 UG
 UG
-oz
+UG
 UG
 UG
 UG
@@ -29971,9 +28019,9 @@ QA
 QA
 QA
 ky
-Cz
 ky
-Cz
+ky
+ky
 ky
 QA
 QA
@@ -30028,7 +28076,7 @@ MV
 ME
 EY
 Yj
-oV
+hV
 nh
 Pq
 rc
@@ -30312,7 +28360,7 @@ sN
 sN
 or
 Rj
-Gm
+Mp
 JR
 Mp
 tq
@@ -30573,7 +28621,7 @@ Cc
 gM
 sf
 sf
-yK
+zU
 Df
 sY
 Tf
@@ -30596,7 +28644,7 @@ FW
 FW
 FW
 jV
-YT
+sg
 NN
 TX
 kd
@@ -30738,7 +28786,7 @@ En
 KO
 XY
 QW
-gJ
+sg
 Te
 OK
 Lt
@@ -30880,7 +28928,7 @@ En
 IK
 XY
 FW
-YT
+sg
 Dm
 UW
 jj
@@ -30995,20 +29043,20 @@ XQ
 Ts
 hP
 Jr
-fE
+Cc
 DV
 SQ
 SQ
 BG
-AA
+Df
 ek
 qk
 vM
 ID
 YU
-BP
-ny
-BP
+gG
+gG
+gG
 LI
 kP
 Ug
@@ -31018,7 +29066,7 @@ Kb
 LI
 gd
 QV
-uL
+gd
 af
 CE
 gd
@@ -31106,7 +29154,7 @@ Ov
 Ov
 Ov
 wP
-Lb
+lr
 Gj
 Gj
 Gj
@@ -31147,7 +29195,7 @@ IF
 Hp
 Wr
 oK
-AA
+Df
 Yd
 Ym
 Yv
@@ -31180,7 +29228,7 @@ gT
 JO
 Rm
 lJ
-nS
+ym
 bF
 bF
 Ro
@@ -31431,7 +29479,7 @@ Yg
 rd
 aH
 fA
-AA
+Df
 qe
 qe
 qe
@@ -31599,7 +29647,7 @@ ZN
 jg
 LA
 Wd
-ep
+Wd
 Wd
 LA
 gT
@@ -31744,7 +29792,7 @@ do
 do
 do
 do
-kt
+ym
 YV
 YV
 PO
@@ -31804,7 +29852,7 @@ bm
 bm
 bm
 QA
-FC
+Xq
 ZH
 GG
 Yi
@@ -31832,7 +29880,7 @@ Ov
 Yi
 fq
 fj
-fL
+dP
 QA
 US
 Mx
@@ -31866,7 +29914,7 @@ QX
 QX
 QX
 QX
-MY
+Ez
 cn
 cn
 cn
@@ -31886,7 +29934,7 @@ do
 do
 do
 do
-kt
+ym
 xW
 Ot
 PO
@@ -31974,7 +30022,7 @@ Ov
 Yi
 Ov
 fj
-gw
+dP
 QA
 US
 Mx
@@ -32028,11 +30076,11 @@ do
 do
 do
 do
-kf
+ym
 Ca
 jX
 PO
-nS
+ym
 bF
 bF
 Ro
@@ -32088,7 +30136,7 @@ bm
 bm
 bm
 QA
-FC
+Xq
 ZH
 wk
 Yi
@@ -32150,7 +30198,7 @@ QX
 QX
 QX
 QX
-MY
+Ez
 cn
 Fv
 cn
@@ -32170,7 +30218,7 @@ do
 do
 do
 do
-kt
+ym
 eD
 IP
 PO
@@ -32312,7 +30360,7 @@ do
 do
 do
 do
-kt
+ym
 ys
 Zh
 PO
@@ -32404,7 +30452,7 @@ QA
 QA
 US
 JM
-ex
+Zf
 JM
 Yx
 KF
@@ -32416,7 +30464,7 @@ xy
 dC
 dC
 dC
-xC
+dC
 xy
 mM
 vt
@@ -32448,10 +30496,10 @@ PT
 CI
 kC
 kC
-Dg
-gs
-mD
-mD
+Ui
+sx
+To
+To
 kC
 kC
 kC
@@ -32559,7 +30607,7 @@ Zc
 Qd
 hQ
 kj
-xC
+dC
 eR
 vv
 zD
@@ -32567,7 +30615,7 @@ GJ
 rT
 sT
 Bd
-dw
+yD
 sQ
 sQ
 sQ
@@ -32581,7 +30629,7 @@ tM
 tM
 Lx
 Em
-vx
+Cz
 CI
 MH
 Ey
@@ -32589,7 +30637,7 @@ YX
 in
 CI
 ry
-fs
+bk
 gr
 bk
 OS
@@ -32600,7 +30648,7 @@ mS
 sH
 bk
 qA
-eM
+YK
 bF
 bF
 Ro
@@ -32733,16 +30781,16 @@ zt
 el
 el
 wd
-Hv
+el
 el
 el
 el
 YD
-Hv
+el
 nG
 el
 jQ
-eM
+YK
 bF
 bF
 Ro
@@ -32851,7 +30899,7 @@ op
 dt
 GA
 Oz
-dw
+yD
 Yd
 Ym
 Yv
@@ -32873,16 +30921,16 @@ fd
 AP
 AP
 kC
-Am
+hr
 kC
 kC
 kC
-Am
+hr
 kC
 kC
 kC
 kC
-Am
+hr
 kC
 kC
 bF
@@ -32995,7 +31043,7 @@ IA
 rZ
 zD
 gG
-FR
+gG
 gG
 cf
 TI
@@ -33282,7 +31330,7 @@ aX
 aX
 aX
 cF
-YC
+vb
 vb
 Sr
 Uq
@@ -33443,7 +31491,7 @@ AP
 wn
 EV
 ey
-mp
+hr
 Sv
 Sv
 Sv
@@ -33566,7 +31614,7 @@ qo
 aX
 aX
 cF
-dL
+vb
 vb
 Sr
 MJ
@@ -33853,7 +31901,7 @@ qw
 cF
 up
 ct
-Ig
+MJ
 cF
 cF
 cF
@@ -33864,7 +31912,7 @@ cF
 QO
 QO
 QO
-Qu
+QO
 AP
 OQ
 Ce
@@ -33947,9 +31995,9 @@ QA
 QA
 QA
 ky
-qg
 ky
-qg
+ky
+ky
 ky
 QA
 QA
@@ -34970,7 +33018,7 @@ cV
 KN
 to
 AV
-RX
+bP
 Zm
 iz
 zm
@@ -34998,7 +33046,7 @@ qw
 Qs
 hz
 hz
-Gr
+hz
 Qs
 Qs
 Qs
@@ -35112,7 +33160,7 @@ NV
 dN
 bW
 AV
-RX
+bP
 ar
 EQ
 Sq
@@ -35144,10 +33192,10 @@ YE
 zb
 Kj
 Ie
-Sa
 Eq
 Eq
-Sa
+Eq
+Eq
 Eq
 Eq
 VI
@@ -35421,7 +33469,7 @@ qw
 qw
 qw
 qw
-Qn
+TD
 ef
 ef
 cr
@@ -36415,7 +34463,7 @@ qw
 qw
 qw
 qw
-Qn
+TD
 ef
 ef
 cr
@@ -36706,10 +34754,10 @@ YE
 El
 HV
 su
-fW
 Eq
 Eq
-fW
+Eq
+Eq
 Eq
 Eq
 uk
@@ -36844,7 +34892,7 @@ qw
 Qs
 hz
 hz
-Gr
+hz
 Qs
 Qs
 Qs
@@ -37687,7 +35735,7 @@ qT
 Ns
 Ql
 RC
-Ng
+Zp
 XC
 xq
 Dw
@@ -38342,7 +36390,7 @@ Kd
 Kd
 Kd
 Kd
-gh
+Yk
 cC
 iA
 jt
@@ -38484,7 +36532,7 @@ Kd
 Kd
 Kd
 Kd
-gh
+Yk
 oe
 AU
 AU
@@ -38626,11 +36674,11 @@ Kd
 Kd
 Kd
 Kd
-gh
+Yk
 oJ
 AU
 dm
-Uo
+vj
 TY
 Ji
 uC
@@ -38652,7 +36700,7 @@ uC
 uC
 rG
 uC
-VH
+uC
 ss
 fi
 rG
@@ -38666,14 +36714,14 @@ uC
 uC
 rG
 uC
-VH
+uC
 ss
 eo
 rG
 uC
 dF
 uC
-Qm
+yt
 KY
 FQ
 eq
@@ -38794,9 +36842,9 @@ aw
 aw
 aw
 aw
-Cg
+aw
 ga
-Cg
+aw
 aw
 aw
 aw
@@ -38808,7 +36856,7 @@ aw
 aw
 aw
 aw
-Cg
+aw
 ga
 Gs
 aw
@@ -38821,7 +36869,7 @@ Hu
 rs
 Gv
 Oe
-cm
+QF
 Vu
 QF
 tE
@@ -38910,7 +36958,7 @@ Kd
 Kd
 Kd
 Kd
-gh
+Yk
 fV
 AU
 pX
@@ -38936,7 +36984,7 @@ nv
 nv
 jP
 nv
-cv
+nv
 Cs
 Uc
 jP
@@ -38950,14 +36998,14 @@ nv
 nv
 jP
 nv
-cv
+nv
 Cs
-yR
+wD
 jP
 JC
 lb
 nv
-Qm
+yt
 Ze
 gI
 Mk
@@ -39052,7 +37100,7 @@ Kd
 Kd
 Kd
 Kd
-gh
+Yk
 vF
 AU
 AU
@@ -39103,7 +37151,7 @@ Td
 uy
 HX
 wi
-HI
+wi
 Ax
 Ax
 Ax
@@ -39194,7 +37242,7 @@ Kd
 Kd
 Kd
 Kd
-gh
+Yk
 gF
 kK
 Un
@@ -39209,7 +37257,7 @@ BL
 PM
 PM
 nE
-TE
+Hx
 dX
 Dw
 Dw
@@ -39675,7 +37723,7 @@ Nr
 BH
 RJ
 GC
-Li
+Ew
 tP
 xq
 Dw
@@ -39817,7 +37865,7 @@ Qr
 Zk
 wl
 Gi
-Li
+Ew
 XC
 xq
 Dw
@@ -40061,7 +38109,7 @@ Sb
 nf
 nf
 MZ
-TE
+Hx
 dX
 Dw
 Dw
@@ -40099,7 +38147,7 @@ Ij
 kH
 RG
 Mi
-vh
+Mi
 Mi
 RG
 XC

@@ -1250,6 +1250,7 @@ GLOBAL_LIST_INIT(custom_marking_replacement_children, list(
 	hide_from_marking_gallery = TRUE
 	digitigrade_acceptance = MARKING_ALL_LEGS
 	var/datum/custom_marking/source
+	var/tmp/list/saved_style_names
 	var/icon/generated_icon
 	var/cache_hash
 

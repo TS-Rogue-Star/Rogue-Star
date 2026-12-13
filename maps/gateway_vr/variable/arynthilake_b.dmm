@@ -980,6 +980,10 @@
 /obj/random/mob/semirandom_mob_spawner/humanoid/retaliate,
 /turf/simulated/floor/carpet,
 /area/gateway/arynthilake/dome)
+"ul" = (
+/obj/effect/overmap/visitable/sector/common_gateway/arynthilake,
+/turf/simulated/mineral/ignore_cavegen/cave,
+/area/gateway/arynthilake/caves)
 "um" = (
 /obj/machinery/light{
 	dir = 8
@@ -2883,7 +2887,7 @@ ek
 ek
 ek
 ek
-ek
+ul
 nF
 "}
 (4,1,1) = {"

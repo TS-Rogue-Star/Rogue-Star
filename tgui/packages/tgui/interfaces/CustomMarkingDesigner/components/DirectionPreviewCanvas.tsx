@@ -351,12 +351,13 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
       return;
     }
     const pixelSize = Math.max(1, this.props.pixelSize || 1);
-    const targetWidth = this.props.characterTransform
-      ? this.props.width
-      : Math.max(1, Math.floor(canvas.width / pixelSize));
-    const targetHeight = this.props.characterTransform
-      ? this.props.height
-      : Math.max(1, Math.floor(canvas.height / pixelSize));
+    const sourceSize = this.props.characterTransform
+      ? this.getGridSize()
+      : null;
+    const targetWidth =
+      sourceSize?.width ?? Math.max(1, Math.floor(canvas.width / pixelSize));
+    const targetHeight =
+      sourceSize?.height ?? Math.max(1, Math.floor(canvas.height / pixelSize));
     const iconScaleX =
       this.props.characterTransform?.scaleX ??
       this.resolveIconScale(this.props.iconScaleX);
@@ -417,6 +418,7 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
           this.drawCharacterLayers(
             ctx,
             canvas,
+            sourceSize,
             iconScaleX,
             iconScaleY,
             (characterCtx, characterPixelSize) => {
@@ -454,6 +456,7 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
           this.drawCharacterLayers(
             ctx,
             canvas,
+            sourceSize,
             iconScaleX,
             iconScaleY,
             (characterCtx, characterPixelSize) => {
@@ -485,6 +488,7 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
         this.drawCharacterLayers(
           ctx,
           canvas,
+          sourceSize,
           iconScaleX,
           iconScaleY,
           (characterCtx, characterPixelSize) => {
@@ -542,16 +546,24 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
   private drawCharacterLayers(
     ctx: CanvasRenderingContext2D,
     canvas: HTMLCanvasElement,
+    sourceSize: { width: number; height: number } | null,
     iconScaleX: number,
     iconScaleY: number,
     drawLayers: (ctx: CanvasRenderingContext2D, pixelSize: number) => void
   ) {
     const transform = this.props.characterTransform;
     const pixelSize = Math.max(1, this.props.pixelSize || 1);
-    const sourceWidth = transform ? this.props.width : canvas.width;
-    const sourceHeight = transform ? this.props.height : canvas.height;
+    const sourceWidth = sourceSize?.width ?? canvas.width;
+    const sourceHeight = sourceSize?.height ?? canvas.height;
     const centerOffset = (transform?.offsetX || 0) * pixelSize;
-    if (iconScaleX === 1 && iconScaleY === 1 && !centerOffset) {
+    if (
+      iconScaleX === 1 &&
+      iconScaleY === 1 &&
+      !centerOffset &&
+      (!transform ||
+        (canvas.width === sourceWidth * pixelSize &&
+          canvas.height === sourceHeight * pixelSize))
+    ) {
       drawLayers(ctx, pixelSize);
       return;
     }
@@ -1148,10 +1160,7 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
         gridHeight = column.length;
       }
     }
-    const offsetX =
-      resolvedTargetWidth > grid.length
-        ? Math.round((resolvedTargetWidth - grid.length) / 2)
-        : 0;
+    const offsetX = Math.round((resolvedTargetWidth - grid.length) / 2);
     const offsetY =
       resolvedTargetHeight > gridHeight ? resolvedTargetHeight - gridHeight : 0;
     for (let x = 0; x < grid.length; x++) {
@@ -1303,22 +1312,15 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
     return true;
   }
 
-  render() {
+  private getGridSize(useFixedFrame = false) {
     const {
       layers,
       layerGroups,
       baseLayers,
       underlayLayers,
       overlayLayers,
-      pixelSize,
       width,
       height,
-      fitToFrame,
-      backgroundImage,
-      backgroundColor,
-      backgroundScale,
-      backgroundTileWidth,
-      backgroundTileHeight,
     } = this.props;
     const hasOrderedLayerGroups =
       Array.isArray(layerGroups) && layerGroups.length > 0;
@@ -1327,6 +1329,18 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
       Array.isArray(baseLayers) ||
       (Array.isArray(underlayLayers) && underlayLayers.length > 0) ||
       (Array.isArray(overlayLayers) && overlayLayers.length > 0);
+    let gridWidth = Math.max(1, width || 1);
+    let gridHeight = Math.max(1, height || 1);
+    if (
+      useFixedFrame &&
+      useLayerGroups &&
+      Number.isFinite(width) &&
+      Number.isFinite(height) &&
+      width > 0 &&
+      height > 0
+    ) {
+      return { width: gridWidth, height: gridHeight };
+    }
     const resolvedLayers = hasOrderedLayerGroups
       ? layerGroups.flatMap((group) => group.layers)
       : useLayerGroups
@@ -1338,46 +1352,32 @@ export class DirectionPreviewCanvas extends Component<DirectionPreviewCanvasProp
         : Array.isArray(layers)
           ? layers
           : [];
-    const fallbackWidth = Math.max(1, width || 1);
-    const fallbackHeight = Math.max(1, height || 1);
-    const useFixedSize =
-      useLayerGroups &&
-      Number.isFinite(width) &&
-      Number.isFinite(height) &&
-      (width || 0) > 0 &&
-      (height || 0) > 0;
-    const layerWidths = useFixedSize
-      ? []
-      : resolvedLayers
-          .map((layer) => (Array.isArray(layer?.grid) ? layer.grid.length : 0))
-          .filter((value) => typeof value === 'number' && value > 0);
-    const layerHeights = useFixedSize
-      ? []
-      : resolvedLayers
-          .map((layer) => {
-            const grid = layer?.grid;
-            if (!Array.isArray(grid)) {
-              return 0;
-            }
-            let maxHeight = 0;
-            for (const column of grid) {
-              if (Array.isArray(column) && column.length > maxHeight) {
-                maxHeight = column.length;
-              }
-            }
-            return maxHeight;
-          })
-          .filter((value) => typeof value === 'number' && value > 0);
-    const gridWidth = useFixedSize
-      ? fallbackWidth
-      : layerWidths.length
-        ? Math.max(fallbackWidth, ...layerWidths)
-        : fallbackWidth;
-    const gridHeight = useFixedSize
-      ? fallbackHeight
-      : layerHeights.length
-        ? Math.max(fallbackHeight, ...layerHeights)
-        : fallbackHeight;
+    for (const layer of resolvedLayers) {
+      const grid = layer?.grid;
+      if (!Array.isArray(grid)) {
+        continue;
+      }
+      gridWidth = Math.max(gridWidth, grid.length);
+      for (const column of grid) {
+        if (Array.isArray(column)) {
+          gridHeight = Math.max(gridHeight, column.length);
+        }
+      }
+    }
+    return { width: gridWidth, height: gridHeight };
+  }
+
+  render() {
+    const {
+      pixelSize,
+      fitToFrame,
+      backgroundImage,
+      backgroundColor,
+      backgroundScale,
+      backgroundTileWidth,
+      backgroundTileHeight,
+    } = this.props;
+    const { width: gridWidth, height: gridHeight } = this.getGridSize(true);
     const size = Math.max(1, pixelSize);
     const liveCanvasSize = livePreviewCanvasSize(
       gridWidth,

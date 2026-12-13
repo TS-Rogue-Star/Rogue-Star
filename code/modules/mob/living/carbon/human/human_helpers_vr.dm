@@ -86,12 +86,17 @@ var/static/icon/ingame_hud_med_vr = icon('icons/mob/hud_med_vr.dmi')
 		update_icons_body()
 	return success
 
-/mob/living/carbon/human/proc/get_prioritised_markings()
+// RS Edit: Departures Optimization (Lira, December 2026)
+/mob/living/carbon/human/proc/get_prioritised_markings(list/custom_style_origins)
 	var/list/markings = list()
 	var/list/priorities = list()
 	for(var/obj/item/organ/external/O in organs)
 		if(O.markings?.len)
 			for (var/marking in O.markings)
+				if(islist(custom_style_origins))
+					var/datum/sprite_accessory/marking/custom/style = O.markings[marking]["datum"]
+					if(istype(style))
+						custom_style_origins[marking] = style.saved_style_names?[marking] || marking
 				var/priority = num2text(O.markings[marking]["priority"])
 				if (markings[priority])
 					if (markings[priority][marking])

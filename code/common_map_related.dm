@@ -23,6 +23,7 @@
 #define Z_LEVEL_MOONBASE_EAST				4
 #define Z_LEVEL_MOONBASE_WEST				5
 #define Z_LEVEL_MOONBASE_MINING				6
+#define Z_LEVEL_MOONBASE_SATELLITE			7
 
 // For making the 6-in-1 holomap, we calculate some offsets
 #define SHIP_MAP_SIZE 140 // Width and height of compiled in tether z levels.

@@ -44,6 +44,7 @@ export const mergeSpeciesBodyPreviewSource = (
   delete appearanceLayers.body_alpha;
   delete appearanceLayers.part_order;
   delete appearanceLayers.hidden_body_parts;
+  delete appearanceLayers.amputated_parts;
   delete appearanceLayers.marking_excluded_parts;
   const hasResolvedSpeciesGear =
     Object.prototype.hasOwnProperty.call(

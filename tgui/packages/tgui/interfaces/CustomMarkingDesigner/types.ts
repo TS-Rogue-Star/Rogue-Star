@@ -133,6 +133,7 @@ export type CustomMarkingDesignerData = {
   body_markings_payload?: BodyMarkingsPayload | null;
   basic_appearance_payload?: BasicAppearancePayload | null;
   species_payload?: SpeciesPayload | null;
+  species_load_failed_request_id?: string;
   traits_payload?: TraitsPayload | null;
   traits_save_result?: TraitsSaveResult | null;
   traits_revision?: number;
@@ -584,6 +585,8 @@ export type SpeciesSaveBasicAppearance = Pick<
 >;
 
 export type SpeciesSaveResult = {
+  appearance_reload_required?: BooleanLike;
+  removed_traits?: string[];
   revision: number;
   accepted?: boolean;
   species_id: string;

@@ -217,6 +217,32 @@ const resolveProstheticAncestors = (
   return ancestors;
 };
 
+const FOOT_AND_PARENT_PARTS = (['l_foot', 'r_foot'] as const).map((foot) => [
+  foot,
+  ...resolveProstheticAncestors(foot),
+]);
+
+export const getMissingPreviewFeet = (
+  limbs?: LimbOverrideState | null,
+  amputatedParts?: string[]
+): string[] =>
+  FOOT_AND_PARENT_PARTS.filter((parts) =>
+    parts.some(
+      (part) =>
+        limbs?.external?.[part]?.status === 'amputated' ||
+        amputatedParts?.includes(part)
+    )
+  ).map(([foot]) => foot);
+
+export const shouldHidePreviewShoes = (
+  hiddenParts?: string[] | null,
+  missingFeet?: string[]
+): boolean =>
+  missingFeet?.length === 2 ||
+  FOOT_AND_PARENT_PARTS.some(
+    ([foot]) => hiddenParts?.includes(foot) && !missingFeet?.includes(foot)
+  );
+
 const CANONICAL_TARGET_ORDER: ProstheticTarget[] = [
   'torso',
   'groin',
@@ -1816,6 +1842,7 @@ export const applyProstheticsToPreviewSources = (
       ...(source.reference_part_hair_assets || {}),
     };
     const hiddenParts = new Set(source.hidden_body_parts || []);
+    const amputatedParts = new Set(source.amputated_parts || []);
     const markingExcluded = new Set(source.marking_excluded_parts || []);
     const bodyColorExcluded = new Set(source.body_color_excluded_parts || []);
     for (const [part, entry] of Object.entries(state.limbs.external || {})) {
@@ -1823,6 +1850,7 @@ export const applyProstheticsToPreviewSources = (
         delete partAssets[part];
         delete partHairAssets[part];
         hiddenParts.add(part);
+        amputatedParts.add(part);
         markingExcluded.add(part);
         continue;
       }
@@ -1941,6 +1969,7 @@ export const applyProstheticsToPreviewSources = (
       reference_part_assets: partAssets,
       reference_part_hair_assets: partHairAssets,
       hidden_body_parts: Array.from(hiddenParts),
+      amputated_parts: Array.from(amputatedParts),
       marking_excluded_parts: Array.from(markingExcluded),
       body_color_excluded_parts: Array.from(bodyColorExcluded),
       overlay_assets: overlays,

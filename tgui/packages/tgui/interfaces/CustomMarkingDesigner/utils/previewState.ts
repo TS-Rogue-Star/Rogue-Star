@@ -42,6 +42,7 @@ import type {
   DirectionCanvasSourceResult,
 } from '../types';
 import { convertCompositeGridToUi } from './gridConversion';
+import { getMissingPreviewFeet, shouldHidePreviewShoes } from './prosthetics';
 
 const OVERLAY_SLOT_PRIORITY_MAP: Record<string, number> = {
   underwear: 6,
@@ -526,6 +527,7 @@ const resolveGearLayers = (options: {
   allowEquipment: boolean;
   allowLoadout: boolean;
   allowJob: boolean;
+  hideShoes: boolean;
 }): GearLayerResult => {
   const {
     activeDirState,
@@ -535,6 +537,7 @@ const resolveGearLayers = (options: {
     allowEquipment,
     allowLoadout,
     allowJob,
+    hideShoes,
   } = options;
   const gearLoadoutSlotMap = allowLoadout
     ? getPreviewGridMapFromGearAssets(
@@ -544,7 +547,7 @@ const resolveGearLayers = (options: {
         signalAssetUpdate
       ) || null
     : null;
-  const loadoutEntries = orderOverlaySlotLayers(gearLoadoutSlotMap);
+  const loadoutEntries = orderOverlaySlotLayers(gearLoadoutSlotMap, hideShoes);
   const gearJobSlotMap = allowJob
     ? getPreviewGridMapFromGearAssets(
         activeDirState?.gearJobOverlayAssets,
@@ -553,7 +556,7 @@ const resolveGearLayers = (options: {
         signalAssetUpdate
       ) || null
     : null;
-  const jobEntriesRaw = orderOverlaySlotLayers(gearJobSlotMap);
+  const jobEntriesRaw = orderOverlaySlotLayers(gearJobSlotMap, hideShoes);
   const loadoutSlots =
     loadoutEntries && loadoutEntries.length
       ? new Set(loadoutEntries.map((entry) => entry.slot))
@@ -584,7 +587,10 @@ const resolveGearLayers = (options: {
         signalAssetUpdate
       ) || null
     : null;
-  const equipmentEntriesRaw = orderOverlaySlotLayers(gearEquipmentSlotMap);
+  const equipmentEntriesRaw = orderOverlaySlotLayers(
+    gearEquipmentSlotMap,
+    hideShoes
+  );
   const equipmentEntries = equipmentEntriesRaw?.filter(
     (entry) => !entry.slot || !higherPrioritySlots.has(entry.slot)
   );
@@ -887,6 +893,10 @@ export const resolveDirectionCanvasSources = (
       allowEquipment,
       allowLoadout,
       allowJob,
+      hideShoes: shouldHidePreviewShoes(
+        hiddenBodyPartsOverride,
+        activeDirState?.missingFeet
+      ),
     });
   const overlayLayers = pickOverlayLayers(
     overlayAssets,
@@ -1149,6 +1159,9 @@ export const mergePreviewSourceState = (
   ) as typeof next.gearLoadoutOverlayAssets;
   next.partOrder = source.part_order;
   next.hiddenBodyParts = source.hidden_body_parts;
+  next.missingFeet = source.amputated_parts?.length
+    ? getMissingPreviewFeet(null, source.amputated_parts)
+    : undefined;
   next.markingExcludedParts = source.marking_excluded_parts;
   next.customParts = {};
   if (source.custom_parts) {
@@ -1547,7 +1560,7 @@ const pickOverlayLayers = (
   return result.length ? result : null;
 };
 
-const normalizeOverlayGrid = (
+export const normalizeOverlayGrid = (
   grid: string[][] | null,
   targetWidth: number,
   targetHeight: number
@@ -1597,13 +1610,17 @@ type OrderedOverlayEntry = {
 };
 
 const orderOverlaySlotLayers = (
-  slotMap?: Record<string, string[][]> | null
+  slotMap: Record<string, string[][]> | null,
+  hideShoes: boolean
 ): OrderedOverlayEntry[] | null => {
   if (!slotMap || !Object.keys(slotMap).length) {
     return null;
   }
   const entries: OrderedOverlayEntry[] = Object.entries(slotMap)
-    .filter(([, grid]) => Array.isArray(grid) && grid.length)
+    .filter(
+      ([slot, grid]) =>
+        !(hideShoes && slot === 'shoes') && Array.isArray(grid) && grid.length
+    )
     .map(([slot, grid]) => ({
       slot: slot || null,
       grid,

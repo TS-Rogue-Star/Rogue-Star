@@ -7054,6 +7054,12 @@
 	},
 /turf/simulated/floor,
 /area/maintenance/stellardelight/deck0/core)
+"VD" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Deck 0"
+	},
+/turf/space,
+/area/space)
 "VE" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/cable{
@@ -16044,7 +16050,7 @@ dJ
 BH
 sI
 pT
-pT
+VD
 pT
 pT
 pT

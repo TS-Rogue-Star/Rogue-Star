@@ -28,6 +28,7 @@ import type {
   IconAssetPayload,
 } from '../../../utils/character-preview';
 import { collectReplacementCascadeTargets } from './flags';
+import { shouldHidePreviewShoes } from './prosthetics';
 import type {
   DiffEntry,
   PreviewDirectionEntry,
@@ -66,6 +67,14 @@ const OVERLAY_SLOT_PRIORITY_MAP: Record<string, number> = {
 };
 const MARKING_MASK_ALPHA_THRESHOLD = 250;
 const RENDER_PRIORITY_SOURCE = 'render_priority';
+
+export const filterMarkingHiddenShoes = (
+  layers: PreviewLayerEntry[],
+  hiddenParts?: Record<string, boolean>
+): PreviewLayerEntry[] =>
+  hiddenParts?.l_foot || hiddenParts?.r_foot
+    ? layers.filter((layer) => layer.slot !== 'shoes')
+    : layers;
 
 export const splitPreviewOverlayLayers = <
   T extends { type?: string; source?: string },
@@ -767,6 +776,7 @@ const appendOverlayEntries = ({
     overlayEntries.push({
       type: 'overlay',
       key: `overlay_${entry.source}_${index}`,
+      slot: entry.slot,
       label:
         entry.source === 'equipment'
           ? 'Equipment'
@@ -847,7 +857,10 @@ const composePreviewLayers = (
     ? cloneGridData(resolvedBodyGrid)
     : undefined;
   const hiddenPartsMap = buildHiddenPartsMap(dirState.hiddenBodyParts);
-  const hideShoes = !!hiddenPartsMap['l_foot'] || !!hiddenPartsMap['r_foot'];
+  const hideShoes = shouldHidePreviewShoes(
+    dirState.hiddenBodyParts,
+    dirState.missingFeet
+  );
   const bodyGrid = maskBodyGridForReplacements(
     clonedBodyGrid,
     referenceParts,

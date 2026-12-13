@@ -831,6 +831,10 @@
 /obj/item/weapon/folder/blue,
 /turf/simulated/floor/tiled/eris/white/brown_platform,
 /area/gateway/arynthilake/dome)
+"lC" = (
+/obj/effect/overmap/visitable/sector/common_gateway/arynthilake,
+/turf/simulated/mineral/ignore_cavegen/cave,
+/area/gateway/arynthilake/caves)
 "lI" = (
 /turf/simulated/floor/carpet/bcarpet{
 	outdoors = 1
@@ -2908,7 +2912,7 @@ Qr
 Qr
 Qr
 Qr
-Qr
+lC
 aa
 "}
 (4,1,1) = {"

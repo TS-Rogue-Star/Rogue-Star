@@ -18,6 +18,7 @@
 		#include "sirius_point_east.dmm"
 		#include "sirius_point_west.dmm"
 		#include "sirius_point_mining.dmm"
+		#include "sirius_point_satellite.dmm"
 	#endif
 
 	#define USING_MAP_DATUM /datum/map/sirius_point

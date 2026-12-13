@@ -376,7 +376,11 @@ var/list/preferences_datums = list()
 					rebuilt_markings[key] = value
 			body_markings = rebuilt_markings
 		mark.register()
-		mark.ensure_sprite_accessory(TRUE)
+		// RS Edit Start: Departures Optimization (Lira, December 2026)
+		var/datum/sprite_accessory/marking/custom/style = mark.ensure_sprite_accessory(TRUE)
+		style.saved_style_names = list()
+		style.saved_style_names[mark.get_style_name()] = old_style_name
+		// RS Edit End
 		custom_markings[mark.id] = mark
 		sync_loaded_custom_marking(mark)
 		loaded = TRUE
@@ -984,7 +988,8 @@ var/list/preferences_datums = list()
 	else if(href_list["resetslot"])
 		if("No" == tgui_alert(usr, "This will reset the current slot. Continue?", "Reset current slot?", list("No", "Yes")))
 			return 0
-		if("No" == tgui_alert(usr, "Are you completely sure that you want to reset this character slot?", "Reset current slot?", list("No", "Yes")))
+		var/choice = tgui_input_text(usr, "This action will PERMANENTLY DELETE [real_name]'s character data. If you would like to proceed, please enter the character's full name.","THIS IS PERMANENT")	//RS EDIT
+		if(choice != real_name)	//RS EDIT
 			return 0
 		load_character(SAVE_RESET)
 		sanitize_preferences()

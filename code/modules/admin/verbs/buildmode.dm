@@ -405,12 +405,16 @@
 
 		if(BUILDMODE_ADVANCED)
 			if(pa.Find("left") && !pa.Find("ctrl"))
+				// RS Edit Start: Build Mode Placement Fix (Lira, December 2026)
+				var/turf/target_turf = get_turf(object)
+				if(!target_turf)
+					return
 				if(ispath(holder.buildmode.objholder,/turf))
-					var/turf/T = get_turf(object)
-					T.ChangeTurf(holder.buildmode.objholder)
+					target_turf.ChangeTurf(holder.buildmode.objholder)
 				else if(ispath(holder.buildmode.objholder))
-					var/obj/A = new holder.buildmode.objholder (get_turf(object))
+					var/obj/A = new holder.buildmode.objholder (target_turf)
 					A.set_dir(holder.builddir.dir)
+				// RS Edit End
 			else if(pa.Find("right"))
 				if(isobj(object))
 					qdel(object)

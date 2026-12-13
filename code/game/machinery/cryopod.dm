@@ -6,6 +6,10 @@
  * ~ Zuhayr
  */
 
+///////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Departures Optimization //
+///////////////////////////////////////////////////////////////////////////
+
 //Main cryopod console.
 
 /obj/machinery/computer/cryopod
@@ -191,6 +195,8 @@
 	dir = WEST
 	density = TRUE
 
+/mob/var/tmp/cryo_despawning = FALSE // RS Add: Departures Optimization (Lira, December 2026)
+
 //Cryopods themselves.
 /obj/machinery/cryopod
 	name = "cryogenic freezer"
@@ -216,6 +222,7 @@
 	var/disallow_occupant_types = list()
 
 	var/mob/occupant = null       // Person waiting to be despawned.
+	var/departure_in_progress = FALSE // RS Add: Departures Optimization (Lira, December 2026)
 	var/time_till_despawn = 599  // Down to 1 minute to reflect Vorestation respawn times.
 	var/time_entered = 0          // Used to keep track of the safe period.
 	var/obj/item/device/radio/intercom/announce //
@@ -354,29 +361,62 @@
 	return 1
 
 //Lifted from Unity stasis.dm and refactored. ~Zuhayr
+// RS Edit: Departures Optimization (Lira, December 2026)
 /obj/machinery/cryopod/process()
-	if(occupant)
+	if(occupant && !departure_in_progress)
 		//Allow a ten minute gap between entering the pod and actually despawning.
 		if(world.time - time_entered < time_till_despawn)
 			return
 
 		if(!occupant.client && occupant.stat<2) //Occupant is living and has no client.
-			if(!control_computer)
-				if(!find_control_computer(urgent=1))
-					return
-
 			despawn_occupant(occupant)
+
+// RS Edit: Departures Optimization (Lira, December 2026)
+/obj/machinery/cryopod/proc/despawn_occupant(mob/to_despawn, ghost_first = FALSE, start_respawn_timer = FALSE)
+	if(departure_in_progress || QDELETED(to_despawn) || to_despawn.cryo_despawning || (occupant && occupant != to_despawn))
+		return FALSE
+	var/obj/machinery/cryopod/holding_pod = get_holder_of_type(to_despawn, /obj/machinery/cryopod)
+	if(holding_pod && holding_pod != src && holding_pod.departure_in_progress)
+		return FALSE
+	if(QDELETED(control_computer) && !find_control_computer(TRUE))
+		return FALSE
+
+	departure_in_progress = TRUE
+	despawn_member(to_despawn, ghost_first, start_respawn_timer)
+	var/completed = QDELETED(to_despawn)
+	if(completed && occupant == to_despawn)
+		set_occupant(null)
+	if(completed && holding_pod && holding_pod != src && holding_pod.occupant == to_despawn)
+		holding_pod.set_occupant(null)
+		holding_pod.update_icon()
+	departure_in_progress = FALSE
+	update_icon()
+	return completed
+
+// RS Add: Departures Optimization (Lira, December 2026)
+/obj/machinery/cryopod/proc/despawn_member(mob/to_despawn, ghost_first = FALSE, start_respawn_timer = FALSE)
+	if(QDELETED(to_despawn) || to_despawn.cryo_despawning)
+		return
+	to_despawn.cryo_despawning = TRUE
+	if(ghost_first)
+		var/mob/observer/dead/ghost = to_despawn.ghostize()
+		if(ghost && start_respawn_timer)
+			ghost.timeofdeath = world.time
+	store_despawning_mob(to_despawn)
+	if(!QDELETED(to_despawn))
+		to_despawn.cryo_despawning = FALSE
 
 // This function can not be undone; do not call this unless you are sure
 // Also make sure there is a valid control computer
-/obj/machinery/cryopod/robot/despawn_occupant(var/mob/to_despawn)
+// RS Edit: Departures Optimization (Lira, December 2026)
+/obj/machinery/cryopod/robot/store_despawning_mob(var/mob/to_despawn)
 	var/mob/living/silicon/robot/R = to_despawn
 	if(!istype(R)) return ..()
 
 	qdel(R.mmi)
 	for(var/obj/item/I in R.module) // the tools the borg has; metal, glass, guns etc
 		for(var/mob/M in I) //VOREStation edit
-			despawn_occupant(M)
+			despawn_member(M)
 		for(var/obj/item/O in I) // the things inside the tools, if anything; mainly for janiborg trash bags
 			O.forceMove(R)
 		qdel(I)
@@ -384,17 +424,19 @@
 
 	return ..()
 
-/obj/machinery/cryopod/robot/door/gateway/despawn_occupant()
+// RS Edit: Departures Optimization (Lira, December 2026)
+/obj/machinery/cryopod/robot/door/gateway/store_despawning_mob()
 	for(var/obj/machinery/gateway/G in range(1,src))
 		G.icon_state = "off"
 	..()
 
 // This function can not be undone; do not call this unless you are sure
 // Also make sure there is a valid control computer
-/obj/machinery/cryopod/proc/despawn_occupant(var/mob/to_despawn)
+// RS Edit: Departures Optimization (Lira, December 2026)
+/obj/machinery/cryopod/proc/store_despawning_mob(var/mob/to_despawn)
 	//Recursively despawn mobs
 	for(var/mob/M in to_despawn)
-		despawn_occupant(M)
+		despawn_member(M)
 
 	// VOREStation
 	hook_vr("despawn", list(to_despawn, src))
@@ -402,7 +444,7 @@
 		var/mob/living/L = to_despawn
 		for(var/obj/belly/B as anything in L.vore_organs)
 			for(var/mob/living/sub_L in B)
-				despawn_occupant(sub_L)
+				despawn_member(sub_L)
 			for(var/obj/item/W in B)
 				W.forceMove(src)
 				if(W.contents.len)
@@ -416,7 +458,7 @@
 				var/datum/nifsoft/soulcatcher/SC = H.nif.imp_check(NIF_SOULCATCHER)
 				if(SC)
 					for(var/bm in SC.brainmobs)
-						despawn_occupant(bm)
+						despawn_member(bm)
 	// VOREStation
 
 	//Drop all items into the pod.
@@ -476,6 +518,24 @@
 		if(istype(B,/obj/structure/bed))
 			qdel(B)
 
+	if(to_despawn.mind)
+		store_departing_crew(to_despawn)
+
+	//VOREStation Edit begin: Dont delete mobs-in-mobs
+	if(to_despawn.client && to_despawn.stat<2)
+		var/mob/observer/dead/newghost = to_despawn.ghostize()
+		if(newghost)
+			newghost.timeofdeath = world.time
+	//VOREStation Edit end: Dont delete mobs-in-mobs
+
+	//This should guarantee that ghosts don't spawn.
+	to_despawn.ckey = null
+
+	// Delete the mob.
+	qdel(to_despawn)
+
+// RS Edit: Departures Optimization (Lira, December 2026)
+/obj/machinery/cryopod/proc/store_departing_crew(mob/to_despawn)
 	//Update any existing objectives involving this mob.
 	for(var/datum/objective/O in all_objectives)
 		// We don't want revs to get objectives that aren't for heads of staff. Letting
@@ -486,8 +546,7 @@
 			qdel(O)
 
 	//VOREStation Edit - Resleeving.
-	if(to_despawn.mind)
-		SStranscore.leave_round(to_despawn)
+	SStranscore.leave_round(to_despawn)
 	//VOREStation Edit End - Resleeving.
 
 	//Handle job slot/tater cleanup.
@@ -536,8 +595,9 @@
 
 
 	//Make an announcement and log the person entering storage.
-	control_computer.frozen_crew += "[to_despawn.real_name], [to_despawn.mind.role_alt_title] - [stationtime2text()]"
-	control_computer._admin_logs += "[key_name(to_despawn)] ([to_despawn.mind.role_alt_title]) at [stationtime2text()]"
+	if(!QDELETED(control_computer) || find_control_computer(TRUE))
+		control_computer.frozen_crew += "[to_despawn.real_name], [to_despawn.mind.role_alt_title] - [stationtime2text()]"
+		control_computer._admin_logs += "[key_name(to_despawn)] ([to_despawn.mind.role_alt_title]) at [stationtime2text()]"
 	log_and_message_admins("[key_name(to_despawn)] ([to_despawn.mind.role_alt_title]) entered cryostorage.")
 
 	//VOREStation Edit Start
@@ -553,20 +613,6 @@
 		visible_message("<span class='notice'>\The [initial(name)] [on_store_visible_message_1] [to_despawn.real_name] [on_store_visible_message_2]</span>", 3)
 
 	//VOREStation Edit End
-
-	//VOREStation Edit begin: Dont delete mobs-in-mobs
-	if(to_despawn.client && to_despawn.stat<2)
-		var/mob/observer/dead/newghost = to_despawn.ghostize()
-		newghost.timeofdeath = world.time
-	//VOREStation Edit end: Dont delete mobs-in-mobs
-
-	//This should guarantee that ghosts don't spawn.
-	to_despawn.ckey = null
-
-	// Delete the mob.
-	qdel(to_despawn)
-	set_occupant(null)
-	update_icon()
 
 /obj/machinery/cryopod/attackby(var/obj/item/weapon/G as obj, var/mob/user as mob)
 
@@ -588,7 +634,7 @@
 	set name = "Eject Pod"
 	set category = "Object"
 	set src in oview(1)
-	if(usr.stat != 0)
+	if(usr.stat != 0 || departure_in_progress) // RS Edit: Departures Optimization (Lira, December 2026)
 		return
 
 
@@ -618,7 +664,7 @@
 	if(usr.stat != 0 || !check_occupant_allowed(usr))
 		return
 
-	if(occupant)
+	if(occupant || departure_in_progress) // RS Edit: Departures Optimization (Lira, December 2026)
 		to_chat(usr, "<span class='notice'><B>\The [src] is in use.</B></span>")
 		return
 
@@ -635,7 +681,7 @@
 		if(!usr || !usr.client)
 			return
 
-		if(occupant)
+		if(occupant || departure_in_progress) // RS Edit: Departures Optimization (Lira, December 2026)
 			to_chat(usr, "<span class='notice'><B>\The [src] is in use.</B></span>")
 			return
 
@@ -674,7 +720,7 @@
 
 /obj/machinery/cryopod/proc/go_out()
 
-	if(!occupant)
+	if(!occupant || departure_in_progress) // RS Edit: Departures Optimization (Lira, December 2026)
 		return
 
 	if(occupant.client)
@@ -707,7 +753,7 @@
 		return
 	if(!M)
 		return
-	if(occupant)
+	if(occupant || departure_in_progress) // RS Edit: Departures Optimization (Lira, December 2026)
 		to_chat(user, "<span class='warning'>\The [src] is already occupied.</span>")
 		return
 
@@ -727,7 +773,7 @@
 			visible_message("\The [user] starts putting [M] into \the [src].", 3)
 
 		if(do_after(user, 20))
-			if(occupant)
+			if(occupant || departure_in_progress) // RS Edit: Departures Optimization (Lira, December 2026)
 				to_chat(user, "<span class='warning'>\The [src] is already occupied.</span>")
 				return
 			M.forceMove(src)

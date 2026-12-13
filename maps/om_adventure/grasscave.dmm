@@ -26,6 +26,10 @@
 "C" = (
 /turf/unsimulated/wall/dark,
 /area/om_adventure/grasscave)
+"F" = (
+/obj/effect/landmark/drone_landsite,
+/turf/simulated/floor/outdoors/grass/forest,
+/area/om_adventure/grasscave)
 "N" = (
 /turf/simulated/floor/outdoors/grass/forest,
 /area/om_adventure/grasscave)
@@ -9889,7 +9893,7 @@ N
 N
 N
 N
-N
+F
 N
 N
 N
@@ -11665,7 +11669,7 @@ N
 N
 N
 N
-N
+F
 N
 N
 N

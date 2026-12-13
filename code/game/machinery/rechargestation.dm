@@ -105,7 +105,7 @@
 
 		if(P.nutrition < 400)
 			P.nutrition = min(P.nutrition+10, 400)
-			cell?.use(7000/450*10) // RS Edit: Charging Station Processing (Lira, October 2026)
+			cell?.use(150) // RS Edit: Charging Station Processing (Lira, October 2026)
 	//VOREStation Add End
 
 	else if(ishuman(occupant))
@@ -125,7 +125,7 @@
 			// Also recharge their internal battery.
 			if(H.isSynthetic() && H.nutrition < 500) //VOREStation Edit
 				H.nutrition = min(H.nutrition+(10*(1-min(H.species.synthetic_food_coeff, 0.9))), 500) //VOREStation Edit
-				cell?.use(7000/450*10) // RS Edit: Charging Station Processing (Lira, October 2026)
+				cell?.use(150) // RS Edit: Charging Station Processing (Lira, October 2026)
 
 			// And clear up radiation
 			if(H.radiation > 0 || H.accumulated_rads > 0)

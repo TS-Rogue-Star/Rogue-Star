@@ -38,12 +38,15 @@
 	)
 
 /datum/tgui_module/custom_marking_designer/proc/get_equipment_catalog_signature()
-	return md5(json_encode(list(prefs.species, prefs.custom_base, prefs.biological_gender, prefs.digitigrade, prefs.tail_style, get_static_limb_override_signature())))
+	return md5(json_encode(list(
+		prefs.species, prefs.custom_base, prefs.biological_gender, prefs.digitigrade,
+		prefs.tail_style, prefs.ear_style, prefs.ear_secondary_style, get_static_limb_override_signature()
+	)))
 
 /datum/tgui_module/custom_marking_designer/proc/get_equipment_context_signature()
 	if(!prefs)
 		return null
-	return md5("[get_equipment_catalog_signature()]|[get_static_gear_preview_signature()]|[prefs.sensorpref]")
+	return md5("[get_static_gear_preview_signature()]|[prefs.sensorpref]")
 
 /datum/tgui_module/custom_marking_designer/proc/build_equipment_catalog()
 	var/signature = get_equipment_catalog_signature()
@@ -51,10 +54,8 @@
 		return equipment_catalog
 	var/list/catalog = list()
 	var/list/bags = list()
-	var/mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin = get_static_gear_recipe_mannequin()
 	var/static/list/gear_layers = list(6, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 23, 25, 26, 27)
-	reset_mannequin_equipment(mannequin, gear_layers)
-	copy_preferences_to_mannequin_without_marking(mannequin)
+	var/mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin = get_prepared_gear_mannequin(gear_layers)
 	var/list/tail_override = apply_preview_tail_override(mannequin)
 	try
 		for(var/datum/category_group/underwear/category in global_underwear.categories)
@@ -166,15 +167,14 @@
 	var/signature = get_static_gear_preview_signature()
 	if(equipment_gear_options_signature == signature && islist(equipment_gear_options))
 		return equipment_gear_options
-	var/mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin = get_static_gear_recipe_mannequin()
+	var/mob/living/carbon/human/dummy/mannequin/custom_marking_gear/mannequin
 	var/static/list/gear_layers = list(6, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 23, 25, 26, 27)
 	var/original_shoes = prefs.shoe_hater
 	var/list/tail_override
 	var/list/options = list()
 	var/exception/build_error
 	try
-		reset_mannequin_equipment(mannequin, gear_layers)
-		copy_preferences_to_mannequin_without_marking(mannequin)
+		mannequin = get_prepared_gear_mannequin(gear_layers)
 		tail_override = apply_preview_tail_override(mannequin)
 		prefs.shoe_hater = FALSE
 		for(var/mode in list(EQUIP_PREVIEW_JOB, EQUIP_PREVIEW_LOADOUT))
@@ -195,8 +195,9 @@
 		build_error = error
 	prefs.shoe_hater = original_shoes
 	reset_mannequin_equipment(mannequin, gear_layers)
-	mannequin.backbag = prefs.backbag
-	mannequin.pdachoice = prefs.pdachoice
+	if(mannequin)
+		mannequin.backbag = prefs.backbag
+		mannequin.pdachoice = prefs.pdachoice
 	if(tail_override)
 		restore_preview_tail_override(tail_override)
 	if(build_error)

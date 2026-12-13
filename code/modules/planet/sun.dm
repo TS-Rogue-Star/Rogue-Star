@@ -1,3 +1,7 @@
+///////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Planetary Turf Lighting //
+///////////////////////////////////////////////////////////////////////////
+
 /datum/sun_holder
 	var/atom/movable/sun_visuals/sun
 	var/datum/planet/our_planet
@@ -40,32 +44,32 @@
 		warning("Was asked to add fake sun to [T.x], [T.y], [T.z] despite already having us in it's vis contents")
 		return
 	sun.apply_to_turf(T)
+	T.dynamic_lumcount += our_brightness - initial(our_brightness) // RS Add: Planetary Turf Lighting (Lira, December 2026)
 
 /datum/sun_holder/proc/remove_from_turf(turf/T)
 	if(!(sun in T.vis_contents))
 		warning("Was asked to remove fake sun from [T.x], [T.y], [T.z] despite it not having us in it's vis contents")
 		return
 	sun.remove_from_turf(T)
+	T.dynamic_lumcount -= our_brightness - initial(our_brightness) // RS Add: Planetary Turf Lighting (Lira, December 2026)
 
+// RS Edit: Planetary Turf Lighting (Lira, December 2026)
 /datum/sun_holder/proc/rainbow()
 	var/end = world.time + 30 SECONDS
 
 	var/col_index = 1
 
 	var/list/colors = list("#ff5d5d","#ffd17b","#ffff5e","#7eff7e","#6868ff","#b753ff","#d08fff","#ffffff")
-	var/original_brightness = sun.alpha/255
-	var/original_color = sun.color
-
-	update_brightness(0.8)
+	sun.set_alpha(round(0.8 * 255))
 
 	while(world.time < end)
-		update_color(colors[col_index])
+		sun.set_color(colors[col_index])
 		if(++col_index > colors.len)
 			col_index = 1
 		sleep(3)
 
-	update_brightness(original_brightness)
-	update_color(original_color)
+	sun.set_alpha(round(CLAMP01(our_brightness) * 255))
+	sun.set_color(our_color)
 
 // Holds a full white icon that can be mutated to make sun on the O_LIGHTING plane
 /atom/movable/sun_visuals
@@ -112,7 +116,10 @@
 	T.vis_contents += src
 	T.dynamic_lumcount += 0.5
 	T.set_luminosity(1, TRUE)
+	apply_spreads(T) // RS Edit: Planetary Turf Lighting (Lira, December 2026)
 
+// RS Edit: Planetary Turf Lighting (Lira, December 2026)
+/atom/movable/sun_visuals/proc/apply_spreads(turf/T)
 	var/list/localspreads
 	// Test for corners
 	for(var/direction in cornerdirs)
@@ -157,25 +164,32 @@
 	if(LAZYLEN(localspreads))
 		turfs_providing_spreads[T] = localspreads
 
+// RS Edit: Planetary Turf Lighting (Lira, December 2026)
 /atom/movable/sun_visuals/proc/remove_from_turf(var/turf/T)
 	T.vis_contents -= src
 	T.dynamic_lumcount -= 0.5
-	T.set_luminosity(0, TRUE)
+	T.refresh_sun_luminosity()
+	remove_spreads(T)
+
+// RS Edit: Planetary Turf Lighting (Lira, December 2026)
+/atom/movable/sun_visuals/proc/remove_spreads(turf/T)
 	var/list/applied = turfs_providing_spreads[T]
-	if(LAZYLEN(applied))
+	if(applied)
+		turfs_providing_spreads -= T
 		for(var/turf/old as anything in applied)
 			old.vis_contents -= applied[old]
-			var/old_lit = FALSE
-			for(var/direction in alldirs)
-				var/turf/CT = get_step(old, direction)
-				if(CT && CT.is_outdoors())
-					old_lit = TRUE
-				if(!old_lit)
-					old.outdoors_adjacent = TRUE
-					old.set_luminosity(0)
-			applied -= old
-		turfs_providing_spreads -= T
-		applied.Cut()
+			old.refresh_sun_luminosity()
+
+// RS Add: Planetary Turf Lighting (Lira, December 2026)
+/turf/proc/refresh_sun_luminosity()
+	outdoors_adjacent = !!(locate(/atom/movable/sun_visuals_overlap) in vis_contents)
+	if(outdoors_adjacent || (locate(/atom/movable/sun_visuals) in vis_contents))
+		set_luminosity(1, TRUE)
+	else
+		set_luminosity(!dynamic_lighting, TRUE)
+		if(lighting_object && !lighting_object.needs_update)
+			lighting_object.needs_update = TRUE
+			SSlighting.objects_queue += lighting_object
 
 /atom/movable/sun_visuals_overlap
 	icon = 'icons/effects/effects.dmi'

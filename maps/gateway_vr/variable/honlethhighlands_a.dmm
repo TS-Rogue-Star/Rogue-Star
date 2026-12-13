@@ -2170,6 +2170,14 @@
 	temperature = 253.15
 	},
 /area/gateway/honlethhighlands/town)
+"Ku" = (
+/obj/effect/landmark/drone_landsite{
+	name = "Southwest"
+	},
+/turf/simulated/floor/outdoors/grass{
+	temperature = 253.15
+	},
+/area/gateway/honlethhighlands/beach)
 "Kx" = (
 /obj/effect/floor_decal/techfloor{
 	dir = 8
@@ -2501,6 +2509,12 @@
 "RY" = (
 /turf/simulated/floor/plating,
 /area/gateway/honlethhighlands/town/garden)
+"RZ" = (
+/obj/effect/overmap/visitable/sector/common_gateway/honlethhighlands,
+/turf/simulated/floor/water/deep{
+	temperature = 253.15
+	},
+/area/gateway/honlethhighlands/beach)
 "SG" = (
 /obj/random/mob/semirandom_mob_spawner/vore/retaliate/c,
 /turf/simulated/floor/outdoors/newdirt{
@@ -3277,7 +3291,7 @@ bm
 bm
 bm
 bm
-bm
+RZ
 aa
 "}
 (4,1,1) = {"
@@ -3967,7 +3981,7 @@ ba
 ba
 ba
 ba
-ba
+Ku
 aY
 aY
 aY
