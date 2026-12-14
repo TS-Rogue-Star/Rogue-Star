@@ -2513,6 +2513,7 @@
 	},
 /obj/machinery/embedded_controller/radio/simple_docking_controller{
 	dir = 1;
+	frequency = 1380;
 	id_tag = "talonpod_docker";
 	pixel_x = -8;
 	pixel_y = -24;
@@ -6324,6 +6325,7 @@
 "va" = (
 /obj/effect/floor_decal/industrial/warning,
 /obj/machinery/embedded_controller/radio/simple_docking_controller{
+	frequency = 1380;
 	id_tag = "talon_boatbay";
 	pixel_y = 26
 	},
@@ -11588,6 +11590,14 @@
 	frequency = 1379
 	},
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/machinery/access_button{
+	command = "cycle_exterior";
+	dir = 4;
+	frequency = 1379;
+	master_tag = "talon_starboard";
+	pixel_y = -32;
+	req_one_access = list(301)
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/wing_starboard)
 "MO" = (
@@ -13167,7 +13177,7 @@
 /obj/structure/handrail,
 /obj/machinery/access_button{
 	command = "cycle_exterior";
-	frequency = 1380;
+	frequency = 1379;
 	master_tag = "talon_port_aft";
 	req_one_access = list(301);
 	pixel_y = 28
@@ -14206,7 +14216,7 @@
 /obj/structure/handrail,
 /obj/machinery/access_button{
 	command = "cycle_exterior";
-	frequency = 1380;
+	frequency = 1379;
 	master_tag = "talon_starboard_aft";
 	req_one_access = list(301);
 	pixel_y = 28
@@ -14549,14 +14559,6 @@
 	},
 /obj/structure/cable/green{
 	icon_state = "4-8"
-	},
-/obj/machinery/access_button{
-	command = "cycle_exterior";
-	dir = 4;
-	frequency = 1379;
-	master_tag = "talon_starboard";
-	pixel_y = 32;
-	req_one_access = list(301)
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/talon_v2/maintenance/wing_starboard)
