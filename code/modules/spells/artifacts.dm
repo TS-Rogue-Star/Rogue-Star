@@ -26,7 +26,7 @@
 	if(!scrying_ghost)
 		return
 	scrying_ghost.forbid_seeing_deadchat = TRUE
-	user.teleop = scrying_ghost
+	user.setTeleop(scrying_ghost)
 	announce_ghost_joinleave(scrying_ghost, 1, "You feel that they used a powerful artifact to [pick("invade","disturb","disrupt","infest","taint","spoil","blight")] this place with their presence.")
 	// RS Edit End
 	return

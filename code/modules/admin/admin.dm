@@ -1407,7 +1407,7 @@ var/datum/announcement/minor/admin_min_announcer = new
 		var/mob/body = frommob.mind.current
 		if(body)
 			if(body.teleop)
-				body.teleop = tomob
+				body.setTeleop(tomob) // RS Edit: Teleop Registry (Lira, December 2026)
 	message_admins("<span class='adminnotice'>[key_name_admin(usr)] has put [frommob.ckey] in control of [tomob.name].</span>")
 	log_admin("[key_name(usr)] stuffed [frommob.ckey] into [tomob.name].")
 	feedback_add_details("admin_verb","CGD")
