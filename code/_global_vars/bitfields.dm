@@ -1,6 +1,7 @@
 GLOBAL_LIST_INIT(bitfields, list(
 	"datum_flags" = list(
 		"DF_VAR_EDITED" = DF_VAR_EDITED,
+		"DF_LISTENING_OBJECT" = DF_LISTENING_OBJECT, // RS Add: Listening Object Registry (Lira, December 2026)
 		"DF_ISPROCESSING" = DF_ISPROCESSING
 	),
 	"appearance_flags" = list(

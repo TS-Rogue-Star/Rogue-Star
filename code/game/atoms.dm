@@ -590,7 +590,7 @@
 		var/obj/belly/B = loc
 		see = B.get_mobs_and_objs_in_belly()
 	else
-		see = get_mobs_and_objs_in_view_fast(get_turf(src), range, remote_ghosts = FALSE)
+		see = get_mobs_and_objs_in_view_fast(get_turf(src), range, remote_ghosts = FALSE, include_speech_only_listeners = FALSE) // RS Edit: Listening Object Registry (Lira, December 2026)
 	//VOREStation Edit End
 
 	var/list/seeing_mobs = see["mobs"]
@@ -621,7 +621,7 @@
 /atom/proc/audible_message(var/message, var/deaf_message, var/hearing_distance, var/radio_message, var/runemessage)
 
 	var/range = hearing_distance || world.view
-	var/list/hear = get_mobs_and_objs_in_view_fast(get_turf(src),range,remote_ghosts = FALSE)
+	var/list/hear = get_mobs_and_objs_in_view_fast(get_turf(src),range,remote_ghosts = FALSE, include_speech_only_listeners = !!radio_message) // RS Edit: Listening Object Registry (Lira, December 2026)
 
 	var/list/hearing_mobs = hear["mobs"]
 	var/list/hearing_objs = hear["objs"]

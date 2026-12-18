@@ -22,13 +22,13 @@
 				return
 			else
 				listening = 1
-				listening_objects |= src
+				registerListeningObject() // RS Edit: Listening Object Registry (Lira, December 2026)
 				if(mult_icons)
 					icon_state = "[initial(icon_state)]1"
 				to_chat(user, "<span class='notice'>You enable \the [src], translating into [langset.name].</span>")
 	else	//Turning OFF
 		listening = 0
-		listening_objects -= src
+		unregisterListeningObject() // RS Edit: Listening Object Registry (Lira, December 2026)
 		langset = null
 		icon_state = "[initial(icon_state)]"
 		to_chat(user, "<span class='notice'>You disable \the [src].</span>")
