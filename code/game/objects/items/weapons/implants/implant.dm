@@ -40,7 +40,7 @@
 	else
 		forceMove(source)
 
-	listening_objects |= src
+	registerListeningObject() // RS Edit: Listening Object Registry (Lira, December 2026)
 
 // Takes place after handle_implant, if that returns TRUE
 /obj/item/weapon/implant/proc/post_implant(var/mob/source)
@@ -77,7 +77,6 @@
 	if(part)
 		part.implants.Remove(src)
 		part = null
-	listening_objects.Remove(src)
 	imp_in = null
 	return ..()
 

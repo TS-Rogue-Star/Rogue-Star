@@ -168,15 +168,15 @@
 
 		switch(subtle_mode)
 			if("Adjacent Turfs (Default)")
-				vis = get_mobs_and_objs_in_view_fast(get_turf(src),1,2)
+				vis = get_mobs_and_objs_in_view_fast(get_turf(src),1,2, include_speech_only_listeners = FALSE)
 				vis_mobs = vis["mobs"]
 				vis_objs = vis["objs"]
 			if("My Turf")
-				vis = get_mobs_and_objs_in_view_fast(get_turf(src),0,2)
+				vis = get_mobs_and_objs_in_view_fast(get_turf(src),0,2, include_speech_only_listeners = FALSE)
 				vis_mobs = vis["mobs"]
 				vis_objs = vis["objs"]
 			if("My Table")
-				vis = get_mobs_and_objs_in_view_fast(get_turf(src),7,2)
+				vis = get_mobs_and_objs_in_view_fast(get_turf(src),7,2, include_speech_only_listeners = FALSE)
 				vis_mobs = vis["mobs"]
 				vis_objs = vis["objs"]
 				var/list/tablelist = list()
@@ -204,7 +204,7 @@
 				if(!istype(B))
 					to_chat(src, "<span class='warning'>You are currently not in the belly. Your input has not been sent, but preserved:</span> [input]")
 					return FALSE
-				vis = get_mobs_and_objs_in_view_fast(get_turf(src),0,2)
+				vis = get_mobs_and_objs_in_view_fast(get_turf(src),0,2, include_speech_only_listeners = FALSE)
 				vis_mobs = vis["mobs"]
 				vis_objs = vis["objs"]
 				for(var/mob/M in vis_mobs)			// Clean out everyone NOT in our specific belly
@@ -233,7 +233,7 @@
 				if(!B || !istype(B))
 					to_chat(src, "<span class='warning'>You have not selected a valid belly. Your input has not been sent, but preserved:</span> [input]")
 					return FALSE
-				vis = get_mobs_and_objs_in_view_fast(get_turf(src),0,2)
+				vis = get_mobs_and_objs_in_view_fast(get_turf(src),0,2, include_speech_only_listeners = FALSE)
 				vis_mobs = vis["mobs"]
 				vis_objs = vis["objs"]
 				for(var/mob/M in vis_mobs)			// Clean out everyone NOT in our specific belly
@@ -251,7 +251,7 @@
 					if(!(istype(BB)) || !(BB == B))
 						vis_objs -= O
 			if("Specific Person")
-				vis = get_mobs_and_objs_in_view_fast(get_turf(src),1,2)
+				vis = get_mobs_and_objs_in_view_fast(get_turf(src),1,2, include_speech_only_listeners = FALSE)
 				vis_mobs = vis["mobs"]
 				vis_objs = vis["objs"]
 				vis_mobs -= src

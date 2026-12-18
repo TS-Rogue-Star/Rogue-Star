@@ -13,10 +13,9 @@
 
 /obj/item/device/tvcamera/New()
 	..()
-	listening_objects += src
+	registerListeningObject() // RS Edit: Listening Object Registry (Lira, December 2026)
 
 /obj/item/device/tvcamera/Destroy()
-	listening_objects -= src
 	qdel(camera)
 	qdel(radio)
 	camera = null

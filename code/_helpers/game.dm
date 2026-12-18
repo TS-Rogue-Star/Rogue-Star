@@ -346,7 +346,7 @@
 // then adds additional mobs or objects if they are in range 'smartly',
 // based on their presence in lists of players or registered objects
 // Type: 1-audio, 2-visual, 0-neither
-/proc/get_mobs_and_objs_in_view_fast(var/turf/T, var/range, var/type = 1, var/remote_ghosts = TRUE)
+/proc/get_mobs_and_objs_in_view_fast(var/turf/T, var/range, var/type = 1, var/remote_ghosts = TRUE, var/include_speech_only_listeners = TRUE) // RS Edit: Listening Object Registry (Lira, December 2026)
 	var/list/mobs = list()
 	var/list/objs = list()
 
@@ -425,7 +425,8 @@
 	// RS ADD END
 
 	//For objects below the top level who still want to hear
-	for(var/obj in listening_objects)
+	var/list/object_listeners = include_speech_only_listeners ? listening_objects : non_speech_listening_objects // RS Add: Listening Object Registry (Lira, December 2026)
+	for(var/obj in object_listeners) // RS Edit: Listening Object Registry (Lira, December 2026)
 		if(get_turf(obj) in hearturfs)
 			objs |= obj
 

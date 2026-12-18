@@ -518,7 +518,7 @@ var/list/channel_to_radio_key = new
 			if(pressure < SOUND_MINIMUM_PRESSURE)
 				low_range = TRUE
 
-		var/list/potentials = get_mobs_and_objs_in_view_fast(T, world.view)
+		var/list/potentials = get_mobs_and_objs_in_view_fast(T, world.view, include_speech_only_listeners = FALSE) // RS Edit: Listening Object Registry (Lira, December 2026)
 		var/list/mobs = potentials["mobs"]
 		for(var/mob/M as anything in mobs)
 			if(low_range && !(M in range(1, src)))
