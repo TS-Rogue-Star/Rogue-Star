@@ -37,10 +37,10 @@ var/global/list/possible_station_maps = list(
 		to_world("We attempted to save, but the save file doesn't exist!")
 		return FALSE
 
-/hook/startup/proc/initialise_map_list()
+/proc/selectStartupMap()
 	if(!fexists("data/map_selection.sav"))
 		using_map = new DEFAULT_MAP	//We don't have a save file yet, so let's just mape the default map object
-		map_swap_save(DEFAULT_MAP)	//Save it so that we can start the auto-swap cycle
+		. = DEFAULT_MAP	//Save it so that we can start the auto-swap cycle
 	else
 		log_debug(SPAN_DANGER("MAP_SELECTION.SAV EXISTS, ATTEMPTING TO LOAD FROM FILE"))
 		var/savefile/F = new /savefile("data/map_selection.sav")
@@ -57,7 +57,7 @@ var/global/list/possible_station_maps = list(
 			log_debug(SPAN_DANGER("LOADED [ourmap] FROM FILE TO USE FOR MAP LOADING!"))
 			var/auto_swap = auto_map_swap(ourmap, last_swap_date)
 			if(auto_swap)
-				map_swap_save(auto_swap)	//Save it so that it will remember next round
+				. = auto_swap	//Save it so that it will remember next round
 				using_map = new auto_swap	//Let's create the map object we got from auto_swap!
 			else
 				using_map = new ourmap		//Let's create the map object we got from the save file!
@@ -67,6 +67,7 @@ var/global/list/possible_station_maps = list(
 	if(!using_map)
 		using_map = new DEFAULT_MAP		//Something has gone wrong, let's try to make an emergency map object!
 
+/hook/startup/proc/initialise_map_list()
 	if(using_map)
 		setup_fax_admin_departments() // Fax machine fix (Lira, March 2026)
 		prune_current_map_from_lore_destinations() // RS Add: Fix Init Order Runtime (Lira, June 2026)
