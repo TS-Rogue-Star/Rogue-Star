@@ -535,11 +535,7 @@
 
 /obj/item/integrated_circuit/input/microphone/New()
 	..()
-	listening_objects |= src
-
-/obj/item/integrated_circuit/input/microphone/Destroy()
-	listening_objects -= src
-	return ..()
+	registerListeningObject() // RS Edit: Listening Object Registry (Lira, December 2026)
 
 /obj/item/integrated_circuit/input/microphone/hear_talk(mob/M, list/message_pieces, verb)
 	var/msg = multilingual_to_message(message_pieces, requires_machine_understands = TRUE)
