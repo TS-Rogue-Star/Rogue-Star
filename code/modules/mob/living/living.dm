@@ -741,6 +741,7 @@
 	set category = "IC"
 
 	if(!incapacitated(INCAPACITATION_KNOCKOUT) && (last_resist_time + RESIST_COOLDOWN < world.time))
+		SEND_SIGNAL(src, COMSIG_LIVING_RESIST)	//RS ADD
 		last_resist_time = world.time
 		resist_grab()
 		if(!weakened)

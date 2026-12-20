@@ -89,8 +89,11 @@
 /datum/ai_holder/simple_mob/ranged/aggressive
 	pointblank = TRUE
 	var/closest_distance = 1 // How close to get to the target. By default they will get into melee range (and then pointblank them).
+	var/approach = TRUE	//RS ADD
 
 /datum/ai_holder/simple_mob/ranged/aggressive/on_engagement(atom/A)
+	if(!approach)	//RS ADD
+		return		//RS ADD
 	if(get_dist(holder, A) > closest_distance)
 		holder.IMove(get_step_towards(holder, A))
 		holder.face_atom(A)

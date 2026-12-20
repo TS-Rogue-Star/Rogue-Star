@@ -155,7 +155,7 @@
 
 			// We're a multi-tile object (multiple locs)
 			else if(. && newloc)
-				. = doMove(newloc)
+				. = doMove(newloc, notifyMovement = FALSE) // RS Edit: Movement Signal Fix (Lira, December 2026)
 
 		//Diagonal move, split it into cardinal moves
 		else
@@ -228,7 +228,7 @@
 
 //Called after a successful Move(). By this point, we've already moved
 /atom/movable/proc/Moved(atom/old_loc, direction, forced = FALSE, movetime)
-	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, direction, forced, movetime)
+	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, direction, forced, movetime) // RS Edit: Movement Signal Fix (Lira, December 2026)
 	// Handle any buckled mobs on this movable
 	if(has_buckled_mobs())
 		handle_buckled_mob_movement(old_loc, direction, movetime)
@@ -237,8 +237,6 @@
 		riding_datum.handle_vehicle_offsets()
 	for (var/datum/light_source/light as anything in light_sources) // Cycle through the light sources on this atom and tell them to update.
 		light.source_atom.update_light()
-
-	SEND_SIGNAL(src, COMSIG_MOVABLE_MOVED, old_loc, direction)
 
 	return TRUE
 
@@ -289,7 +287,7 @@
 /atom/movable/proc/moveToNullspace()
 	return doMove(null)
 
-/atom/movable/proc/doMove(atom/destination, direction, movetime)
+/atom/movable/proc/doMove(atom/destination, direction, movetime, notifyMovement = TRUE) // RS Edit: Movement Signal Fix (Lira, December 2026)
 	var/atom/oldloc = loc
 	var/area/old_area = get_area(oldloc)
 	var/same_loc = oldloc == destination
@@ -348,7 +346,10 @@
 					return
 
 			// Call our thingy to inform everyone we moved
-			Moved(oldloc, NONE, TRUE)
+			// RS Edit Start: Movement Signal Fix (Lira, December 2026)
+			if(notifyMovement)
+				Moved(oldloc, NONE, TRUE)
+			// RS Edit End
 
 		// Break pulling if we are too far to pull now.
 		if(pulledby && (pulledby.z != src.z || get_dist(pulledby, src) > 1))
