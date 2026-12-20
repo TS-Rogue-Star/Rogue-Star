@@ -1,3 +1,7 @@
+/////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Listening Object Registry //
+/////////////////////////////////////////////////////////////////////////////
+
 /obj
 	layer = OBJ_LAYER
 	plane = OBJ_PLANE
@@ -22,6 +26,10 @@
 	var/show_examine = TRUE	// Does this pop up on a mob when the mob is examined?
 
 /obj/Destroy()
+	// RS Add Start: Listening Object Registry (Lira, December 2026)
+	if(datum_flags & DF_LISTENING_OBJECT)
+		unregisterListeningObject()
+	// RS Add End
 	STOP_PROCESSING(SSobj, src)
 
 	//VOREStation Add Start - I really am an idiot why did I make it this way
@@ -156,6 +164,21 @@
 
 /obj/proc/hides_under_flooring()
 	return 0
+
+// RS Add: Listening Object Registry (Lira, December 2026)
+/obj/proc/registerListeningObject()
+	if(QDELETED(src) || (datum_flags & DF_LISTENING_OBJECT))
+		return
+	datum_flags |= DF_LISTENING_OBJECT
+	listening_objects += src
+	if(!istype(src, /obj/item/device/radio))
+		non_speech_listening_objects += src
+
+// RS Add: Listening Object Registry (Lira, December 2026)
+/obj/proc/unregisterListeningObject()
+	datum_flags &= ~DF_LISTENING_OBJECT
+	listening_objects -= src
+	non_speech_listening_objects -= src
 
 /obj/proc/hear_talk(mob/M, list/message_pieces, verb)
 	if(talking_atom)

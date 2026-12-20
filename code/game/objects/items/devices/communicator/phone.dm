@@ -5,7 +5,7 @@
 	if(!comm || !istype(comm)) return
 
 	communicating |= comm
-	listening_objects |= src
+	registerListeningObject() // RS Edit: Listening Object Registry (Lira, December 2026)
 	update_icon()
 
 // Proc: del_communicating()
@@ -73,7 +73,7 @@
 	new_voice.mind = candidate.mind			//Transfer the mind, if any.
 	new_voice.ckey = candidate.ckey			//Finally, bring the client over.
 	voice_mobs.Add(new_voice)
-	listening_objects |= src
+	registerListeningObject() // RS Edit: Listening Object Registry (Lira, December 2026)
 
 	var/obj/screen/blackness = new() 	//Makes a black screen, so the candidate can't see what's going on before actually 'connecting' to the communicator.
 	blackness.screen_loc = ui_entire_screen
@@ -131,6 +131,7 @@
 			continue
 		src.del_communicating(comm)
 		comm.del_communicating(src)
+		comm.unregisterIfIdle() // RS Add: Listening Object Registry (Lira, December 2026)
 		comm.visible_message("<span class='danger'>\icon[src][bicon(src)] [reason].</span>")
 		visible_message("<span class='danger'>\icon[src][bicon(src)] [reason].</span>")
 		if(comm.camera && video_source == comm.camera) //We hung up on the person on video
@@ -138,8 +139,12 @@
 		if(camera && comm.video_source == camera) //We hung up on them while they were watching us
 			comm.end_video()
 
-	if(voice_mobs.len == 0 && communicating.len == 0)
-		listening_objects.Remove(src)
+	unregisterIfIdle() // RS Edit: Listening Object Registry (Lira, December 2026)
+
+// RS Add: Listening Object Registry (Lira, December 2026)
+/obj/item/device/communicator/proc/unregisterIfIdle()
+	if(!length(voice_mobs) && !length(communicating) && !length(possessed_voice))
+		unregisterListeningObject()
 
 // Proc: request()
 // Parameters: 1 (candidate - the ghost or communicator wanting to call the device)

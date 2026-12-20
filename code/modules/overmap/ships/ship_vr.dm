@@ -3,11 +3,7 @@
 
 /obj/effect/overmap/visitable/ship/Initialize()
 	. = ..()
-	listening_objects += src
-
-/obj/effect/overmap/visitable/ship/Destroy()
-	listening_objects -= src
-	return ..()
+	registerListeningObject() // RS Edit: Listening Object Registry (Lira, December 2026)
 
 /obj/effect/overmap/visitable/ship/MouseDrop(atom/over)
 	if(!isliving(over) || !Adjacent(over) || !Adjacent(usr))

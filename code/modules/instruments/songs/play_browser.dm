@@ -1,6 +1,8 @@
-/////////////////////////////////////////////////////////////////////////////////
-//Created by Lira for Rogue Star March 2026 for browser-based instrument audio //
-/////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////
+// Created by Lira for Rogue Star March 2026 for browser-based instrument audio ////
+////////////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Instrument Listener Optimization //
+////////////////////////////////////////////////////////////////////////////////////
 #define BROWSER_INSTRUMENT_DECAY_NONE 0
 #define BROWSER_INSTRUMENT_DECAY_LINEAR 1
 #define BROWSER_INSTRUMENT_DECAY_EXPONENTIAL 2
@@ -654,7 +656,7 @@
 	var/turf/target = get_turf(M)
 	if(!source || !target || source.z != target.z)
 		return FALSE
-	var/list/in_range = get_mobs_and_objs_in_view_fast(source, instrument_range, remote_ghosts = FALSE)
+	var/list/in_range = get_mobs_and_objs_in_view_fast(source, instrument_range, remote_ghosts = FALSE, include_objects = FALSE)
 	return !!(M in in_range["mobs"])
 
 /datum/song/proc/browser_listener_in_targets(mob/M, list/listener_targets = null)
@@ -722,10 +724,8 @@
 	position["z"] = source.y - target.y
 	return position
 
-/datum/song/proc/prime_browser_listener(mob/M, datum/instrument_audio_manager/manager, list/listener_targets = null)
+/datum/song/proc/prime_browser_listener(mob/M, datum/instrument_audio_manager/manager)
 	if(!M?.client || !manager?.browser_listener_supported(src, M) || !browser_timeline_json)
-		return FALSE
-	if(!browser_listener_in_targets(M, listener_targets))
 		return FALSE
 	if(get_browser_listener_gain(M) <= 0)
 		return FALSE
@@ -764,7 +764,7 @@
 		return FALSE
 	var/datum/instrument_audio_manager/manager = C.instrument_audio
 	if(browser_resync_suspended)
-		prime_browser_listener(M, manager, listener_targets)
+		prime_browser_listener(M, manager)
 		return FALSE
 	if(!manager?.browser_listener_supported(src, M) || !browser_timeline_json)
 		browser_stop_listener(M)
@@ -776,7 +776,7 @@
 	refresh_uploaded_midi_initial_launch_anchor()
 	var/listener_launch_time = max(browser_playback_start_time, browser_listener_launch_time)
 	if(world.time < listener_launch_time)
-		prime_browser_listener(M, manager, listener_targets)
+		prime_browser_listener(M, manager)
 		return FALSE
 	var/elapsed_seconds = max(0, (world.time - browser_playback_start_time) / 10)
 	if(browser_timeline_duration_ds && elapsed_seconds > ((browser_timeline_duration_ds / 10) + 0.05))
@@ -793,10 +793,10 @@
 		manager.update_song_gain(src, gain, pan_x, pan_z)
 	else
 		if(browser_should_defer_listener_starts())
-			prime_browser_listener(M, manager, listener_targets)
+			prime_browser_listener(M, manager)
 			return FALSE
 		if(browser_legacy_cutover_waiting_for_boundary())
-			prime_browser_listener(M, manager, listener_targets)
+			prime_browser_listener(M, manager)
 			return FALSE
 		if(manager.start_song(src, elapsed_seconds, gain, pan_x, pan_z))
 			terminate_sound_mob(M)
@@ -924,25 +924,19 @@
 	SIGNAL_HANDLER
 	if(!playing)
 		return
-	if(browser_resync_suspended)
-		do_hearcheck()
-		return
 	do_hearcheck()
-	sync_all_browser_listeners()
 
 /datum/song/proc/on_browser_listener_moved(atom/movable/source, atom/old_loc, direction, forced, movetime)
 	SIGNAL_HANDLER
 	if(!playing)
 		return
 	var/mob/M = source
-	var/turf/source_turf = get_turf(parent)
-	var/turf/listener_turf = get_turf(M)
 	if(!istype(M))
 		return
 	if(browser_resync_suspended)
 		do_hearcheck()
 		return
-	if(!source_turf || !listener_turf || !browser_listener_in_targets(M))
+	if(!get_turf(parent) || !get_turf(M))
 		browser_stop_listener(M)
 		return
 	sync_browser_listener(M)

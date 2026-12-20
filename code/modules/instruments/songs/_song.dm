@@ -274,7 +274,7 @@
 			old -= M
 	hearing_mobs.len = 0
 	var/turf/source = get_turf(parent)
-	var/list/in_range = get_mobs_and_objs_in_view_fast(source, instrument_range, remote_ghosts = FALSE)
+	var/list/in_range = get_mobs_and_objs_in_view_fast(source, instrument_range, remote_ghosts = FALSE, include_objects = FALSE)
 	for(var/mob/M in in_range["mobs"])
 		if(!M)
 			continue
@@ -836,7 +836,7 @@
 		var/turf/source = get_turf(S.parent)
 		if(!source)
 			continue
-		var/list/in_range = get_mobs_and_objs_in_view_fast(source, S.instrument_range, remote_ghosts = FALSE)
+		var/list/in_range = get_mobs_and_objs_in_view_fast(source, S.instrument_range, remote_ghosts = FALSE, include_objects = FALSE)
 		for(var/mob/M in in_range["mobs"])
 			var/client/C = M?.client
 			if(!C || (C in checked_clients))

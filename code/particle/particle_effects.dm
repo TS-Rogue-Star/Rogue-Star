@@ -21,6 +21,26 @@
 	spin = generator("num", -50,50)
 	grow = -0.0025
 
+/particles/weather/snowfall/blizzard
+	height = 1000
+	width = 1000
+	spawning = 100
+	count = 5000
+	lifespan = 5 SECONDS
+	friction = 0.05
+	drift = generator("sphere", 0, 5)
+	fade = 2 SECONDS
+	velocity = generator("vector",list(10,-10),list(30,-10))
+	spin = generator("num", -50,50)
+	grow = -0.0025
+	position = generator("box", list(-500,250,0), list(100,500,0))
+
+/particles/weather/snowfall/blizzard/core
+	drift = generator("sphere", 0, 5)
+	velocity = generator("vector",list(generator("num", -30,0),generator("num", -30,0)),list(generator("num", 0,30),generator("num", 0,30)))
+	position = list(0,0)
+	gravity = list(0,0)
+
 /particles/weather/snowfall/tile
 	spawning = 5
 	width =	64
