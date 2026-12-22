@@ -9,6 +9,11 @@
 "aay" = (
 /turf/simulated/wall/r_wall,
 /area/groundbase/science/xenobot/storage)
+"aaK" = (
+/obj/structure/disposalpipe/segment,
+/obj/item/decoration/garland/new_year,
+/turf/simulated/wall/r_wall,
+/area/groundbase/command/hall)
 "abf" = (
 /obj/machinery/atmospherics/pipe/simple/visible/black,
 /turf/simulated/floor/tiled/monotile,
@@ -9098,10 +9103,6 @@
 /obj/machinery/alarm,
 /turf/simulated/floor,
 /area/maintenance/groundbase/substation/command)
-"ifK" = (
-/obj/item/decoration/garland/new_year,
-/turf/simulated/wall/r_wall,
-/area/groundbase/command/hall)
 "igi" = (
 /obj/effect/floor_decal/corner/black{
 	dir = 5
@@ -12201,13 +12202,6 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/medical/autoresleeving)
-"kLh" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/item/decoration/garland/new_year,
-/turf/simulated/wall/r_wall,
-/area/groundbase/command/hall)
 "kLs" = (
 /obj/structure/table/standard,
 /obj/item/weapon/phone,
@@ -13461,6 +13455,10 @@
 /obj/machinery/atmospherics/pipe/manifold/visible/black,
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/engineering/atmos)
+"lOU" = (
+/obj/item/decoration/garland/new_year,
+/turf/simulated/wall/r_wall,
+/area/groundbase/command/hall)
 "lOY" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/glass_command{
@@ -15383,11 +15381,6 @@
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/engineering/workshop)
-"nGE" = (
-/obj/structure/disposalpipe/segment,
-/obj/item/decoration/garland/new_year,
-/turf/simulated/wall/r_wall,
-/area/groundbase/command/hall)
 "nGN" = (
 /obj/machinery/camera/network/command{
 	dir = 4
@@ -18628,6 +18621,13 @@
 /obj/structure/table/rack,
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/civilian/redgate)
+"qjw" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year,
+/turf/simulated/wall/r_wall,
+/area/groundbase/command/hall)
 "qkO" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -19239,10 +19239,6 @@
 	temperature = 80
 	},
 /area/groundbase/command/tcomms/chamber)
-"qPL" = (
-/obj/item/weapon/sparkler,
-/turf/simulated/floor/wood,
-/area/groundbase/command/captain)
 "qQl" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -24585,6 +24581,10 @@
 /obj/structure/closet/walllocker_double/engineering/west,
 /turf/simulated/floor/tiled,
 /area/groundbase/engineering/techstorage)
+"vib" = (
+/obj/item/weapon/sparkler,
+/turf/simulated/floor/wood,
+/area/groundbase/command/captain)
 "vic" = (
 /turf/simulated/floor/carpet/geo,
 /area/groundbase/civilian/kitchen/backroom)
@@ -27863,7 +27863,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
-/obj/item/device/flashlight/lamp/fir/special/alternative{
+/obj/item/device/flashlight/lamp/fir/special{
 	pixel_x = -17
 	},
 /turf/simulated/floor/tiled/dark,
@@ -40795,7 +40795,7 @@ usK
 usK
 bCE
 usK
-nGE
+aaK
 kvM
 awx
 eiI
@@ -40938,7 +40938,7 @@ gLE
 xtM
 atn
 kgt
-kLh
+qjw
 awx
 eiI
 eiI
@@ -41068,7 +41068,7 @@ djB
 iwG
 vWc
 bdC
-qPL
+vib
 oFN
 rIp
 pdL
@@ -41222,7 +41222,7 @@ ukn
 qWz
 rgB
 bJS
-kLh
+qjw
 awx
 awx
 irP
@@ -41358,10 +41358,10 @@ djB
 jlk
 wFO
 dmz
-ifK
+lOU
 iGE
 iGE
-ifK
+lOU
 iGE
 iGE
 qVR
@@ -41497,7 +41497,7 @@ meT
 nce
 sBm
 uZI
-ifK
+lOU
 lOY
 iGE
 iGE

@@ -21,7 +21,3 @@
 
 /obj/item/device/flashlight/lamp/fir/attack_hand(mob/user)
 	return
-
-/obj/item/device/flashlight/lamp/fir/update_icon()
-	. = ..()
-	icon_state = initial(icon_state)

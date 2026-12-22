@@ -311,10 +311,6 @@
 			"<span class='notice'>You shake [src] but nothing happens. Have patience!</span>"
 		)
 
-/obj/item/device/flashlight/lamp/fir/special/alternative
-	icon = 'icons/obj/flora/pinetrees.dmi'
-	icon_state = "pine_c"
-
 // Small fir
 /obj/item/device/flashlight/lamp/fir_small
 	name = "small fir"
@@ -331,8 +327,15 @@
 	light_color = pick(light_colors)
 	update_icon()
 
+/obj/item/device/flashlight/lamp/fir_small/update_brightness(var/mob/user = null)
+	. = ..()
+	if(!(icon_state in icon_states(icon)))
+		icon_state = initial(icon_state)
+
 /obj/item/device/flashlight/lamp/fir_small/update_icon()
 	. = ..()
+	if(!(icon_state in icon_states(icon)))
+		icon_state = initial(icon_state)
 	cut_overlays()
 	if(on && glow_icon_state)
 		var/mutable_appearance/glow = mutable_appearance(icon, glow_icon_state)
