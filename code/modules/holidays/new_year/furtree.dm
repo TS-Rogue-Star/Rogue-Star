@@ -21,3 +21,9 @@
 
 /obj/item/device/flashlight/lamp/fir/attack_hand(mob/user)
 	return
+
+/obj/item/device/flashlight/lamp/fir/Initialize(mapload)
+	. = ..()
+	var/matrix/M = matrix()
+	M.Scale(1.4, 1.4)
+	transform = M

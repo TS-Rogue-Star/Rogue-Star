@@ -18,6 +18,9 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor,
 /area/groundbase/science/outpost/atmos)
 "aj" = (
@@ -53,6 +56,22 @@
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_cockpit)
+"aq" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced,
+/obj/machinery/conveyor{
+	dir = 8;
+	id = "outpost_canisters";
+	operating = 1
+	},
+/obj/machinery/portable_atmospherics/canister/oxygen,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor,
+/area/groundbase/science/outpost/toxins_storage)
 "aw" = (
 /obj/machinery/hologram/holopad,
 /obj/structure/cable/green{
@@ -71,12 +90,16 @@
 /obj/machinery/door/airlock/hatch{
 	req_one_access = list()
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "aH" = (
 /obj/structure/window/reinforced/tinted,
 /obj/structure/toilet{
 	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_head)
@@ -126,6 +149,9 @@
 	dir = 8
 	},
 /obj/item/device/analyzer,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxins_mixing)
 "bs" = (
@@ -208,6 +234,7 @@
 "ca" = (
 /obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/int_door,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "cg" = (
@@ -222,6 +249,7 @@
 /obj/machinery/door/airlock/voidcraft{
 	req_one_access = null
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_q2)
 "ci" = (
@@ -235,6 +263,7 @@
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
 /obj/structure/window/reinforced,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_cockpit)
 "cm" = (
@@ -264,6 +293,7 @@
 /obj/structure/cable/green{
 	icon_state = "1-2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/anomaly_storage)
 "cw" = (
@@ -456,6 +486,9 @@
 /obj/machinery/light{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost)
 "dr" = (
@@ -511,6 +544,7 @@
 	dir = 8
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/science/outpost/toxing_gasworks)
 "dF" = (
@@ -521,6 +555,7 @@
 /area/shuttle/axolotl)
 "dS" = (
 /obj/structure/table/standard,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/anomaly_lab)
 "dX" = (
@@ -687,6 +722,7 @@
 	dir = 8
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/science/outpost/toxins_mixing)
 "fv" = (
@@ -694,6 +730,9 @@
 	dir = 4
 	},
 /obj/machinery/light,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/anomaly_storage)
 "fx" = (
@@ -706,6 +745,21 @@
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_head)
+"fA" = (
+/obj/structure/cable/green{
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled,
+/area/groundbase/science/outpost/toxins_hallway)
 "fB" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -839,6 +893,7 @@
 	dir = 4
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/science/outpost/toxins_mixing)
 "gI" = (
@@ -862,6 +917,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxins_lab)
 "gO" = (
@@ -871,6 +927,9 @@
 	},
 /obj/machinery/light{
 	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxing_gasworks)
@@ -958,6 +1017,7 @@
 	name = "Science Outpost Atmospherics";
 	req_one_access = list(10,47)
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/atmos)
 "hv" = (
@@ -972,6 +1032,9 @@
 /area/shuttle/axolotl_q2)
 "hx" = (
 /obj/machinery/light/small,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/outdoors/grass/seasonal/notrees_nomobs_lowsnow,
 /area/groundbase/science/outpost)
 "hE" = (
@@ -1004,6 +1067,9 @@
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/substation)
@@ -1072,6 +1138,9 @@
 /obj/machinery/light{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxing_gasworks)
 "it" = (
@@ -1093,6 +1162,18 @@
 /obj/structure/hull_corner,
 /turf/simulated/shuttle/plating/carry,
 /area/shuttle/axolotl_engineering)
+"iA" = (
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/shuttle/axolotl)
 "iB" = (
 /obj/machinery/atmospherics/pipe/vent{
 	dir = 4
@@ -1134,6 +1215,9 @@
 /obj/item/clothing/head/soft/black,
 /obj/structure/closet/walllocker_double/south{
 	name = "Uniform Locker"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
@@ -1177,6 +1261,7 @@
 	req_one_access = list()
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "iZ" = (
@@ -1205,6 +1290,9 @@
 /obj/structure/closet/crate{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_engineering)
 "jd" = (
@@ -1216,6 +1304,9 @@
 	req_access = list()
 	},
 /obj/machinery/portable_atmospherics/canister/phoron,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
 "jf" = (
@@ -1350,7 +1441,22 @@
 /obj/machinery/door/airlock/maintenance/rnd{
 	name = "Anomaly Storage"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_ridged,
+/area/groundbase/science/outpost/anomaly_storage)
+"kG" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 4
+	},
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor,
 /area/groundbase/science/outpost/anomaly_storage)
 "kL" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -1392,6 +1498,9 @@
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
@@ -1441,6 +1550,9 @@
 	req_access = list()
 	},
 /obj/machinery/portable_atmospherics/canister/nitrous_oxide,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
 "lM" = (
@@ -1473,6 +1585,7 @@
 /obj/machinery/door/airlock/voidcraft{
 	req_one_access = null
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_head)
 "mi" = (
@@ -1519,6 +1632,9 @@
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_cockpit)
@@ -1669,6 +1785,7 @@
 	},
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/engineering/solarshed)
 "od" = (
@@ -1689,6 +1806,13 @@
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_q1)
+"ol" = (
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor/outdoors/grass/seasonal/notrees_nomobs_lowsnow,
+/area/groundbase/engineering/solarfield)
 "or" = (
 /obj/structure/cable,
 /obj/machinery/power/smes/buildable{
@@ -1751,6 +1875,7 @@
 "oI" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/engineering/solarshed)
 "oM" = (
@@ -1838,6 +1963,9 @@
 /area/groundbase/science/outpost/toxins_mixing)
 "pr" = (
 /obj/machinery/portable_atmospherics/powered/scrubber,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
 "pt" = (
@@ -1889,6 +2017,22 @@
 /obj/machinery/meter,
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxing_gasworks)
+"pZ" = (
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/machinery/conveyor{
+	dir = 8;
+	id = "outpost_canisters";
+	operating = 1
+	},
+/obj/machinery/portable_atmospherics/canister/carbon_dioxide,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor,
+/area/groundbase/science/outpost/toxins_storage)
 "qo" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/blue{
 	dir = 8
@@ -1896,6 +2040,9 @@
 /obj/machinery/meter,
 /obj/machinery/light{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxing_gasworks)
@@ -1944,10 +2091,16 @@
 "qE" = (
 /obj/machinery/suspension_gen,
 /obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost)
 "qF" = (
 /obj/structure/closet/crate,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_engineering)
 "qN" = (
@@ -2029,6 +2182,13 @@
 	edge_blending_priority = -1
 	},
 /area/submap/groundbase/wilderness/west)
+"rB" = (
+/obj/machinery/atmospherics/portables_connector,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled/white,
+/area/groundbase/science/outpost/toxing_gasworks)
 "rQ" = (
 /turf/simulated/floor/outdoors/newdirt,
 /area/submap/groundbase/wilderness/west)
@@ -2044,6 +2204,9 @@
 	},
 /obj/structure/reagent_dispensers/watertank,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/science/outpost/anomaly_lab)
 "sd" = (
@@ -2068,6 +2231,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "sj" = (
@@ -2273,6 +2437,9 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_engineering)
 "tz" = (
@@ -2413,6 +2580,9 @@
 /area/groundbase/science/outpost/substation)
 "uC" = (
 /obj/machinery/artifact_harvester,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/science/outpost/anomaly_lab)
 "uF" = (
@@ -2444,10 +2614,16 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost)
 "uR" = (
 /obj/machinery/light/small,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_engineering)
 "uU" = (
@@ -2509,6 +2685,9 @@
 	dir = 8;
 	name = "Toximate 2556";
 	products = list(/obj/item/device/transfer_valve = 3, /obj/item/device/assembly/timer = 6, /obj/item/device/assembly/signaler = 6, /obj/item/device/assembly/prox_sensor = 6, /obj/item/device/assembly/igniter = 12)
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_lab)
@@ -2841,6 +3020,12 @@
 	},
 /turf/simulated/floor/outdoors/grass/seasonal/notrees_nomobs_lowsnow,
 /area/submap/groundbase/wilderness/west)
+"xU" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled,
+/area/groundbase/science/outpost/toxins_hallway)
 "xX" = (
 /obj/structure/cable/green{
 	icon_state = "4-8"
@@ -2875,6 +3060,7 @@
 	pixel_x = 24;
 	pixel_y = -11
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "yu" = (
@@ -2957,6 +3143,7 @@
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_cockpit)
 "zb" = (
@@ -3015,6 +3202,9 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/structure/filingcabinet/chestdrawer{
 	name = "SCAN RECORDS"
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/science/outpost/anomaly_lab)
@@ -3156,6 +3346,7 @@
 /obj/machinery/door/airlock/voidcraft{
 	req_one_access = null
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_galley)
 "AH" = (
@@ -3211,6 +3402,9 @@
 /obj/machinery/light{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_lab)
 "Bb" = (
@@ -3261,11 +3455,15 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "Bw" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_q2)
@@ -3286,6 +3484,9 @@
 /obj/machinery/light{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/science/outpost/anomaly_testing)
 "BA" = (
@@ -3298,6 +3499,9 @@
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/airlock/glass_science{
 	name = "Toxins Mixing"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxins_mixing)
@@ -3320,6 +3524,9 @@
 "BK" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
 /obj/machinery/sleep_console,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_q1)
 "BM" = (
@@ -3329,6 +3536,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost)
 "BP" = (
@@ -3400,6 +3608,9 @@
 /area/groundbase/science/outpost/anomaly_testing)
 "Cw" = (
 /obj/machinery/bomb_tester,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/steel_grid,
 /area/groundbase/science/outpost/toxins_lab)
 "CD" = (
@@ -3409,6 +3620,13 @@
 /obj/effect/floor_decal/corner/purple,
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxins_mixing)
+"CK" = (
+/obj/effect/floor_decal/industrial/outline/red,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor,
+/area/groundbase/science/outpost/anomaly_storage)
 "CT" = (
 /obj/machinery/atmospherics/unary/heater{
 	dir = 1;
@@ -3422,6 +3640,9 @@
 	},
 /obj/effect/floor_decal/industrial/danger/corner{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/anomaly_testing)
@@ -3464,6 +3685,9 @@
 /area/groundbase/science/outpost)
 "Dg" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/fuel,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_engineering)
 "Dj" = (
@@ -3490,6 +3714,9 @@
 "Dn" = (
 /obj/machinery/light{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_lab)
@@ -3528,6 +3755,9 @@
 	},
 /obj/structure/table/standard,
 /obj/machinery/light,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxing_gasworks)
 "DE" = (
@@ -3540,6 +3770,12 @@
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost)
+"DH" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled,
+/area/groundbase/science/outpost/toxins_lab)
 "DS" = (
 /obj/structure/anomaly_container,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -3554,6 +3790,17 @@
 	},
 /turf/simulated/floor/outdoors/newdirt,
 /area/groundbase/science/outpost/toxins_mixing)
+"Eb" = (
+/obj/machinery/atmospherics/portables_connector{
+	dir = 1
+	},
+/obj/machinery/portable_atmospherics/canister/air/airlock,
+/obj/effect/floor_decal/industrial/outline,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/plating,
+/area/shuttle/axolotl)
 "Ed" = (
 /obj/structure/handrail,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -3672,6 +3919,7 @@
 	},
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/engineering/solarshed)
 "EG" = (
@@ -3728,6 +3976,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_hallway)
 "Fa" = (
@@ -3760,6 +4011,9 @@
 "Fk" = (
 /obj/machinery/door/airlock/maintenance/common{
 	name = "Solar Access"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/groundbase/engineering/solarshed)
@@ -3833,6 +4087,9 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/anomaly_testing)
 "FT" = (
@@ -3856,6 +4113,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "Gf" = (
@@ -3954,6 +4212,15 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxins_mixing)
+"GZ" = (
+/obj/machinery/atmospherics/portables_connector,
+/obj/machinery/portable_atmospherics/canister/air/airlock,
+/obj/effect/floor_decal/industrial/outline,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/plating,
+/area/shuttle/axolotl)
 "Ha" = (
 /obj/machinery/door/firedoor/border_only,
 /obj/structure/cable/green{
@@ -3974,6 +4241,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxins_lab)
 "Hg" = (
@@ -3993,6 +4263,9 @@
 "Hj" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/cyan{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor,
 /area/groundbase/science/outpost/atmos)
@@ -4054,6 +4327,9 @@
 /obj/machinery/light{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_lab)
 "HP" = (
@@ -4068,6 +4344,9 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/steel_ridged,
@@ -4150,6 +4429,15 @@
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost)
+"Io" = (
+/obj/structure/handrail{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/shuttle/axolotl)
 "Ip" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -4182,6 +4470,7 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/engineering/solarshed)
 "IB" = (
@@ -4198,6 +4487,9 @@
 	id_tag = "axolotl_pd";
 	name = "axolotl defense control";
 	req_one_access = null
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_engineering)
@@ -4230,6 +4522,9 @@
 "IR" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_galley)
@@ -4771,11 +5066,15 @@
 	},
 /obj/item/clothing/suit/space,
 /obj/item/clothing/head/helmet/space,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl)
 "Mj" = (
 /obj/machinery/door/airlock/glass_external/public,
 /obj/effect/map_helper/airlock/door/ext_door,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "Ms" = (
@@ -4785,6 +5084,12 @@
 	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
+"Mw" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled/steel_grid,
+/area/groundbase/science/outpost/toxins_lab)
 "MF" = (
 /obj/machinery/atmospherics/portables_connector{
 	dir = 4
@@ -4953,6 +5258,7 @@
 /obj/machinery/door/airlock/glass_science{
 	name = "General Gasworks"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxing_gasworks)
 "Od" = (
@@ -5001,6 +5307,9 @@
 /obj/machinery/light{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxing_gasworks)
 "Ot" = (
@@ -5023,6 +5332,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxins_storage)
 "OG" = (
@@ -5082,6 +5392,9 @@
 /obj/effect/floor_decal/steeldecal/steel_decals9{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/science/outpost/anomaly_lab)
 "Pv" = (
@@ -5116,6 +5429,9 @@
 	name = "Bridge";
 	req_one_access = list(19,67)
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_cockpit)
 "PF" = (
@@ -5128,6 +5444,7 @@
 	dir = 9
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/science/outpost/toxins_mixing)
 "PG" = (
@@ -5148,6 +5465,7 @@
 "PQ" = (
 /obj/structure/table/steel,
 /obj/machinery/light,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_q2)
 "PS" = (
@@ -5166,6 +5484,9 @@
 	},
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxing_gasworks)
@@ -5219,6 +5540,7 @@
 /obj/machinery/door/airlock/voidcraft{
 	req_one_access = null
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_q1)
 "QV" = (
@@ -5268,6 +5590,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/outpost/toxing_gasworks)
 "Rh" = (
@@ -5282,6 +5607,9 @@
 "Ri" = (
 /obj/machinery/light{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxing_gasworks)
@@ -5308,6 +5636,7 @@
 	icon_state = "2-4"
 	},
 /obj/structure/catwalk,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor,
 /area/groundbase/engineering/solarshed)
 "Rt" = (
@@ -5495,6 +5824,7 @@
 	dir = 8
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/science/outpost/toxing_gasworks)
 "SH" = (
@@ -5512,6 +5842,9 @@
 	},
 /obj/structure/cable/green{
 	icon_state = "1-2"
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/anomaly_testing)
@@ -5664,6 +5997,9 @@
 /obj/effect/floor_decal/corner/purple{
 	dir = 10
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxins_mixing)
 "Ua" = (
@@ -5678,6 +6014,18 @@
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/anomaly_testing)
+"Ub" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 8
+	},
+/obj/structure/cable{
+	icon_state = "4-8"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/shuttle/axolotl)
 "Uf" = (
 /turf/simulated/wall/shull,
 /area/shuttle/axolotl)
@@ -5692,6 +6040,9 @@
 /obj/machinery/portable_atmospherics/powered/pump,
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
@@ -5710,6 +6061,12 @@
 	name = "Axolotl Engineering Bay";
 	req_one_access = list(11,19,67)
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl_engineering)
 "UA" = (
@@ -5719,6 +6076,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_cockpit)
 "UE" = (
@@ -5802,6 +6160,9 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/anomaly_lab)
 "Vn" = (
@@ -5842,6 +6203,12 @@
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost/toxins_storage)
+"VH" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor,
+/area/groundbase/science/outpost/atmos)
 "VO" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -5875,6 +6242,9 @@
 	},
 /obj/item/clothing/suit/space,
 /obj/item/clothing/head/helmet/space,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl)
 "VX" = (
@@ -5926,6 +6296,7 @@
 	name = "Science Outpost";
 	req_one_access = null
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/bmarble,
 /area/groundbase/science/outpost)
 "Wx" = (
@@ -6028,6 +6399,10 @@
 /obj/machinery/light{
 	dir = 1
 	},
+/obj/item/device/flashlight/lamp/fir_small,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/science/outpost/toxing_gasworks)
 "Xh" = (
@@ -6101,6 +6476,7 @@
 	dir = 8
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/science/outpost/toxing_gasworks)
 "XL" = (
@@ -6117,6 +6493,7 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/techmaint,
 /area/shuttle/axolotl)
 "XN" = (
@@ -6144,6 +6521,19 @@
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/shuttle/axolotl_galley)
+"Ya" = (
+/obj/machinery/door/firedoor/glass,
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year,
+/turf/simulated/floor/plating,
+/area/shuttle/axolotl_cockpit)
 "Yc" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 9
@@ -6217,6 +6607,17 @@
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/axolotl_engineering)
+"YB" = (
+/obj/machinery/door/firedoor/glass,
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year,
+/turf/simulated/floor/plating,
+/area/shuttle/axolotl_cockpit)
 "YD" = (
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 4
@@ -6384,6 +6785,9 @@
 /obj/item/clothing/glasses/science,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/outpost)
 
@@ -19521,7 +19925,7 @@ Lj
 dX
 Ze
 bu
-dX
+Io
 OG
 iX
 hQ
@@ -19656,7 +20060,7 @@ hd
 iL
 LJ
 ie
-Er
+GZ
 JQ
 Uf
 Ed
@@ -19667,7 +20071,7 @@ uF
 Cl
 Uf
 wT
-ae
+Eb
 hT
 qV
 iL
@@ -20371,8 +20775,8 @@ Uf
 Uf
 Uf
 VR
-CZ
-bu
+Ub
+iA
 Me
 Uf
 Uf
@@ -20916,11 +21320,11 @@ Lx
 Lx
 Lx
 Lx
-Lx
+ol
 st
 kZ
 st
-Lx
+ol
 Lx
 Lx
 Lx
@@ -22073,12 +22477,12 @@ Ih
 Ih
 Ih
 Ih
-mW
+Ya
 za
 yV
 AW
 za
-tn
+YB
 Ih
 Ih
 Ih
@@ -22374,7 +22778,7 @@ yy
 yy
 iL
 TL
-lS
+CK
 Lm
 lS
 wj
@@ -22800,7 +23204,7 @@ iL
 iL
 iL
 TL
-YW
+kG
 AK
 YW
 KL
@@ -23395,7 +23799,7 @@ Lf
 Qq
 YS
 Rw
-yq
+xU
 uW
 Xk
 Xk
@@ -23808,7 +24212,7 @@ xX
 bg
 RP
 ZD
-aZ
+rB
 wm
 qt
 qz
@@ -23820,8 +24224,8 @@ iS
 lj
 Gn
 YS
-Rw
-yq
+fA
+xU
 BG
 EP
 EB
@@ -24113,7 +24517,7 @@ Js
 pb
 wz
 UH
-Ep
+VH
 BG
 Xk
 Xk
@@ -24247,7 +24651,7 @@ zP
 Dw
 YS
 Fi
-yq
+xU
 BG
 Ax
 Td
@@ -24681,7 +25085,7 @@ eq
 th
 WW
 VB
-Ep
+VH
 BG
 Xk
 Xk
@@ -25085,7 +25489,7 @@ Qu
 Qu
 KD
 Qu
-Qu
+DH
 Zk
 XN
 TO
@@ -25221,7 +25625,7 @@ gm
 gm
 Zk
 RO
-BS
+Mw
 Qu
 AZ
 Qu
@@ -25517,7 +25921,7 @@ wU
 Rt
 ga
 Zp
-GX
+pZ
 kq
 PT
 Xk
@@ -25940,7 +26344,7 @@ zM
 zM
 PT
 wU
-Rt
+aq
 ga
 PT
 gm

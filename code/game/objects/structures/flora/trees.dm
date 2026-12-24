@@ -161,6 +161,9 @@
 	icon = 'icons/obj/flora/pinetrees.dmi'
 	icon_state = "pine_c"
 
+/obj/structure/flora/tree/pine/xmas/choose_icon_state()
+	return "pine_c"
+
 /obj/structure/flora/tree/pine/xmas/presents
 	icon_state = "pinepresents"
 	desc = "A wondrous decorated Christmas tree. It has presents!"

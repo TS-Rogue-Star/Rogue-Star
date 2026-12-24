@@ -6,35 +6,47 @@
 
 	var/bad_chance = 0	// Chance of having bad gift
 	var/list/gifts = list(
-		/obj/item/weapon/reagent_containers/food/snacks/cookie 			= 5,
-		/obj/item/weapon/reagent_containers/food/snacks/chocolatebar 	= 3,
-		/obj/item/clothing/head/santahat 								= 5,
-		/obj/item/weapon/storage/box/snappops 							= 2,
-		/obj/item/clothing/accessory/medal/gold						 	= 2,
-		/obj/item/toy/blink 											= 2,
-		/obj/item/clothing/under/syndicate/tacticool 					= 1,
-		/obj/item/toy/sword 											= 2,
-		/obj/item/weapon/gun/energy/sizegun 							= 1,
-		/obj/item/clothing/suit/syndicatefake 							= 1,
-		/obj/item/weapon/storage/fancy/crayons 							= 2,
-		/obj/item/toy/spinningtoy 										= 2,
-		/obj/item/toy/eight_ball 										= 2,
-		/obj/item/toy/plushie/robo_corgi 								= 8,
-		/obj/random/plushie 											= 30,
-		/obj/item/weapon/bikehorn 										= 1,
-		/obj/item/weapon/soap/deluxe 									= 1,
-		/obj/item/instrument/guitar 									= 1
+		/obj/item/weapon/reagent_containers/food/snacks/cookie 				= 5,
+		/obj/item/weapon/reagent_containers/food/snacks/chocolatebar 		= 3,
+		/obj/item/clothing/head/santahat 									= 5,
+		/obj/item/weapon/storage/box/snappops 								= 2,
+		/obj/item/clothing/accessory/medal/gold						 		= 2,
+		/obj/item/toy/blink 												= 2,
+		/obj/item/clothing/under/syndicate/tacticool 						= 2,
+		/obj/item/toy/sword 												= 2,
+		/obj/item/weapon/gun/energy/sizegun 								= 10,
+		/obj/item/clothing/suit/syndicatefake 								= 2,
+		/obj/item/weapon/storage/fancy/crayons 								= 2,
+		/obj/item/toy/plushie			 									= 25,
+		/obj/item/weapon/bikehorn 											= 5,
+		/obj/item/weapon/soap/deluxe 										= 5,
+		/obj/item/instrument/guitar 										= 5,
+		/obj/item/weapon/grenade/smokebomb									= 5,
+		/obj/item/weapon/corncob											= 3,
+		/obj/item/poster/custom												= 3,
+		/obj/item/weapon/bikehorn											= 3,
+		/obj/item/weapon/gun/projectile/revolver/toy/crossbow				= 3,
+		/obj/item/weapon/storage/box/capguntoy								= 3,
+		/obj/item/clothing/head/rim_deer 									= 6,
+		/obj/item/clothing/head/rim_fox										= 6,
+		/obj/item/weapon/reagent_containers/food/snacks/gingerbreadman		= 10,
+		/obj/item/weapon/reagent_containers/food/snacks/gingerbreadstar		= 10,
+		/obj/item/weapon/reagent_containers/food/snacks/chocolate_bunny		= 10,
+		/obj/item/weapon/reagent_containers/food/snacks/lasagna				= 1
 	)
 
 /obj/item/weapon/present/Initialize(mapload)
 	. = ..()
 	icon_state = "gift[rand(1, 9)]"
 	pixel_x = rand(-6, 6)
-	pixel_y = rand(-6, 6)
+	pixel_y = rand(-6, 1)
 
 /obj/item/weapon/present/attack_self(mob/user)
 	var/giftselect = pickweight(gifts)
 	var/obj/item/present
+	if(giftselect == /obj/item/toy/plushie)
+		giftselect = pick(subtypesof(/obj/item/toy/plushie))
+
 
 	// Checks for jobbans and increases chance of bad gift
 	if(job_master)
