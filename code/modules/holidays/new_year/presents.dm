@@ -45,8 +45,17 @@
 	var/giftselect = pickweight(gifts)
 	var/obj/item/present
 	if(giftselect == /obj/item/toy/plushie)
-		giftselect = pick(subtypesof(/obj/item/toy/plushie))
-
+		var/static/list/gift_plushies = subtypesof(/obj/item/toy/plushie) - typesof(
+			/obj/item/toy/plushie/fluff,
+			/obj/item/toy/plushie/mouse/fluff,
+			/obj/item/toy/plushie/snakeplushie/fluff,
+			/obj/item/toy/plushie/portal
+		) - list(
+			/obj/item/toy/plushie/borgplushie/drake,
+			/obj/item/toy/plushie/squid,
+			/obj/item/toy/plushie/therapy
+		)
+		giftselect = pick(gift_plushies)
 
 	// Checks for jobbans and increases chance of bad gift
 	if(job_master)

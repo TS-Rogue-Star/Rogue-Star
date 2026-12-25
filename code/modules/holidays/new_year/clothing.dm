@@ -19,7 +19,7 @@
 	icon_override = 'icons/holidays/new_year/mob.dmi'
 	allowed = list(/obj/item) // for stuffing extra special presents
 
-/obj/item/clothing/head/santa
+/obj/item/clothing/head/santa_new
 	name = "christmas hat"
 	desc = "Perfect for hot winter in Siberia, da?"
 	icon_state = "santa_s"

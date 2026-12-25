@@ -283,7 +283,7 @@
 		var/recipient = sanitize(input(user, "Who is that present for? Write a name (Do it right):", "Gift") as text|null)
 		var/sender = sanitize(input(user, "Enter your name:", "Gift") as text|null)
 		if(src && recipient && sender && present && get_dist(src, user) <= 1)
-			gift_recipients[present] = recipient
+			gift_recipients[present] = html_decode(recipient)
 			present.desc += " There is a tag on it: 'For [recipient], from [sender]'."
 			user.drop_from_inventory(present, src)
 			user.visible_message(
@@ -300,7 +300,7 @@
 	var/how_many_gifts = 0
 	var/obj/item/weapon/gift/choosen_gift
 	for(var/obj/item/weapon/gift/present in contents)
-		if(gift_recipients[present] == H.name)
+		if(H.real_name && gift_recipients[present] == H.real_name)
 			how_many_gifts++
 			choosen_gift = present
 	if(how_many_gifts && choosen_gift)
