@@ -82,7 +82,10 @@
 
 /datum/shuttle/Destroy()
 	current_location = null
-	SSshuttles.shuttles -= src.name
+	// RS Edit Start: Shuttle Registration (Lira, December 2026)
+	if(SSshuttles.shuttles[src.name] == src)
+		SSshuttles.shuttles -= src.name
+	// RS Edit End
 	SSshuttles.process_shuttles -= src
 	SSshuttles.shuttle_logs -= src
 	if(SSsupply.shuttle == src)
