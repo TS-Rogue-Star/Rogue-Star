@@ -130,5 +130,5 @@
 /obj/item/toy/plushie/goat_talon/attack_self(mob/user as mob)
 	if(cooldown < world.time - 35)
 		to_chat(user, "<span class='notice'>You press [src], and it emits a robotic noise!</span>")
-		playsound(src, 'sound/voice/roboboop.ogg', 20, 1)
+		playsound(src, 'sound/voice/roboboop.ogg', 50, 1)
 		cooldown = world.time
