@@ -112,6 +112,7 @@
 	icon = 'icons/holidays/new_year/plushes.dmi'
 	drop_sound = "sound/items/goatsound.ogg"
 	pokephrase = "BAAAAAA!"
+	var/cooldown = 0
 
 /obj/item/toy/plushie/goat/attack_self(mob/user as mob)
 	if(cooldown < world.time - 35)
@@ -119,15 +120,14 @@
 		playsound(src, 'sound/items/goatsound.ogg', 20, 1)
 		cooldown = world.time
 
-/obj/item/toy/plushie/goat_talon
+/obj/item/toy/plushie/goat/talon
 	name = "Goat Lori"
 	desc = "This plush toy reminds of something from past centuries, but it’s made in a different design made by Talon LLC, and it’s also a GOAT. After all, it’s 2327, the Year of the Goat?!"
 	icon_state = "goat"
-	icon = 'icons/holidays/new_year/plushes.dmi'
+	drop_sound = 'sound/items/drop/plushie.ogg'
 	pokephrase = "Beeeeep!"
-	var/cooldown = 0
 
-/obj/item/toy/plushie/goat_talon/attack_self(mob/user as mob)
+/obj/item/toy/plushie/goat/talon/attack_self(mob/user as mob)
 	if(cooldown < world.time - 35)
 		to_chat(user, "<span class='notice'>You press [src], and it emits a robotic noise!</span>")
 		playsound(src, 'sound/voice/roboboop.ogg', 50, 1)
