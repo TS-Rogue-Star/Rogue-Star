@@ -140,6 +140,10 @@ SUBSYSTEM_DEF(shuttles)
 
 /datum/controller/subsystem/shuttles/proc/initialize_shuttle(var/shuttle_type)
 	var/datum/shuttle/shuttle = shuttle_type
+	// RS Add Start: Shuttle Registration (Lira, December 2026)
+	if(initial(shuttle.map_specific) && initial(shuttle.map_specific) != using_map.name)
+		return
+	// RS Add End
 	if(initial(shuttle.category) != shuttle_type) // Skip if its an "abstract class" datum
 		shuttle = new shuttle()
 		shuttle_areas |= shuttle.shuttle_area
