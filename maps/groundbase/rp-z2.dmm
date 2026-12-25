@@ -19,6 +19,7 @@
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
 /obj/machinery/door/firedoor,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/civilian/chapel/office)
 "af" = (
@@ -66,8 +67,16 @@
 	name = "Engineering Hangar"
 	},
 /obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/plating,
 /area/groundbase/engineering/shuttlepad)
+"aq" = (
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled{
+	edge_blending_priority = -1;
+	outdoors = 0
+	},
+/area/groundbase/level3/escapepad)
 "ar" = (
 /obj/structure/cable{
 	icon_state = "2-4"
@@ -143,8 +152,22 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/carpet,
 /area/groundbase/civilian/library)
+"aC" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/outdoors/sidewalk/side,
+/area/groundbase/level2/ne)
 "aD" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
@@ -176,6 +199,9 @@
 /area/groundbase/civilian/chapel)
 "aH" = (
 /obj/structure/railing{
+	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year{
 	dir = 4
 	},
 /turf/simulated/floor/outdoors/grass/seasonal,
@@ -286,6 +312,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
 "aS" = (
@@ -515,6 +542,10 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/rnd/xenobiology)
 "bD" = (
@@ -572,6 +603,10 @@
 "bR" = (
 /turf/simulated/open,
 /area/groundbase/level2/ne)
+"bT" = (
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/outdoors/grass/seasonal/dark,
+/area/groundbase/level2/ne)
 "bV" = (
 /obj/machinery/requests_console{
 	department = "Virology";
@@ -614,10 +649,7 @@
 /area/groundbase/civilian/chapel)
 "bZ" = (
 /obj/structure/table/woodentable,
-/obj/item/device/flashlight/lamp/green{
-	pixel_x = -5;
-	pixel_y = 4
-	},
+/obj/item/device/flashlight/lamp/fir_small,
 /obj/item/weapon/folder/white,
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -626,6 +658,7 @@
 /area/groundbase/medical/psych)
 "ca" = (
 /obj/structure/stairs/spawner/north,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/bar)
 "cb" = (
@@ -705,6 +738,9 @@
 /obj/effect/floor_decal/corner/paleblue/full{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/Chemistry)
 "cp" = (
@@ -716,6 +752,8 @@
 	icon_state = "2-8"
 	},
 /obj/structure/disposalpipe/segment,
+/obj/item/decoration/garland/new_year/short,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
 "cu" = (
@@ -750,12 +788,18 @@
 /obj/machinery/light{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room5)
 "cz" = (
 /obj/machinery/door/airlock{
 	id_tag = null;
 	name = "Bathroom"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room1)
@@ -769,6 +813,9 @@
 "cC" = (
 /obj/effect/floor_decal/milspec/color/purple/half{
 	dir = 5
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled{
 	edge_blending_priority = -1;
@@ -797,6 +844,22 @@
 	},
 /turf/simulated/floor/lino,
 /area/groundbase/civilian/chapel/office)
+"cH" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/outdoors/sidewalk/side,
+/area/groundbase/level2/ne)
 "cJ" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -832,6 +895,9 @@
 /obj/effect/floor_decal/milspec/color/purple/half{
 	dir = 6
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "cN" = (
@@ -851,6 +917,7 @@
 /obj/structure/bed/chair/sofa/pew/left{
 	dir = 1
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "cP" = (
@@ -986,6 +1053,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/start/visitor,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "dp" = (
@@ -1028,6 +1096,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/security/processing)
@@ -1130,6 +1201,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
 "dB" = (
@@ -1177,6 +1249,9 @@
 /obj/effect/floor_decal/milspec/color/purple/half{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "dJ" = (
@@ -1214,6 +1289,9 @@
 /area/groundbase/command/bridge)
 "dP" = (
 /obj/structure/stairs/spawner/east,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/outdoors/sidewalk/side,
 /area/groundbase/level2/se)
 "dQ" = (
@@ -1261,6 +1339,9 @@
 /obj/effect/floor_decal/milspec_sterile/green/half{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "dX" = (
@@ -1300,6 +1381,9 @@
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/cafe)
@@ -1487,6 +1571,9 @@
 /obj/machinery/computer/shuttle_control/enginesat_shuttle{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/engineering/shuttlepad)
 "eL" = (
@@ -1568,6 +1655,10 @@
 	req_access = list(55)
 	},
 /obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/rnd/xenobiology)
 "eU" = (
@@ -1590,6 +1681,13 @@
 /obj/structure/window/reinforced,
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
+"eX" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/outdoors/newdirt,
+/area/groundbase/level2/ne)
 "eY" = (
 /obj/machinery/chem_master,
 /obj/structure/sign/painting/library_secure{
@@ -1648,10 +1746,18 @@
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
+"fh" = (
+/obj/effect/floor_decal/chapel,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/civilian/chapel)
 "fi" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
 /obj/machinery/door/firedoor,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/civilian/chapel)
 "fj" = (
@@ -1708,6 +1814,15 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/industrial/warning/color/yellow,
+/turf/simulated/floor/tiled/monotile,
+/area/groundbase/engineering/shuttlepad)
+"fr" = (
+/obj/effect/floor_decal/industrial/warning/color/yellow{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/engineering/shuttlepad)
 "fs" = (
@@ -1825,6 +1940,10 @@
 "fF" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/floor_decal/milspec/color/purple/half,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "fG" = (
@@ -1870,6 +1989,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled{
 	edge_blending_priority = -1;
 	outdoors = 0
@@ -1877,6 +1997,9 @@
 /area/groundbase/cargo/office)
 "fL" = (
 /obj/structure/prop/machine/tgmc_console1,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/abandoned)
 "fM" = (
@@ -1901,6 +2024,14 @@
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/cargo/office)
+"fO" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year,
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor,
+/area/groundbase/medical/lobby)
 "fP" = (
 /obj/structure/cable/yellow{
 	icon_state = "32-8"
@@ -1913,6 +2044,9 @@
 	},
 /obj/machinery/light{
 	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/open,
 /area/groundbase/engineering/shuttlepad)
@@ -1957,11 +2091,30 @@
 "gd" = (
 /turf/simulated/floor/carpet,
 /area/groundbase/command/hop)
+"ge" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled{
+	edge_blending_priority = -1;
+	outdoors = 0
+	},
+/area/groundbase/level3/escapepad)
 "gf" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/carpet,
 /area/groundbase/civilian/library)
+"gg" = (
+/obj/structure/handrail{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/groundbase/engineering)
 "gi" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -2041,6 +2194,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/holodeck_control)
 "gu" = (
@@ -2060,6 +2216,10 @@
 	},
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
 	},
 /turf/simulated/floor/tiled/dark,
 /area/rnd/xenobiology)
@@ -2131,6 +2291,7 @@
 	dir = 8
 	},
 /obj/random/vendorall,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
 "gK" = (
@@ -2209,6 +2370,9 @@
 	id_tag = null;
 	name = "Bathroom"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room5)
 "gZ" = (
@@ -2218,6 +2382,7 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/security/hall2)
 "hb" = (
@@ -2258,6 +2423,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room1)
 "hh" = (
@@ -2290,6 +2458,9 @@
 "hm" = (
 /obj/machinery/light{
 	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
@@ -2329,6 +2500,9 @@
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/engineering/shuttlepad)
 "hu" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/open,
 /area/groundbase/engineering/shuttlepad)
 "hx" = (
@@ -2410,6 +2584,12 @@
 /obj/effect/floor_decal/spline/fancy/wood/corner,
 /turf/simulated/floor/outdoors/grass/seasonal/notrees,
 /area/groundbase/level2/ne)
+"hM" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/civilian/chapel)
 "hO" = (
 /obj/effect/floor_decal/corner/paleblue{
 	dir = 10
@@ -2429,6 +2609,9 @@
 /area/groundbase/dorms/room3)
 "hS" = (
 /obj/machinery/light,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
 "hT" = (
@@ -2440,6 +2623,7 @@
 	id = "Cafe";
 	layer = 3.3
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/civilian/cafe)
 "hU" = (
@@ -2471,6 +2655,10 @@
 "hZ" = (
 /turf/simulated/wall,
 /area/groundbase/level2/nw)
+"ia" = (
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/outdoors/newdirt,
+/area/groundbase/level2/se)
 "ib" = (
 /obj/structure/toilet,
 /obj/machinery/button/remote/airlock{
@@ -2549,6 +2737,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled{
 	edge_blending_priority = -1;
 	outdoors = 0
@@ -2560,6 +2749,7 @@
 	},
 /obj/structure/disposalpipe/segment,
 /obj/structure/table/woodentable,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/carpet,
 /area/groundbase/civilian/chapel)
 "is" = (
@@ -2589,12 +2779,14 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room7)
 "iv" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
 /obj/machinery/door/firedoor,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor,
 /area/groundbase/level3/escapepad)
 "ix" = (
@@ -2673,6 +2865,12 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/dorms/room4)
+"iD" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/outdoors/grass/seasonal,
+/area/groundbase/level2/se)
 "iE" = (
 /obj/machinery/door/blast/regular{
 	density = 0;
@@ -2702,10 +2900,19 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/lobby)
+"iK" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/carpet,
+/area/groundbase/civilian/library)
 "iL" = (
 /obj/structure/table/steel,
 /obj/random/maintenance/research,
 /obj/item/clothing/glasses/science,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/abandoned)
 "iN" = (
@@ -2869,6 +3076,7 @@
 	pixel_x = 3;
 	pixel_y = 3
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled{
 	edge_blending_priority = -1;
 	outdoors = 0
@@ -2984,10 +3192,7 @@
 "jA" = (
 /obj/structure/table/woodentable,
 /obj/random/coin/sometimes,
-/obj/item/device/flashlight/lamp/green{
-	pixel_x = 1;
-	pixel_y = 5
-	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
 "jB" = (
@@ -3056,11 +3261,19 @@
 	},
 /turf/simulated/open,
 /area/groundbase/level2/se)
+"jN" = (
+/obj/structure/handrail,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/groundbase/engineering)
 "jP" = (
 /obj/machinery/door/firedoor,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
 /obj/structure/window/reinforced,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/security/hall2)
 "jQ" = (
@@ -3238,6 +3451,10 @@
 /obj/effect/floor_decal/milspec/color/purple/half{
 	dir = 1
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "ku" = (
@@ -3317,6 +3534,7 @@
 	name = "Warden's Office Shutters";
 	opacity = 0
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor,
 /area/groundbase/security/warden)
 "kE" = (
@@ -3330,6 +3548,9 @@
 /obj/machinery/deployable/barrier,
 /obj/machinery/light{
 	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/armory)
@@ -3429,6 +3650,16 @@
 	},
 /turf/simulated/open,
 /area/groundbase/civilian/bar)
+"kU" = (
+/obj/structure/bed/chair/backed_red{
+	dir = 8
+	},
+/obj/structure/railing,
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor/bmarble{
+	outdoors = 1
+	},
+/area/groundbase/civilian/bar)
 "kW" = (
 /obj/structure/window/reinforced{
 	dir = 1
@@ -3445,6 +3676,13 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
+"la" = (
+/obj/structure/bed/chair/backed_red,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/outdoors/sidewalk/slab{
+	outdoors = 0
+	},
+/area/groundbase/level3/escapepad)
 "lb" = (
 /obj/machinery/light/floortube{
 	dir = 8;
@@ -3453,6 +3691,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "ld" = (
@@ -3515,6 +3754,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled{
 	edge_blending_priority = -1;
 	outdoors = 0
@@ -3560,6 +3800,9 @@
 	id_tag = null;
 	name = "Bathroom"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room3)
 "ls" = (
@@ -3585,6 +3828,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "lv" = (
@@ -3656,6 +3900,16 @@
 "lF" = (
 /turf/simulated/floor/tiled/white,
 /area/groundbase/dorms/room1)
+"lG" = (
+/obj/machinery/alarm,
+/obj/effect/floor_decal/milspec_sterile/green/half{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled/white,
+/area/medical/virology)
 "lH" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
@@ -3697,6 +3951,9 @@
 /area/groundbase/medical/lobby)
 "lR" = (
 /obj/structure/filingcabinet,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/wood,
 /area/groundbase/cargo/qm)
 "lS" = (
@@ -3704,6 +3961,9 @@
 /obj/machinery/door/firedoor,
 /obj/structure/window/reinforced/polarized/full{
 	id = "qm_office"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor,
 /area/groundbase/cargo/qm)
@@ -3738,6 +3998,12 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
+"mb" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/outdoors/grass/seasonal/dark,
+/area/groundbase/level2/se)
 "mc" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
@@ -3747,6 +4013,9 @@
 	},
 /obj/effect/floor_decal/milspec_sterile/green/half{
 	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
@@ -3791,6 +4060,9 @@
 	},
 /obj/machinery/light,
 /obj/effect/floor_decal/milspec/color/purple/half,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/server)
 "mg" = (
@@ -3830,6 +4102,9 @@
 /obj/effect/floor_decal/corner/beige/full{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/cargo/storage)
 "mp" = (
@@ -3837,6 +4112,10 @@
 /area/medical/virology)
 "ms" = (
 /obj/structure/handrail,
+/obj/item/device/flashlight/lamp/fir_small,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/shuttle/floor/yellow,
 /area/shuttle/groundbase/engineering)
 "mt" = (
@@ -3853,10 +4132,21 @@
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/cargo/storage)
+"my" = (
+/obj/structure/table/steel,
+/obj/machinery/light/floortube{
+	pixel_y = 4
+	},
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor/bmarble,
+/area/groundbase/civilian/bar)
 "mA" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/effect/floor_decal/milspec/color/purple/half{
 	dir = 6
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
@@ -3870,6 +4160,9 @@
 /obj/structure/table/bench/standard,
 /obj/machinery/light{
 	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled,
 /area/prison/cell_block/gb)
@@ -3921,6 +4214,13 @@
 	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
+"mO" = (
+/obj/effect/floor_decal/milspec/color/purple/half{
+	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/rnd/xenobiology)
 "mQ" = (
 /turf/simulated/wall,
 /area/holodeck_control)
@@ -3945,6 +4245,9 @@
 	},
 /obj/effect/floor_decal/corner/beige/full{
 	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/cargo/storage)
@@ -4011,6 +4314,7 @@
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
 /obj/machinery/door/firedoor,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/civilian/library)
 "nd" = (
@@ -4068,6 +4372,7 @@
 /obj/machinery/door/airlock/research{
 	name = "Unused Laboratory"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/abandoned)
 "nn" = (
@@ -4075,6 +4380,7 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
 "no" = (
@@ -4123,6 +4429,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/groundbase/command/bridge)
 "nv" = (
@@ -4147,7 +4454,7 @@
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/triage)
 "nz" = (
-/obj/structure/flora/pottedplant/minitree,
+/obj/item/device/flashlight/lamp/fir_small,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
@@ -4206,6 +4513,9 @@
 /area/groundbase/cargo/storage)
 "nH" = (
 /obj/machinery/door/blast/regular,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/engineering/shuttlepad)
 "nI" = (
@@ -4231,6 +4541,7 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
 "nJ" = (
@@ -4256,6 +4567,7 @@
 /area/holodeck_control)
 "nR" = (
 /obj/structure/table/woodentable,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room3)
 "nS" = (
@@ -4264,6 +4576,9 @@
 	},
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 5
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/hall2)
@@ -4289,6 +4604,7 @@
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/hall2)
 "nY" = (
@@ -4340,6 +4656,9 @@
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/hall2)
 "of" = (
@@ -4357,6 +4676,13 @@
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/medical/psych)
+"ol" = (
+/obj/structure/sign/painting/chapel_secure{
+	pixel_x = -32
+	},
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/civilian/chapel)
 "op" = (
 /obj/structure/closet/l3closet/security,
 /obj/machinery/atmospherics/pipe/simple/hidden/purple{
@@ -4387,6 +4713,7 @@
 	pixel_x = 6
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "ou" = (
@@ -4423,6 +4750,7 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/groundbase/command/bridge)
 "oz" = (
@@ -4434,6 +4762,10 @@
 	},
 /turf/simulated/open,
 /area/prison/cell_block/gb/abandonedbrig)
+"oC" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/outdoors/sidewalk,
+/area/groundbase/level2/se)
 "oD" = (
 /obj/machinery/light,
 /obj/structure/table/steel,
@@ -4497,6 +4829,10 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 1
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "oL" = (
@@ -4516,6 +4852,9 @@
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/bmarble,
 /area/groundbase/command/bridge)
@@ -4559,6 +4898,9 @@
 	},
 /obj/structure/cable/yellow{
 	icon_state = "16-0"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 1
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/hall2)
@@ -4727,6 +5069,7 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
 "pp" = (
@@ -4767,6 +5110,15 @@
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room7)
+"py" = (
+/obj/structure/shuttle/window,
+/obj/structure/grille,
+/obj/machinery/door/firedoor/glass,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/groundbase/engineering)
 "pB" = (
 /obj/structure/table/glass,
 /obj/machinery/firealarm{
@@ -4795,12 +5147,18 @@
 /obj/effect/floor_decal/milspec/color/purple/half{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "pF" = (
 /obj/machinery/door/airlock{
 	id_tag = null;
 	name = "Bathroom"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room4)
@@ -4838,6 +5196,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/bmarble,
 /area/medical/virology)
 "pH" = (
@@ -4894,6 +5253,7 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/groundbase/command/bridge)
 "pN" = (
@@ -4943,6 +5303,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled{
 	edge_blending_priority = -1;
 	outdoors = 0
@@ -4966,8 +5327,21 @@
 /obj/structure/railing/grey{
 	dir = 8
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/triage)
+"pZ" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/disposalpipe/segment,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/dorms)
 "qa" = (
 /obj/item/device/radio/intercom{
 	pixel_y = -24
@@ -5050,6 +5424,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
 "qp" = (
@@ -5067,6 +5442,9 @@
 	icon_state = "4-8"
 	},
 /obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/steel_ridged,
@@ -5144,6 +5522,10 @@
 	req_access = list(55)
 	},
 /obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/rnd/xenobiology)
 "qB" = (
@@ -5180,6 +5562,25 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/wall,
 /area/groundbase/cargo/office)
+"qJ" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/outdoors/sidewalk/side,
+/area/groundbase/level2/ne)
 "qK" = (
 /obj/random/monkey_cubes,
 /obj/random/monkey_cubes,
@@ -5236,6 +5637,10 @@
 /area/groundbase/dorms)
 "qT" = (
 /obj/machinery/camera/network/civilian,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled{
 	edge_blending_priority = -1;
 	outdoors = 0
@@ -5264,6 +5669,9 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room4)
 "ra" = (
@@ -5290,6 +5698,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "rd" = (
@@ -5308,6 +5717,9 @@
 	dir = 4
 	},
 /obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/steel_ridged,
@@ -5349,6 +5761,9 @@
 	},
 /obj/machinery/light/small{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/carpet,
 /area/groundbase/civilian/library)
@@ -5412,6 +5827,9 @@
 	dir = 8;
 	name = "Virology Isolation Room One";
 	req_one_access = list(39)
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
@@ -5504,6 +5922,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/civilian/chapel/office)
 "rI" = (
@@ -5513,10 +5932,16 @@
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 5
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/hall2)
 "rJ" = (
 /obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/medical/triage)
 "rK" = (
@@ -5541,6 +5966,9 @@
 /obj/item/clothing/suit/armor/riot/alt,
 /obj/item/clothing/head/helmet/riot,
 /obj/item/weapon/shield/riot,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/armory)
 "rN" = (
@@ -5612,6 +6040,12 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/Chemistry)
+"rW" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/outdoors/sidewalk,
+/area/groundbase/level2/ne)
 "sa" = (
 /obj/effect/landmark/vermin,
 /obj/machinery/hologram/holopad,
@@ -5643,6 +6077,7 @@
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/chapel)
 "sg" = (
@@ -5700,6 +6135,9 @@
 	id = "qm_office"
 	},
 /obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor,
 /area/groundbase/cargo/qm)
 "sn" = (
@@ -5739,8 +6177,18 @@
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
+"sr" = (
+/obj/effect/floor_decal/chapel{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/civilian/chapel)
 "st" = (
 /obj/structure/table/woodentable,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room4)
 "sw" = (
@@ -5809,6 +6257,9 @@
 	},
 /obj/structure/noticeboard{
 	pixel_x = -32
+	},
+/obj/item/decoration/new_year/snowflake{
+	pixel_y = -32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/command/bridge)
@@ -5908,6 +6359,17 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/triage)
+"sQ" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/outdoors/grass/seasonal/dark,
+/area/groundbase/level2/se)
+"sR" = (
+/obj/structure/sign/painting/chapel_secure{
+	pixel_x = 32
+	},
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/civilian/chapel)
 "sT" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
@@ -5917,6 +6379,9 @@
 	dir = 6
 	},
 /obj/item/weapon/storage/bag/mail,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/cargo/storage)
 "sU" = (
@@ -5936,6 +6401,7 @@
 /obj/effect/floor_decal/milspec/color/blue/corner{
 	dir = 8
 	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/command/bridge)
 "sW" = (
@@ -5948,6 +6414,8 @@
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/device/flashlight/lamp/fir_small,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/plating,
 /area/groundbase/cargo/office)
 "sZ" = (
@@ -6041,6 +6509,9 @@
 /obj/effect/floor_decal/milspec/color/purple/half{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "tj" = (
@@ -6056,12 +6527,23 @@
 	name = "Warden's Office Shutters";
 	opacity = 0
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor,
 /area/groundbase/security/warden)
+"tl" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/outdoors/grass/seasonal,
+/area/groundbase/level2/ne)
 "tm" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/light{
 	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
@@ -6094,8 +6576,17 @@
 /obj/effect/floor_decal/industrial/warning/color/corner/yellow{
 	dir = 4
 	},
+/obj/item/decoration/new_year/snowman,
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/engineering/shuttlepad)
+"tt" = (
+/obj/structure/table/steel,
+/obj/random/maintenance/research,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled,
+/area/groundbase/science/abandoned)
 "tu" = (
 /obj/effect/landmark{
 	name = "maint_pred"
@@ -6127,6 +6618,7 @@
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/groundbase/command/bridge)
 "tw" = (
@@ -6324,6 +6816,7 @@
 /obj/effect/floor_decal/milspec/color/purple/half{
 	dir = 8
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "ua" = (
@@ -6341,6 +6834,9 @@
 	},
 /obj/effect/floor_decal/milspec_sterile/green/corner{
 	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
@@ -6384,6 +6880,12 @@
 	outdoors = 0
 	},
 /area/groundbase/level3/escapepad)
+"uj" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/bmarble,
+/area/holodeck_control)
 "um" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
@@ -6408,6 +6910,9 @@
 /obj/effect/floor_decal/corner/paleblue{
 	dir = 10
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/triage)
 "ur" = (
@@ -6419,6 +6924,10 @@
 "us" = (
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room1)
+"ut" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/outdoors/grass/seasonal,
+/area/groundbase/level2/se)
 "uw" = (
 /obj/structure/noticeboard{
 	pixel_x = -32
@@ -6530,6 +7039,9 @@
 /obj/effect/floor_decal/milspec_sterile/green/half{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "uJ" = (
@@ -6544,6 +7056,9 @@
 	},
 /obj/effect/floor_decal/milspec_sterile/green/half{
 	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
@@ -6568,6 +7083,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 1;
 	icon_state = "pipe-c"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/steel_grid,
 /area/groundbase/cargo/office)
@@ -6611,6 +7129,10 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/hall2)
+"uS" = (
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/outdoors/grass/seasonal,
+/area/groundbase/level2/ne)
 "uT" = (
 /obj/machinery/atmospherics/portables_connector{
 	dir = 8
@@ -6623,6 +7145,9 @@
 	dir = 8;
 	req_access = list();
 	req_one_access = list(5,24)
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/medical/triage)
@@ -6657,6 +7182,15 @@
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
+"uW" = (
+/obj/effect/floor_decal/industrial/warning/color/yellow{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled/monotile,
+/area/groundbase/engineering/shuttlepad)
 "uX" = (
 /obj/machinery/light/floortube{
 	dir = 8;
@@ -6713,6 +7247,9 @@
 "vh" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room1)
@@ -6773,10 +7310,7 @@
 /area/groundbase/medical/triage)
 "vq" = (
 /obj/structure/table/woodentable,
-/obj/item/device/flashlight/lamp/green{
-	pixel_x = 1;
-	pixel_y = 5
-	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
 "vs" = (
@@ -6798,8 +7332,20 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/medical/lobby)
+"vx" = (
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/bmarble,
+/area/groundbase/civilian/bar)
 "vy" = (
 /obj/structure/table/glass,
 /obj/item/weapon/book/manual/virology,
@@ -6850,6 +7396,7 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
 "vC" = (
@@ -6909,6 +7456,14 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/lobby)
+"vJ" = (
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/machinery/deployable/barrier,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/security/armory)
 "vK" = (
 /obj/structure/railing{
 	dir = 8
@@ -6935,6 +7490,9 @@
 /obj/item/weapon/bananapeel,
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/clown)
@@ -7024,6 +7582,7 @@
 	dir = 1
 	},
 /obj/structure/window/reinforced,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
 "vV" = (
@@ -7099,6 +7658,16 @@
 	},
 /turf/simulated/floor/outdoors/sidewalk/slab,
 /area/groundbase/level3/escapepad)
+"wf" = (
+/obj/structure/handrail{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/shuttle/floor/yellow,
+/area/shuttle/groundbase/engineering)
 "wg" = (
 /obj/machinery/newscaster/security_unit{
 	pixel_y = -28
@@ -7143,6 +7712,13 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/lobby)
+"wn" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/outdoors/grass/seasonal,
+/area/groundbase/level2/se)
 "wp" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -7172,6 +7748,10 @@
 	req_access = list(55)
 	},
 /obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/rnd/xenobiology)
 "wt" = (
@@ -7180,6 +7760,9 @@
 	},
 /obj/machinery/light{
 	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/bluegrid{
 	name = "Server Base";
@@ -7214,6 +7797,12 @@
 	},
 /turf/simulated/floor/outdoors/sidewalk,
 /area/groundbase/level2/se)
+"wx" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/security/armory)
 "wy" = (
 /obj/machinery/computer/crew,
 /obj/machinery/requests_console{
@@ -7245,8 +7834,17 @@
 /obj/machinery/light{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/wood,
 /area/groundbase/cargo/qm)
+"wC" = (
+/obj/item/decoration/new_year/wreath{
+	pixel_y = 32
+	},
+/turf/simulated/floor/outdoors/grass/seasonal/dark,
+/area/groundbase/level2/se)
 "wD" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 10
@@ -7394,6 +7992,15 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/hall2)
+"xb" = (
+/obj/machinery/camera/network/civilian{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/civilian/chapel)
 "xc" = (
 /obj/structure/bed/chair/sofa/corp/left,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
@@ -7421,6 +8028,9 @@
 /obj/machinery/light,
 /obj/effect/floor_decal/industrial/warning/color/yellow{
 	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/engineering/shuttlepad)
@@ -7534,6 +8144,16 @@
 "xz" = (
 /turf/simulated/floor/lino,
 /area/groundbase/civilian/cafe)
+"xC" = (
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/structure/table/steel,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/bmarble,
+/area/groundbase/civilian/bar)
 "xD" = (
 /obj/structure/closet/l3closet/scientist,
 /obj/item/clothing/suit/bio_suit/scientist,
@@ -7566,10 +8186,7 @@
 /area/groundbase/civilian/bar)
 "xK" = (
 /obj/structure/table/woodentable,
-/obj/item/device/flashlight/lamp/green{
-	pixel_x = 1;
-	pixel_y = 5
-	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/carpet,
 /area/groundbase/civilian/library)
 "xM" = (
@@ -7610,6 +8227,9 @@
 /obj/effect/floor_decal/corner/paleblue/full{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/triage)
 "xP" = (
@@ -7633,6 +8253,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/mime)
@@ -7663,6 +8286,9 @@
 	},
 /obj/machinery/atmospherics/pipe/zpipe/up/supply{
 	dir = 1
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/command/hop)
@@ -7700,6 +8326,7 @@
 "xY" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/structure/table/woodentable,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room1)
 "xZ" = (
@@ -7762,6 +8389,9 @@
 	name = "Virology Isolation Room Two";
 	req_one_access = list(39)
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
 "yh" = (
@@ -7771,6 +8401,9 @@
 	},
 /obj/effect/floor_decal/milspec_sterile/green/half{
 	dir = 1
+	},
+/obj/item/decoration/new_year/wreath{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
@@ -7828,6 +8461,9 @@
 /obj/effect/floor_decal/corner/paleblue/full{
 	dir = 8
 	},
+/obj/item/decoration/new_year/wreath{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/lobby)
 "yu" = (
@@ -7863,8 +8499,19 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-4"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/cargo/office)
+"yz" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/outdoors/sidewalk/slab{
+	outdoors = 0
+	},
+/area/groundbase/level3/escapepad)
 "yA" = (
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 8
@@ -7983,6 +8630,7 @@
 /obj/machinery/alarm{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/hall2)
 "yU" = (
@@ -8005,6 +8653,18 @@
 	outdoors = 0
 	},
 /area/groundbase/level3/escapepad)
+"yY" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/outdoors/sidewalk/slab{
+	outdoors = 0
+	},
+/area/groundbase/level3/escapepad)
+"yZ" = (
+/obj/item/decoration/new_year/snowflake,
+/turf/simulated/wall,
+/area/groundbase/level2/se)
 "za" = (
 /obj/machinery/door/blast/regular{
 	density = 0;
@@ -8046,6 +8706,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "zi" = (
@@ -8060,6 +8721,12 @@
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
+"zl" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 1
+	},
+/turf/simulated/open,
+/area/groundbase/level2/nw)
 "zm" = (
 /obj/effect/decal/cleanable/cobweb2,
 /obj/structure/prop/machine/tgmc_console3,
@@ -8180,6 +8847,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/cargo/qm)
 "zH" = (
@@ -8302,6 +8970,11 @@
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room2)
+"Ad" = (
+/obj/structure/table/bench/sifwooden/padded,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/dorms)
 "Ae" = (
 /obj/machinery/door_timer/cell_3{
 	id = "Cell B";
@@ -8334,6 +9007,10 @@
 /obj/structure/sign/department/chem,
 /turf/simulated/wall,
 /area/groundbase/medical/Chemistry)
+"Ai" = (
+/obj/item/decoration/new_year/snowman,
+/turf/simulated/wall/r_wall,
+/area/groundbase/dorms/room3)
 "Aj" = (
 /obj/machinery/computer/secure_data{
 	dir = 4
@@ -8343,6 +9020,16 @@
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/security/processing)
+"Ak" = (
+/obj/structure/bed/chair/backed_red{
+	dir = 4
+	},
+/obj/structure/railing,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/bmarble,
+/area/groundbase/civilian/bar)
 "Ap" = (
 /obj/machinery/door/blast/regular{
 	closed_layer = 10;
@@ -8361,6 +9048,7 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/groundbase/command/bridge)
 "Aq" = (
@@ -8429,6 +9117,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
 "Av" = (
@@ -8466,6 +9155,7 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 6
 	},
+/obj/item/decoration/new_year/snowflake,
 /turf/simulated/floor/outdoors/sidewalk/slab,
 /area/groundbase/level3/escapepad)
 "AB" = (
@@ -8526,6 +9216,9 @@
 	},
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/security/armory)
@@ -8622,6 +9315,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "AW" = (
@@ -8660,6 +9354,10 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/rnd/xenobiology)
 "Ba" = (
@@ -8677,6 +9375,17 @@
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
+"Bc" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/bmarble,
+/area/groundbase/civilian/bar)
 "Bd" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-4"
@@ -8699,6 +9408,9 @@
 	},
 /obj/machinery/light,
 /obj/effect/floor_decal/milspec_sterile/green/half,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "Bf" = (
@@ -8735,6 +9447,7 @@
 /obj/structure/window/reinforced/polarized/full{
 	id = "psych_office"
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/medical/psych)
 "Bn" = (
@@ -8748,6 +9461,7 @@
 /obj/machinery/door/airlock/glass{
 	name = "Library"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/library)
 "Bq" = (
@@ -8759,10 +9473,17 @@
 	outdoors = 1
 	},
 /area/groundbase/science/hall)
+"Br" = (
+/obj/item/decoration/new_year,
+/turf/simulated/wall/r_wall,
+/area/groundbase/dorms/room6)
 "Bt" = (
 /obj/machinery/bookbinder,
 /obj/machinery/light{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
@@ -8877,6 +9598,9 @@
 /obj/machinery/light{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room3)
 "BM" = (
@@ -8966,6 +9690,7 @@
 	dir = 1
 	},
 /obj/effect/landmark/start/visitor,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "BV" = (
@@ -9007,6 +9732,7 @@
 	dir = 4
 	},
 /obj/random/vendorall,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
 "Cc" = (
@@ -9056,6 +9782,9 @@
 /obj/machinery/camera/network/civilian{
 	dir = 1
 	},
+/obj/item/decoration/new_year/snowflake{
+	pixel_x = 32
+	},
 /turf/simulated/floor/lino,
 /area/groundbase/civilian/cafe)
 "Ck" = (
@@ -9067,6 +9796,10 @@
 	},
 /obj/structure/sign/directions/medical{
 	pixel_y = 35
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
 	},
 /turf/simulated/floor/outdoors/grass/seasonal,
 /area/groundbase/level2/ne)
@@ -9093,6 +9826,18 @@
 	outdoors = 1
 	},
 /area/groundbase/level2/ne)
+"Cr" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/outdoors/sidewalk/slab{
+	outdoors = 0
+	},
+/area/groundbase/level3/escapepad)
 "Cs" = (
 /obj/structure/railing{
 	dir = 4
@@ -9115,6 +9860,13 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
 /turf/simulated/floor/outdoors/sidewalk/slab,
 /area/groundbase/level2/ne)
+"Cy" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor,
+/area/groundbase/medical/lobby)
 "Cz" = (
 /obj/structure/table/steel,
 /obj/item/weapon/paper_bin,
@@ -9135,6 +9887,7 @@
 	dir = 4
 	},
 /obj/random/vendorall,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
 "CC" = (
@@ -9209,6 +9962,9 @@
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/xenobiology)
 "CS" = (
@@ -9216,6 +9972,7 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
 "CT" = (
@@ -9281,6 +10038,9 @@
 	name = "Bridge";
 	req_access = list(19)
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/bmarble,
 /area/groundbase/command/bridge)
 "De" = (
@@ -9311,6 +10071,16 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/triage)
+"Di" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/outdoors/sidewalk/virgo3c,
+/area/groundbase/level2/ne)
 "Dj" = (
 /obj/machinery/door/window/brigdoor/eastleft{
 	dir = 1;
@@ -9329,6 +10099,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/white,
 /area/groundbase/dorms/bathroom)
 "Dp" = (
@@ -9370,6 +10141,10 @@
 	temperature = 80
 	},
 /area/groundbase/science/server)
+"Ds" = (
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/outdoors/grass/seasonal,
+/area/groundbase/level2/se)
 "Dt" = (
 /obj/structure/railing{
 	dir = 4
@@ -9452,6 +10227,9 @@
 /area/rnd/xenobiology)
 "DH" = (
 /obj/machinery/photocopier,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/lino,
 /area/groundbase/civilian/chapel/office)
 "DI" = (
@@ -9525,6 +10303,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/medical/triage)
 "DR" = (
@@ -9538,6 +10319,9 @@
 	dir = 4;
 	icon_state = "map_vent_out";
 	use_power = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/bluegrid{
 	name = "Server Base";
@@ -9562,6 +10346,7 @@
 	id_tag = "toilet2";
 	name = "Toilet 2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/white,
 /area/groundbase/dorms/bathroom)
 "Ea" = (
@@ -9590,6 +10375,9 @@
 	dir = 4
 	},
 /obj/structure/stairs/spawner/south,
+/obj/item/decoration/tinsel/new_year{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/triage)
 "Eh" = (
@@ -9702,6 +10490,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/science/server)
 "EC" = (
@@ -9740,10 +10531,16 @@
 	},
 /obj/structure/disposalpipe/segment,
 /obj/effect/landmark/start/cargo,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_grid,
 /area/groundbase/cargo/office)
 "EJ" = (
 /obj/structure/table/steel,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/abandoned)
 "EK" = (
@@ -9828,6 +10625,7 @@
 /area/groundbase/cargo/office)
 "EX" = (
 /obj/structure/table/woodentable,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room6)
 "EZ" = (
@@ -9857,6 +10655,10 @@
 	},
 /turf/simulated/floor/tiled,
 /area/holodeck_control)
+"Fd" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/outdoors/grass/seasonal,
+/area/groundbase/level2/ne)
 "Ff" = (
 /obj/effect/floor_decal/corner/paleblue{
 	dir = 6
@@ -9900,6 +10702,7 @@
 "Fk" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/structure/table/woodentable,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room2)
 "Fl" = (
@@ -9957,6 +10760,10 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/Chemistry)
+"FA" = (
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/rnd/xenobiology)
 "FB" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/tiled,
@@ -9986,6 +10793,7 @@
 	id = "chem_room";
 	name = "Chemistry Shutters"
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/medical/Chemistry)
 "FF" = (
@@ -10019,6 +10827,7 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/groundbase/command/bridge)
 "FI" = (
@@ -10051,6 +10860,7 @@
 /obj/machinery/light/floortube{
 	pixel_y = 4
 	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/bar)
 "FP" = (
@@ -10113,6 +10923,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/chapel)
 "Ga" = (
@@ -10122,6 +10935,7 @@
 /obj/structure/bed/chair/sofa/pew/right{
 	dir = 1
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "Gc" = (
@@ -10159,6 +10973,7 @@
 	dir = 8;
 	pixel_x = -28
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled{
 	edge_blending_priority = -1;
 	outdoors = 0
@@ -10176,6 +10991,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/groundbase/cargo/storage)
 "Gj" = (
@@ -10191,6 +11007,9 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room2)
@@ -10257,6 +11076,9 @@
 	},
 /area/groundbase/level2/ne)
 "Gz" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/outdoors/grass/seasonal,
 /area/groundbase/dorms)
 "GA" = (
@@ -10375,6 +11197,9 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room6)
 "GT" = (
@@ -10445,6 +11270,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/security/warden)
 "Hf" = (
@@ -10468,6 +11294,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/chapel)
 "Hh" = (
@@ -10538,7 +11365,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/structure/flora/pottedplant/decorative,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/cafe)
 "Ho" = (
@@ -10626,6 +11453,7 @@
 /obj/machinery/door/firedoor,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/science/hall)
 "HB" = (
@@ -10716,6 +11544,20 @@
 "HP" = (
 /turf/simulated/floor/outdoors/newdirt,
 /area/groundbase/cargo/office)
+"HR" = (
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/bmarble,
+/area/holodeck_control)
 "HT" = (
 /obj/structure/railing{
 	dir = 4
@@ -10743,6 +11585,9 @@
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/bar)
@@ -10776,6 +11621,7 @@
 	dir = 4
 	},
 /obj/structure/window/reinforced,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/rnd/xenobiology)
 "Ib" = (
@@ -10786,6 +11632,9 @@
 	},
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/hall2)
@@ -10805,6 +11654,15 @@
 "Ie" = (
 /turf/simulated/floor/outdoors/grass/seasonal/dark,
 /area/groundbase/level2/ne)
+"If" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/security/hall2)
 "Ig" = (
 /obj/structure/table/reinforced,
 /obj/machinery/chemical_dispenser/full,
@@ -10831,6 +11689,7 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/groundbase/command/bridge)
 "Ii" = (
@@ -10953,6 +11812,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/medical/lobby)
 "IA" = (
@@ -11107,6 +11967,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/bathroom)
 "IV" = (
@@ -11135,6 +11996,7 @@
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/groundbase/command/bridge)
 "IX" = (
@@ -11210,6 +12072,9 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/armory)
 "Ji" = (
@@ -11281,6 +12146,7 @@
 "Jt" = (
 /obj/structure/table/steel,
 /obj/structure/railing,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/bmarble{
 	outdoors = 1
 	},
@@ -11416,6 +12282,9 @@
 /obj/machinery/light/small{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/outdoors/grass/seasonal,
 /area/groundbase/dorms)
 "JK" = (
@@ -11485,6 +12354,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/bmarble,
 /area/groundbase/medical/lobby)
 "JX" = (
@@ -11523,6 +12393,9 @@
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/science/xenoautopsy)
 "Kc" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 1
+	},
 /turf/simulated/open,
 /area/groundbase/command/bridge)
 "Ke" = (
@@ -11538,6 +12411,7 @@
 /area/groundbase/medical/triage)
 "Kg" = (
 /obj/structure/table/woodentable,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room5)
 "Kh" = (
@@ -11582,6 +12456,7 @@
 	layer = 3.1;
 	name = "HoP's Shutters"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/groundbase/command/hop)
 "Kk" = (
@@ -11602,6 +12477,9 @@
 	},
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/machinery/vending/medical,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/triage)
 "Kn" = (
@@ -11626,6 +12504,12 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
+"Kq" = (
+/obj/structure/table/bench/sifwooden/padded,
+/obj/effect/landmark/start/visitor,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/dorms)
 "Ks" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -11638,9 +12522,14 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/triage)
+"Kt" = (
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/security/hall2)
 "Ku" = (
 /obj/structure/table/steel_reinforced,
 /obj/item/device/ticket_printer,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled/eris/cafe,
 /area/groundbase/security/hall2)
 "Kv" = (
@@ -11653,6 +12542,25 @@
 "Kw" = (
 /turf/simulated/wall/r_wall,
 /area/groundbase/dorms/room5)
+"Ky" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/outdoors/sidewalk/side,
+/area/groundbase/level2/ne)
 "Kz" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -11666,6 +12574,10 @@
 	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/abandoned)
+"KD" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/open,
+/area/groundbase/cargo/office)
 "KF" = (
 /turf/simulated/floor/outdoors/grass/seasonal/dark,
 /area/groundbase/level2/se)
@@ -11712,6 +12624,15 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
+"KJ" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/outdoors/sidewalk/slab{
+	outdoors = 0
+	},
+/area/groundbase/level3/escapepad)
 "KK" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -11756,8 +12677,15 @@
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
+"KS" = (
+/obj/structure/table/steel,
+/obj/structure/railing,
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor/bmarble,
+/area/groundbase/civilian/bar)
 "KT" = (
 /obj/structure/table/steel,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/bar)
 "KU" = (
@@ -12037,6 +12965,13 @@
 /obj/effect/floor_decal/corner/beige,
 /turf/simulated/floor/tiled,
 /area/groundbase/cargo/office)
+"LK" = (
+/obj/structure/railing/grey{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/open,
+/area/groundbase/cargo/office)
 "LL" = (
 /obj/structure/cable/yellow{
 	icon_state = "2-4"
@@ -12141,6 +13076,17 @@
 "LX" = (
 /turf/simulated/wall/r_wall,
 /area/groundbase/level2/nw)
+"LY" = (
+/obj/structure/railing,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/bmarble,
+/area/groundbase/civilian/bar)
+"LZ" = (
+/obj/item/decoration/new_year/wreath,
+/turf/simulated/wall/r_wall,
+/area/rnd/xenobiology)
 "Ma" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -12158,9 +13104,15 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/Chemistry)
+"Md" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/wall/r_wall,
+/area/groundbase/dorms/room2)
 "Mg" = (
 /obj/structure/table/steel,
-/obj/item/device/flashlight/lamp,
+/obj/item/device/flashlight/lamp/fir_small,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
@@ -12175,6 +13127,16 @@
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/dorms/room1)
+"Mj" = (
+/turf/simulated/wall,
+/area/groundbase/level2/se)
+"Mk" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/outdoors/grass/seasonal,
+/area/groundbase/cargo/office)
 "Ml" = (
 /obj/effect/landmark/start/mime,
 /obj/structure/cable/yellow{
@@ -12221,6 +13183,7 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-2"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/outdoors/sidewalk/slab,
 /area/groundbase/level2/nw)
 "Mr" = (
@@ -12282,6 +13245,9 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/carpet/bcarpet,
 /area/groundbase/civilian/mime)
 "MD" = (
@@ -12303,6 +13269,14 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
+"MF" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/bmarble{
+	outdoors = 1
+	},
+/area/groundbase/civilian/bar)
 "MH" = (
 /obj/structure/cable/yellow{
 	icon_state = "2-4"
@@ -12313,6 +13287,14 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/armory)
+"MI" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/disposalpipe/segment,
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/outdoors/sidewalk/virgo3c,
+/area/groundbase/level2/ne)
 "MJ" = (
 /obj/structure/bed/chair/backed_red{
 	dir = 8
@@ -12323,6 +13305,7 @@
 "MK" = (
 /obj/structure/railing,
 /obj/structure/table/steel,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/bmarble{
 	outdoors = 1
 	},
@@ -12348,6 +13331,23 @@
 	},
 /turf/simulated/floor/carpet/blue,
 /area/groundbase/medical/psych)
+"MN" = (
+/obj/machinery/door/firedoor,
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/machinery/door/blast/shutters{
+	density = 0;
+	dir = 2;
+	icon_state = "shutter0";
+	id = "warden";
+	layer = 3.1;
+	name = "Warden's Office Shutters";
+	opacity = 0
+	},
+/obj/item/decoration/tinsel/new_year,
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor,
+/area/groundbase/security/warden)
 "MO" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -12419,6 +13419,9 @@
 	id_tag = null;
 	name = "Bathroom"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room7)
 "Nc" = (
@@ -12479,6 +13482,9 @@
 	id_tag = null;
 	name = "Bathroom"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room6)
 "Nl" = (
@@ -12489,6 +13495,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
+/obj/item/decoration/new_year/snowman,
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/cafe)
 "No" = (
@@ -12526,6 +13533,7 @@
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/medical/Chemistry)
 "Nr" = (
@@ -12613,6 +13621,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/cargo/office)
 "NC" = (
@@ -12674,6 +13685,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room2)
 "NI" = (
@@ -12684,6 +13698,7 @@
 /area/groundbase/level2/ne)
 "NJ" = (
 /obj/structure/stairs/spawner/north,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/outdoors/sidewalk,
 /area/groundbase/level2/ne)
 "NK" = (
@@ -12709,8 +13724,16 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/armory)
+"NN" = (
+/obj/item/decoration/garland/new_year/short,
+/obj/item/decoration/new_year/snowflake,
+/turf/simulated/floor/outdoors/grass/seasonal,
+/area/groundbase/level2/se)
 "NO" = (
 /obj/structure/table/marble,
+/obj/item/decoration/new_year/wreath{
+	pixel_y = 32
+	},
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/cafe)
 "NP" = (
@@ -12727,6 +13750,9 @@
 "NR" = (
 /obj/machinery/light{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/triage)
@@ -12768,6 +13794,7 @@
 	dir = 8
 	},
 /obj/random/vendorall,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
 "Od" = (
@@ -12818,6 +13845,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled,
 /area/groundbase/cargo/office)
+"Ok" = (
+/obj/item/decoration/new_year/snowman,
+/turf/simulated/wall/r_wall,
+/area/groundbase/dorms/room4)
 "Om" = (
 /obj/machinery/computer/security/xenobio,
 /obj/machinery/camera/network/research/xenobio,
@@ -12837,6 +13868,7 @@
 "Op" = (
 /obj/structure/table/rack/shelf/steel,
 /obj/machinery/atmospherics/pipe/simple/hidden/purple,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/armory)
 "Oq" = (
@@ -12879,6 +13911,10 @@
 /area/groundbase/level2/ne)
 "Ou" = (
 /obj/structure/table/steel,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/bmarble{
 	outdoors = 1
 	},
@@ -12940,8 +13976,15 @@
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
+"OC" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/outdoors/sidewalk/side,
+/area/groundbase/level2/se)
 "OD" = (
 /obj/structure/railing{
 	dir = 8
@@ -12969,6 +14012,10 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/hall2)
+"OG" = (
+/obj/item/decoration/new_year/snowflake,
+/turf/simulated/wall/r_wall,
+/area/rnd/xenobiology)
 "OH" = (
 /obj/machinery/requests_console{
 	department = "Cargo Bay";
@@ -13106,6 +14153,9 @@
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/security/processing)
 "OS" = (
@@ -13152,9 +14202,11 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
 "OW" = (
+/obj/item/decoration/new_year/snowman,
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/engineering/shuttlepad)
 "OX" = (
@@ -13183,6 +14235,7 @@
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
 "Pb" = (
@@ -13248,6 +14301,9 @@
 	req_access = list(55)
 	},
 /obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/rnd/xenobiology)
 "Pl" = (
@@ -13255,6 +14311,7 @@
 	name = "Engine Satellite Shuttle"
 	},
 /obj/effect/map_helper/airlock/door/simple,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/groundbase/engineering)
 "Pm" = (
@@ -13263,6 +14320,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/outdoors/sidewalk,
 /area/groundbase/level2/ne)
+"Pp" = (
+/obj/item/decoration/new_year,
+/turf/simulated/wall/r_wall,
+/area/groundbase/command/bridge)
 "Pq" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -13294,6 +14355,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/bmarble,
 /area/groundbase/dorms)
 "Pu" = (
@@ -13313,6 +14375,9 @@
 /obj/structure/curtain/open/shower/medical,
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/steel,
 /area/medical/virology)
@@ -13360,6 +14425,9 @@
 	dir = 8;
 	req_access = list(5)
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/medical/lobby)
 "PB" = (
@@ -13379,6 +14447,10 @@
 	},
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
+"PF" = (
+/obj/item/decoration/new_year/wreath,
+/turf/simulated/wall/r_wall,
+/area/groundbase/engineering/shuttlepad)
 "PG" = (
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
@@ -13426,6 +14498,9 @@
 /obj/structure/table/rack/shelf/steel,
 /obj/machinery/atmospherics/pipe/manifold/hidden/purple{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/armory)
@@ -13584,6 +14659,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room6)
 "Qo" = (
@@ -13671,6 +14749,9 @@
 "Qv" = (
 /obj/structure/bed/chair/wood/wings,
 /obj/effect/landmark/start/chaplain,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/lino,
 /area/groundbase/civilian/chapel/office)
 "Qx" = (
@@ -13777,6 +14858,22 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/prison/cell_block/gb)
+"QM" = (
+/obj/item/decoration/new_year/wreath{
+	pixel_y = -32
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/outdoors/grass/seasonal,
+/area/groundbase/level2/se)
+"QO" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/outdoors/sidewalk/slab{
+	outdoors = 0
+	},
+/area/groundbase/level3/escapepad)
 "QQ" = (
 /obj/machinery/computer/arcade{
 	dir = 4
@@ -13803,8 +14900,18 @@
 /obj/effect/floor_decal/milspec/color/purple/half{
 	dir = 9
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/hall)
+"QT" = (
+/obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/outdoors/sidewalk,
+/area/groundbase/level2/se)
 "QU" = (
 /obj/structure/table/bench/standard,
 /obj/machinery/alarm,
@@ -13945,6 +15052,10 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "Rr" = (
@@ -14000,6 +15111,7 @@
 /obj/machinery/door/firedoor,
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/civilian/cafe)
 "Rx" = (
@@ -14021,6 +15133,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room8)
 "Rz" = (
@@ -14034,6 +15147,9 @@
 	dir = 4
 	},
 /obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/item/decoration/tinsel/new_year{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
@@ -14114,6 +15230,24 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
+"RQ" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/effect/floor_decal/milspec/color/purple/half{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled,
+/area/groundbase/science/hall)
 "RR" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -14202,6 +15336,7 @@
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/engineering/shuttlepad)
 "Sh" = (
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/open,
 /area/groundbase/medical/triage)
 "Si" = (
@@ -14286,6 +15421,7 @@
 	layer = 3.1;
 	name = "HoP's Shutters"
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/groundbase/command/hop)
 "Sq" = (
@@ -14325,6 +15461,7 @@
 /obj/structure/window/reinforced{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/prison/cell_block/gb)
 "Sw" = (
@@ -14353,6 +15490,7 @@
 	id = "chem_room";
 	name = "Chemistry Shutters"
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/medical/Chemistry)
 "SA" = (
@@ -14388,6 +15526,7 @@
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/library)
 "SG" = (
@@ -14396,6 +15535,15 @@
 	},
 /turf/simulated/floor/outdoors/sidewalk/slab,
 /area/groundbase/level2/nw)
+"SH" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor{
+	edge_blending_priority = -1;
+	outdoors = 1
+	},
+/area/groundbase/civilian/bar)
 "SI" = (
 /turf/simulated/floor{
 	edge_blending_priority = -1;
@@ -14501,6 +15649,9 @@
 /obj/structure/cable/yellow{
 	icon_state = "0-8"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 1
+	},
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/bar)
 "SY" = (
@@ -14555,12 +15706,17 @@
 /obj/effect/floor_decal/industrial/warning/color/corner/yellow{
 	dir = 1
 	},
+/obj/item/decoration/new_year/snowman,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/engineering/shuttlepad)
 "Tf" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
 /obj/machinery/door/firedoor,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/medical/lobby)
 "Th" = (
@@ -14597,6 +15753,9 @@
 "Tm" = (
 /obj/structure/table/steel,
 /obj/structure/railing,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/bar)
 "Tn" = (
@@ -14612,6 +15771,7 @@
 /obj/item/weapon/tool/wrench,
 /obj/item/weapon/tool/crowbar,
 /obj/effect/floor_decal/milspec/color/red/half,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/warden)
 "Tq" = (
@@ -14684,6 +15844,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/medical/virology)
 "Ty" = (
@@ -14704,12 +15865,18 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room3)
 "TA" = (
 /obj/machinery/door/airlock{
 	id_tag = null;
 	name = "Bathroom"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room2)
@@ -14735,6 +15902,9 @@
 /obj/machinery/atmospherics/unary/vent_pump/on,
 /obj/effect/floor_decal/milspec/color/red/half{
 	dir = 9
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/security/hall2)
@@ -14813,6 +15983,9 @@
 /area/groundbase/civilian/chapel)
 "TK" = (
 /obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/chapel)
 "TM" = (
@@ -14954,6 +16127,13 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled,
 /area/groundbase/science/server)
+"Uk" = (
+/obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/outdoors/sidewalk,
+/area/groundbase/level2/se)
 "Uo" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
@@ -14964,6 +16144,10 @@
 /obj/effect/floor_decal/milspec_sterile/green/half,
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
+"Up" = (
+/obj/item/decoration/new_year,
+/turf/simulated/wall/r_wall,
+/area/groundbase/dorms/room5)
 "Uq" = (
 /turf/simulated/wall,
 /area/groundbase/cargo/storage)
@@ -15001,6 +16185,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/xenobiology)
 "Ut" = (
@@ -15023,6 +16208,7 @@
 /obj/structure/railing/grey{
 	dir = 8
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/open,
 /area/groundbase/medical/triage)
 "Uv" = (
@@ -15039,6 +16225,7 @@
 /obj/effect/floor_decal/corner/beige{
 	dir = 10
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled{
 	edge_blending_priority = -1;
 	outdoors = 0
@@ -15065,6 +16252,9 @@
 	dir = 8
 	},
 /obj/item/device/retail_scanner/civilian,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/carpet,
 /area/groundbase/civilian/library)
 "UA" = (
@@ -15079,6 +16269,17 @@
 	},
 /turf/simulated/floor/outdoors/sidewalk/side,
 /area/groundbase/level2/ne)
+"UB" = (
+/obj/structure/cable/yellow{
+	icon_state = "4-8"
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/outdoors/sidewalk/slab{
+	outdoors = 0
+	},
+/area/groundbase/level3/escapepad)
 "UC" = (
 /obj/structure/cable{
 	icon_state = "1-4"
@@ -15109,6 +16310,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/rnd/xenobiology)
 "UF" = (
@@ -15120,6 +16322,9 @@
 	},
 /obj/effect/floor_decal/industrial/warning/color/corner/yellow{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/tiled/monotile,
 /area/groundbase/engineering/shuttlepad)
@@ -15220,6 +16425,9 @@
 "UT" = (
 /obj/machinery/light,
 /obj/effect/floor_decal/milspec_sterile/green/half,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "UU" = (
@@ -15232,6 +16440,8 @@
 	dir = 2;
 	icon_state = "pipe-c"
 	},
+/obj/item/decoration/tinsel/new_year,
+/obj/item/decoration/new_year/wreath,
 /turf/simulated/floor,
 /area/groundbase/cargo/qm)
 "UV" = (
@@ -15265,6 +16475,7 @@
 /obj/item/weapon/reagent_containers/spray/cleaner,
 /obj/machinery/light,
 /obj/effect/floor_decal/milspec/color/purple/half,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "Vb" = (
@@ -15451,6 +16662,10 @@
 	},
 /turf/simulated/floor/lino,
 /area/groundbase/civilian/chapel/office)
+"VD" = (
+/obj/item/decoration/new_year,
+/turf/simulated/wall/r_wall,
+/area/rnd/xenobiology)
 "VF" = (
 /obj/structure/sign/painting/chapel_secure{
 	pixel_x = 32
@@ -15498,6 +16713,10 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/rnd/xenobiology)
 "VP" = (
@@ -15529,6 +16748,10 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/dorms)
+"VY" = (
+/obj/item/decoration/new_year/snowman,
+/turf/simulated/wall/r_wall,
+/area/rnd/xenobiology)
 "VZ" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -15684,6 +16907,13 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
+"Wy" = (
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/rnd/xenobiology)
 "WB" = (
 /turf/simulated/floor/outdoors/grass/seasonal,
 /area/groundbase/level2/nw)
@@ -15742,6 +16972,9 @@
 	name = "morphspawn"
 	},
 /obj/effect/floor_decal/milspec_sterile/green/corner,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "WN" = (
@@ -15865,6 +17098,9 @@
 /obj/machinery/light{
 	dir = 1
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_grid,
 /area/groundbase/cargo/office)
 "Xh" = (
@@ -15885,6 +17121,7 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "Xk" = (
@@ -15897,10 +17134,7 @@
 /area/groundbase/science/hall)
 "Xl" = (
 /obj/structure/table/reinforced,
-/obj/item/device/flashlight/lamp/green{
-	pixel_x = -10;
-	pixel_y = 3
-	},
+/obj/item/device/flashlight/lamp/fir_small,
 /obj/item/weapon/clipboard,
 /obj/item/weapon/stamp/hop,
 /obj/item/weapon/paper/dockingcodes,
@@ -15923,6 +17157,9 @@
 	dir = 5
 	},
 /obj/machinery/vending/snack,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/science/hall)
 "Xs" = (
@@ -15952,6 +17189,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/security/processing)
 "Xz" = (
@@ -15964,6 +17202,10 @@
 	pixel_y = 28
 	},
 /obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/rnd/xenobiology)
 "XC" = (
@@ -16060,6 +17302,10 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
+"XT" = (
+/obj/item/decoration/new_year,
+/turf/simulated/wall,
+/area/groundbase/medical/psych)
 "XU" = (
 /obj/structure/bed/chair{
 	dir = 1
@@ -16096,6 +17342,9 @@
 /obj/machinery/light{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/wood,
 /area/groundbase/civilian/library)
 "XY" = (
@@ -16108,6 +17357,10 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/Chemistry)
+"XZ" = (
+/obj/item/decoration/new_year/snowflake,
+/turf/simulated/wall/r_wall,
+/area/groundbase/dorms/bathroom)
 "Ya" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/security{
@@ -16124,6 +17377,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 8
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/security/armory)
 "Yb" = (
@@ -16134,7 +17390,7 @@
 /turf/simulated/floor/tiled/white,
 /area/groundbase/medical/triage)
 "Ye" = (
-/obj/structure/flora/pottedplant/minitree,
+/obj/item/device/flashlight/lamp/fir_small,
 /obj/machinery/light,
 /turf/simulated/floor/wood,
 /area/groundbase/medical/psych)
@@ -16154,6 +17410,7 @@
 	req_access = list(50)
 	},
 /obj/structure/table/reinforced,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor{
 	outdoors = 0
 	},
@@ -16162,6 +17419,7 @@
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
 /obj/machinery/door/firedoor,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/cargo/office)
 "Yl" = (
@@ -16233,6 +17491,7 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/groundbase/civilian/chapel)
 "Yv" = (
@@ -16315,6 +17574,9 @@
 /obj/effect/floor_decal/milspec_sterile/green/half{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "YF" = (
@@ -16356,6 +17618,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/medical/psych)
 "YP" = (
@@ -16450,8 +17713,20 @@
 /obj/item/weapon/bedsheet/clowndouble,
 /obj/structure/bed/double/padded,
 /obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/carpet/gaycarpet,
 /area/groundbase/civilian/clown)
+"Zc" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/outdoors/sidewalk,
+/area/groundbase/level2/se)
 "Zd" = (
 /obj/machinery/alarm,
 /obj/effect/floor_decal/milspec/color/red/half{
@@ -16461,6 +17736,9 @@
 /area/groundbase/security/processing)
 "Ze" = (
 /obj/effect/floor_decal/milspec_sterile/green/half,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/medical/virology)
 "Zg" = (
@@ -16511,6 +17789,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/steel_ridged,
 /area/groundbase/dorms/room4)
 "Zk" = (
@@ -16532,6 +17813,7 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/groundbase/security/processing)
 "Zn" = (
@@ -16539,6 +17821,7 @@
 	dir = 4
 	},
 /obj/structure/table/steel,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/bmarble,
 /area/groundbase/civilian/bar)
 "Zo" = (
@@ -16577,6 +17860,9 @@
 "Zt" = (
 /obj/structure/filingcabinet/chestdrawer,
 /obj/effect/floor_decal/milspec/color/red/half,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled,
 /area/groundbase/security/processing)
 "Zu" = (
@@ -16619,6 +17905,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/rnd/xenobiology)
 "Zx" = (
@@ -16666,6 +17953,7 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/reinforced,
 /area/rnd/xenobiology)
 "ZC" = (
@@ -16678,6 +17966,9 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/zpipe/up/supply{
+	dir = 1
+	},
+/obj/item/decoration/tinsel/new_year{
 	dir = 1
 	},
 /turf/simulated/floor/outdoors/sidewalk,
@@ -16703,6 +17994,16 @@
 "ZH" = (
 /turf/simulated/floor/outdoors/grass/seasonal/dark/notrees,
 /area/groundbase/level2/se)
+"ZI" = (
+/obj/structure/table/hardwoodtable,
+/obj/structure/cable/yellow{
+	icon_state = "1-2"
+	},
+/obj/structure/disposalpipe/segment,
+/obj/item/decoration/garland/new_year/short,
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor/tiled/dark,
+/area/groundbase/dorms)
 "ZJ" = (
 /obj/structure/cable/yellow{
 	icon_state = "4-8"
@@ -16751,6 +18052,10 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/rnd/xenobiology)
 "ZW" = (
@@ -17247,7 +18552,7 @@ bG
 bG
 bG
 TH
-TH
+zl
 LX
 gc
 gc
@@ -17389,7 +18694,7 @@ bG
 bG
 bG
 TH
-TH
+zl
 LX
 gc
 gc
@@ -20391,7 +21696,7 @@ Yq
 iU
 Zz
 GU
-Yb
+wx
 op
 FF
 wu
@@ -20482,12 +21787,12 @@ dw
 dw
 hd
 dw
-rN
+Ai
 rN
 Ty
 rN
 rN
-Kw
+Up
 Kw
 rd
 Kw
@@ -20617,7 +21922,7 @@ kO
 "}
 (28,1,1) = {"
 pt
-cc
+XZ
 fp
 zr
 Od
@@ -20759,7 +22064,7 @@ kO
 "}
 (29,1,1) = {"
 pt
-cc
+XZ
 fp
 AQ
 Px
@@ -20901,14 +22206,14 @@ kO
 "}
 (30,1,1) = {"
 pt
-cc
+XZ
 fp
 Ba
 QA
 cc
 Sk
 jp
-cA
+Ad
 cA
 JS
 jp
@@ -20966,7 +22271,7 @@ Zg
 eM
 kM
 kF
-dK
+vJ
 Cw
 TH
 TH
@@ -21050,7 +22355,7 @@ Rl
 IT
 cJ
 Zv
-On
+ZI
 DK
 pW
 sq
@@ -21059,7 +22364,7 @@ On
 Zv
 XL
 Er
-qS
+pZ
 qS
 AC
 qS
@@ -21192,11 +22497,11 @@ TC
 cc
 TI
 aA
-WC
+Kq
 cA
 br
 aA
-cA
+Ad
 cA
 IV
 HI
@@ -21384,7 +22689,7 @@ Si
 Le
 gD
 AN
-hb
+If
 tY
 Vm
 lk
@@ -21526,7 +22831,7 @@ rx
 nJ
 hb
 uR
-JX
+Kt
 JX
 Xa
 zZ
@@ -21618,12 +22923,12 @@ kn
 kn
 NG
 kn
-Ud
+Ok
 Ud
 Zj
 Ud
 Ud
-Ck
+Br
 Ck
 Qm
 Ck
@@ -21672,7 +22977,7 @@ nW
 EF
 OT
 IQ
-tj
+MN
 as
 BG
 lB
@@ -22185,7 +23490,7 @@ Gx
 lJ
 ZZ
 qH
-kn
+Md
 bj
 Tv
 CT
@@ -22927,15 +24232,15 @@ Wf
 Wf
 Wf
 Wf
-qy
+vx
 Vn
 Ax
-Dq
+Bc
 Dq
 HW
 VK
 WF
-SI
+SH
 TH
 TH
 TH
@@ -23209,7 +24514,7 @@ TH
 qy
 Vn
 Ft
-Lt
+my
 gA
 Vn
 Vn
@@ -23412,7 +24717,7 @@ EZ
 dE
 mM
 AW
-Nf
+tt
 Ar
 at
 iL
@@ -23501,7 +24806,7 @@ xI
 xI
 SR
 Lb
-Lt
+my
 Tm
 mQ
 rB
@@ -24070,7 +25375,7 @@ Vj
 JO
 Lb
 QV
-th
+Ak
 mQ
 rB
 rB
@@ -24114,7 +25419,7 @@ jf
 pE
 GL
 GL
-GL
+FA
 GL
 GL
 CW
@@ -24212,7 +25517,7 @@ Vj
 JO
 Lb
 LS
-Tm
+KS
 mQ
 rB
 rB
@@ -24227,7 +25532,7 @@ rB
 mQ
 BE
 dF
-tD
+kU
 Wf
 TH
 TH
@@ -24256,7 +25561,7 @@ jf
 Om
 ND
 GL
-GL
+FA
 qf
 GL
 pf
@@ -24398,7 +25703,7 @@ jf
 Wi
 mn
 mn
-mn
+Wy
 mn
 mn
 hK
@@ -24540,7 +25845,7 @@ jf
 AG
 bD
 dx
-uM
+mO
 uM
 lN
 vi
@@ -24638,7 +25943,7 @@ Vj
 JO
 Lb
 Vn
-WF
+LY
 mQ
 rB
 rB
@@ -24681,7 +25986,7 @@ fv
 jf
 jf
 jf
-jf
+VD
 jf
 Xz
 kt
@@ -24695,7 +26000,7 @@ jf
 jf
 jf
 jf
-Xs
+RQ
 zi
 Ve
 HA
@@ -25077,7 +26382,7 @@ mQ
 mQ
 mQ
 mQ
-dF
+MF
 dF
 ai
 Wf
@@ -25202,20 +26507,20 @@ gA
 Vn
 Vn
 Ft
-Lt
+my
 gA
 Ax
 Dq
 xH
 UF
-UF
+uj
 Ea
 UF
-UF
+uj
 UF
 wF
 UF
-UF
+uj
 Ea
 UF
 UF
@@ -25344,14 +26649,14 @@ gO
 kq
 kq
 Hl
-Zn
+xC
 gO
 Vn
 Vn
 bh
 fT
 AP
-RJ
+HR
 RJ
 RJ
 RJ
@@ -25388,7 +26693,7 @@ av
 av
 av
 av
-jf
+OG
 Fh
 mY
 XR
@@ -25402,7 +26707,7 @@ OV
 Kv
 mY
 pr
-jf
+OG
 DS
 pH
 Io
@@ -25956,7 +27261,7 @@ av
 av
 av
 av
-jf
+VY
 Fh
 mY
 XR
@@ -25970,7 +27275,7 @@ dA
 Kv
 mY
 pr
-jf
+VY
 YB
 YB
 YB
@@ -26524,7 +27829,7 @@ av
 av
 av
 av
-jf
+LZ
 Fh
 mY
 XR
@@ -26538,7 +27843,7 @@ ZB
 Kv
 mY
 pr
-jf
+LZ
 fv
 tL
 av
@@ -27497,7 +28802,7 @@ Cs
 Cs
 pO
 ee
-nE
+aq
 ki
 rk
 hx
@@ -27639,7 +28944,7 @@ xu
 xu
 xu
 ee
-nE
+aq
 ki
 rk
 Iv
@@ -27781,7 +29086,7 @@ xu
 xu
 xu
 ee
-nE
+aq
 ki
 rk
 Jy
@@ -27923,7 +29228,7 @@ xu
 xu
 xu
 ee
-nE
+aq
 ki
 rk
 Iv
@@ -28026,10 +29331,10 @@ np
 BD
 Sx
 np
-BD
+ol
 lM
 EU
-BD
+ol
 Sx
 dv
 fi
@@ -28065,7 +29370,7 @@ yI
 yI
 Nc
 ee
-nE
+aq
 ki
 rk
 hx
@@ -28092,7 +29397,7 @@ Cp
 Cp
 Cp
 WJ
-zJ
+yZ
 zJ
 zJ
 zJ
@@ -28234,7 +29539,7 @@ VW
 VW
 VW
 mg
-zJ
+NN
 zJ
 zJ
 zJ
@@ -28351,8 +29656,8 @@ bR
 yI
 rk
 qT
-nE
-nE
+ge
+ge
 rk
 yI
 pp
@@ -28376,7 +29681,7 @@ VW
 VW
 VW
 IY
-KF
+sQ
 zJ
 zJ
 zJ
@@ -28518,7 +29823,7 @@ VW
 VW
 VW
 IY
-KF
+sQ
 zJ
 zJ
 zJ
@@ -28528,9 +29833,9 @@ IO
 eJ
 lD
 lg
-lA
-lA
-lA
+py
+py
+py
 lg
 xf
 IO
@@ -28634,9 +29939,9 @@ bR
 bR
 bR
 rk
-hP
-hP
-hP
+KJ
+KJ
+KJ
 rk
 bR
 pp
@@ -28660,7 +29965,7 @@ VW
 VW
 VW
 IY
-KF
+sQ
 zJ
 zJ
 zJ
@@ -28670,9 +29975,9 @@ IO
 fC
 lD
 lg
-ms
+jN
 Dp
-Eh
+gg
 lg
 Mt
 IO
@@ -28776,9 +30081,9 @@ bR
 bR
 rk
 rk
-hP
+yz
 rQ
-hP
+yY
 rk
 rk
 pp
@@ -28802,7 +30107,7 @@ VW
 VW
 VW
 IY
-KF
+sQ
 KF
 zJ
 zJ
@@ -28922,7 +30227,7 @@ hP
 rQ
 hP
 GN
-rQ
+la
 kP
 pp
 pp
@@ -28944,7 +30249,7 @@ VW
 VW
 VW
 IY
-jj
+oC
 jj
 Hu
 jj
@@ -28958,7 +30263,7 @@ pm
 Bg
 Eh
 lg
-Mt
+fr
 IO
 zJ
 GR
@@ -29018,12 +30323,12 @@ Rg
 np
 np
 VF
-ml
-np
-VF
-Xn
-wi
-VF
+xb
+hM
+sR
+sr
+fh
+sR
 ml
 vs
 fi
@@ -29064,7 +30369,7 @@ hP
 rQ
 hP
 rQ
-rQ
+la
 Qf
 jM
 jM
@@ -29086,7 +30391,7 @@ VW
 VW
 VW
 IY
-KF
+sQ
 KF
 Sa
 zJ
@@ -29098,7 +30403,7 @@ fq
 lg
 ms
 Cc
-Eh
+wf
 lg
 Mt
 IO
@@ -29206,7 +30511,7 @@ hP
 hP
 hP
 hP
-hP
+QO
 FW
 FW
 FW
@@ -29228,13 +30533,13 @@ VW
 VW
 VW
 IY
-KF
+sQ
 KF
 Sa
 zJ
 zJ
 KF
-IO
+PF
 Ej
 lD
 lg
@@ -29348,7 +30653,7 @@ hP
 rQ
 hP
 rQ
-rQ
+la
 kz
 Wm
 Wm
@@ -29370,7 +30675,7 @@ VW
 VW
 VW
 IY
-KF
+yZ
 KF
 Sa
 zJ
@@ -29490,7 +30795,7 @@ mG
 rQ
 zs
 rQ
-rQ
+la
 Qf
 jM
 jM
@@ -29512,7 +30817,7 @@ VW
 VW
 VW
 IY
-KF
+sQ
 KF
 Sa
 zJ
@@ -29523,7 +30828,7 @@ hu
 UG
 hs
 hs
-hs
+uW
 hs
 hs
 Te
@@ -29632,7 +30937,7 @@ uf
 hP
 hP
 hP
-hP
+QO
 FW
 FW
 FW
@@ -29654,7 +30959,7 @@ VW
 VW
 VW
 IY
-KF
+sQ
 KF
 Sa
 zJ
@@ -29774,7 +31079,7 @@ uf
 rQ
 hP
 rQ
-rQ
+la
 kz
 Wm
 Wm
@@ -29796,7 +31101,7 @@ VW
 VW
 VW
 IY
-KF
+sQ
 zJ
 Sa
 zJ
@@ -29916,7 +31221,7 @@ uf
 rQ
 hP
 oV
-rQ
+la
 kP
 pp
 pp
@@ -29938,7 +31243,7 @@ VW
 VW
 VW
 IY
-zJ
+ut
 zJ
 Sa
 zJ
@@ -30054,9 +31359,9 @@ tP
 Ng
 rk
 rk
-uf
+UB
 rQ
-hP
+yY
 rk
 rk
 pp
@@ -30080,7 +31385,7 @@ VW
 VW
 VW
 IY
-zJ
+ut
 zJ
 Sa
 KF
@@ -30172,7 +31477,7 @@ Np
 sM
 fs
 JU
-nT
+Pp
 nT
 Ng
 GR
@@ -30196,9 +31501,9 @@ tP
 Ng
 Ng
 rk
-uf
-hP
-hP
+Cr
+KJ
+KJ
 rk
 bR
 pp
@@ -30222,7 +31527,7 @@ VW
 VW
 VW
 mg
-zJ
+ut
 zJ
 Sa
 KF
@@ -30364,7 +31669,7 @@ Et
 Et
 Et
 AA
-KF
+yZ
 KF
 Sa
 KF
@@ -30451,12 +31756,12 @@ Ng
 Ng
 Vf
 Tb
-Ng
+Fd
 Ng
 DT
 uE
 Ng
-Ng
+Fd
 Ng
 Ng
 GR
@@ -30491,23 +31796,23 @@ pp
 pp
 zJ
 zJ
-zJ
-Sa
+yZ
+OC
 aH
 aH
 aH
-zJ
-zJ
-zJ
-zJ
-zJ
-zJ
-zJ
-KF
-KF
-KF
-KF
-KF
+iD
+yZ
+iD
+iD
+iD
+iD
+iD
+mb
+mb
+yZ
+Mj
+wC
 Sa
 KF
 KF
@@ -30593,12 +31898,12 @@ Ng
 Ng
 TW
 DW
-DW
+rW
 DW
 DW
 Cx
 Ng
-Ng
+Fd
 Ng
 Ng
 GR
@@ -30633,13 +31938,13 @@ jM
 jM
 jM
 KF
-KF
+sQ
 Hu
 pp
 pp
 pp
 zH
-KF
+sQ
 KF
 KF
 KF
@@ -30648,7 +31953,7 @@ zJ
 KF
 KF
 KF
-KF
+sQ
 KF
 Sa
 KF
@@ -30735,12 +32040,12 @@ Ng
 Ng
 Vf
 Tb
-Ng
+Fd
 Ng
 ds
 uE
 Ng
-Ng
+Fd
 Ng
 Ng
 Ie
@@ -30775,12 +32080,13 @@ xE
 Hu
 Hu
 jj
-jj
+oC
 Hu
 AY
 AY
 AY
 jj
+oC
 jj
 jj
 jj
@@ -30789,8 +32095,7 @@ jj
 jj
 jj
 jj
-jj
-jj
+oC
 jj
 Hu
 jj
@@ -30864,7 +32169,7 @@ gK
 gK
 gK
 gK
-zw
+iK
 zw
 zw
 DN
@@ -30873,10 +32178,10 @@ Bb
 DN
 dp
 qv
-Ng
-Tb
-Vf
-Ng
+tl
+eX
+Ky
+tl
 bL
 bL
 bL
@@ -30917,13 +32222,13 @@ Hu
 Hu
 SB
 zJ
+ut
 zJ
 zJ
 zJ
 zJ
 zJ
-zJ
-zJ
+ut
 zJ
 zJ
 zJ
@@ -30932,7 +32237,7 @@ KF
 KF
 KF
 KF
-KF
+sQ
 KF
 KF
 KF
@@ -31074,7 +32379,7 @@ KF
 KF
 KF
 KF
-KF
+sQ
 KF
 KF
 KF
@@ -31216,7 +32521,7 @@ KF
 KF
 KF
 KF
-KF
+sQ
 KF
 kp
 kp
@@ -31334,7 +32639,7 @@ pT
 ep
 ih
 Tb
-Tf
+Cy
 yt
 Sd
 bz
@@ -31343,7 +32648,7 @@ vH
 DA
 EQ
 bu
-Qi
+XT
 qp
 Qu
 ni
@@ -31618,7 +32923,7 @@ pT
 ep
 vD
 NK
-Tf
+fO
 lh
 iP
 lO
@@ -31899,9 +33204,9 @@ ZF
 ZF
 Yk
 ZF
-ku
-uE
-Ng
+Mk
+cH
+tl
 Vx
 wy
 QF
@@ -32040,7 +33345,7 @@ OU
 ZW
 ZF
 Ng
-Ng
+uS
 Ng
 uE
 Ng
@@ -32171,7 +33476,7 @@ oE
 sT
 xq
 Uq
-Bf
+LK
 Bf
 FQ
 Hi
@@ -32182,7 +33487,7 @@ Pf
 Oq
 ZF
 Ng
-Ie
+bT
 Ie
 uE
 Ng
@@ -32294,9 +33599,9 @@ gK
 gK
 gK
 Cl
-Ng
-YF
-Ng
+tl
+aC
+tl
 bL
 bL
 bL
@@ -32313,7 +33618,7 @@ Uq
 Uq
 Uq
 Uq
-Bu
+KD
 Bu
 WZ
 Hk
@@ -32324,7 +33629,7 @@ Pr
 ie
 ZF
 Ng
-Ng
+uS
 Ng
 UA
 Ng
@@ -32466,7 +33771,7 @@ Yk
 ZF
 ZF
 Ng
-Ng
+uS
 Ng
 UA
 Ng
@@ -32600,6 +33905,7 @@ Ng
 Ng
 Ng
 Ng
+uS
 Ng
 Ng
 Ng
@@ -32607,8 +33913,7 @@ Ng
 Ng
 Ng
 Ng
-Ng
-Ng
+uS
 Tb
 UA
 Ng
@@ -32742,7 +34047,7 @@ PG
 PG
 PG
 PG
-PG
+MI
 PG
 PG
 lf
@@ -32750,7 +34055,7 @@ Nx
 Nx
 Nx
 Nx
-Nx
+Di
 Nx
 Rs
 Ng
@@ -32884,7 +34189,7 @@ Ng
 Ng
 Ng
 Ng
-Ng
+uS
 Ng
 Tb
 Bv
@@ -32892,7 +34197,7 @@ hI
 Ng
 Ng
 Ng
-Ng
+uS
 Vc
 Rb
 Ng
@@ -33035,9 +34340,9 @@ Rw
 Rw
 fX
 fX
-Ng
-Rb
-Ng
+tl
+qJ
+tl
 nv
 Vt
 NZ
@@ -33887,9 +35192,9 @@ xz
 xz
 yD
 fX
-Ng
-Rb
-Ng
+tl
+qJ
+tl
 nv
 nv
 Sz
@@ -33906,8 +35211,8 @@ fw
 fw
 fw
 fw
-zJ
-zJ
+wn
+QM
 Ag
 Ag
 Ag
@@ -34037,17 +35342,17 @@ Ng
 Ng
 zJ
 zJ
+ut
 zJ
 zJ
 zJ
-zJ
-Co
+ia
 YV
 Co
 zJ
 zJ
 zJ
-zJ
+ut
 zJ
 zf
 Ag
@@ -34179,17 +35484,17 @@ Os
 Os
 im
 im
+Uk
 im
 im
 im
-im
-im
+QT
 FU
 ww
 ww
 ww
 ww
-ww
+Zc
 ww
 QH
 pG
@@ -34321,17 +35626,17 @@ Ng
 Ng
 zJ
 zJ
+ut
+zJ
+zJ
+zJ
+Ds
 zJ
 zJ
 zJ
 zJ
 zJ
-zJ
-zJ
-zJ
-zJ
-zJ
-zJ
+ut
 zJ
 zf
 qO
@@ -34463,17 +35768,17 @@ Ng
 Ng
 zJ
 zJ
+ut
+zJ
+zJ
+zJ
+Ds
 zJ
 zJ
 zJ
 zJ
 zJ
-zJ
-zJ
-zJ
-zJ
-zJ
-zJ
+ut
 zJ
 kp
 Ag
@@ -34605,17 +35910,17 @@ Ng
 Ng
 zJ
 zJ
+Mj
+kp
+kp
+kp
+Mj
 kp
 kp
 kp
 kp
 kp
-kp
-kp
-kp
-kp
-kp
-kp
+Mj
 kp
 kp
 Ag
@@ -35187,7 +36492,7 @@ kp
 kp
 kp
 Ag
-Ph
+lG
 mp
 Uo
 Ag
