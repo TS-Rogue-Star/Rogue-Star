@@ -18,6 +18,7 @@
 	if(byond_version < RECOMMENDED_VERSION)
 		to_world_log("Your server's byond version does not meet the recommended requirements for this server. Please update BYOND")
 
+	var/map_to_save = selectStartupMap() // RS Add: Early Map Selection (Lira, December 2026)
 	TgsNew()
 	VgsNew() // VOREStation Edit - VGS
 
@@ -34,6 +35,10 @@
 	GLOB.timezoneOffset = get_timezone_offset()
 
 	callHook("startup")
+	// RS Add Start: Early Map Selection (Lira, December 2026)
+	if(map_to_save)
+		map_swap_save(map_to_save)
+	// RS Add End
 	init_vchat()
 	//Emergency Fix
 	load_mods()
