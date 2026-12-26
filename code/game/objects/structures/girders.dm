@@ -241,8 +241,14 @@
 
 	to_chat(user, "<span class='notice'>You begin adding the plating...</span>")
 
-	if(!do_after(user,40) || !S.use(amount_to_use))
+	// RS Edit Start: Girder Construction Fix (Lira, December 2026)
+	if(!do_after(user, 40, target = src) || QDELETED(src) || QDELETED(S))
+		return 1
+
+	var/turf/Tsrc = get_turf(src)
+	if(!Tsrc || !S.use(amount_to_use))
 		return 1 //once we've gotten this far don't call parent attackby()
+	// RS Edit End
 
 	if(anchored)
 		to_chat(user, "<span class='notice'>You added the plating!</span>")
@@ -250,7 +256,6 @@
 		to_chat(user, "<span class='notice'>You create a false wall! Push on it to open or close the passage.</span>")
 		wall_fake = 1
 
-	var/turf/Tsrc = get_turf(src)
 	Tsrc.ChangeTurf(wall_type)
 	var/turf/simulated/wall/T = get_turf(src)
 	T.set_material(M, reinf_material, girder_material)
@@ -275,8 +280,12 @@
 		return 0
 
 	to_chat(user, "<span class='notice'>Now reinforcing...</span>")
-	if (!do_after(user,40) || !S.use(1))
+	// RS Edit Start: Girder Construction Fix (Lira, December 2026)
+	if(!do_after(user, 40, target = src) || QDELETED(src) || QDELETED(S))
+		return 1
+	if(!get_turf(src) || reinf_material || !S.use(1))
 		return 1 //don't call parent attackby() past this point
+	// RS Edit End
 	to_chat(user, "<span class='notice'>You added reinforcement!</span>")
 
 	reinf_material = M
