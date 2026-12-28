@@ -1,8 +1,10 @@
 //The 'V' is for 'VORE' but you can pretend it's for Vue.js if you really want.
 
-////////////////////////////////////////////////////////////////////////////////////////
-//Updated by Lira for Rogue Star September 2025 as part of a VChat enhancement package//
-////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star September 2025 as part of a VChat enhancement package //
+//////////////////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: VChat Performance and History ///////////
+//////////////////////////////////////////////////////////////////////////////////////////
 
 //These are sent to the client via browse_rsc() in advance so the HTML can access them.
 GLOBAL_LIST_INIT(vchatFiles, list(
@@ -182,6 +184,7 @@ GLOBAL_LIST_INIT(vchat_category_rules, list(
 ))
 
 // The to_chat() macro calls this proc
+// RS Edit: VChat Performance and History (Lira, December 2026)
 /proc/__to_chat(var/target, var/message)
 	// First do logging in database
 	if(isclient(target))
@@ -191,10 +194,15 @@ GLOBAL_LIST_INIT(vchat_category_rules, list(
 		var/mob/M = target
 		if(M.ckey)
 			vchat_add_message(M.ckey, message)
-	else if(target == world)
-		for(var/client/C in GLOB.clients)
-			if(!QDESTROYING(C)) // Might be necessary?
+	else if(target == world || islist(target))
+		var/list/recipients = list()
+		var/list/group = target == world ? GLOB.clients : target
+		for(var/entry in group)
+			var/client/C = CLIENT_FROM_VAR(entry)
+			if(C && !recipients[C] && !QDESTROYING(C)) // Might be necessary?
+				recipients[C] = TRUE
 				vchat_add_message(C.ckey, message)
+		target = recipients
 
 	// Now lets either queue it for sending, or send it right now
 	if(Master.current_runlevel == RUNLEVEL_INIT || !SSchat?.subsystem_initialized)
@@ -238,11 +246,10 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 	if(!istext(message))
 		return list()
 
-	var/lower_message = lowertext(message)
-	var/start = findtext(lower_message, "<span")
+	var/start = findtext(message, "<span")
 	if(!start)
 		return list()
-	var/end = findtext(lower_message, ">", start)
+	var/end = findtext(message, ">", start)
 	if(!end)
 		return list()
 	var/segment = copytext(message, start, end)
@@ -266,13 +273,17 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 	if(pos > length(segment))
 		return list()
 	var/delim = copytext(segment, pos, pos + 1)
-	if(!(delim == "\"" || delim == "'"))
-		return list()
-
-	var/value_start = pos + 1
-	var/value_end = findtext(segment, delim, value_start)
-	if(!value_end)
-		value_end = length(segment) + 1
+	var/quoted = delim == "\"" || delim == "'"
+	var/value_start = quoted ? pos + 1 : pos
+	var/value_end
+	if(quoted)
+		value_end = findtext(segment, delim, value_start)
+		if(!value_end)
+			value_end = length(segment) + 1
+	else
+		value_end = value_start
+		while(value_end <= length(segment) && !vchat_is_whitespace_char(copytext(segment, value_end, value_end + 1)))
+			value_end++
 	var/class_text = lowertext(copytext(segment, value_start, value_end))
 	class_text = replacetext(class_text, "\t", " ")
 	class_text = replacetext(class_text, "\n", " ")
@@ -381,7 +392,7 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 	if(use_all_rounds || !istext(round_id) || !length(round_id) || round_id == GLOB.vchat_current_round_id)
 		return round_duration_in_ds
 
-	var/list/rows = vchat_exec_query(list("SELECT start_time, end_time FROM rounds WHERE id = ? LIMIT 1", round_id))
+	var/list/rows = vchat_exec_query(list("SELECT start_time, end_time FROM rounds WHERE id = ? LIMIT 1", round_id), FALSE)
 	if(!islist(rows) || !rows.len)
 		return 0
 
@@ -429,14 +440,14 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 	var/is_open = FALSE
 
 	if(use_all_rounds)
-		rows = vchat_exec_query("SELECT MIN(start_time) AS start_time, MAX(end_time) AS end_time FROM rounds")
-		var/list/open_round = vchat_exec_query("SELECT id FROM rounds WHERE end_time IS NULL OR end_time = 0 ORDER BY start_time DESC LIMIT 1")
+		rows = vchat_exec_query("SELECT MIN(start_time) AS start_time, MAX(end_time) AS end_time FROM rounds", FALSE)
+		var/list/open_round = vchat_exec_query("SELECT id FROM rounds WHERE end_time IS NULL OR end_time = 0 ORDER BY start_time DESC LIMIT 1", FALSE)
 		if(islist(open_round) && open_round.len)
 			is_open = TRUE
 	else
 		if(!istext(round_id) || !length(round_id))
 			return null
-		rows = vchat_exec_query(list("SELECT start_time, end_time FROM rounds WHERE id = ? LIMIT 1", round_id))
+		rows = vchat_exec_query(list("SELECT start_time, end_time FROM rounds WHERE id = ? LIMIT 1", round_id), FALSE)
 
 	if(!islist(rows) || !rows.len)
 		return null
@@ -530,14 +541,18 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 /datum/chatOutput
 	var/client/owner = null
 	var/loaded = FALSE
-	var/list/message_queue = list()
+	var/loading_history = FALSE // RS Add: VChat Performance and History (Lira, December 2026)
 	var/broken = FALSE
 	var/resources_sent = FALSE
-	var/message_buffer = 200 // Number of messages being actively shown to the user, used to play back that many messages on reconnect
+	// RS Edit Start: VChat Performance and History (Lira, December 2026)
+	var/message_buffer = 50 // Number of messages being actively shown to the user, used to play back that many messages on reconnect
 
-	var/last_topic_time = 0
-	var/too_many_topics = 0
+	var/list/topic_times = list()
+	var/list/control_times = list()
 	var/topic_spam_limit = 10 //Just enough to get over the startup and such
+	var/exporting = FALSE
+	var/last_rate_warning = -30
+	// RS Edit End
 	var/pending_start_retry = FALSE // RS Add: Retry startup once a mob attaches (Lira, November 2025)
 
 /datum/chatOutput/New(client/C)
@@ -617,7 +632,7 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 		qdel(src)
 		return FALSE
 
-	if(!loaded)
+	if(!loaded && !loading_history) // RS Edit: VChat Performance and History (Lira, December 2026)
 		update_vis()
 		if(!resources_sent)
 			send_resources()
@@ -650,10 +665,18 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 
 //var/list/joins = list() //Just for testing with the below
 //Called by Topic, when the JS in the HTML page finishes loading
-/datum/chatOutput/proc/done_loading()
-	if(loaded)
+// RS Edit: VChat Performance and History (Lira, December 2026)
+/datum/chatOutput/proc/done_loading(var/request_id)
+	if(loaded || loading_history || !owner || !istext(request_id) || !length(request_id))
 		return
 
+	loading_history = TRUE
+	var/list/history = load_database(request_id)
+	loading_history = FALSE
+	if(!owner || owner.chatOutput != src)
+		return
+	if(SSchat)
+		SSchat.msg_queue -= owner
 	loaded = TRUE
 	broken = FALSE
 	owner.chatOutputLoadedAt = world.time
@@ -661,24 +684,15 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 	update_vis() //It does it's own winsets //RS Edit: Well, sometimes it does.
 	ping_cycle()
 	send_playerinfo()
-	load_database()
+	send_event(history)
 
 	owner.verbs += /client/proc/vchat_export_log
 
 //Perform DB shenanigans
-/datum/chatOutput/proc/load_database()
-	set waitfor = FALSE
+// RS Edit: VChat Performance and History (Lira, December 2026)
+/datum/chatOutput/proc/load_database(var/request_id)
 	// Only send them the number of buffered messages, instead of the ENTIRE log
-	var/list/results = vchat_get_messages(owner.ckey, message_buffer, GLOB.vchat_current_round_id) //If there's bad performance on reconnects, look no further || RS Edit: Add round ID (Lira, September 2025)
-	if(islist(results))
-		for(var/i in results.len to 1 step -1)
-			var/list/message = results[i]
-			var/count = 10
-			to_chat_immediate(owner, message["time"], message["message"])
-			count++
-			if(count >= 10)
-				count = 0
-				CHECK_TICK
+	return round_history_request(list("source" = "main", "request_id" = request_id, "round_id" = GLOB.vchat_current_round_id)) //If there's bad performance on reconnects, look no further || RS Edit: Add round ID (Lira, September 2025)
 
 //It din work
 /datum/chatOutput/proc/become_broken()
@@ -734,22 +748,32 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 /datum/chatOutput/proc/latency_check()
 	return list("evttype" = "pong")
 
+// RS Add: VChat Performance and History (Lira, December 2026)
+/datum/chatOutput/proc/allowChatRequest(var/expensive = TRUE)
+	var/list/times = expensive ? topic_times : control_times
+	while(times.len && times[1] <= world.time - 3 SECONDS)
+		times.Cut(1, 2)
+	if(times.len >= topic_spam_limit)
+		return FALSE
+	times += world.time
+	return TRUE
+
 //Redirected from client/Topic when the user clicks a link that pertains directly to the chat (when src == "chat")
+// RS Edit: VChat Performance and History (Lira, December 2026)
 /datum/chatOutput/Topic(var/href, var/list/href_list)
 	if(usr.client != owner)
 		return 1
 
-	if(last_topic_time > (world.time - 3 SECONDS))
-		too_many_topics++
-		if(too_many_topics >= topic_spam_limit)
-			log_and_message_admins("Kicking [key_name(owner)] - VChat Topic() spam")
-			to_chat(owner,"<span class='danger'>You have been kicked due to VChat sending too many messages to the server. Try reconnecting.</span>")
-			qdel(owner)
-			qdel(src)
-			return
-	else
-		too_many_topics = 0
-	last_topic_time = world.time
+	var/action = href_list["proc"]
+	var/expensive = action == "save_chatlog" || action == "request_history" || action == "request_rounds"
+	if(!allowChatRequest(expensive))
+		var/request_id = href_list["request_id"]
+		if(expensive && istext(request_id) && length(request_id) <= 128)
+			send_event(list("evttype" = "rate_limit", "action" = action, "request_id" = request_id))
+		else if(world.time >= last_rate_warning + 3 SECONDS)
+			last_rate_warning = world.time
+			send_event(list("evttype" = "rate_limit"))
+		return
 
 	var/list/params = list()
 	for(var/key in href_list)
@@ -759,7 +783,7 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 			params[param_name] = item
 
 	var/data
-	switch(href_list["proc"])
+	switch(action)
 		if("not_ready")
 			CRASH("Tried to send a message to [owner.ckey] chatOutput before it was ready!")
 		if("done_loading")
@@ -777,14 +801,12 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 			save_chatlog_request(arglist(params))
 		if("request_rounds")
 			data = round_list_request(arglist(params))
+			data["request_id"] = href_list["request_id"]
 		if("request_history")
 			data = round_history_request(arglist(params))
 		// RS Add End
 
-	if(href_list["showingnum"])
-		message_buffer = CLAMP(text2num(href_list["showingnum"]), 50, 2000)
-
-	if(data)
+	if(data && owner && owner.chatOutput == src)
 		send_event(event = data)
 
 //Print a message that was an error from a client
@@ -834,10 +856,6 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 			if(istext(category))
 				categories += category
 
-	var/filename = null
-	if(istext(payload["filename"]))
-		filename = vchat_sanitize_filename(payload["filename"])
-
 	var/round_id = null
 	var/use_all_rounds = FALSE
 	var/request_id = null
@@ -854,7 +872,7 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 	if(payload["autolog"])
 		autolog = TRUE
 
-	save_chatlog_to_disk(categories, filename, round_id, use_all_rounds, request_id, autolog)
+	save_chatlog_to_disk(categories, round_id, use_all_rounds, request_id, autolog)
 
 // Compile the saved round overview sent to the client history UI
 /datum/chatOutput/proc/round_list_request()
@@ -863,7 +881,7 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 
 	var/list/rounds = vchat_get_round_overview(owner.ckey)
 	if(!islist(rounds))
-		rounds = list()
+		return list("evttype" = "round_list", "rounds" = list(), "error" = "Unable to load saved rounds. Try again.")
 
 	var/total_messages = 0
 	for(var/list/entry in rounds)
@@ -883,6 +901,7 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 		"current_round_id" = GLOB.vchat_current_round_id)
 
 // Fetch stored chat messages for a specific round or all rounds on demand
+// RS Edit: VChat Performance and History (Lira, December 2026)
 /datum/chatOutput/proc/round_history_request(var/data)
 	var/list/payload
 	if(istext(data))
@@ -924,7 +943,12 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 	if(isnull(round_id) && !use_all_rounds)
 		round_id = GLOB.vchat_current_round_id
 
-	var/list/messages = vchat_get_messages(owner.ckey, null, use_all_rounds ? null : round_id)
+	var/before_id = islist(payload) && istext(payload["before_id"]) ? payload["before_id"] : null
+	var/after_id = islist(payload) && istext(payload["after_id"]) ? payload["after_id"] : null
+	var/player_key = owner.ckey
+	var/main_history = source == "main" && !use_all_rounds && round_id && !after_id
+	var/page_offset = main_history && before_id && isnum(payload["offset"]) ? payload["offset"] : 0
+	var/list/messages = vchatMessagePage(player_key, round_id, before_id, after_id, message_buffer + 1, page_offset = page_offset, use_all_rounds = use_all_rounds)
 	// RS Edit Start: Prevent chat clear (Lira, January 2026)
 	if(!islist(messages))
 		var/list/response = list(
@@ -953,15 +977,20 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 		return response
 	// RS Edit End
 
+	var/has_more = messages.len > message_buffer
 	var/list/output = list()
 	var/message_count = 0
-	for(var/list/entry in messages)
+	var/page_length = min(messages.len, message_buffer)
+	for(var/i = 1, i <= page_length, i++)
+		var/list/entry = messages[after_id ? i : page_length - i + 1]
 		if(!islist(entry))
 			continue
 		var/msg_text = entry["message"]
 		if(!istext(msg_text))
 			continue
 		msg_text = replacetext(msg_text, "\n", "<br>") // RS Add: Examine Mode Fix (Lira, July 2026)
+		msg_text = replacetext(msg_text, "\improper", "")
+		msg_text = replacetext(msg_text, "\proper", "")
 		var/logged_at = entry["logged_at"]
 		if(istext(logged_at))
 			logged_at = text2num(logged_at)
@@ -971,22 +1000,26 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 		if(istext(world_time))
 			world_time = text2num(world_time)
 		var/list/output_line = list(
+			"cursor_id" = entry["cursor_id"],
 			"content" = msg_text,
 			"logged_at" = logged_at,
 			"worldtime" = world_time)
 		output += list(output_line)
 		message_count++
-		CHECK_TICK
 
 	// RS Edit Start: Prevent chat clear (Lira, January 2026)
 	var/list/response = list(
 		"evttype" = "round_history",
 		"round_id" = round_id,
 		"messages" = output,
+		"has_older" = after_id ? TRUE : has_more,
+		"has_newer" = after_id ? has_more : !!before_id,
 		"message_count" = message_count,
 		"current_round_id" = GLOB.vchat_current_round_id,
 		"use_all_rounds" = use_all_rounds,
 		"source" = source)
+	if(main_history && !before_id && has_more && output.len)
+		response["older_count"] = vchatOlderCount(player_key, round_id, output[1]["cursor_id"])
 	if(request_id)
 		response["request_id"] = request_id
 	return response
@@ -1014,100 +1047,107 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav")) //Cache of ic
 
 	send_event(result)
 
-// Perform the server-side chatlog export workflow and stream the file to the client
-/datum/chatOutput/proc/save_chatlog_to_disk(var/list/categories, var/filename, var/round_id, var/use_all_rounds = FALSE, var/request_id = null, var/autolog = FALSE)
-	if(!owner)
-		return
-
-	if(isnull(round_id) && !use_all_rounds)
-		round_id = GLOB.vchat_current_round_id
-
-	var/error_message
-	var/list/messages = vchat_get_messages(owner.ckey, null, use_all_rounds ? null : round_id)
-	if(!LAZYLEN(messages))
-		error_message = "No messages found! Please inform a dev if you do have messages!"
-		if(!autolog)
-			to_chat(owner, "<span class='warning'>Error: [error_message]</span>")
-		send_chatlog_export_result(request_id, round_id, use_all_rounds, autolog, FALSE, error_message, null)
-		return
-
-	var/list/allowed_categories = list()
-	if(LAZYLEN(categories))
-		for(var/category in categories)
-			if(istext(category))
-				allowed_categories += category
-
+/proc/vchatExportLines(ckey, round_id, list/categories, combine, use_all_rounds = FALSE)
+	var/list/latest = vchatMessagePage(ckey, round_id, null, null, 1, use_all_rounds = use_all_rounds)
+	if(!islist(latest))
+		return null
+	if(!latest.len)
+		return list()
+	var/last_id = latest[1]["cursor_id"]
+	var/after_id = "0"
 	var/list/output_lines = list()
 	var/last_message
-	var/last_category
 	var/repeat_count = 0
-
-	for(var/list/result in messages)
-		var/message = result["message"]
-		if(!istext(message))
-			continue
-
-		var/category = vchat_category_from_message(message)
-		if(!vchat_allowed_category(allowed_categories, category))
-			continue
-
-		if(last_message && last_category == category && last_message == message)
-			repeat_count++
-			continue
-
-		if(last_message)
-			output_lines += vchat_format_saved_message(last_message, repeat_count)
-
-		last_message = message
-		last_category = category
-		repeat_count = 1
+	var/filtering = length(categories)
+	while(after_id != last_id)
 		CHECK_TICK
-
+		var/list/messages = vchatMessagePage(ckey, round_id, null, after_id, 256, last_id, FALSE, use_all_rounds = use_all_rounds)
+		if(!islist(messages) || !messages.len)
+			return null
+		after_id = messages[messages.len]["cursor_id"]
+		for(var/list/result in messages)
+			CHECK_TICK
+			var/message = result["message"]
+			if(!istext(message))
+				continue
+			if(filtering && !vchat_allowed_category(categories, vchat_category_from_message(message)))
+				continue
+			if(!combine)
+				output_lines += vchat_format_saved_message(message, 1) // RS Edit: Logging Enhancements (Lira, June 2026)
+				continue
+			if(last_message == message)
+				repeat_count++
+				continue
+			if(last_message)
+				output_lines += vchat_format_saved_message(last_message, repeat_count)
+			last_message = message
+			repeat_count = 1
 	if(last_message)
 		output_lines += vchat_format_saved_message(last_message, repeat_count)
+	return output_lines
 
-	if(!output_lines.len)
-		error_message = "No messages matched the selected filters."
-		if(!autolog)
-			to_chat(owner, "<span class='warning'>Error: [error_message]</span>")
-		send_chatlog_export_result(request_id, round_id, use_all_rounds, autolog, FALSE, error_message, null)
+// Perform the server-side chatlog export workflow and stream the file to the client
+/datum/chatOutput/proc/save_chatlog_to_disk(var/list/categories, var/round_id, var/use_all_rounds = FALSE, var/request_id = null, var/autolog = FALSE, var/combine = TRUE)
+	if(!owner)
 		return
+	if(!use_all_rounds && !round_id)
+		round_id = GLOB.vchat_current_round_id
+	var/error_message
+	var/export_name
+	if(exporting)
+		error_message = "Your chat log is already being prepared. Please wait until it's been downloaded before trying again."
+	else
+		exporting = TRUE
+		try
+			export_name = vchat_build_export_filename(round_id, use_all_rounds) // RS Edit: Use new file name (Lira, January 2026)
+			error_message = transferChatlog(categories, round_id, export_name, combine, use_all_rounds)
+		catch(var/exception/E)
+			log_debug("VChat export failed: [E]")
+			error_message = "Unable to prepare your chat log. Please try again."
+		exporting = FALSE
+	if(error_message && !autolog && owner)
+		to_chat(owner, "<span class='warning'>Error: [error_message]</span>")
+	send_chatlog_export_result(request_id, round_id, use_all_rounds, autolog, !error_message, error_message, export_name)
 
+/datum/chatOutput/proc/transferChatlog(list/categories, round_id, export_name, combine, use_all_rounds = FALSE)
+	if(!owner)
+		return "Client unavailable."
+	var/player_key = owner.ckey
+	var/list/output_lines = vchatExportLines(player_key, round_id, categories, combine, use_all_rounds)
+	if(!islist(output_lines))
+		return "Unable to read chat history. Please try again."
+	if(!output_lines.len)
+		return length(categories) ? "No messages matched the selected filters." : "No messages found!"
+	if(!owner || owner.chatOutput != src)
+		return "Client unavailable."
+
+	// Write the CSS file to the log
 	var/text_blob = "<html><head><style>"
 	text_blob += file2text(file("code/modules/vchat/css/ss13styles.css"))
 	text_blob += "</style></head><body>"
+	// Write the messages to the log
 	text_blob += list2text(output_lines, "")
 	text_blob += "</body></html>"
 
-	var/tmp_path = "data/chatlog_tmp/[owner.ckey]_client_chat_log"
-	if(autolog || request_id)
-		var/tmp_segment = request_id
-		if(!istext(tmp_segment) || !length(tmp_segment))
-			tmp_segment = "[world.time]_[rand(1000, 9999)]"
-		tmp_segment = vchat_sanitize_filename(tmp_segment)
-		if(!tmp_segment)
-			tmp_segment = "[world.time]_[rand(1000, 9999)].html"
-		tmp_path = "data/chatlog_tmp/[owner.ckey]_client_chat_log_[tmp_segment]"
+	var/tmp_path = "data/chatlog_tmp/[player_key]_client_chat_log_[world.time]_[rand(1000,9999)].html"
+	if(fexists(tmp_path))
+		return "Another export is in progress. Please try again."
+	var/write_error = rustg_file_write(text_blob, tmp_path)
+	if(length(write_error) || !fexists(tmp_path) || length(file(tmp_path)) != length(text_blob))
+		if(fexists(tmp_path))
+			fdel(tmp_path)
+		return "Unable to write your chat log. Please try again."
 
-	if(fexists(tmp_path) && !fdel(tmp_path))
-		error_message = "Your chat log is already being prepared. Please wait until it's been downloaded before trying again."
-		if(!autolog)
-			to_chat(owner, "<span class='warning'>Error: [error_message]</span>")
-		send_chatlog_export_result(request_id, round_id, use_all_rounds, autolog, FALSE, error_message, null)
-		return
-
-	rustg_file_write(text_blob, tmp_path)
-
-	var/export_name = vchat_build_export_filename(round_id, use_all_rounds)
-
+	// Send the log to the client
 	owner << ftp(file(tmp_path), export_name)
-	send_chatlog_export_result(request_id, round_id, use_all_rounds, autolog, TRUE, null, export_name)
 
+	// clean up the file on our end
 	spawn(10 SECONDS)
 		if(fexists(tmp_path) && !fdel(tmp_path))
 			spawn(1 MINUTE)
 				if(fexists(tmp_path) && !fdel(tmp_path))
-					log_debug("Warning: [owner.ckey]'s chatlog could not be deleted one minute after file transfer was initiated. It is located at '[tmp_path]' and will need to be manually removed.")
+					log_debug("Warning: [player_key]'s chatlog could not be deleted one minute after file transfer was initiated. It is located at '[tmp_path]' and will need to be manually removed.")
+	return null
 
 // RS Add End
 
@@ -1175,7 +1215,12 @@ var/to_chat_line
 var/to_chat_src
 
 //This proc is only really used if the SSchat subsystem is unavailable (not started yet)
+// RS Edit: VChat Performance and History (Lira, December 2026)
 /proc/to_chat_immediate(target, time, message)
+	if(islist(target))
+		for(var/entry in target)
+			to_chat_immediate(entry, time, message)
+		return
 	if(!is_valid_tochat_message(message) || !is_valid_tochat_target(target))
 		target << message
 
@@ -1212,17 +1257,16 @@ var/to_chat_src
 			time = world.time
 
 		var/client/C = CLIENT_FROM_VAR(target)
-		if(!C)
+		if(!C?.chatOutput)
 			return // No client? No care.
-		else if(C.chatOutput.broken)
-			DIRECT_OUTPUT(C, original_message)
-			return
-		else if(!C.chatOutput.loaded)
+		DIRECT_OUTPUT(C, original_message)
+		if(C.chatOutput.broken || !C.chatOutput.loaded)
 			return // If not loaded yet, do nothing and history-sending on load will get it.
 
 		var/list/tojson = list("time" = time, "message" = message);
 		target << output(jsEncode(tojson), "htmloutput:putmessage")
 
+// RS Edit: VChat Performance and History (Lira, December 2026)
 /client/proc/vchat_export_log()
 	set name = "Export chatlog"
 	set category = "OOC"
@@ -1231,36 +1275,4 @@ var/to_chat_src
 		to_chat(src, "<span class='warning'>Error: VChat isn't processing your messages!</span>")
 		return
 
-	var/list/results = vchat_get_messages(ckey, null, GLOB.vchat_current_round_id) // RS Edit: Add round ID (Lira, September 2025)
-	if(!LAZYLEN(results))
-		to_chat(src, "<span class='warning'>Error: No messages found! Please inform a dev if you do have messages!</span>")
-		return
-
-	var/o_file = "data/chatlog_tmp/[ckey]_chat_log"
-	if(fexists(o_file) && !fdel(o_file))
-		to_chat(src, "<span class='warning'>Error: Your chat log is already being prepared. Please wait until it's been downloaded before trying to export it again.</span>")
-		return
-
-	// Write the CSS file to the log
-	var/text_blob = "<html><head><style>"
-	text_blob += file2text(file("code/modules/vchat/css/ss13styles.css"))
-	text_blob += "</style></head><body>"
-
-	// Write the messages to the log
-	for(var/list/result in results)
-		text_blob += vchat_format_saved_message(result["message"], 1) // RS Edit: Logging Enhancements (Lira, June 2026)
-		CHECK_TICK
-
-	text_blob += "</body></html>"
-
-	rustg_file_write(text_blob, o_file)
-
-	// Send the log to the client
-	src << ftp(file(o_file), vchat_build_export_filename(GLOB.vchat_current_round_id, FALSE)) // RS Edit: Use new file name (Lira, January 2026)
-
-	// clean up the file on our end
-	spawn(10 SECONDS)
-		if(!fdel(o_file))
-			spawn(1 MINUTE)
-				if(!fdel(o_file))
-					log_debug("Warning: [ckey]'s chatlog could not be deleted one minute after file transfer was initiated. It is located at 'data/chatlog_tmp/[ckey]_chat_log' and will need to be manually removed.")
+	chatOutput.save_chatlog_to_disk(null, GLOB.vchat_current_round_id, combine = FALSE) // RS Edit: Add round ID (Lira, September 2025)

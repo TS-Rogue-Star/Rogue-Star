@@ -1,6 +1,8 @@
-<!-- //////////////////////////////////////////////////////////////////////////////////// -->
-<!-- Updated by Lira for Rogue Star September 2025 as part of a VChat enhancement package -->
-<!-- //////////////////////////////////////////////////////////////////////////////////// -->
+<!-- /////////////////////////////////////////////////////////////////////////////////////// -->
+<!-- Updated by Lira for Rogue Star September 2025 as part of a VChat enhancement package // -->
+<!-- /////////////////////////////////////////////////////////////////////////////////////// -->
+<!-- Updated by Lira for Rogue Star December 2026: VChat Performance and History /////////// -->
+<!-- /////////////////////////////////////////////////////////////////////////////////////// -->
 
 <!DOCTYPE html>
 <html debug="true">
@@ -39,7 +41,7 @@
 
 		<div class="right menu">
 			<div class="item" @click="newtab" title="New Tab"><i class="icon-folder-add"></i></div>
-			<div class="item" @click="pause" title="Pause Autoscroll">
+			<div class="item" @click="pause" :title="paused ? 'Jump to latest' : 'Pause Autoscroll'"> <!-- RS Edit: VChat Performance and History (Lira, December 2026) -->
 				<i class="icon-pause-outline" :class="{ blinkwarn: paused }"></i>
 			</div>
 			<div class="item" @click="editmode" title="Edit Mode">
@@ -48,7 +50,7 @@
 			<div class="item" title="Click to test latency">
 				<span class="ui circular label" :class="ping_classes" @click="do_latency_test">
 					<template v-if="latency">
-						{{latency}}ms
+						{{latency === -1 ? 'Timeout' : latency + 'ms'}} <!-- RS Edit: VChat Performance and History (Lira, December 2026) -->
 					</template>
 				</span>
 			</div>
@@ -65,7 +67,7 @@
 						<div class="ui center aligned header" :class="{ inverted: inverted }">
 							<h2>VChat Settings</h2>
 						</div>
-						<div style="text-align: center;"><a href="#" @click="editmode">Close Settings</a></div>
+						<div style="text-align: center;"><a href="#" @click.prevent="editmode">Close Settings</a></div> <!-- RS Edit: VChat Performance and History (Lira, December 2026) -->
 					</div>
 				</div>
 				<div class="row">
@@ -73,7 +75,7 @@
 						<h3>'{{active_tab.name}}' Tab Settings</h3>
 						<span v-show="active_tab.immutable">This tab is immutable. You cannot make changes.</span>
 						<div v-show="!active_tab.immutable">
-							<a href="#" @click="renametab">Rename Tab</a> - <a href="#" @click="deltab">Delete Tab</a>
+							<a href="#" @click="renametab">Rename Tab</a> - <a href="#" @click.prevent="deltab(active_tab)">Delete Tab</a> <!-- RS Edit: VChat Performance and History (Lira, December 2026) -->
 							<h5>Messages to display:</h5>
 							<div class="ui form">
 								<div class="grouped fields">
@@ -149,17 +151,22 @@
 								</div>
 							</div>
 						</div>
-						<button class="ui primary button" @click="save_chatlog">Export Chatlog</button> <!--RS Edit: Button Style (Lira, September 2025)-->
+						<button class="ui primary button" :disabled="autolog.running || Object.keys(pending_chatlog_exports).length > 0" @click="save_chatlog">Export Chatlog</button> <!--RS Edit: Button Style (Lira, September 2025)-->
 						<button class="ui primary button" @click="open_history_viewer">View Chat History</button> <!--RS Add: New chat history viewer (Lira, September 2025)-->
 						<!--RS Add Start: Logging Enhancements (Lira, June 2026)-->
 						<div class="autolog-panel" :class="{ inverted: inverted }">
 							<h4>Round Autolog</h4>
 							<div class="autolog-actions">
-								<button class="ui primary button" type="button" :disabled="autolog.running || round_overview.loading" @click="start_autolog_download">Download Unsaved Rounds</button>
-								<button class="ui button" type="button" :disabled="autolog.running" @click="mark_retained_rounds_saved">Mark All Saved</button>
+								<button class="ui primary button" type="button" :disabled="autolog.running || round_overview.loading || Object.keys(pending_chatlog_exports).length > 0" @click="start_autolog_download">Download Unsaved Rounds</button>
+								<button class="ui button" type="button" :disabled="!canMarkRoundsSaved" @click="mark_retained_rounds_saved">Mark All Saved</button>
 								<button class="ui button" type="button" :disabled="autolog.running" @click="reset_autolog_saved_rounds">Reset Saved List</button>
 							</div>
-							<div class="autolog-meta">
+							<div v-if="round_overview.loading" class="autolog-status">Loading saved rounds...</div>
+							<div v-else-if="round_overview.error" class="autolog-status error">
+								{{ round_overview.error }}
+								<button class="ui mini button" type="button" @click="request_round_overview">Retry</button>
+							</div>
+							<div v-else class="autolog-meta">
 								<span>{{ autolog_unsaved_rounds.length }} unsaved</span>
 								<span>{{ autolog_completed_rounds.length }} completed retained</span>
 								<span v-if="autolog.running">{{ autolog.completed }} / {{ autolog.total }}</span>
@@ -175,30 +182,38 @@
 		</div>
 
 		<!-- Messages box -->
+		<!-- RS Edit Start: VChat Performance and History (Lira, December 2026) -->
 		<div v-show="!editing" id="messagebox" class="ui segment" @click="click_message" :class="{ inverted: inverted }" :style="{fontSize: fontsize+'em', lineHeight: lineheight+'%', fontFamily: fontfamily}"> <!--RS Edit: Add font (Lira, September 2025)-->
-			<div ref="archivedMessages" class="archived-messages" v-once></div> <!--RS Add: Add archived messages (Lira, September 2025)-->
-			<transition-group name="msgsanim" tag="span" :css="animated">
+			<div :style="{height: rowLayout.top + 'px'}" aria-hidden="true"></div>
+			<div v-if="!olderCount && (historyError || (hasOlder && !visibleStart && (shortPage || noOlderMatches)))" class="vchat-paging"> <!--RS Add: Add archived messages (Lira, September 2025)-->
+				<button v-if="hasOlder" class="ui mini button" type="button" :disabled="historyBusy" @click="showOlder">{{historyBusy ? 'Loading...' : 'Older messages'}}</button>
+				<span v-if="historyError">{{historyError}}</span>
+			</div>
+			<transition-group name="msgsanim" tag="div" class="vchat-rows" :css="animated && !paused">
 				<!-- We're filtering -->
-				<template v-if="current_categories.length">
-					<div v-for="message in shown_messages" :key="message.id">
-						<span v-html="message.content"></span>
-						<span v-show="message.repeats > 1" class="ui grey circular label">x{{message.repeats}}</span>
-					</div>
-				</template>
 				<!-- We're not filtering, messages go directly to dom -->
-				<template v-else>
-					<div v-for="message in messages" :key="message.id">
+				<template v-for="message in visibleMessages" :key="message.id">
+					<div v-if="message.gap" class="vchat-gap" :data-history-offset="message.offset" :data-gap-size="message.gap" :style="{height: message.gap * rowHeight + 'px'}">
+						<div>
+							<span v-if="historyError">{{historyError}}</span>
+							<button v-if="historyError || noOlderMatches" class="ui mini button" type="button" :disabled="historyBusy" @click="loadHistoryPage(message.offset)">{{historyError ? 'Retry' : 'Load more messages'}}</button>
+							<span v-else>Loading messages...</span>
+						</div>
+					</div>
+					<div v-else v-chat-height :data-vchat-id="message.id">
 						<span v-html="message.content"></span>
 						<span v-show="message.repeats > 1" class="ui grey circular label">x{{message.repeats}}</span>
 					</div>
 				</template>
 			</transition-group>
+			<div :style="{height: rowLayout.bottom + 'px'}" aria-hidden="true"></div>
 		</div>
+		<!-- RS Edit End -->
 		<!--RS Add Start: Round export and historical viewer (Lira, September 2025)-->
 		<div v-if="round_selector.visible" class="round-selector-backdrop">
 			<div class="round-selector-modal" :class="{ inverted: inverted }">
 				<h3>Select Round</h3>
-				<p class="round-selector-help">Choose which saved round to include in your export.</p>
+				<p class="round-selector-help">Choose which saved round to include in your export. <span v-if="pending_chatlog && pending_chatlog.categories.length">Only messages matching this tab will be included. Use Main to export a complete log.</span></p>
 				<div class="round-selector-status" v-if="round_selector.loading">
 					Loading recent rounds...
 				</div>
@@ -213,7 +228,7 @@
 						</span>
 						<span v-else-if="round_selector.loading" class="round-selector-pill subtle">Loading...</span>
 					</button>
-					<button class="ui primary button" @click="select_all_rounds">
+					<button class="ui primary button" :disabled="round_selector.loading" @click="select_all_rounds">
 						All saved rounds
 						<span v-if="round_selector.totalMessages">
 							({{ round_selector.totalMessages }} messages)
@@ -260,7 +275,9 @@
 							{{ option.startDisplay || option.id }} ({{ option.messageCount }} messages)
 						</option>
 					</select>
-					<button class="ui primary button" @click="request_round_history(history_viewer.roundId, 'viewer')">Refresh</button>
+					<button class="ui mini button" :disabled="history_viewer.loading || !history_viewer.hasOlder" @click="request_round_history(history_viewer.roundId, 'viewer', -1)">Older</button>
+					<button class="ui mini button" :disabled="history_viewer.loading || !history_viewer.hasNewer" @click="request_round_history(history_viewer.roundId, 'viewer', 1)">Newer</button>
+					<button class="ui mini primary button" :disabled="history_viewer.loading" @click="request_round_history(history_viewer.roundId, 'viewer')">Refresh</button>
 				</div>
 				<div class="history-viewer-status" v-if="history_viewer.roundsLoading">
 					Loading round list...
@@ -276,10 +293,10 @@
 				</div>
 				<div class="history-viewer-meta" v-if="!history_viewer.loading && !history_viewer.error">
 					<span class="history-viewer-round">{{ history_viewer.roundLabel }}</span>
-					<span class="history-viewer-count">{{ filtered_history_messages.length }} messages<span v-if="history_viewer.messageCount !== filtered_history_messages.length"> ({{ history_viewer.messageCount }} total)</span></span>
+					<span class="history-viewer-count">{{ filtered_history_messages.length }} of {{ history_viewer.messageCount }} messages on this page</span>
 				</div>
-				<div class="history-viewer-content" :class="{ loading: history_viewer.loading }" :style="{ fontFamily: fontfamily }">
-					<div v-if="!history_viewer.loading && !filtered_history_messages.length && !history_viewer.error" class="history-viewer-empty">No messages available for this tab.</div>
+				<div ref="viewerContent" class="history-viewer-content" @click="click_message" :class="{ loading: history_viewer.loading }" :style="{ fontFamily: fontfamily }">
+					<div v-if="!history_viewer.loading && !filtered_history_messages.length && !history_viewer.error" class="history-viewer-empty">No messages on this page match this tab.</div>
 					<div v-for="entry in filtered_history_messages" :key="entry.id" class="history-viewer-message">
 						<span class="history-viewer-index">#{{ entry.id }}</span>
 						<span class="history-viewer-text" v-html="entry.content"></span>
@@ -308,7 +325,7 @@
 	(function(){
 		start_vchat();
 		document.getElementById("loader").style.display = 'none';
-		document.getElementById("app").style.display = 'block';
+		document.getElementById("app").style.display = 'flow-root'; // RS Edit: VChat Performance and History (Lira, December 2026)
 	})();
 </script>
 </body>
