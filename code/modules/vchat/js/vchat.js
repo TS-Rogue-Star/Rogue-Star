@@ -1,8 +1,10 @@
 //The 'V' is for 'VORE' but you can pretend it's for Vue.js if you really want.
 
-////////////////////////////////////////////////////////////////////////////////////////
-//Updated by Lira for Rogue Star September 2025 as part of a VChat enhancement package//
-////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star September 2025 as part of a VChat enhancement package //
+//////////////////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: VChat Performance and History ///////////
+//////////////////////////////////////////////////////////////////////////////////////////
 
 (function(){
 	// On 516 this is fairly pointless because we can use devtools if we want
@@ -144,15 +146,12 @@ var vchat_state = {
 /* eslint-disable-next-line no-unused-vars */ // Invoked directly by byond
 function start_vchat() {
 	//Instantiate Vue.js
+	if('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'; // RS Add: VChat Performance and History (Lira, December 2026)
 	start_vue();
 
 	//Inform byond we're done
 	vchat_state.ready = true;
-	push_Topic('done_loading');
-	push_Topic_showingnum(this.showingnum);
-	if(typeof vueapp !== 'undefined' && vueapp && typeof vueapp.request_round_overview === 'function') {
-		vueapp.request_round_overview();
-	} //RS Add: Pull history on load (Lira, September 2025)
+	vueapp.startSession(); //RS Add: Pull history on load (Lira, September 2025)
 
 	//I'll do my own winsets
 	doWinset("htmloutput", {"is-visible": true});
@@ -173,24 +172,79 @@ function start_vchat() {
 	setInterval(check_ping, vchat_opts.msBeforeDropped);
 
 	//For fun
-	send_debug("VChat Loaded!");
+	vchat_state.lastPingReceived = Date.now(); // RS Edit: VChat Performance and History (Lira, December 2026)
 	//throw new Error("VChat Loaded!");
 
 }
 
+// RS Add: VChat Performance and History (Lira, December 2026)
+class ChatHeightIndex {
+	constructor(count, estimate) {
+		this.estimate = estimate;
+		this.capacity = 2 ** Math.ceil(Math.log2(Math.max(128, count)));
+		this.deltas = new Float64Array(2 * this.capacity);
+	}
+
+	set(row, height) {
+		let node = row + this.capacity;
+		const change = (height || this.estimate) - this.estimate - this.deltas[node];
+		if(!change) return;
+		while(node) {
+			this.deltas[node] += change;
+			node >>= 1;
+		}
+	}
+
+	before(row) {
+		let pixels = row * this.estimate;
+		if(row === this.capacity) return pixels + this.deltas[1];
+		for(let node = row + this.capacity; node > 1; node >>= 1) {
+			if(node & 1) pixels += this.deltas[node - 1];
+		}
+		return pixels;
+	}
+
+	locate(pixels, count) {
+		let node = 1;
+		for(let size = this.capacity / 2; size >= 1; size /= 2) {
+			node *= 2;
+			const left = size * this.estimate + this.deltas[node];
+			if(pixels >= left) {
+				pixels -= left;
+				node++;
+			}
+		}
+		return Math.min(count - 1, node - this.capacity);
+	}
+}
+
 //Loads vue for chat usage
 var vueapp;
+// RS Edit: VChat Performance and History (Lira, December 2026)
 function start_vue() {
 	// RS Edit Start: Updated for Vue 3 (Lira, January 2026)
 	/* eslint-disable-next-line no-undef */ // Present in vue.min.js, imported in HTML
-	let app = Vue.createApp({
+	let {createApp, shallowReactive, markRaw, toRaw} = Vue;
+	let heightIndex;
+	let app = createApp({
 		data: function() {
 			return {
 	// RS Edit End
 			messages: [], //List o messages from byond
-			shown_messages: [], //Used on filtered tabs, but not "Main" because it has 0len categories list, which bypasses filtering for speed
-			unshown_messages: 0, //How many messages in archive would be shown but aren't
-			archived_messages: [], //Too old to show
+			archived_messages: shallowReactive([]), //Too old to show
+			filteredArchive: shallowReactive([]),
+			windowEnd: null, //How many messages in archive would be shown but aren't
+			hasOlder: false,
+			beforeId: '',
+			olderCount: 0,
+			historyPages: shallowReactive(new Map()),
+			rowHeight: 16,
+			windowSize: 100,
+			rowHeights: markRaw(new Map()),
+			historyError: '',
+			historyBusy: false,
+			shortPage: false,
+			noOlderMatches: false,
 			tabs: [ //Our tabs
 				{name: "Main", categories: [], immutable: true, active: true}
 			],
@@ -250,7 +304,8 @@ function start_vue() {
 					error: '',
 					totalMessages: 0,
 					currentRoundId: '',
-					options: []
+					options: [],
+					requestId: ''
 				},
 				history_viewer: {
 					visible: false,
@@ -262,12 +317,12 @@ function start_vue() {
 					requestedRound: '',
 					roundsLoading: false,
 					messageCount: 0,
-					resolvedRoundId: ''
+					resolvedRoundId: '',
+					requestId: '',
+					hasOlder: false,
+					hasNewer: false
 				},
-				archived_dom: null,
-				pending_archived: [],
 				active_round_id: '',
-				last_loaded_round_id: '',
 				pending_main_round_id: '',
 				pending_main_request_id: '', // RS Add: Prevent cleared chat (Lira, January 2026)
 				main_request_counter: 0, // RS Add: Prevent cleared chat (Lira, January 2026)
@@ -475,45 +530,57 @@ function start_vue() {
 
 			// RS Add: Support archived messages (Lira, September 2025)
 			this.$nextTick((function() {
-				this.archived_dom = this.$refs.archivedMessages || null;
-				this.flush_pending_archived();
 				this.update_archived_filter(this.current_categories);
 			}).bind(this));
 
 			// RS Add Start: Updated scrolling (Lira, September 2025)
 			this._suppress_scroll_update = true;
 			this._boundScrollHandler = this.handle_window_scroll.bind(this);
+			this._messageRows = document.querySelector('#messagebox .vchat-rows');
+			window.addEventListener('resize', this.updateScrollLayout);
+			window.addEventListener('pointerdown', this.beginScrollbarDrag);
+			window.addEventListener('pointerup', this.endScrollbarDrag);
+			window.addEventListener('pointercancel', this.endScrollbarDrag);
+			window.addEventListener('blur', this.endScrollbarDrag);
+			if(window.ResizeObserver) {
+				this._chatObserver = new ResizeObserver(entries => {
+					if(this.editing) return;
+					this.measureRows(entries);
+					if(this._layoutFrame || !entries.some(entry => entry.target === this._messageRows)) return;
+					this._layoutFrame = window.requestAnimationFrame(() => {
+						this._layoutFrame = null;
+						this.updateScrollLayout();
+					});
+				});
+				this._chatObserver.observe(this._messageRows);
+			}
 			try {
 				window.addEventListener('scroll', this._boundScrollHandler, { passive: true });
 			} catch(error) {
 				void error; // RS Add: Vue 3 Migration (Lira, January 2026)
 				window.addEventListener('scroll', this._boundScrollHandler);
 			}
-			this.$nextTick((function() {
-					this.scroll_to_latest();
-					let releaseScrollSuppression = (function() {
-						this._suppress_scroll_update = false;
-						this.resume_autoscroll();
-						this.handle_window_scroll();
-					}).bind(this);
-					if(typeof window.requestAnimationFrame === 'function') {
-						window.requestAnimationFrame(releaseScrollSuppression);
-					} else {
-						setTimeout(releaseScrollSuppression, 0);
-					}
-			}).bind(this));
+			this.$nextTick(() => {
+				this._suppress_scroll_update = false;
+				this.schedule_autoscroll();
+			});
 			// RS Add End
 		},
 		// RS Add: Scrolling Support (Lira, September 2025)
 		beforeUnmount: function() { // RS Edit: Vue 3 Migration (Lira, January 2026)
+			clearTimeout(this._seekTimer);
+			clearTimeout(this._scrollbarDrag?.release);
+			window.removeEventListener('scrollend', this.endScrollbarDrag);
+			window.removeEventListener('resize', this.updateScrollLayout);
+			window.removeEventListener('pointerdown', this.beginScrollbarDrag);
+			window.removeEventListener('pointerup', this.endScrollbarDrag);
+			window.removeEventListener('pointercancel', this.endScrollbarDrag);
+			window.removeEventListener('blur', this.endScrollbarDrag);
+			if(this._chatObserver) this._chatObserver.disconnect();
+			window.cancelAnimationFrame(this._layoutFrame);
 			if(this._boundScrollHandler) {
 				window.removeEventListener('scroll', this._boundScrollHandler);
 				this._boundScrollHandler = null;
-			}
-		},
-		updated: function() {
-			if(!this.editing && !this.paused) {
-				this.scroll_to_latest(); // RS Add: Updated scrolling (Lira, September 2025)
 			}
 		},
 		watch: {
@@ -599,12 +666,30 @@ function start_vue() {
 			showingnum: function () {
 				this.showingnum = 50;
 				set_storage("showingnum", this.showingnum);
-				push_Topic_showingnum(this.showingnum);
 			},
 			current_categories: function(newSetting) {
+				// RS Add: Update category archive (Lira, September 2025)
+				this.noOlderMatches = false;
 				this.update_archived_filter(newSetting); // RS Add: Show archived messages in categories (Lira, September 2025)
-				if(newSetting.length) {
-					this.apply_filter(newSetting);
+				this.scroll_paused = false;
+				clearTimeout(this._seekTimer);
+				this.update_pause_state();
+				this.resetWindowToLatest();
+			},
+			editing: function(open) {
+				if(open) {
+					if(!this.round_overview.loaded && !this.round_overview.loading) this.request_round_overview();
+				} else {
+					if(this._savedScroll == null) this.windowEnd = null;
+					this.$nextTick(() => {
+						if(this.paused) {
+							if(this._savedAnchor?.row.isConnected) this.alignScrollAnchor(this._savedAnchor);
+							else window.scrollTo(0, this._savedScroll ?? document.documentElement.scrollHeight);
+						}
+						this.updateScrollLayout();
+						this.syncScrollPosition();
+						this.schedule_autoscroll();
+					});
 				}
 			}
 		},
@@ -636,6 +721,94 @@ function start_vue() {
 					return this.active_tab.categories.concat(vchat_opts.alwaysShow);
 				}
 			},
+			shown_messages: function() { //Used on filtered tabs, but not "Main" because it has 0len categories list, which bypasses filtering for speed
+				return this.apply_filter(this.messages, this.current_categories);
+			},
+			archive: function() {
+				return this.current_categories.length ? this.filteredArchive : this.archived_messages;
+			},
+			historyIndex: function() {
+				const pages = [];
+				let length = 0;
+				const count = Math.ceil(this.olderCount / this.showingnum);
+				for(let i = count - 1; i >= 0; i--) {
+					const offset = i * this.showingnum;
+					const rows = this.historyPages.get(offset)?.shown;
+					const size = rows ? rows.length : Math.min(this.showingnum, this.olderCount - offset);
+					pages.push({offset, start: length, end: length + size, rows});
+					length += size;
+				}
+				return {pages, length};
+			},
+			rowCount: function() {
+				return this.historyIndex.length + this.archive.length + this.shown_messages.length;
+			},
+			rowLayout: function() {
+				const history = this.historyIndex;
+				const archive = this.archive;
+				const length = archive.length;
+				const count = this.rowCount;
+				const heights = this.rowHeights;
+				if(!heightIndex || heightIndex.capacity < count || heightIndex.estimate !== this.rowHeight ||
+					heightIndex.heights !== heights || heightIndex.historyLength !== history.length ||
+					heightIndex.archive !== archive || heightIndex.archived > length) {
+					heightIndex = new ChatHeightIndex(count, this.rowHeight);
+					heightIndex.heights = heights;
+					heightIndex.historyLength = history.length;
+					heightIndex.archive = archive;
+					heightIndex.archived = 0;
+					for(const page of history.pages) {
+						if(!page.rows) continue;
+						for(let i = 0; i < page.rows.length; i++) {
+							heightIndex.set(page.start + i, heights.get(page.rows[i].id));
+						}
+					}
+				}
+				const archived = toRaw(archive);
+				for(let i = heightIndex.archived; i < length; i++) {
+					heightIndex.set(history.length + i, heights.get(archived[i].id));
+				}
+				heightIndex.archived = length;
+				this.shown_messages.forEach((message, i) => {
+					heightIndex.set(history.length + length + i, heights.get(message.id));
+				});
+				return {
+					index: heightIndex,
+					top: heightIndex.before(this.visibleStart),
+					bottom: heightIndex.before(count) - heightIndex.before(this.visibleEnd)
+				};
+			},
+			visibleEnd: function() {
+				return this.windowEnd === null ? this.rowCount : Math.min(this.windowEnd, this.rowCount);
+			},
+			visibleStart: function() {
+				return Math.max(0, this.visibleEnd - this.windowSize);
+			},
+			visibleMessages: function() {
+				const {pages, length} = this.historyIndex;
+				const start = this.visibleStart;
+				const end = this.visibleEnd;
+				const visible = [];
+				if(start < length) {
+					for(const page of pages) {
+						if(page.start >= end) break;
+						if(page.end <= start) continue;
+						const from = Math.max(start, page.start);
+						const to = Math.min(end, page.end);
+						if(page.rows) {
+							visible.push(...page.rows.slice(from - page.start, to - page.start));
+						} else {
+							visible.push({id: 'gap-' + page.offset, offset: page.offset, gap: to - from});
+						}
+					}
+				}
+				if(end <= length) return visible;
+				const archive = this.archive;
+				visible.push(...archive.slice(Math.max(0, start - length), end - length));
+				const live = length + archive.length;
+				if(end > live) visible.push(...this.shown_messages.slice(Math.max(0, start - live), end - live));
+				return visible;
+			},
 			// RS Add: Add filtering to history based on tab (Lira, September 2025)
 			filtered_history_messages: function() {
 				let messages = Array.isArray(this.history_viewer.messages) ? this.history_viewer.messages : [];
@@ -653,6 +826,9 @@ function start_vue() {
 				});
 			},
 			// RS Add Start: Logging Enhancements (Lira, June 2026)
+			canMarkRoundsSaved: function() {
+				return !this.autolog.running && this.round_overview.loaded && !this.round_overview.loading;
+			},
 			autolog_completed_rounds: function() {
 				return this.get_completed_round_options();
 			},
@@ -742,25 +918,21 @@ function start_vue() {
 			is_round_export_saved: function(option) {
 				return this.is_round_finished(option) && this.is_round_marked_saved(option.id);
 			},
-			mark_round_saved: function(option, filename) {
-				if(!option || !option.id) {
-					return;
+			markRoundsSaved: function(rounds, filename) {
+				if(!rounds.length) return;
+				const savedAt = Date.now();
+				for(const option of rounds) {
+					this.autolog_saved_rounds[option.id] = {
+						saved_at: savedAt,
+						filename,
+						message_count: option.messageCount
+					};
 				}
-				if(!this.autolog_saved_rounds || typeof this.autolog_saved_rounds !== 'object') {
-					this.autolog_saved_rounds = {};
-				}
-				this.autolog_saved_rounds[option.id] = {
-					saved_at: Date.now(),
-					filename: typeof filename === 'string' ? filename : '',
-					message_count: isFinite(option.messageCount) ? option.messageCount : 0
-				};
 				this.save_autolog_saved_rounds();
 			},
 			get_completed_round_options: function() {
 				let options = this.round_overview && Array.isArray(this.round_overview.options) ? this.round_overview.options : [];
-				return options.filter(function(option) {
-					return option && option.id && !option.isCurrent && !option.isOpen;
-				});
+				return options.filter(option => this.is_round_finished(option));
 			},
 			get_unsaved_completed_round_options: function() {
 				let completed = this.get_completed_round_options();
@@ -769,6 +941,7 @@ function start_vue() {
 				}, this);
 			},
 			mark_retained_rounds_saved: function() {
+				if(!this.canMarkRoundsSaved) return;
 				if(!storage_system) {
 					this.autolog.error = "Unable to track saved rounds because VChat storage is unavailable.";
 					this.autolog.status = '';
@@ -776,9 +949,7 @@ function start_vue() {
 				}
 				this.load_autolog_saved_rounds();
 				let completed = this.get_completed_round_options();
-				completed.forEach(function(option) {
-					this.mark_round_saved(option, '');
-				}, this);
+				this.markRoundsSaved(completed, '');
 				this.autolog.error = '';
 				this.autolog.status = completed.length ? ("Marked " + completed.length + " retained completed round(s) as saved.") : "No completed rounds are currently retained.";
 			},
@@ -798,19 +969,29 @@ function start_vue() {
 				let loadstring = get_storage("tabs")
 				if(!loadstring)
 					return;
-				let loadfile = JSON.parse(loadstring);
+				let loadfile;
+				try {
+					loadfile = JSON.parse(loadstring);
+				} catch {
+					loadfile = null;
+				}
 				//Malformed somehow.
-				if(!loadfile.version || !loadfile.tabs) {
+				if(!loadfile || !Array.isArray(loadfile.tabs)) {
 					this.internal_message("There was a problem loading your tabs. Any new ones you make will be saved, however.");
 					return;
 				}
 				//Version is old? Sorry.
-				if(!loadfile.version == vchat_opts.vchatTabsVer) {
+				if(loadfile.version !== vchat_opts.vchatTabsVer) {
 					this.internal_message("Your saved tabs are for an older version of VChat and must be recreated, sorry.");
 					return;
 				}
 
-				this.tabs.push.apply(this.tabs, loadfile.tabs);
+				loadfile.tabs.forEach(tab => {
+					if(tab && typeof tab.name === 'string' && Array.isArray(tab.categories)) {
+						const categories = tab.categories.filter(value => typeof value === 'string');
+						this.tabs.push({name: tab.name, categories, immutable: false, active: false});
+					}
+				});
 			},
 			save_tabs: function() {
 				let savefile = {
@@ -845,9 +1026,6 @@ function start_vue() {
 				tab.categories.forEach( function(cls) {
 					this.unread_messages[cls] = 0;
 				}, this);
-
-				this.apply_filter(this.current_categories);
-				this.update_archived_filter(this.current_categories); // RS Add: Update category archive (Lira, September 2025)
 			},
 			// RS Add Start: Prevent chat clear (Lira, January 2026)
 			is_category_checked: function(type) {
@@ -887,39 +1065,28 @@ function start_vue() {
 				} else if(index !== -1) {
 					tab.categories.splice(index, 1);
 				}
+				this.save_tabs();
 			},
 			// RS Add End
 			//Toggle edit mode
 			editmode: function() {
+				if(!this.editing) {
+					this._savedScroll = window.pageYOffset;
+					this._savedAnchor = this.scrollAnchor();
+				}
 				this.editing = !this.editing;
 				this.save_tabs();
 			},
 			//Toggle autoscroll
 			pause: function() {
 			// RS Add Start: Enhanced pause function (Lira, September 2025)
-				if(this.manual_paused) {
-					this.manual_paused = false;
-					if(this.scroll_paused) {
-						this.scroll_paused = false;
-					}
-					this.update_pause_state();
-					if(!this.paused) {
-						this.scroll_to_latest();
-					}
+				if(this.paused) {
+					this.resume_autoscroll();
 					return;
 				}
-
-				if(this.scroll_paused) {
-					this.scroll_paused = false;
-					this.update_pause_state();
-					if(!this.paused) {
-						this.scroll_to_latest();
-					}
-					return;
-				}
-
 				this.manual_paused = true;
 				this.update_pause_state();
+				if(!this.editing) this.syncScrollPosition();
 			},
 			update_pause_state: function() {
 				let shouldPause = this.manual_paused || this.scroll_paused;
@@ -929,85 +1096,216 @@ function start_vue() {
 			},
 			// RS Add Start: Vue 3 Migration (Lira, January 2026)
 			schedule_autoscroll: function() {
-				if(this.editing || this.paused)
-					return;
-				let scrollAction = this.scroll_to_latest.bind(this);
-				if(typeof this.$nextTick === 'function') {
-					this.$nextTick(scrollAction);
-				} else {
-					setTimeout(scrollAction, 0);
-				}
+				if(this.editing || this.paused || this._scrollPending) return;
+				this._scrollPending = true;
+				this.$nextTick(() => {
+					this._scrollPending = false;
+					if(!this.editing && !this.paused) {
+						this.scroll_to_latest(); // RS Add: Updated scrolling (Lira, September 2025)
+					}
+				});
 			},
 			// RS Add End
 			resume_autoscroll: function() {
-				let wasPaused = this.manual_paused || this.scroll_paused || this.paused;
+				this.windowEnd = null;
 				this.manual_paused = false;
 				this.scroll_paused = false;
-				this.update_pause_state();
-				if(wasPaused || !this.is_near_bottom()) {
-					this.scroll_to_latest();
+				this.$nextTick(() => {
+					this.update_pause_state();
+					this.schedule_autoscroll();
+				});
+			},
+			resetWindowToLatest: function() {
+				this.windowEnd = null;
+				this._savedScroll = this._savedAnchor = null;
+				if(!this.editing && this.paused) this.$nextTick(this.scroll_to_latest);
+				else this.schedule_autoscroll();
+			},
+			beginScrollbarDrag: function(event) {
+				if(this._scrollbarDrag?.release) this.endScrollbarDrag();
+				const root = document.documentElement;
+				if(this.editing || !this.rowCount || event.button !== 0 || event.clientX < root.clientWidth ||
+					root.scrollHeight <= window.innerHeight || this._scrollbarDrag) return;
+				const rows = this._messageRows;
+				const bounds = rows.getBoundingClientRect();
+				const box = rows.parentElement;
+				const top = box.firstElementChild.getBoundingClientRect().top;
+				const height = box.lastElementChild.getBoundingClientRect().bottom - top;
+				this.measureRows();
+				this._scrollbarDrag = {height, origin: top + window.pageYOffset, count: this.rowCount};
+				this.anchorDrag(this._scrollbarDrag, bounds);
+				box.style.height = box.getBoundingClientRect().height + 'px';
+				box.style.overflow = 'clip';
+				rows.style.position = 'fixed';
+				rows.style.width = bounds.width + 'px';
+				rows.style.top = bounds.top + 'px';
+			},
+			measureRows: function(entries) {
+				const heights = this.rowHeights;
+				if(entries) {
+					let changed = false;
+					for(const entry of entries) {
+						const id = Number(entry.target.dataset.vchatId);
+						const height = entry.contentRect.height;
+						if(id && height > 0 && entry.target.isConnected && heights.get(id) !== height) {
+							heights.set(id, height);
+							changed = true;
+						}
+					}
+					if(!changed) return;
 				}
+				const index = this.rowLayout.index;
+				const rows = this._messageRows.children;
+				const messages = this.visibleMessages;
+				let offset = this.visibleStart;
+				for(let i = 0; i < messages.length; i++) {
+					const {id, gap} = messages[i];
+					if(gap) {
+						offset += gap;
+						continue;
+					}
+					if(!entries && Number(rows[i]?.dataset.vchatId) === id) {
+						const height = rows[i].getBoundingClientRect().height;
+						if(height > 0) heights.set(id, height);
+					}
+					index.set(offset++, heights.get(id));
+				}
+			},
+			anchorDrag: function(drag, bounds, shift = 0) {
+				drag.position = this.scrollPosition();
+				const offset = drag.origin + drag.position * drag.height - window.pageYOffset - bounds.top + shift;
+				const index = this.rowLayout.index;
+				const total = index.before(Math.min(drag.count, this.rowCount));
+				drag.pixel = Math.min(total, Math.max(0, index.before(this.visibleStart) + offset));
+			},
+			endScrollbarDrag: function(event) {
+				const drag = this._scrollbarDrag;
+				if(!drag) return;
+				if(event?.type === 'pointerup') {
+					if(!drag.release) {
+						window.addEventListener('scrollend', this.endScrollbarDrag);
+						drag.release = setTimeout(this.endScrollbarDrag, 80);
+					}
+					return;
+				}
+				clearTimeout(drag.release);
+				window.removeEventListener('scrollend', this.endScrollbarDrag);
+				const atBottom = this.is_near_bottom();
+				const rows = this._messageRows;
+				const anchor = {row: rows, top: rows.getBoundingClientRect().top};
+				this._scrollbarDrag = null;
+				rows.parentElement.style.height = '';
+				rows.parentElement.style.overflow = '';
+				rows.style.position = rows.style.width = rows.style.top = '';
+				if(this.editing) return;
+				if(atBottom) {
+					if(!this.manual_paused || this.scroll_paused) this.resume_autoscroll();
+				} else if(this.paused) {
+					this.restoreAnchor(anchor);
+				}
+			},
+			updateScrollLayout: function() {
+				if(this.editing || window.innerHeight <= 1 || this._scrollbarDrag) return;
+				const rows = this._messageRows;
+				const style = getComputedStyle(rows);
+				const line = parseFloat(style.lineHeight);
+				if(!line) return;
+				const menuHeight = document.getElementById('topmenu').offsetHeight;
+				const viewport = window.innerHeight - menuHeight;
+				const size = Math.max(this.showingnum * 2, Math.ceil(viewport / line) + this.showingnum);
+				const layout = rows.getBoundingClientRect().width + ':' + line + ':' + style.fontSize + ':' + this.fontfamily;
+				if(layout !== this._layout || size !== this.windowSize) {
+					const anchor = this.paused && (this._savedAnchor?.row.isConnected ? this._savedAnchor : this.scrollAnchor());
+					if(layout !== this._layout) {
+						this._layout = layout;
+						this._sampled = false;
+						this.rowHeights = markRaw(new Map());
+						this.rowHeight = line;
+						this.measureRows();
+					}
+					this.windowSize = size;
+					if(this.paused && this.rowCount) {
+						if(anchor) {
+							if(anchor.top + anchor.row.getBoundingClientRect().height <= menuHeight) anchor.top = menuHeight - 1;
+							const end = anchor.index + size - Math.floor(this.showingnum / 2);
+							this.windowEnd = Math.min(this.rowCount, Math.max(size, end));
+							this.restoreAnchor(anchor);
+						} else {
+							this.seekWindow();
+						}
+					} else {
+						this.schedule_autoscroll();
+					}
+				} else if(this.paused && this._savedAnchor?.row.isConnected && this._lastScrollY === window.pageYOffset) {
+					this.alignScrollAnchor(this._savedAnchor);
+					this.syncScrollPosition();
+				}
+				if(!this._sampled && !this.paused && rows.childElementCount >= this.showingnum) {
+					let count = 0;
+					let height = 0;
+					for(const message of this.visibleMessages) {
+						const measured = this.rowHeights.get(message.id);
+						if(!measured) continue;
+						height += Math.min(line * 3, measured);
+						count++;
+					}
+					if(count >= this.showingnum) {
+						this._sampled = true;
+						this.rowHeight = Math.max(line, height / count);
+						this.$nextTick(this.schedule_autoscroll);
+					}
+				}
+				this.shortPage = this.hasOlder && rows.offsetHeight <= viewport;
+				if(!this.paused && !this.is_near_bottom()) this.schedule_autoscroll();
 			},
 			scroll_to_latest: function() {
-				let messagebox = document.getElementById("messagebox");
-				let doc = document.documentElement;
-				let body = document.body;
-				let fallback = 0;
-				if(doc && typeof doc.scrollHeight === 'number') {
-					fallback = Math.max(fallback, doc.scrollHeight);
-				}
-				if(body && typeof body.scrollHeight === 'number') {
-					fallback = Math.max(fallback, body.scrollHeight);
-				}
-				window.scrollTo(0, messagebox ? messagebox.scrollHeight : fallback);
+				if(window.innerHeight <= 1 || this._scrollbarDrag) return;
+				window.scrollTo(0, document.documentElement.scrollHeight);
+				this.syncScrollPosition();
 			},
 			handle_window_scroll: function() {
-				if(this._suppress_scroll_update) {
-					return;
-				}
-				if(this.editing) {
-					return;
-				}
-				let atBottom = this.is_near_bottom();
-				if(atBottom) {
-					if(this.scroll_paused) {
-						this.scroll_paused = false;
-						this.update_pause_state();
-					}
-				} else if(!this.scroll_paused) {
+				if(this._suppress_scroll_update || this.editing || window.innerHeight <= 1) return;
+				const y = window.pageYOffset;
+				const previous = this._lastScrollY ?? y;
+				this._lastScrollY = y;
+				if(y === previous) return;
+				if(this.olderCount) this.noOlderMatches = false;
+				if(this._scrollbarDrag) {
 					this.scroll_paused = true;
 					this.update_pause_state();
+					this.seekWindow();
+					return;
+				}
+				const atBottom = this.is_near_bottom();
+				if(atBottom && y > previous && (this.paused || this.windowEnd !== null)) {
+					this.resume_autoscroll();
+					return;
+				}
+				this.scroll_paused = !atBottom;
+				this.update_pause_state();
+				const bounds = this._messageRows.getBoundingClientRect();
+				const edge = Math.min(150, this.showingnum * this.rowHeight / 4);
+				if((y < previous && this.visibleStart && bounds.top >= -edge) ||
+					(y > previous && this.visibleEnd < this.rowCount && bounds.bottom <= window.innerHeight + edge)) {
+					this.moveWindow(y < previous ? -1 : 1);
+				} else if(this.hasOlder && !this.visibleStart && y < previous && y <= edge && !this.historyError && !this.noOlderMatches) {
+					this.showOlder();
+				} else {
+					this.syncScrollPosition();
 				}
 			},
+			syncScrollPosition: function() {
+				this._lastScrollY = window.pageYOffset;
+				if(this.scroll_paused && !this.manual_paused && !this._scrollbarDrag &&
+					this.visibleEnd === this.rowCount && this.is_near_bottom()) {
+					this.resume_autoscroll();
+					return;
+				}
+				this._savedAnchor = this.paused ? this.scrollAnchor() : null;
+				this.checkHistoryGaps();
+			},
 			is_near_bottom: function() {
-				let doc = document.documentElement;
-				let body = document.body;
-				let messagebox = document.getElementById("messagebox");
-				let scrollTop;
-				if(window.pageYOffset !== undefined) {
-					scrollTop = window.pageYOffset;
-				} else if(doc && typeof doc.scrollTop === 'number') {
-					scrollTop = doc.scrollTop;
-				} else if(body && typeof body.scrollTop === 'number') {
-					scrollTop = body.scrollTop;
-				} else {
-					scrollTop = 0;
-				}
-				let viewportHeight = window.innerHeight || (doc && typeof doc.clientHeight === 'number' ? doc.clientHeight : 0);
-				if(!viewportHeight && body && typeof body.clientHeight === 'number') {
-					viewportHeight = body.clientHeight;
-				}
-				let scrollHeight = 0;
-				if(doc && typeof doc.scrollHeight === 'number') {
-					scrollHeight = Math.max(scrollHeight, doc.scrollHeight);
-				}
-				if(body && typeof body.scrollHeight === 'number') {
-					scrollHeight = Math.max(scrollHeight, body.scrollHeight);
-				}
-				if(messagebox && typeof messagebox.scrollHeight === 'number') {
-					scrollHeight = Math.max(scrollHeight, messagebox.scrollHeight);
-				}
-				return (scrollHeight - (scrollTop + viewportHeight)) <= 12;
+				return document.documentElement.scrollHeight - (window.pageYOffset + window.innerHeight) <= 12;
 			// RS Add End
 			},
 			//Create a new tab (stupid lack of classes in ES5...)
@@ -1019,6 +1317,7 @@ function start_vue() {
 					active: false
 				});
 				this.switchtab(this.tabs[this.tabs.length - 1]);
+				this.save_tabs();
 			},
 			//Rename an existing tab
 			renametab: function() {
@@ -1031,6 +1330,7 @@ function start_vue() {
 					return;
 				}
 				tabtorename.name = newname;
+				this.save_tabs();
 			},
 			//Delete the currently active tab
 			deltab: function(tab) {
@@ -1040,8 +1340,11 @@ function start_vue() {
 				if(tab.immutable) {
 					return;
 				}
-				this.switchtab(this.tabs[0]);
-				this.tabs.splice(this.tabs.indexOf(tab), 1);
+				const index = this.tabs.indexOf(tab);
+				if(index <= 0) return;
+				if(tab === this.active_tab) this.switchtab(this.tabs[0]);
+				this.tabs.splice(index, 1);
+				this.save_tabs();
 			},
 			movetab: function(tab, shift) {
 				if(!tab || tab.immutable) {
@@ -1049,7 +1352,9 @@ function start_vue() {
 				}
 				let at = this.tabs.indexOf(tab);
 				let to = at + shift;
+				if(at <= 0 || to <= 0 || to >= this.tabs.length) return;
 				this.tabs.splice(to, 0, this.tabs.splice(at, 1)[0]);
+				this.save_tabs();
 			},
 			tab_unread_count: function(tab) {
 				let unreads = 0;
@@ -1075,18 +1380,20 @@ function start_vue() {
 			},
 			// RS Add: Reset and load chat log (Lira, September 2025)
 			reset_chat_log: function() {
+				this._sampled = false;
+				this.rowHeights = markRaw(new Map());
 				this.messages.splice(0);
-				this.shown_messages.splice(0);
 				this.archived_messages.splice(0);
-				this.unshown_messages = 0;
-				this.pending_archived = [];
-				vchat_state.lastId = 0;
-				this.ensure_archived_dom();
-				if(this.archived_dom) {
-					while(this.archived_dom.firstChild) {
-						this.archived_dom.removeChild(this.archived_dom.firstChild);
-					}
-				}
+				this.filteredArchive.splice(0);
+				this.windowEnd = null;
+				this.beforeId = '';
+				this.olderCount = 0;
+				this.historyPages.clear();
+				clearTimeout(this._seekTimer);
+				this.noOlderMatches = false;
+				this.hasOlder = false;
+				this.historyError = '';
+				this.unread_messages = {};
 			},
 			attempt_archive: function() {
 				let wiggle = 20; //Wiggle room to prevent hysterisis effects. Slice off 20 at a time.
@@ -1104,172 +1411,276 @@ function start_vue() {
 				*/
 			},
 			// RS Add Start: Enhanced history support (Lira, September 2025)
-			append_archived_messages: function(messages, skipQueue) {
-				if(!Array.isArray(messages) || !messages.length)
-					return;
-
-				this.ensure_archived_dom();
-				if(!this.archived_dom) {
-					for(let i = 0; i < messages.length; i++) {
-						this.pending_archived.push(messages[i]);
-					}
-					return;
-				}
-
-				for(let i = 0; i < messages.length; i++) {
-					let msg = messages[i];
-					if(!msg || typeof msg !== 'object')
-						continue;
-
-					let wrapper = document.createElement('div');
-					wrapper.className = 'archived-message';
-					if(wrapper.dataset)
-						wrapper.dataset.category = msg.category || '';
-					else
-						wrapper.setAttribute('data-category', msg.category || '');
-					let contentSpan = document.createElement('span');
-					contentSpan.innerHTML = typeof msg.content === 'string' ? msg.content : '';
-					wrapper.appendChild(contentSpan);
-
-					if(msg.repeats && msg.repeats > 1) {
-						let repeat = document.createElement('span');
-						repeat.className = 'ui grey circular label';
-						repeat.textContent = 'x' + msg.repeats;
-						wrapper.appendChild(repeat);
-					}
-
-					this.archived_dom.appendChild(wrapper);
-				}
-
-				if(!skipQueue)
-					this.update_archived_filter(this.current_categories);
-			},
-			flush_pending_archived: function() {
-				if(!this.pending_archived.length)
-					return;
-
-				let queued = this.pending_archived.slice();
-				this.pending_archived = [];
-				this.append_archived_messages(queued, true);
-				this.update_archived_filter(this.current_categories);
-			},
-			ensure_archived_dom: function() {
-				if(!this.archived_dom) {
-					this.archived_dom = this.$refs.archivedMessages || null;
+			append_archived_messages: function(messages) {
+				if(this.current_categories.length) {
+					this.filteredArchive.push(...this.apply_filter(messages, this.current_categories));
 				}
 			},
 			update_archived_filter: function(categories) {
-				this.ensure_archived_dom();
-				if(!this.archived_dom)
-					return;
-
-				let activeCategories = Array.isArray(categories) ? categories : this.current_categories;
-				let showAll = !(activeCategories && activeCategories.length);
-				let children = this.archived_dom.children;
-				if(!children)
-					return;
-
-				for(let i = 0; i < children.length; i++) {
-					let node = children[i];
-					if(!node)
-						continue;
-					let nodeCategory = '';
-					if(node.dataset && typeof node.dataset.category === 'string') {
-						nodeCategory = node.dataset.category;
-					} else if(typeof node.getAttribute === 'function') {
-						nodeCategory = node.getAttribute('data-category') || '';
+				for(const [offset, page] of this.historyPages) {
+					this.historyPages.set(offset, {rows: page.rows, shown: this.apply_filter(page.rows, categories)});
+				}
+				//Clean up the array
+				this.filteredArchive = shallowReactive(categories.length
+					? this.apply_filter(this.archived_messages, categories) : []); // RS Add: Archived message support (Lira, September 2025)
+			},
+			scrollAnchor: function() {
+				const top = document.getElementById('topmenu').offsetHeight;
+				const rows = this._messageRows.children;
+				let first = 0;
+				let end = rows.length;
+				while(first < end) {
+					const mid = Math.floor((first + end) / 2);
+					if(rows[mid].getBoundingClientRect().bottom <= top) first = mid + 1;
+					else end = mid;
+				}
+				for(let i = first; i < rows.length; i++) {
+					const row = rows[i];
+					const bounds = row.getBoundingClientRect();
+					if(bounds.top >= window.innerHeight) break;
+					if(!row.hasAttribute('data-vchat-id')) continue;
+					let index = this.visibleStart + i;
+					if(this.visibleStart < this.historyIndex.length) {
+						for(const gap of this._messageRows.querySelectorAll('[data-gap-size]')) {
+							if(gap.getBoundingClientRect().top >= bounds.top) break;
+							index += Number(gap.dataset.gapSize) - 1;
+						}
 					}
-					let shouldShow = showAll || (activeCategories && activeCategories.indexOf(nodeCategory) !== -1);
-					node.style.display = shouldShow ? '' : 'none';
+					return {row, index, top: bounds.top};
 				}
 			},
-			on_round_overview_updated: function(roundId) {
-				let normalized = typeof roundId === 'string' ? roundId : '';
-				if(!normalized && this.round_overview && Array.isArray(this.round_overview.options)) {
-					let currentOption = this.round_overview.options.find(function(option) {
-						return option && option.isCurrent;
-					});
-					if(currentOption && currentOption.id) {
-						normalized = currentOption.id;
+			scrollPosition: function() {
+				const range = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+				return Math.min(1, Math.max(0, window.pageYOffset / range));
+			},
+			seekWindow: async function(anchor) {
+				const drag = this._scrollbarDrag;
+				if(drag && anchor) {
+					await this.$nextTick();
+					if(this._scrollbarDrag !== drag || this.editing) return;
+					if(anchor.row.isConnected) {
+						this.measureRows();
+						const shift = anchor.row.getBoundingClientRect().top - anchor.top;
+						this.anchorDrag(drag, this._messageRows.getBoundingClientRect(), shift);
 					}
 				}
-
-				if(this.active_round_id !== normalized) {
-					this.active_round_id = normalized;
-					this.load_current_round_history();
-				} else if(!this.messages.length && !this.archived_messages.length) {
-					this.load_current_round_history();
+				const position = this.scrollPosition();
+				const count = drag ? Math.min(drag.count, this.rowCount) : this.rowCount;
+				if(!count) return;
+				const index = this.rowLayout.index;
+				const total = index.before(count);
+				let pixel = position * total;
+				if(drag && drag.position > 0 && drag.position < 1) {
+					pixel = position < drag.position ? drag.pixel * position / drag.position
+						: total - (total - drag.pixel) * (1 - position) / (1 - drag.position);
+				}
+				const target = index.locate(pixel, count);
+				const top = index.before(target);
+				const fraction = (pixel - top) / (index.before(target + 1) - top);
+				const step = Math.floor(this.showingnum / 2);
+				const start = Math.floor((target - position * (this.windowSize - step)) / step) * step;
+				const end = Math.min(count, Math.max(this.windowSize, start + this.windowSize));
+				const refresh = this.visibleEnd !== end || anchor !== undefined;
+				this.windowEnd = end;
+				await this.$nextTick();
+				if(!this.paused || this.editing || this._scrollbarDrag !== drag || this.visibleEnd !== end) return;
+				if(refresh) this.measureRows();
+				const measured = index.before(target);
+				const point = measured + fraction * (index.before(target + 1) - measured);
+				if(drag) {
+					drag.position = position;
+					drag.pixel = point;
+					const offset = point - index.before(this.visibleStart);
+					this._messageRows.style.top = drag.origin + position * drag.height - window.pageYOffset - offset + 'px';
+					this.checkHistoryGaps();
+					return;
+				}
+				const range = document.documentElement.scrollHeight - window.innerHeight;
+				window.scrollTo(0, position * range + point - position * index.before(count));
+				this.syncScrollPosition();
+			},
+			alignScrollAnchor: function(anchor) {
+				const shift = anchor.row.getBoundingClientRect().top - anchor.top;
+				if(Math.abs(shift) >= 0.5) window.scrollBy(0, shift);
+			},
+			restoreAnchor: async function(anchor) {
+				await this.$nextTick();
+				if(this.editing || this._scrollbarDrag) return;
+				if(this.paused && anchor && anchor.row.isConnected) {
+					this.alignScrollAnchor(anchor);
+				}
+				this.syncScrollPosition();
+			},
+			moveWindow: function(direction) {
+				if(this._suppress_scroll_update || this.editing) return;
+				this.scroll_paused = true;
+				this.update_pause_state();
+				const anchor = window.pageYOffset > 0 && this.scrollAnchor();
+				if(!anchor) {
+					this.seekWindow();
+					return;
+				}
+				const bounds = this._messageRows.getBoundingClientRect();
+				const distance = direction < 0 ? bounds.top : window.innerHeight - bounds.bottom;
+				const step = Math.floor(this.showingnum / 2) + Math.max(0, Math.ceil(distance / this.rowHeight));
+				const end = this.visibleEnd + direction * step;
+				this.windowEnd = Math.min(this.rowCount, Math.max(this.windowSize, end));
+				this.restoreAnchor(anchor);
+			},
+			checkHistoryGaps: function() {
+				clearTimeout(this._seekTimer);
+				if(!this.olderCount || this.visibleStart >= this.historyIndex.length || this.pending_main_request_id ||
+					this.historyError || this.noOlderMatches || this.editing || window.innerHeight <= 1) return;
+				const margin = this.paused && !this.current_categories.length ? 150 : 0;
+				const top = document.getElementById('topmenu').offsetHeight;
+				let target;
+				let best = -margin;
+				for(const gap of this._messageRows.querySelectorAll('[data-history-offset]')) {
+					const box = gap.getBoundingClientRect();
+					const overlap = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, top);
+					if(overlap > best) {
+						target = Number(gap.dataset.historyOffset);
+						best = overlap;
+					}
+				}
+				if(target === undefined) return;
+				const delay = Math.max(60, (this._nextHistoryRead || 0) - Date.now());
+				this._seekTimer = setTimeout(() => this.loadHistoryPage(target), delay);
+			},
+			loadHistoryPage: function(offset) {
+				if(this.pending_main_request_id || this.editing || this.historyPages.has(offset)) return;
+				this._nextHistoryRead = Date.now() + 350;
+				this.request_main_history(this.active_round_id, this.beforeId, offset);
+			},
+			showOlder: function() {
+				if(this.hasOlder && !this.pending_main_request_id) {
+					this.scroll_paused = true;
+					this.update_pause_state();
+					this.request_main_history(this.active_round_id, this.beforeId);
 				}
 			},
-			load_current_round_history: function() {
-				let target = this.active_round_id || '';
-				this.request_main_history(target);
+			startSession: function() {
+				if(this.main_request_counter) this.reset_chat_log();
+				clearTimeout(this._overviewTimer);
+				clearTimeout(this._exportTimer);
+				this.pending_chatlog_exports = {};
+				clearTimeout(this._nextTransfer);
+				this.autolog.running = false;
+				this.autolog.pendingRequestId = '';
+				this.autolog.current = null;
+				this.autolog.status = '';
+				this.autolog.error = '';
+				this.autolog.lastFilename = '';
+				this.active_round_id = '';
+				this.round_overview.loaded = false;
+				this.round_overview.loading = false;
+				this.round_overview.requestId = '';
+				this.editing = false;
+				this.resume_autoscroll();
+				this.round_overview.options = [];
+				this.close_history_viewer();
+				this.close_round_selector();
+				this.request_main_history('', '');
 			},
-			request_main_history: function(roundId) {
-				let target = typeof roundId === 'string' ? roundId : '';
-				this.pending_main_round_id = target || (this.round_overview && this.round_overview.currentRoundId) || '';
+			request_main_history: function(roundId, beforeId, offset) {
+				this.pending_main_round_id = roundId;
+				this._pendingOffset = offset;
 				// RS Add Start: Prevent chat clear (Lira, January 2026)
 				this.main_request_counter += 1;
 				let requestId = 'main-' + this.main_request_counter + '-' + Date.now();
 				this.pending_main_request_id = requestId;
 				// RS Add End
-				try {
-					const payload = {
-						round_id: target,
-						source: 'main',
-						request_id: requestId // RS Add: Prevent chat clear (Lira, January 2026)
-					};
-					push_Topic("request_history&param[data]=" + encodeURIComponent(JSON.stringify(payload)));
-				} catch (err) {
-					console.error(err);
-					this.pending_main_round_id = '';
+				this.historyBusy = !!beforeId;
+				this.noOlderMatches = !!beforeId && (this.noOlderMatches || !!this.historyError);
+				this.historyError = '';
+				clearTimeout(this._mainTimer);
+				this._mainTimer = setTimeout(() => {
+					if(this.pending_main_request_id !== requestId) return;
 					this.pending_main_request_id = ''; // RS Add Start: Prevent chat clear (Lira, January 2026)
+					this.historyBusy = false;
+					this.historyError = beforeId ? 'Could not load older messages. Try again.' : 'Could not restore chat. Please reload VChat.';
+				}, 15000);
+				if(!beforeId) {
+					// Send the showingnum back to byond
+					push_Topic('done_loading&param[request_id]=' + requestId + '&showingnum=' + this.showingnum);
+					return;
 				}
+				const payload = {
+					round_id: roundId,
+					source: 'main',
+					before_id: beforeId,
+					offset,
+					request_id: requestId // RS Add: Prevent chat clear (Lira, January 2026)
+				};
+				push_Topic("request_history&request_id=" + requestId + "&param[data]=" + encodeURIComponent(JSON.stringify(payload)));
 			},
 			load_main_history: function(event) {
 				// RS Edit Start: Prevent chat clear (Lira, January 2026)
-				let entries = Array.isArray(event.messages) ? event.messages : null;
-				if(!entries) {
+				const entries = event.messages;
+				if(!Array.isArray(entries)) {
 					this.internal_message("Unable to load chat history.");
 					return;
 				}
 				// RS Edit End
-				let resolvedRound = this.resolve_event_round(event);
-				this.last_loaded_round_id = resolvedRound || '';
+				const initial = !this.pending_main_round_id;
+				this.active_round_id = this.resolve_event_round(event);
+				const batch = entries.map(entry => this.prepareMessage(entry.content, entry.worldtime));
+				if(this._pendingOffset !== undefined) {
+					this.cacheHistoryPage(this._pendingOffset, batch);
+					return;
+				}
+				this.beforeId = entries.length ? entries[0].cursor_id : '';
+				const count = Number(event.older_count);
+				this.olderCount = this.beforeId && Number.isSafeInteger(count) && count > 0 ? count : 0;
+				this.hasOlder = !!event.has_older && !this.olderCount;
+				heightIndex = null;
+				if(initial) {
+					const recent = this.archived_messages.concat(this.messages);
+					this.archived_messages.splice(0);
+					this.filteredArchive.splice(0);
+					this.messages.splice(0);
+					batch.forEach(message => this.insertMessage(message));
+					recent.forEach(message => this.insertMessage(message));
+					this.resetWindowToLatest();
+					return;
+				}
 
-				this.reset_chat_log();
-
-				let startIndex = Math.max(entries.length - this.showingnum, 0);
-				let archivedBatch = [];
-				for(let i = 0; i < entries.length; i++) {
-					let entry = entries[i];
-					if(!entry || typeof entry !== 'object')
-						continue;
-
-					let content = typeof entry.content === 'string' ? entry.content : '';
-					let messageObj = {
-						time: entry.worldtime || 0,
-						category: this.get_category(content),
-						content: content,
-						repeats: 1
-					};
-					messageObj.id = ++vchat_state.lastId;
-
-					if(i < startIndex) {
-						this.archived_messages.push(messageObj);
-						archivedBatch.push(messageObj);
-					} else {
-						this.messages.push(messageObj);
+				const matching = this.apply_filter(batch, this.current_categories);
+				this.noOlderMatches = !matching.length && this.hasOlder;
+				const anchor = this.scrollAnchor();
+				this.archived_messages.unshift(...batch);
+				if(this.current_categories.length) this.filteredArchive.unshift(...matching);
+				if(this.paused) this.restoreAnchor(anchor);
+			},
+			cacheHistoryPage: function(offset, rows) {
+				if(rows.length !== Math.min(this.showingnum, this.olderCount - offset)) {
+					this.historyError = 'Chat history changed. Reload VChat to refresh it.';
+					return;
+				}
+				const anchor = this.paused && (this.editing ? this._savedAnchor : this.scrollAnchor());
+				const shown = this.apply_filter(rows, this.current_categories);
+				const removed = rows.length - shown.length;
+				const drag = this._scrollbarDrag;
+				if(removed && this.paused && (anchor || !drag)) {
+					const page = this.historyIndex.pages.find(entry => entry.offset === offset);
+					const center = this.rowLayout.index.locate(window.pageYOffset + window.innerHeight / 2, this.rowCount);
+					const target = anchor ? anchor.index : center;
+					const shift = Math.min(removed, Math.max(0, target - page.start));
+					if(this.editing && anchor) anchor.index -= shift;
+					if(this.windowEnd !== null) this.windowEnd = Math.max(this.windowSize, this.visibleEnd - shift);
+					if(!anchor && !this.editing && shift) window.scrollBy(0, -shift * this.rowHeight);
+				}
+				this.historyPages.set(offset, {rows, shown});
+				this.noOlderMatches = !shown.length;
+				if(drag) {
+					if(removed) {
+						drag.count -= removed;
+						drag.position = 0;
 					}
-				}
-
-				if(archivedBatch.length) {
-					this.append_archived_messages(archivedBatch, true);
-				}
-
-				this.apply_filter(this.current_categories);
-				this.resume_autoscroll();
-				this.pending_main_round_id = '';
+					this.seekWindow(anchor || null);
+				} else if(!this.paused) this.schedule_autoscroll();
+				else if(!anchor && !removed) this.seekWindow();
+				else this.restoreAnchor(anchor);
 			},
 			resolve_event_round: function(event) {
 				if(event.use_all_rounds === true || event.use_all_rounds === 'true' || event.use_all_rounds === 1)
@@ -1281,78 +1692,86 @@ function start_vue() {
 				return '';
 			},
 			// RS Add End
-			apply_filter: function(cat_array) {
-				//Clean up the array
-				this.shown_messages.splice(0);
-				this.unshown_messages = 0;
-				this.update_archived_filter(cat_array); // RS Add: Archived message support (Lira, September 2025)
-
+			apply_filter: function(messages, categories) {
+				if(!categories.length) return messages;
 				//For each message, try to find it's category in the categories we're showing
-				this.messages.forEach( function(msg){
-					if(cat_array.indexOf(msg.category) > -1) { //Returns the position in the array, and -1 for not found
-						this.shown_messages.push(msg);
-					}
-				}, this);
+				return messages.filter(msg => categories.indexOf(msg.category) > -1); //Returns the position in the array, and -1 for not found
 			},
-			//Push a new message into our array
-			add_message: function(message) {
+			prepareMessage: function(content, time) {
 				//IE doesn't support the 'class' syntactic sugar so we're left making our own object.
-				let newmessage = {
-					time: message.time,
-					category: "error",
-					content: message.message,
-					repeats: 1
-				};
-
+				const raw = typeof content === 'string' ? content : '';
 				//Get a category
-				newmessage.category = this.get_category(newmessage.content);
-
+				const category = this.get_category(raw);
+				content = this.linkify(raw);
 				//Put it in unsorted blocks
-				if (newmessage.category == "vc_unsorted") {
-					newmessage.content = "<span class='unsorted'>" + newmessage.content + "</span>";
-				}
-
+				if(category === 'vc_unsorted') content = "<span class='unsorted'>" + content + "</span>";
+				return {time: time || 0, category, content, raw, repeats: 1, id: ++vchat_state.lastId};
+			},
+			linkify: function(content) {
+				if(!/https?:\/\//i.test(content)) return content;
+				const doc = domparser.parseFromString(content, 'text/html');
+				const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+				const nodes = [];
+				while(walker.nextNode()) nodes.push(walker.currentNode);
+				const url = /(\b(https?):\/\/[-A-Z0-9+&@#/%?=~_|!:,.;]*[-A-Z0-9+&@#/%=~_|])/img; //Honestly good luck with this regex ~Gear
+				nodes.forEach(node => {
+					if(node.parentElement.closest('a,style,script,textarea')) return;
+					const text = node.nodeValue;
+					let offset = 0;
+					text.replace(url, (link, match, protocol, index) => {
+						const anchor = doc.createElement('a');
+						anchor.href = link;
+						anchor.textContent = link;
+						node.before(text.slice(offset, index), anchor);
+						offset = index + link.length;
+						return link;
+					});
+					if(offset) node.nodeValue = text.slice(offset);
+				});
+				return doc.body.innerHTML;
+			},
+			insertMessage: function(newmessage) {
 				//Try to crush it with one of the last few
-				if(this.crushing) {
-					let crushwith = this.messages.slice(-(this.crushing));
-					for (let i = crushwith.length - 1; i >= 0; i--) {
-						let oldmessage = crushwith[i];
-						if(oldmessage.content == newmessage.content) {
+				if(this.crushing && !newmessage.internal) {
+					const start = Math.max(0, this.messages.length - this.crushing);
+					for(let i = this.messages.length - 1; i >= start; i--) {
+						const oldmessage = this.messages[i];
+						if(oldmessage.raw === newmessage.raw && !oldmessage.internal) {
 							newmessage.repeats += oldmessage.repeats;
-							this.messages.splice(this.messages.indexOf(oldmessage), 1);
+							const height = this.rowHeights.get(oldmessage.id);
+							if(height) this.rowHeights.set(newmessage.id, height);
+							this.rowHeights.delete(oldmessage.id);
+							this.messages.splice(i, 1);
 						}
 					}
 				}
-
-				newmessage.content = newmessage.content.replace(
-					/(\b(https?):\/\/[-A-Z0-9+&@#/%?=~_|!:,.;]*[-A-Z0-9+&@#/%=~_|])/img, //Honestly good luck with this regex ~Gear
-					'<a href="$1">$1</a>');
-
-				//Unread indicator and insertion into current tab shown messages if sensible
-				if(this.current_categories.length && (this.current_categories.indexOf(newmessage.category) < 0)) { //Not in the current categories
-					if (isNaN(this.unread_messages[newmessage.category])) {
-						this.unread_messages[newmessage.category] = 0;
-					}
-					this.unread_messages[newmessage.category] += 1;
-				} else if(this.current_categories.length) { //Is in the current categories
-					this.shown_messages.push(newmessage);
+				if(this.paused && this.windowEnd === null && this.rowCount >= this.windowSize) {
+					this.windowEnd = this.rowCount;
 				}
-
 				//Append to vue's messages
-				newmessage.id = ++vchat_state.lastId;
-				this.attempt_archive();
 				this.messages.push(newmessage);
-				this.schedule_autoscroll(); // RS Add: Vue 3 Migration (Lira, January 2026)
+				this.attempt_archive();
+			},
+			//Push a new message into our array
+			add_message: function(message) {
+				const newmessage = this.prepareMessage(message.message, message.time);
+				this.insertMessage(newmessage);
+				//Unread indicator and insertion into current tab shown messages if sensible
+				if(this.current_categories.length && this.current_categories.indexOf(newmessage.category) < 0) { //Not in the current categories
+					this.unread_messages[newmessage.category] = (this.unread_messages[newmessage.category] || 0) + 1;
+				} else { //Is in the current categories
+					this.schedule_autoscroll(); // RS Add: Vue 3 Migration (Lira, January 2026)
+				}
 			},
 			//Push an internally generated message into our array
 			internal_message: function(message) {
-				let newmessage = {
-					time: this.messages.length ? this.messages.slice(-1).time+1 : 0,
+				const last = this.messages[this.messages.length - 1];
+				this.insertMessage({
+					time: last ? last.time + 1 : 0,
 					category: "vc_system",
-					content: "<span class='notice'>[VChat Internal] " + message + "</span>"
-				};
-				newmessage.id = ++vchat_state.lastId;
-				this.messages.push(newmessage);
+					content: "<span class='notice'>[VChat Internal] " + message + "</span>",
+					internal: true, repeats: 1, id: ++vchat_state.lastId
+				});
 				this.schedule_autoscroll(); // RS Add: Vue 3 Migration (Lira, January 2026)
 			},
 			// RS Edit: Updated for new features (Lira, September 2025)
@@ -1381,8 +1800,8 @@ function start_vue() {
 				}
 			},
 			click_message: function(event) {
-				let ele = event.target;
-				if(ele.tagName === "A") {
+				let ele = event.target.closest("a[href]");
+				if(ele) {
 					event.stopPropagation();
 					event.preventDefault ? event.preventDefault() : (event.returnValue = false); //The second one is the weird IE method.
 
@@ -1402,6 +1821,7 @@ function start_vue() {
 					return;
 				}
 
+				if(!/<span\b/i.test(message)) return "vc_unsorted";
 				let doc = domparser.parseFromString(message, 'text/html');
 				let evaluating = doc.querySelector('span');
 
@@ -1418,7 +1838,7 @@ function start_vue() {
 			},
 			// RS Add Start: Logging Enhancements (Lira, June 2026)
 			start_autolog_download: function() {
-				if(this.autolog.running) {
+				if(this.autolog.running || Object.keys(this.pending_chatlog_exports).length) {
 					return;
 				}
 				if(!storage_system) {
@@ -1481,23 +1901,32 @@ function start_vue() {
 				this.autolog.status = "Downloading " + (option.startDisplay || option.id) + "...";
 				this.autolog.error = '';
 
+				this.watchTransfer(requestId);
 				if(!requestChatlogSave('', [], option.id, requestId, true)) {
+					clearTimeout(this._exportTimer);
 					this.autolog.failed += 1;
 					this.autolog.error = "Unable to request export for " + option.id + ".";
 					this.autolog.pendingRequestId = '';
 					this.autolog.current = null;
-					setTimeout(this.start_next_autolog_export.bind(this), 500);
+					this._nextTransfer = setTimeout(this.start_next_autolog_export.bind(this), 500);
 				}
+			},
+			savedRoundStatus: function(count) {
+				return "Marked " + count + (count === 1 ? " round" : " rounds") + " as saved.";
 			},
 			finish_autolog_batch: function() {
 				this.autolog.running = false;
 				this.autolog.current = null;
 				this.autolog.pendingRequestId = '';
+				this.autolog.status = this.savedRoundStatus(this.autolog.completed);
 				if(this.autolog.failed) {
-					this.autolog.status = "Downloaded " + this.autolog.completed + " round(s); " + this.autolog.failed + " failed.";
-				} else {
-					this.autolog.status = "Downloaded " + this.autolog.completed + " round(s).";
+					this.autolog.status += " " + this.autolog.failed + " failed.";
 				}
+			},
+			watchTransfer: function(requestId) {
+				this._exportTimer = setTimeout(() => {
+					this.receive_chatlog_export_result({request_id: requestId, ok: false, error: 'Transfer timed out. Please retry.'});
+				}, 120000);
 			},
 			receive_chatlog_export_result: function(event) {
 				if(!event || typeof event !== 'object') {
@@ -1510,22 +1939,25 @@ function start_vue() {
 
 				let ok = event.ok === true || event.ok === 'true' || event.ok === 1 || event.ok === '1';
 				let pendingChatlog = this.pending_chatlog_exports ? this.pending_chatlog_exports[requestId] : null;
+				const filename = typeof event.filename === 'string' ? event.filename : '';
 				if(pendingChatlog) {
+					clearTimeout(this._exportTimer);
 					delete this.pending_chatlog_exports[requestId];
-					if(ok && pendingChatlog.option) {
-						let filename = typeof event.filename === 'string' ? event.filename : '';
-						this.mark_round_saved(pendingChatlog.option, filename);
+					this.autolog.error = ok ? '' : event.error || 'Unable to export round.';
+					this.autolog.status = ok ? 'Transfer requested.' : '';
+					this.autolog.lastFilename = filename;
+					if(ok && pendingChatlog.rounds.length) {
+						this.markRoundsSaved(pendingChatlog.rounds, filename);
+						this.autolog.status = this.savedRoundStatus(pendingChatlog.rounds.length);
 					}
 					return;
 				}
 
-				if(requestId !== this.autolog.pendingRequestId) {
-					return;
-				}
+				if(requestId !== this.autolog.pendingRequestId) return;
+				clearTimeout(this._exportTimer);
 				let current = this.autolog.current;
 				if(ok && current) {
-					let filename = typeof event.filename === 'string' ? event.filename : '';
-					this.mark_round_saved(current, filename);
+					this.markRoundsSaved([current], filename);
 					this.autolog.completed += 1;
 					this.autolog.lastFilename = filename;
 					this.autolog.error = '';
@@ -1536,7 +1968,7 @@ function start_vue() {
 
 				this.autolog.current = null;
 				this.autolog.pendingRequestId = '';
-				setTimeout(this.start_next_autolog_export.bind(this), 750);
+				this._nextTransfer = setTimeout(this.start_next_autolog_export.bind(this), event.retryAfter || 750);
 			},
 			// RS Add End
 			save_chatlog: function() {
@@ -1585,19 +2017,9 @@ function start_vue() {
 			},
 			// Process the server's saved round list and refresh selectors
 			receive_round_list: function(event) {
+				if(!event || !event.request_id || event.request_id !== this.round_overview.requestId) return;
+				this.round_overview.requestId = '';
 				this.round_overview.loading = false;
-				if(!event || typeof event !== 'object') {
-					this.round_overview.error = 'Unable to load saved rounds.';
-					if(this.round_selector.visible) {
-						this.round_selector.loading = false;
-						this.round_selector.error = this.round_overview.error;
-					}
-					if(this.history_viewer.visible) {
-						this.history_viewer.roundsLoading = false;
-					}
-					return;
-				}
-
 				let totalMessages = 0;
 				if(typeof event.total_messages === 'number') {
 					totalMessages = event.total_messages;
@@ -1643,8 +2065,8 @@ function start_vue() {
 				this.round_overview.totalMessages = totalMessages;
 				this.round_overview.currentRoundId = typeof event.current_round_id === 'string' ? event.current_round_id : '';
 				this.round_overview.error = typeof event.error === 'string' ? event.error : '';
-				this.round_overview.loaded = true;
-				this.on_round_overview_updated(this.round_overview.currentRoundId);
+				this.round_overview.loaded = !this.round_overview.error;
+				clearTimeout(this._overviewTimer);
 
 				if(this.round_selector.visible) {
 					this.round_selector.loading = false;
@@ -1667,9 +2089,15 @@ function start_vue() {
 			},
 			// Request an updated list of rounds the client can browse/export
 			request_round_overview: function() {
+				if(this.round_overview.loading) return;
 				this.round_overview.loading = true;
+				const requestId = 'overview-' + (++this.main_request_counter) + '-' + Date.now();
+				this.round_overview.requestId = requestId;
+				this._overviewTimer = setTimeout(() => {
+					this.receive_round_list({request_id: requestId, error: 'Unable to load saved rounds. Please try again.'});
+				}, 15000);
 				this.round_overview.error = '';
-				push_Topic("request_rounds");
+				push_Topic("request_rounds&request_id=" + requestId);
 			},
 			// Show the history viewer dialog and kick off initial data loads
 			open_history_viewer: function() {
@@ -1684,14 +2112,16 @@ function start_vue() {
 				this.history_viewer.roundId = '';
 				this.history_viewer.requestedRound = '';
 				this.history_viewer.messageCount = 0;
-				this.history_viewer.roundsLoading = true;
+				this.history_viewer.roundsLoading = !this.round_overview.loaded;
 				this.history_viewer.resolvedRoundId = '';
 
-				this.request_round_overview();
+				if(!this.round_overview.loaded) this.request_round_overview();
 				this.request_round_history('', 'viewer');
 			},
 			// Hide the history viewer and reset its state
 			close_history_viewer: function() {
+				clearTimeout(this._viewerTimer);
+				this.history_viewer.requestId = '';
 				this.history_viewer.visible = false;
 				this.history_viewer.loading = false;
 				this.history_viewer.error = '';
@@ -1713,119 +2143,84 @@ function start_vue() {
 				this.request_round_history(selected, 'viewer');
 			},
 			// Ask the server for chat messages tied to a specific round or all rounds
-			request_round_history: function(roundId, source) {
-				let requestSource = typeof source === 'string' ? source : 'viewer';
-				let targetRound = typeof roundId === 'string' ? roundId : '';
-
-				if(requestSource === 'viewer') {
-					this.history_viewer.loading = true;
-					this.history_viewer.error = '';
-					this.history_viewer.messages = [];
-					this.history_viewer.messageCount = 0;
-					this.history_viewer.requestedRound = targetRound;
+			request_round_history: function(roundId, source, direction) {
+				const viewer = this.history_viewer;
+				const targetRound = typeof roundId === 'string' ? roundId : '';
+				const requestId = 'viewer-' + (++this.main_request_counter) + '-' + Date.now();
+				const payload = {round_id: targetRound, source, request_id: requestId};
+				if(direction && viewer.messages.length) {
+					if(direction < 0) payload.before_id = viewer.messages[0].cursor;
+					else payload.after_id = viewer.messages[viewer.messages.length - 1].cursor;
+				} else {
+					viewer.messages = [];
+					viewer.messageCount = 0;
+					viewer.hasOlder = viewer.hasNewer = false;
 				}
-
-				try {
-					const payload = {
-						round_id: targetRound,
-						source: requestSource
-					};
-					push_Topic("request_history&param[data]=" + encodeURIComponent(JSON.stringify(payload)));
-				} catch (err) {
-					console.error(err);
-					if(requestSource === 'viewer') {
-						this.history_viewer.loading = false;
-						this.history_viewer.error = 'Unable to request round history.';
-					}
+				viewer.requestedRound = targetRound;
+				viewer.requestId = requestId;
+				viewer.loading = true;
+				viewer.error = '';
+				clearTimeout(this._viewerTimer);
+				this._viewerTimer = setTimeout(() => {
+					if(viewer.requestId !== requestId) return;
+					viewer.requestId = '';
+					viewer.loading = false;
+					viewer.error = 'History request timed out. Please retry.';
+				}, 15000);
+				push_Topic("request_history&request_id=" + requestId + "&param[data]=" + encodeURIComponent(JSON.stringify(payload)));
+			},
+			retryNotice: function(event) {
+				const requestId = event.request_id;
+				const error = 'Too many chat requests. Wait a few seconds and try again.';
+				if(event.action === 'save_chatlog') {
+					this.receive_chatlog_export_result({request_id: requestId, ok: false, error, retryAfter: 3100});
+				} else if(event.action === 'request_rounds') {
+					this.receive_round_list({request_id: requestId, error});
+				} else if(event.action === 'request_history') {
+					const main = requestId === this.pending_main_request_id;
+					this.receive_round_history({request_id: requestId, source: main ? 'main' : 'viewer', round_id: this.active_round_id, error});
+				} else {
+					this.internal_message(error);
 				}
 			},
 			// Handle round history payloads and feed the viewer or main log
 			receive_round_history: function(event) {
-				if(!event || typeof event !== 'object') {
-					if(this.history_viewer.visible) {
-						this.history_viewer.loading = false;
-						this.history_viewer.error = 'Unable to load round history.';
-					}
-					return;
-				}
-
-				let source = typeof event.source === 'string' ? event.source : 'viewer';
-				if(source === 'main') {
+				if(!event || !event.request_id) return;
+				const normalizedResponse = this.resolve_event_round(event);
+				if(event.source === 'main') {
 					// RS Add Start: Prevent chat clear (Lira, January 2026)
-					let pendingId = this.pending_main_request_id;
-					let eventId = typeof event.request_id === 'string' ? event.request_id : '';
-					if(pendingId && eventId && eventId !== pendingId)
-						return;
- 					if(pendingId && !eventId) {
-						this.internal_message("History response missing request id; ignoring.");
-						return;
-					}
+					if(event.request_id !== this.pending_main_request_id) return;
+					if(this.pending_main_round_id && normalizedResponse !== this.pending_main_round_id) return;
 					// RS Add End
-					this.pending_main_round_id = '';
-					let resolved = this.resolve_event_round(event);
-					if(this.active_round_id && resolved && resolved !== this.active_round_id)
-						return;
-					if(event.error && typeof event.error === 'string' && event.error.length) {
-						this.pending_main_request_id = ''; // RS Add: Prevent chat clear (Lira, January 2026)
-						this.internal_message(event.error);
-						return;
-					}
+					clearTimeout(this._mainTimer);
+					this.historyBusy = false;
+					this.pending_main_request_id = ''; // RS Add: Prevent chat clear (Lira, January 2026)
 					// RS Add Start: Prevent chat clear (Lira, January 2026)
-					if(!Array.isArray(event.messages)) {
-						this.pending_main_request_id = '';
-						this.internal_message("Unable to load chat history.");
+					if(event.error || !Array.isArray(event.messages)) {
+						this.historyError = event.error || 'Unable to load chat history.';
 						return;
 					}
-					this.pending_main_request_id = '';
 					// RS Add End
 					this.load_main_history(event);
+					this.pending_main_round_id = '';
 					return;
 				}
 
-				if(!this.history_viewer.visible) {
+				const viewer = this.history_viewer;
+				if(!viewer.visible || event.source !== 'viewer' || event.request_id !== viewer.requestId) return;
+				const expected = viewer.requestedRound;
+				if(!event.error && normalizedResponse !== (expected || event.current_round_id)) return;
+				clearTimeout(this._viewerTimer);
+				viewer.requestId = '';
+				viewer.loading = false;
+				if(event.error || !Array.isArray(event.messages)) {
+					viewer.error = event.error || 'Unable to load chat history.';
 					return;
 				}
-
-				this.history_viewer.loading = false;
-
-				let responseRound = '';
-				if(event.use_all_rounds === true || event.use_all_rounds === 'true' || event.use_all_rounds === 1) {
-					responseRound = 'all';
-				} else if(typeof event.round_id === 'string' && event.round_id.length) {
-					responseRound = event.round_id;
-				}
-
-				let expected = this.history_viewer.requestedRound || '';
-				let normalizedResponse = responseRound;
-				if((!normalizedResponse || normalizedResponse === '') && typeof event.current_round_id === 'string' && event.current_round_id.length) {
-					normalizedResponse = event.current_round_id;
-				}
-
-				let matchesRequest = false;
-				if(expected === normalizedResponse) {
-					matchesRequest = true;
-				} else if(expected === '' && normalizedResponse) {
-					matchesRequest = true;
-				} else if(expected === '' && !normalizedResponse) {
-					matchesRequest = true;
-				} else if(expected === 'all' && normalizedResponse === 'all') {
-					matchesRequest = true;
-				}
-
-				if(!matchesRequest) {
-					return;
-				}
-
-				this.history_viewer.roundId = expected;
-				this.history_viewer.resolvedRoundId = normalizedResponse || '';
-
-				if(event.error && typeof event.error === 'string' && event.error.length) {
-					this.history_viewer.error = event.error;
-					this.history_viewer.messages = [];
-					this.history_viewer.messageCount = 0;
-					this.history_viewer.roundLabel = this.resolve_history_round_label(expected, normalizedResponse);
-					return;
-				}
+				viewer.hasOlder = !!event.has_older;
+				viewer.hasNewer = !!event.has_newer;
+				viewer.roundId = expected;
+				viewer.resolvedRoundId = normalizedResponse || '';
 
 				let historyMessages = [];
 				if(Array.isArray(event.messages)) {
@@ -1862,7 +2257,8 @@ function start_vue() {
 						}
 						return {
 							id: index + 1,
-							content: content,
+							cursor: entry.cursor_id,
+							content: self.linkify(content),
 							loggedAt: loggedAt,
 							worldtime: worldtime,
 							category: category
@@ -1881,6 +2277,9 @@ function start_vue() {
 				}
 
 					this.history_viewer.messages = historyMessages;
+					this.$nextTick(() => {
+						if(this.$refs.viewerContent) this.$refs.viewerContent.scrollTop = 0;
+					});
 					this.history_viewer.messageCount = messageCount;
 					this.history_viewer.roundLabel = this.resolve_history_round_label(expected, normalizedResponse);
 					this.history_viewer.error = '';
@@ -1954,23 +2353,16 @@ function start_vue() {
 				const filename = this.pending_chatlog.filename;
 				let exportRound = typeof roundId === 'string' ? roundId : '';
 				// RS Add Start: Logging support (Lira, June 2026)
-				let requestId = '';
-				let exportOption = null;
-				if(exportRound && exportRound !== 'all') {
-					exportOption = this.round_overview.options.find(function(option) {
-						return option && option.id === exportRound;
-					});
-					if(this.is_round_finished(exportOption)) {
-						this.chatlog_export_counter += 1;
-						requestId = "chatlog-" + this.chatlog_export_counter + "-" + Date.now();
-						this.pending_chatlog_exports[requestId] = {
-							option: exportOption
-						};
-					}
-				}
+				if(this.autolog.running || Object.keys(this.pending_chatlog_exports).length) return false;
+				const rounds = categories.length ? [] : this.get_completed_round_options().filter(
+					option => exportRound === 'all' || option.id === exportRound
+				);
+				const requestId = "chatlog-" + (++this.chatlog_export_counter) + "-" + Date.now();
+				this.pending_chatlog_exports[requestId] = {rounds};
 				// RS Add End
 
 				if(requestChatlogSave(filename, categories, exportRound, requestId, false)) { // RS Edit: Logging support (Lira, June 2026)
+					this.watchTransfer(requestId);
 					return true;
 				}
 				// RS Add: Logging support (Lira, June 2026)
@@ -1978,6 +2370,10 @@ function start_vue() {
 					delete this.pending_chatlog_exports[requestId];
 				}
 
+				if(this.olderCount || this.hasOlder || this.pending_main_request_id || this.historyError || (exportRound && exportRound !== this.active_round_id)) {
+					this.round_selector.error = 'Could not request a complete log. Please try again.';
+					return false;
+				}
 				let textToSave = "<html><head><style>"+this.ext_styles+"</style></head><body>";
 				const cats = categories;
 				let messagesToSave = this.archived_messages.concat(this.messages);
@@ -2031,6 +2427,14 @@ function start_vue() {
 		}
 	});
 
+	app.directive('chat-height', {
+		mounted(row, {instance}) {
+			instance._chatObserver?.observe(row);
+		},
+		beforeUnmount(row, {instance}) {
+			instance._chatObserver?.unobserve(row);
+		}
+	});
 	vueapp = app.mount('#app'); // RS Add: Vue 3 Migration (Lira, January 2026)
 }
 
@@ -2046,6 +2450,7 @@ function check_ping() {
 }
 
 //Send a 'ping' to byond
+// RS Edit: VChat Performance and History (Lira, December 2026)
 function send_latency_check() {
 	if(vchat_state.latency_sent)
 			return;
@@ -2054,8 +2459,8 @@ function send_latency_check() {
 	vueapp.latency = "?";
 	push_Topic("ping");
 	setTimeout(function() {
-		if(vchat_state.latency_ms == "?") {
-			vchat_state.latency_ms = 999;
+		if(vueapp.latency === "?") {
+			vueapp.latency = -1;
 		}
 	}, 1000); // 1 second to reply otherwise we mark it as bad
 	setTimeout(function() {
@@ -2106,11 +2511,6 @@ function system_message(message) {
 //This is the other direction of communication, to push a Topic message back
 function push_Topic(topic_uri) {
 	window.location = '?_src_=chat&proc=' + topic_uri; //Yes that's really how it works.
-}
-
-// Send the showingnum back to byond
-function push_Topic_showingnum(topic_num) {
-	window.location = '?_src_=chat&showingnum=' + topic_num;
 }
 
 //Tells byond client to focus the main map window.
@@ -2169,8 +2569,14 @@ function get_event(event) {
 
 		//The server doesn't know if we're loaded or not (we bail above if we're not, so we must be).
 		case 'availability':
-			push_Topic("done_loading");
+			vueapp.startSession(); // RS Edit: VChat Performance and History (Lira, December 2026)
 			break;
+
+		// RS Add Start: VChat Performance and History (Lira, December 2026)
+		case 'rate_limit':
+			vueapp.retryNotice(parsed_event);
+			break;
+		// RS Add End
 
 		// RS Add Start: Round list and history (Lira, September 2025)
 		case 'round_list':
@@ -2208,9 +2614,15 @@ function send_client_data() {
 }
 
 // The abstract methods.
+// RS Edit: VChat Performance and History (Lira, December 2026)
 function set_storage(key, value){
 	if(!storage_system) return;
-	storage_system.setItem(vchat_opts.cookiePrefix+key,value);
+	try {
+		storage_system.setItem(vchat_opts.cookiePrefix+key,value);
+	} catch {
+		storage_system = undefined;
+		if(vueapp) vueapp.internal_message("Storage unavailable. Changes will only last for this session.");
+	}
 }
 
 function get_storage(key, default_value){
@@ -2296,7 +2708,7 @@ function requestChatlogSave(fileName, categories, roundId, requestId, autolog) {
 		if(autolog) {
 			payload.autolog = true;
 		}
-		push_Topic("save_chatlog&param[data]=" + encodeURIComponent(JSON.stringify(payload)));
+		push_Topic("save_chatlog&request_id=" + requestId + "&param[data]=" + encodeURIComponent(JSON.stringify(payload)));
 		return true;
 	} catch (err) {
 		console.error(err);

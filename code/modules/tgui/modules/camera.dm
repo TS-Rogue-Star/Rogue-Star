@@ -38,7 +38,7 @@
 
 	cam_plane_masters = get_tgui_plane_masters()
 
-	our_eye = new /atom/movable/look_spoiler(src)	//RS ADD
+	our_eye = new /atom/movable/look_spoiler()	//RS ADD
 	our_eye.icon_state = "camera_spoiler"
 
 	for(var/obj/screen/instance as anything in cam_plane_masters)
@@ -312,7 +312,7 @@
 /datum/tgui_module/camera/proc/handle_eye()
 	if(!active_camera)
 		if(our_eye)
-			our_eye.forceMove(src)
+			our_eye.moveToNullspace()
 		return
 	our_eye.forceMove(get_turf(active_camera))
 //RS ADD END

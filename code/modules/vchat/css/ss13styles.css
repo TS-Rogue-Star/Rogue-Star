@@ -1,6 +1,8 @@
-/* //////////////////////////////////////////////////////////////////////////////////// */
-/* Updated by Lira for Rogue Star September 2025 as part of a VChat enhancement package */
-/* //////////////////////////////////////////////////////////////////////////////////// */
+/* /////////////////////////////////////////////////////////////////////////////////////// */
+/* Updated by Lira for Rogue Star September 2025 as part of a VChat enhancement package // */
+/* /////////////////////////////////////////////////////////////////////////////////////// */
+/* Updated by Lira for Rogue Star December 2026: VChat Performance and History /////////// */
+/* /////////////////////////////////////////////////////////////////////////////////////// */
 
 /* VChat Styles */
 body.inverted {
@@ -546,12 +548,19 @@ img.icon:not([src^="data:image/"]) {
 	}
 }
 
-.archived-messages {
-	display: block;
+#messagebox {
+	overflow-anchor: none;
 }
 
-.archived-messages > div {
-	display: block;
+.vchat-gap > div {
+	position: sticky;
+	top: 3.3rem;
+	text-align: center;
+}
+
+.vchat-paging {
+	text-align: center;
+	margin: 0.5rem 0;
 }
 
 .history-viewer-backdrop {
@@ -573,6 +582,7 @@ img.icon:not([src^="data:image/"]) {
 	max-width: 48rem;
 	width: calc(100% - 2rem);
 	max-height: 90vh;
+	overflow-y: auto;
 	display: flex;
 	flex-direction: column;
 	padding: 1.25rem;
@@ -609,7 +619,8 @@ img.icon:not([src^="data:image/"]) {
 }
 
 .history-viewer-select {
-	min-width: 14rem;
+	max-width: 100%;
+	min-width: min(14rem, 100%);
 	padding: 0.35rem;
 }
 
@@ -636,6 +647,7 @@ img.icon:not([src^="data:image/"]) {
 
 .history-viewer-content {
 	flex: 1 1 auto;
+	min-height: 5rem;
 	overflow-y: auto;
 	border: 1px solid rgba(0, 0, 0, 0.1);
 	border-radius: 0.35rem;
