@@ -253,6 +253,7 @@ var/global/list/light_type_cache = list()
 	var/brightness_color_ns
 
 	var/overlay_color = LIGHT_COLOR_INCANDESCENT_TUBE
+	var/overlay_color_override // RS Add: Lighting Optimization (Lira, December 2026)
 
 
 /obj/machinery/light/flicker
@@ -446,7 +447,10 @@ var/global/list/light_type_cache = list()
 //VOREstation Edit End
 // update lighting
 /obj/machinery/light/proc/update(var/trigger = 1)
-	update_icon()
+	// RS Edit Start: Lighting Optimization (Lira, December 2026)
+	if(!on || status != LIGHT_OK)
+		update_icon()
+	// RS Edit End
 	if(auto_flicker)	//RS ADD - We need to be processing to do autoflicker!
 		START_PROCESSING(SSobj, src)	//RS ADD
 	//VOREStation Edit Start
@@ -461,7 +465,7 @@ var/global/list/light_type_cache = list()
 		var/correct_range = nightshift_enabled ? brightness_range_ns : brightness_range
 		var/correct_power = nightshift_enabled ? brightness_power_ns : brightness_power
 		var/correct_color = nightshift_enabled ? brightness_color_ns : brightness_color
-		var/correct_overlay = nightshift_enabled ? brightness_color_ns : brightness_color //Gives lights the correct overlay if NS is enabled.
+		var/correct_overlay = overlay_color_override || correct_color //Gives lights the correct overlay if NS is enabled. // RS Edit: Lighting Optimization (Lira, December 2026)
 		if(current_alert) //Oh no, we're on fire! Or the atmos is bad! Let's change the color
 			correct_range = brightness_range
 			correct_power = brightness_power
@@ -476,18 +480,21 @@ var/global/list/light_type_cache = list()
 					message_admins("LOG: Rigged light explosion, last touched by [fingerprintslast]")
 
 					explode()
-			else if( prob( min(60, switchcount*switchcount*0.01) ) )
-				if(status == LIGHT_OK && trigger)
-					status = LIGHT_BURNED
-					update_icon()
-					on = 0
-					set_light(0)
+			// RS Edit Start: Lighting Optimization (Lira, December 2026)
+			else if(status == LIGHT_OK && trigger && prob(min(60, switchcount*switchcount*0.01)))
+				status = LIGHT_BURNED
+				on = 0
+				set_light(0)
+			// RS Edit End
 			else
 				update_use_power(USE_POWER_ACTIVE)
 				set_light(correct_range, correct_power, correct_color)
-				overlay_color = correct_overlay
-		if(cell?.charge < cell?.maxcharge)
+		// RS Edit Start: Lighting Optimization (Lira, December 2026)
+		overlay_color = correct_overlay
+		update_icon()
+		if(cell && cell.charge < cell.maxcharge)
 			START_PROCESSING(SSobj, src)
+		// RS Edit End
 	else if(has_emergency_power(LIGHT_EMERGENCY_POWER_USE) && !turned_off())
 		update_use_power(USE_POWER_IDLE)
 		emergency_mode = TRUE
@@ -569,7 +576,8 @@ var/global/list/light_type_cache = list()
 	brightness_range = L.brightness_range
 	brightness_power = L.brightness_power
 	brightness_color = L.brightness_color
-	overlay_color = L.brightness_color
+	overlay_color_override = null // RS Add: Lighting Optimization (Lira, December 2026)
+	overlay_color = nightshift_enabled ? L.nightshift_color : L.brightness_color // RS Edit: Lighting Optimization (Lira, December 2026)
 
 	brightness_range_ns = L.nightshift_range
 	brightness_power_ns = L.nightshift_power
@@ -908,9 +916,12 @@ var/global/list/light_type_cache = list()
 		return PROCESS_KILL
 	if(has_power())
 		emergency_mode = FALSE
-		update(FALSE)
-		if(!cell.give(LIGHT_EMERGENCY_POWER_USE*2)) // Recharge and stop if no more was able to be added
+		// RS Edit Start: Lighting Optimization (Lira, December 2026)
+		if(!on)
+			update(FALSE)
+		if(!cell.give(LIGHT_EMERGENCY_POWER_USE*2, FALSE)) // Recharge and stop if no more was able to be added
 			return PROCESS_KILL
+		// RS Edit End
 	if(emergency_mode && !use_emergency_power(LIGHT_EMERGENCY_POWER_USE))
 		update(FALSE) //Disables emergency mode and sets the color to normal
 		return PROCESS_KILL // Drop out if we're out of cell power. These are often in POIs and there's no point in recharging.

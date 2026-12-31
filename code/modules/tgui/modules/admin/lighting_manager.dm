@@ -227,8 +227,8 @@
 			L.brightness_color = light_color
 			did_change = TRUE
 
-		if(apply_overlay_color && overlay_color && L.overlay_color != overlay_color)
-			L.overlay_color = overlay_color
+		if(apply_overlay_color && L.overlay_color_override != overlay_color)
+			L.overlay_color_override = overlay_color
 			did_change = TRUE
 
 		var/needs_on = (L.status == LIGHT_OK && !L.on && (apply_range || apply_power || apply_light_color || apply_overlay_color || apply_flicker))
@@ -369,7 +369,7 @@
 			new_range_ns = bulb.nightshift_range
 			new_power_ns = bulb.nightshift_power
 			new_color_ns = bulb.nightshift_color
-			new_overlay = bulb.brightness_color
+			new_overlay = L.nightshift_enabled ? new_color_ns : new_color
 		else
 			new_range = initial(L.brightness_range)
 			new_power = initial(L.brightness_power)
@@ -413,7 +413,8 @@
 
 		if(isnull(new_overlay))
 			new_overlay = new_color
-		if(!isnull(new_overlay) && L.overlay_color != new_overlay)
+		if(L.overlay_color_override || (!isnull(new_overlay) && L.overlay_color != new_overlay))
+			L.overlay_color_override = null
 			L.overlay_color = new_overlay
 			did_change = TRUE
 
