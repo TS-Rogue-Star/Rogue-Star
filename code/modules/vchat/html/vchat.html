@@ -27,11 +27,11 @@
 	<p>You probably shouldn't see this page. This generally means chat is very broken.</p>
 	<p>You can wait a few seconds to see if it loads, or try OOC > Reload VChat.</p>
 </div>
-<div id="app" @mouseup="on_mouseup" style="display: none;" :class="{ inverted: inverted }">
+<div id="app" style="display: none;" :class="{ inverted: inverted }"> <!-- RS Edit: VChat Focus (Lira, December 2026) -->
 
 	<!-- Top menu -->
 	<div id="topmenu" class="ui top fixed menu" :class="{ inverted: inverted }">
-		<div v-for="(tab,index) in tabs" class="item" :class="{ active: tab.active }" @click="switchtab(tab)" @click.ctrl="editmode">
+		<div v-for="(tab,index) in tabs" class="item" :class="{ active: tab.active }" @click="switchtab(tab)" @mouseup.ctrl.stop @click.ctrl="editmode"> <!-- RS Edit: VChat Focus (Lira, December 2026) -->
 			<i v-show="editing && !tab.immutable && index >= 2" class="icon-left-open-outline" @click.stop.prevent="movetab(tab,-1)" title="Move tab left"></i>
 			{{tab.name}}
 			<i v-show="editing && !tab.immutable" class="icon-cancel-circled-outline" @click.stop.prevent="deltab(tab)" title="Delete tab"></i>
@@ -44,7 +44,7 @@
 			<div class="item" @click="pause" :title="paused ? 'Jump to latest' : 'Pause Autoscroll'"> <!-- RS Edit: VChat Performance and History (Lira, December 2026) -->
 				<i class="icon-pause-outline" :class="{ blinkwarn: paused }"></i>
 			</div>
-			<div class="item" @click="editmode" title="Edit Mode">
+			<div class="item" @mouseup.stop @click="editmode" title="Edit Mode"> <!-- RS Edit: VChat Focus (Lira, December 2026) -->
 				<i class="icon-cog-outline" :class="{ blinkwarn: editing }"></i>
 			</div>
 			<div class="item" title="Click to test latency">
