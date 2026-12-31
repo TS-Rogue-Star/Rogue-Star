@@ -1,3 +1,7 @@
+/////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Lighting Optimization //
+/////////////////////////////////////////////////////////////////////////
+
 /datum/lighting_object
 	///the underlay we are currently applying to our turf to apply light
 	var/mutable_appearance/current_underlay
@@ -45,6 +49,7 @@
 	affected_turf = null
 	return ..()
 
+// RS Edit: Lighting Optimization (Lira, December 2026)
 /datum/lighting_object/proc/update()
 
 	// To the future coder who sees this and thinks
@@ -57,10 +62,12 @@
 
 	var/static/datum/lighting_corner/dummy/dummy_lighting_corner = new
 
-	var/datum/lighting_corner/red_corner = affected_turf.lighting_corner_SW || dummy_lighting_corner
-	var/datum/lighting_corner/green_corner = affected_turf.lighting_corner_SE || dummy_lighting_corner
-	var/datum/lighting_corner/blue_corner = affected_turf.lighting_corner_NW || dummy_lighting_corner
-	var/datum/lighting_corner/alpha_corner = affected_turf.lighting_corner_NE || dummy_lighting_corner
+	var/turf/T = affected_turf
+	var/mutable_appearance/underlay = current_underlay
+	var/datum/lighting_corner/red_corner = T.lighting_corner_SW || dummy_lighting_corner
+	var/datum/lighting_corner/green_corner = T.lighting_corner_SE || dummy_lighting_corner
+	var/datum/lighting_corner/blue_corner = T.lighting_corner_NW || dummy_lighting_corner
+	var/datum/lighting_corner/alpha_corner = T.lighting_corner_NE || dummy_lighting_corner
 
 	var/max = max(red_corner.largest_color_luminosity, green_corner.largest_color_luminosity, blue_corner.largest_color_luminosity, alpha_corner.largest_color_luminosity)
 
@@ -88,21 +95,20 @@
 	var/set_luminosity = max > 1e-6
 	#endif
 
+	var/replace_underlay = length(T.underlays) == 1 && (underlay in T.underlays)
+	if (!replace_underlay)
+		T.underlays -= underlay
+
 	if((rr & gr & br & ar) && (rg + gg + bg + ag + rb + gb + bb + ab == 8))
 		//anything that passes the first case is very likely to pass the second, and addition is a little faster in this case
-		affected_turf.underlays -= current_underlay
-		current_underlay.icon_state = "transparent"
-		current_underlay.color = null
-		affected_turf.underlays += current_underlay
+		underlay.icon_state = "transparent"
+		underlay.color = null
 	else if(!set_luminosity)
-		affected_turf.underlays -= current_underlay
-		current_underlay.icon_state = "dark"
-		current_underlay.color = null
-		affected_turf.underlays += current_underlay
+		underlay.icon_state = "dark"
+		underlay.color = null
 	else
-		affected_turf.underlays -= current_underlay
-		current_underlay.icon_state = "gradient"
-		current_underlay.color = list(
+		underlay.icon_state = "gradient"
+		underlay.color = list(
 			rr, rg, rb, 00,
 			gr, gg, gb, 00,
 			br, bg, bb, 00,
@@ -110,9 +116,13 @@
 			00, 00, 00, 01
 		)
 
-		affected_turf.underlays += current_underlay
+	if (replace_underlay)
+		T.underlays = list(underlay)
+	else
+		T.underlays += underlay
 
-	affected_turf.set_luminosity(set_luminosity)
+	if (T.luminosity != set_luminosity)
+		T.set_luminosity(set_luminosity)
 
 /datum/lighting_object/proc/removefromturf()
 	affected_turf.underlays -= current_underlay

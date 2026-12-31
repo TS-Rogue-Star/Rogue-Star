@@ -1,3 +1,7 @@
+/////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Lighting Optimization //
+/////////////////////////////////////////////////////////////////////////
+
 // This is where the fun begins.
 // These are the main datums that emit light.
 
@@ -155,9 +159,7 @@
 	APPLY_CORNER(corner)
 	effect_str[corner] = .
 
-/datum/light_source/proc/get_turfs_in_range()
-	return view(CEILING(light_range, 1), source_turf)
-
+// RS Edit: Lighting Optimization (Lira, December 2026)
 /datum/light_source/proc/update_corners()
 	var/update = FALSE
 	var/atom/source_atom = src.source_atom
@@ -219,13 +221,18 @@
 	else if (needs_update == LIGHTING_CHECK_UPDATE)
 		return //nothing's changed
 
-	var/list/datum/lighting_corner/corners = list()
-	var/list/turf/turfs = list()
-
-	if (source_turf)
+	var/static/next_corner_distance = sqrt(1.5 ** 2 + 0.5 ** 2 + LIGHTING_HEIGHT)
+	var/list/datum/lighting_corner/corners
+	if (light_range <= next_corner_distance && pixel_turf == source_turf && !IS_OPAQUE_TURF(source_turf) && !source_turf.invisibility)
+		if (!source_turf.lighting_corners_initialised)
+			source_turf.generate_missing_corners()
+		corners = list(source_turf.lighting_corner_NE, source_turf.lighting_corner_SE, source_turf.lighting_corner_SW, source_turf.lighting_corner_NW)
+	else
+		corners = list()
 		var/oldlum = source_turf.luminosity
-		source_turf.luminosity = CEILING(light_range, 1)
-		for(var/turf/T in get_turfs_in_range())
+		var/vision_range = CEILING(light_range, 1)
+		source_turf.luminosity = vision_range
+		for(var/turf/T in view(vision_range, source_turf))
 			if(!IS_OPAQUE_TURF(T))
 				if (!T.lighting_corners_initialised)
 					T.generate_missing_corners()
@@ -233,24 +240,18 @@
 				corners[T.lighting_corner_SE] = 0
 				corners[T.lighting_corner_SW] = 0
 				corners[T.lighting_corner_NW] = 0
-			turfs += T
 		source_turf.luminosity = oldlum
 
 	var/list/datum/lighting_corner/new_corners = (corners - effect_str)
 	LAZYINITLIST(effect_str)
-	if (needs_update == LIGHTING_VIS_UPDATE)
-		for (var/datum/lighting_corner/corner as anything in new_corners)
-			APPLY_CORNER(corner)
-			if (. != 0)
-				LAZYADD(corner.affecting, src)
-				effect_str[corner] = .
-	else
-		for (var/datum/lighting_corner/corner as anything in new_corners)
-			APPLY_CORNER(corner)
-			if (. != 0)
-				LAZYADD(corner.affecting, src)
-				effect_str[corner] = .
+	for (var/datum/lighting_corner/corner as anything in new_corners)
+		. = LUM_FALLOFF(corner, pixel_turf) * light_power
+		if (. != 0)
+			corner.update_lumcount(. * lum_r, . * lum_g, . * lum_b)
+			LAZYADD(corner.affecting, src)
+			effect_str[corner] = .
 
+	if (needs_update != LIGHTING_VIS_UPDATE)
 		for (var/datum/lighting_corner/corner as anything in corners - new_corners) // Existing corners
 			APPLY_CORNER(corner)
 			if (. != 0)

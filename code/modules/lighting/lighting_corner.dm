@@ -1,3 +1,7 @@
+/////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: Lighting Optimization //
+/////////////////////////////////////////////////////////////////////////
+
 // Because we can control each corner of every lighting object.
 // And corners get shared between multiple turfs (unless you're on the corners of the map, then 1 corner doesn't).
 // For the record: these should never ever ever be deleted, even if the turf doesn't have dynamic lighting.
@@ -99,12 +103,17 @@
 		needs_update = TRUE
 		SSlighting.corners_queue += src
 
+// RS Edit: Lighting Optimization (Lira, December 2026)
 /datum/lighting_corner/proc/update_objects()
 	// Cache these values ahead of time so 4 individual lighting objects don't all calculate them individually.
 	var/lum_r = src.lum_r
 	var/lum_g = src.lum_g
 	var/lum_b = src.lum_b
 	var/largest_color_luminosity = max(lum_r, lum_g, lum_b) // Scale it so one of them is the strongest lum, if it is above 1.
+	var/old_r = cache_r
+	var/old_g = cache_g
+	var/old_b = cache_b
+	var/was_lit = src.largest_color_luminosity > LIGHTING_SOFT_THRESHOLD
 	. = 1 // factor
 	if (largest_color_luminosity > 1)
 		. = 1 / largest_color_luminosity
@@ -124,25 +133,22 @@
 
 	src.largest_color_luminosity = round(largest_color_luminosity, LIGHTING_ROUND_VALUE)
 
-	var/datum/lighting_object/lighting_object = master_NE?.lighting_object
-	if (lighting_object && !lighting_object.needs_update)
-		lighting_object.needs_update = TRUE
-		SSlighting.objects_queue += lighting_object
+	var/color_changed = cache_r != old_r || cache_g != old_g || cache_b != old_b
+	var/needs_redraw = color_changed || was_lit != (src.largest_color_luminosity > LIGHTING_SOFT_THRESHOLD) || !length(affecting)
+	var/datum/lighting_object/lighting_object
 
-	lighting_object = master_SE?.lighting_object
-	if (lighting_object && !lighting_object.needs_update)
-		lighting_object.needs_update = TRUE
-		SSlighting.objects_queue += lighting_object
+	#define QUEUE_LIGHTING_OBJECT(T) \
+		lighting_object = T?.lighting_object; \
+		if (lighting_object && !lighting_object.needs_update && (needs_redraw || !(lighting_object.current_underlay in T.underlays))) { \
+			lighting_object.needs_update = TRUE; \
+			SSlighting.objects_queue += lighting_object; \
+		}
 
-	lighting_object = master_SW?.lighting_object
-	if (lighting_object && !lighting_object.needs_update)
-		lighting_object.needs_update = TRUE
-		SSlighting.objects_queue += lighting_object
-
-	lighting_object = master_NW?.lighting_object
-	if (lighting_object && !lighting_object.needs_update)
-		lighting_object.needs_update = TRUE
-		SSlighting.objects_queue += lighting_object
+	QUEUE_LIGHTING_OBJECT(master_NE)
+	QUEUE_LIGHTING_OBJECT(master_SE)
+	QUEUE_LIGHTING_OBJECT(master_SW)
+	QUEUE_LIGHTING_OBJECT(master_NW)
+	#undef QUEUE_LIGHTING_OBJECT
 
 	self_destruct_if_idle()
 
