@@ -537,6 +537,7 @@ function start_vue() {
 			this._suppress_scroll_update = true;
 			this._boundScrollHandler = this.handle_window_scroll.bind(this);
 			this._messageRows = document.querySelector('#messagebox .vchat-rows');
+			window.addEventListener('mouseup', this.on_mouseup);
 			window.addEventListener('resize', this.updateScrollLayout);
 			window.addEventListener('pointerdown', this.beginScrollbarDrag);
 			window.addEventListener('pointerup', this.endScrollbarDrag);
@@ -571,6 +572,7 @@ function start_vue() {
 			clearTimeout(this._seekTimer);
 			clearTimeout(this._scrollbarDrag?.release);
 			window.removeEventListener('scrollend', this.endScrollbarDrag);
+			window.removeEventListener('mouseup', this.on_mouseup);
 			window.removeEventListener('resize', this.updateScrollLayout);
 			window.removeEventListener('pointerdown', this.beginScrollbarDrag);
 			window.removeEventListener('pointerup', this.endScrollbarDrag);
@@ -694,6 +696,10 @@ function start_vue() {
 			}
 		},
 		computed: {
+			// RS Add: VChat Focus (Lira, December 2026)
+			canFocusMap: function() {
+				return !this.editing && !this.history_viewer.visible && !this.round_selector.visible;
+			},
 			//Which tab is active?
 			active_tab: function() {
 				//Had to polyfill this stupid .find since IE doesn't have EC6
@@ -1076,6 +1082,7 @@ function start_vue() {
 				}
 				this.editing = !this.editing;
 				this.save_tabs();
+				if(this.canFocusMap) focusMapWindow(); // RS Add: VChat Focus (Lira, December 2026)
 			},
 			//Toggle autoscroll
 			pause: function() {
@@ -1777,26 +1784,16 @@ function start_vue() {
 			// RS Edit: Updated for new features (Lira, September 2025)
 			on_mouseup: function(event) {
 				// Focus map window on mouseup so hotkeys work.  Exception for if they highlighted text or clicked an input.
-				let ele = event.target;
-				let textSelected = ('getSelection' in window) && window.getSelection().isCollapsed === false;
-				let isFormControl = false;
-				let node = ele;
-				while(node) {
-					let tagName = node.tagName;
-					if(tagName === 'INPUT' || tagName === 'TEXTAREA' || tagName === 'SELECT' || tagName === 'OPTION') {
-						isFormControl = true;
-						break;
-					}
-					node = node.parentElement;
-				}
+				if(event.button !== 0 || !this.canFocusMap || this._scrollbarDrag || window.getSelection()?.isCollapsed === false) return;
+				const target = event.target;
+				if(!(target instanceof Element) || target.isContentEditable ||
+					target.closest('a[href], button, input, label, textarea, select, option')) return;
 
-				if (!textSelected && !isFormControl) {
-					focusMapWindow();
-					if(navigator.userAgent.indexOf("Trident") >= 0){
-						// Okay focusing map window appears to prevent click event from being fired.  So lets do it ourselves.
-						event.preventDefault();
-						event.target.click();
-					}
+				focusMapWindow();
+				if(navigator.userAgent.indexOf("Trident") >= 0){
+					// Okay focusing map window appears to prevent click event from being fired.  So lets do it ourselves.
+					event.preventDefault();
+					target.click();
 				}
 			},
 			click_message: function(event) {
