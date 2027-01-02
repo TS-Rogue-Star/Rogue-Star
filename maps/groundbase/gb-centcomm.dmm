@@ -25,6 +25,15 @@
 /obj/effect/floor_decal/corner/green/border,
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"ad" = (
+/obj/structure/sign/painting/public{
+	pixel_y = 30
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "ae" = (
 /obj/structure/shuttle/window,
 /obj/structure/grille,
@@ -34,6 +43,9 @@
 /obj/machinery/door/airlock/glass_security{
 	name = "Security";
 	req_access = newlist()
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
@@ -81,6 +93,12 @@
 	},
 /turf/simulated/shuttle/floor/white,
 /area/centcom/terminal)
+"ap" = (
+/obj/structure/shuttle/engine/heater{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
 "ar" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 6
@@ -93,6 +111,13 @@
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
 	})
+"as" = (
+/obj/machinery/light/floortube{
+	dir = 4;
+	pixel_x = 6
+	},
+/turf/simulated/floor/reinforced,
+/area/centcom/terminal)
 "au" = (
 /obj/machinery/cryopod/robot/door/gateway,
 /turf/simulated/floor/tiled/dark,
@@ -187,6 +212,13 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"aI" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/obj/item/weapon/gift,
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
 "aK" = (
 /obj/effect/floor_decal/sign/dock/two,
 /obj/effect/floor_decal/industrial/warning/dust{
@@ -209,6 +241,19 @@
 	icon_state = "dark"
 	},
 /area/centcom/specops)
+"aN" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/unsimulated/floor{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "reinforced";
+	name = "reinforced floor"
+	},
+/area/centcom/terminal)
 "aO" = (
 /obj/structure/table/glass,
 /obj/effect/floor_decal/borderfloorwhite,
@@ -296,6 +341,7 @@
 	},
 /obj/effect/floor_decal/borderfloorblack,
 /obj/effect/floor_decal/corner/blue/border,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
@@ -319,6 +365,9 @@
 /obj/machinery/door/airlock/glass{
 	name = "Brig Dormitories"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "aY" = (
@@ -335,6 +384,7 @@
 /obj/machinery/door/airlock/security{
 	name = "Security"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "bc" = (
@@ -349,7 +399,7 @@
 	icon_state = "reinforced";
 	name = "reinforced floor"
 	},
-/area/centcom)
+/area/centcom/terminal)
 "be" = (
 /turf/simulated/floor/tiled,
 /area/centcom/security)
@@ -395,6 +445,9 @@
 /obj/effect/floor_decal/corner/paleblue/border{
 	dir = 4
 	},
+/obj/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "bl" = (
@@ -418,6 +471,14 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/terminal/tramfluff)
+"bp" = (
+/obj/machinery/deployable/barrier,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "br" = (
 /obj/machinery/recharger/wallcharger{
 	pixel_x = 4;
@@ -450,10 +511,17 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/specops)
+"bv" = (
+/obj/machinery/light/floortube{
+	dir = 8;
+	pixel_x = 1
+	},
+/turf/simulated/floor/reinforced,
+/area/centcom/terminal)
 "bw" = (
 /obj/machinery/status_display/supply_display,
 /turf/simulated/wall/r_wall,
-/area/centcom)
+/area/centcom/terminal)
 "bx" = (
 /obj/structure/closet{
 	name = "Evidence Closet"
@@ -548,6 +616,9 @@
 /obj/effect/floor_decal/borderfloor{
 	dir = 1
 	},
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "bR" = (
@@ -583,8 +654,15 @@
 	req_access = list(50)
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
+"bZ" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "ca" = (
 /obj/item/device/taperecorder,
 /obj/structure/table/reinforced,
@@ -605,6 +683,9 @@
 /obj/effect/floor_decal/corner/green/border{
 	dir = 9
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "cd" = (
@@ -618,7 +699,7 @@
 	icon_state = "burst_l"
 	},
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "cg" = (
 /obj/effect/floor_decal/steeldecal/steel_decals9{
 	dir = 8
@@ -661,6 +742,10 @@
 /area/shuttle/ccboat)
 "cm" = (
 /obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "cn" = (
@@ -669,6 +754,9 @@
 	},
 /obj/structure/flora/pottedplant{
 	icon_state = "plant-22"
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
@@ -751,6 +839,13 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"cC" = (
+/obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "cD" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
@@ -762,7 +857,7 @@
 "cF" = (
 /obj/structure/sign/securearea,
 /turf/simulated/wall/r_wall,
-/area/centcom/control)
+/area/centcom/main_hall)
 "cI" = (
 /turf/unsimulated/wall,
 /area/centcom/control)
@@ -831,6 +926,14 @@
 /obj/machinery/camera/network/crescent,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"cT" = (
+/obj/machinery/light,
+/turf/unsimulated/floor{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "reinforced";
+	name = "reinforced floor"
+	},
+/area/centcom/terminal)
 "cU" = (
 /obj/machinery/computer/arcade/orion_trail,
 /obj/effect/floor_decal/borderfloorblack{
@@ -897,6 +1000,9 @@
 /obj/effect/floor_decal/corner/orange/border{
 	dir = 4
 	},
+/obj/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "dg" = (
@@ -954,6 +1060,13 @@
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"dr" = (
+/obj/structure/shuttle/engine/propulsion{
+	dir = 8;
+	icon_state = "burst_l"
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
 "ds" = (
 /obj/structure/table/glass,
 /obj/effect/floor_decal/borderfloor{
@@ -1011,6 +1124,9 @@
 /obj/effect/floor_decal/corner/blue/border,
 /obj/effect/floor_decal/borderfloor/corner2,
 /obj/effect/floor_decal/corner/blue/bordercorner2,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "dA" = (
@@ -1023,6 +1139,15 @@
 "dB" = (
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"dD" = (
+/obj/structure/bed/chair/shuttle{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/shuttle/floor/black,
+/area/shuttle/escape)
 "dE" = (
 /obj/structure/table/standard,
 /obj/effect/floor_decal/borderfloor{
@@ -1033,6 +1158,13 @@
 	pixel_y = 5
 	},
 /obj/item/weapon/pen,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "dF" = (
@@ -1053,6 +1185,14 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/bar)
+"dK" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor,
+/area/centcom/security{
+	name = "\improper CentCom Residential Security"
+	})
 "dM" = (
 /turf/simulated/floor/tiled/white,
 /area/centcom/bathroom)
@@ -1077,6 +1217,9 @@
 	dir = 1
 	},
 /obj/machinery/camera/network/crescent,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "dQ" = (
@@ -1105,14 +1248,21 @@
 /obj/effect/floor_decal/corner/blue/bordercorner2{
 	dir = 10
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "dT" = (
 /obj/structure/shuttle/engine/heater{
 	dir = 1
 	},
+/obj/machinery/light/floortube{
+	dir = 8;
+	pixel_x = 1
+	},
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "dU" = (
 /obj/effect/floor_decal/borderfloorwhite,
 /obj/effect/floor_decal/corner/paleblue/border,
@@ -1145,6 +1295,9 @@
 /obj/item/weapon/shield/riot,
 /obj/item/weapon/melee/baton/loaded,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "dY" = (
@@ -1178,6 +1331,10 @@
 /obj/effect/floor_decal/corner/blue/bordercorner2,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"ed" = (
+/obj/item/decoration/new_year/snowman,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "ee" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 8
@@ -1194,8 +1351,16 @@
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 2
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/restaurant)
+"eg" = (
+/obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "eh" = (
 /obj/machinery/cryopod/robot/door/dorms,
 /turf/simulated/floor/tiled,
@@ -1267,6 +1432,10 @@
 	},
 /turf/simulated/shuttle/floor/yellow,
 /area/shuttle/escape)
+"er" = (
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled/white,
+/area/centcom/medical)
 "et" = (
 /obj/structure/sign/department/armory,
 /turf/simulated/wall/r_wall,
@@ -1306,6 +1475,7 @@
 	layer = 3.3;
 	name = "Armoury"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "eC" = (
@@ -1424,6 +1594,15 @@
 /obj/effect/floor_decal/spline/fancy/wood/corner,
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
+"eO" = (
+/obj/structure/bed/chair{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "eQ" = (
 /obj/structure/table/standard,
 /obj/item/weapon/paper_bin{
@@ -1447,6 +1626,9 @@
 	dir = 10
 	},
 /obj/structure/closet/crate/bin,
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/bathroom)
 "eW" = (
@@ -1482,6 +1664,15 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
+"fc" = (
+/obj/structure/bed/chair{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "fd" = (
 /obj/machinery/chem_master,
 /obj/effect/floor_decal/borderfloorwhite{
@@ -1498,6 +1689,13 @@
 /obj/item/weapon/gun/projectile/heavysniper,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"ff" = (
+/obj/machinery/light/floortube{
+	dir = 4;
+	pixel_x = 6
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
 "fg" = (
 /obj/structure/table/marble,
 /obj/effect/floor_decal/corner/grey/diagonal{
@@ -1508,6 +1706,7 @@
 "fh" = (
 /obj/structure/table/woodentable,
 /obj/machinery/cash_register/civilian,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/lino,
 /area/centcom/restaurant)
 "fi" = (
@@ -1540,7 +1739,7 @@
 	icon_state = "burst_l"
 	},
 /turf/simulated/floor/tiled/steel,
-/area/centcom)
+/area/centcom/terminal)
 "fk" = (
 /obj/effect/floor_decal/steeldecal/steel_decals9{
 	dir = 4
@@ -1579,6 +1778,9 @@
 	},
 /obj/effect/floor_decal/steeldecal/steel_decals10{
 	dir = 8
+	},
+/obj/machinery/light{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
@@ -1642,6 +1844,10 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/control)
+"fw" = (
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "fx" = (
 /obj/effect/floor_decal/derelict/d7,
 /turf/simulated/floor/tiled,
@@ -1699,6 +1905,19 @@
 /obj/structure/sign/nanotrasen,
 /turf/unsimulated/wall,
 /area/centcom/specops)
+"fM" = (
+/obj/structure/table/woodentable{
+	dir = 5
+	},
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor/carpet,
+/area/centcom/command)
+"fN" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/lino,
+/area/centcom/command)
 "fO" = (
 /obj/machinery/shieldwallgen,
 /turf/simulated/floor/tiled{
@@ -1724,7 +1943,7 @@
 "fS" = (
 /obj/machinery/teleport/station,
 /turf/simulated/floor/tiled,
-/area/centcom/main_hall)
+/area/centcom/control)
 "fT" = (
 /obj/effect/overmap/visitable/sector/virgo3b,
 /turf/unsimulated/mineral/virgo3b,
@@ -1750,6 +1969,15 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"fZ" = (
+/obj/structure/bed/chair/shuttle{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/shuttle/floor/black,
+/area/shuttle/escape)
 "ga" = (
 /obj/structure/table/reinforced,
 /obj/item/device/aicard,
@@ -1816,7 +2044,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/reinforced,
-/area/centcom)
+/area/centcom/terminal)
 "gn" = (
 /obj/structure/table/standard,
 /obj/effect/floor_decal/borderfloor{
@@ -1872,7 +2100,7 @@
 	},
 /obj/item/weapon/pen,
 /turf/simulated/floor/tiled,
-/area/centcom/control)
+/area/centcom/main_hall)
 "gw" = (
 /obj/structure/table/standard,
 /obj/effect/floor_decal/borderfloor{
@@ -1885,6 +2113,9 @@
 /area/centcom/command)
 "gx" = (
 /obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/restaurant)
 "gy" = (
@@ -1976,6 +2207,7 @@
 	name = "Security Door";
 	opacity = 0
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "gR" = (
@@ -2030,6 +2262,13 @@
 "gZ" = (
 /turf/simulated/floor/tiled,
 /area/centcom/bathroom)
+"hb" = (
+/obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "hc" = (
 /obj/effect/floor_decal/corner/grey/diagonal{
 	dir = 4
@@ -2057,6 +2296,7 @@
 /obj/structure/table/reinforced{
 	desc = "It's a table, but you see something writen in permanent marker 'Dhael was here'"
 	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "hg" = (
@@ -2095,6 +2335,9 @@
 	dir = 4
 	},
 /obj/machinery/alarm,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/shuttle/floor/black,
 /area/shuttle/escape)
 "hn" = (
@@ -2133,6 +2376,13 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/medical)
+"hr" = (
+/obj/machinery/camera/network/crescent{
+	dir = 4
+	},
+/obj/item/decoration/new_year/snowman,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "hs" = (
 /obj/machinery/camera/network/crescent{
 	dir = 8
@@ -2141,7 +2391,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
-/area/centcom/control)
+/area/centcom/main_hall)
 "ht" = (
 /obj/structure/bed/chair/comfy/black,
 /turf/simulated/floor/tiled/dark,
@@ -2190,6 +2440,16 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
+"hB" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/unsimulated/floor{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "reinforced";
+	name = "reinforced floor"
+	},
+/area/centcom/terminal)
 "hC" = (
 /obj/structure/closet/l3closet/scientist,
 /obj/effect/floor_decal/industrial/warning,
@@ -2257,6 +2517,7 @@
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 8
 	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "hO" = (
@@ -2264,6 +2525,18 @@
 /obj/machinery/chemical_dispenser/bar_alc/full,
 /turf/simulated/floor/lino,
 /area/centcom/restaurant)
+"hP" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
+"hS" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/evac)
 "hT" = (
 /obj/item/weapon/stool/padded,
 /obj/effect/floor_decal/borderfloor{
@@ -2314,6 +2587,11 @@
 /obj/structure/sign/nanotrasen,
 /turf/simulated/wall/r_wall,
 /area/centcom/main_hall)
+"ie" = (
+/obj/item/decoration/garland/new_year/short,
+/obj/item/weapon/gift,
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
 "if" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 4
@@ -2352,6 +2630,14 @@
 /obj/effect/floor_decal/corner/paleblue/border,
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"ij" = (
+/obj/effect/floor_decal/industrial/outline,
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "il" = (
 /obj/machinery/button/remote/blast_door{
 	id = "HEAVY";
@@ -2367,6 +2653,7 @@
 "ip" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/centcom/holding)
 "ir" = (
@@ -2409,7 +2696,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/reinforced,
-/area/centcom)
+/area/centcom/terminal)
 "iv" = (
 /obj/structure/table/reinforced,
 /obj/item/weapon/paper_bin{
@@ -2453,6 +2740,13 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
+"iB" = (
+/obj/structure/table/woodentable,
+/obj/item/weapon/flame/lighter/zippo,
+/obj/item/weapon/storage/fancy/cigarettes,
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor/carpet,
+/area/centcom/restaurant)
 "iC" = (
 /obj/effect/floor_decal/derelict/d13,
 /turf/simulated/floor/tiled,
@@ -2479,6 +2773,22 @@
 "iH" = (
 /turf/simulated/wall/r_wall,
 /area/centcom/bathroom)
+"iI" = (
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 4
+	},
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/medical)
+"iJ" = (
+/obj/item/decoration/new_year,
+/turf/simulated/wall/r_wall,
+/area/centcom/main_hall)
 "iK" = (
 /obj/machinery/light,
 /turf/simulated/shuttle/floor{
@@ -2504,6 +2814,9 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
+/obj/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "iP" = (
@@ -2514,8 +2827,20 @@
 /obj/item/weapon/gun/energy/laser,
 /obj/item/weapon/gun/energy/laser,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"iQ" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/item/decoration/tinsel/new_year,
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor,
+/area/centcom/security{
+	name = "\improper CentCom Residential Security"
+	})
 "iR" = (
 /obj/structure/table/rack,
 /obj/item/weapon/gun/projectile/heavysniper,
@@ -2583,10 +2908,15 @@
 "je" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/glass,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/restaurant)
 "jg" = (
 /obj/structure/table/woodentable,
+/obj/item/decoration/garland/new_year/short,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/lino,
 /area/centcom/restaurant)
 "jh" = (
@@ -2603,10 +2933,11 @@
 /turf/simulated/floor/tiled,
 /area/centcom/terminal/tramfluff)
 "jl" = (
-/obj/structure/flora/pottedplant{
-	icon_state = "plant-21"
-	},
+/obj/item/device/flashlight/lamp/fir_small,
 /obj/machinery/camera/network/crescent,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/freezer,
 /area/centcom/bathroom)
 "jm" = (
@@ -2687,13 +3018,25 @@
 /obj/item/weapon/gun/energy/xray,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/specops)
+"jz" = (
+/obj/effect/floor_decal/industrial/outline,
+/obj/machinery/light,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "jA" = (
 /obj/machinery/door/blast/regular{
 	id = "CentComPort";
 	name = "Security Doors"
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
-/area/centcom/control)
+/area/centcom/main_hall)
+"jB" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "jC" = (
 /obj/machinery/door/blast/regular{
 	density = 0;
@@ -2714,6 +3057,9 @@
 /obj/structure/table/reinforced,
 /obj/item/weapon/book/manual/security_space_law,
 /obj/item/weapon/book/manual/security_space_law,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Security Arrivals"
@@ -2740,6 +3086,12 @@
 	icon_state = "dark"
 	},
 /area/centcom/specops)
+"jH" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "jI" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 1
@@ -2784,6 +3136,12 @@
 	},
 /turf/simulated/shuttle/floor,
 /area/shuttle/supply)
+"jO" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
 "jP" = (
 /obj/machinery/telecomms/allinone/antag{
 	intercept = 1
@@ -2884,6 +3242,9 @@
 	name = "Armoury"
 	},
 /obj/effect/floor_decal/industrial/warning,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "kh" = (
@@ -2891,7 +3252,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "ki" = (
 /obj/structure/table/rack,
 /obj/item/weapon/rig/ert/engineer,
@@ -2905,6 +3266,10 @@
 /obj/structure/bed/chair/office/light,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
+"kk" = (
+/obj/machinery/light,
+/turf/simulated/floor/tiled,
+/area/centcom/living)
 "kn" = (
 /obj/machinery/vending/cigarette,
 /turf/unsimulated/floor/steel,
@@ -2937,8 +3302,15 @@
 /area/centcom/specops)
 "kq" = (
 /obj/effect/floor_decal/industrial/warning/dust/corner,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
+"kr" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
+/turf/simulated/floor,
+/area/centcom/main_hall)
 "kt" = (
 /obj/machinery/fitness/punching_bag/clown,
 /turf/simulated/floor/tiled/freezer,
@@ -2951,6 +3323,13 @@
 	icon_state = "floor_yellow"
 	},
 /area/centcom/terminal)
+"kz" = (
+/obj/structure/toilet{
+	dir = 8
+	},
+/obj/machinery/light/small,
+/turf/simulated/floor/tiled/white,
+/area/centcom/bathroom)
 "kA" = (
 /obj/machinery/chemical_dispenser/ert,
 /obj/item/weapon/reagent_containers/glass/beaker/large,
@@ -3004,6 +3383,7 @@
 /obj/effect/floor_decal/steeldecal/steel_decals6{
 	dir = 9
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
 "kL" = (
@@ -3024,6 +3404,9 @@
 	name = "Security Processing";
 	req_access = list(1)
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "kO" = (
@@ -3034,11 +3417,17 @@
 	dir = 9
 	},
 /obj/machinery/vending/snack,
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "kP" = (
 /obj/structure/flora/pottedplant{
 	icon_state = "plant-22"
+	},
+/obj/machinery/light{
+	dir = 8
 	},
 /turf/simulated/floor/carpet,
 /area/centcom/restaurant)
@@ -3053,8 +3442,15 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/item/weapon/gun/projectile/automatic/z8,
 /obj/item/weapon/gun/projectile/automatic/z8,
+/obj/machinery/light,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"kS" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "kT" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 8
@@ -3064,6 +3460,9 @@
 	},
 /obj/effect/floor_decal/steeldecal/steel_decals6{
 	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/command)
@@ -3099,6 +3498,12 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"kX" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
 "kY" = (
 /obj/structure/table/glass,
 /obj/item/weapon/paper_bin{
@@ -3121,6 +3526,9 @@
 /obj/item/weapon/gun/projectile/shotgun/pump/combat,
 /obj/item/weapon/gun/projectile/shotgun/pump/combat,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "lb" = (
@@ -3213,7 +3621,7 @@
 	icon_state = "reinforced";
 	name = "reinforced floor"
 	},
-/area/centcom)
+/area/centcom/terminal)
 "ll" = (
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/structure/closet/secure_closet/nanotrasen_warden,
@@ -3234,6 +3642,7 @@
 /obj/machinery/door/airlock/centcom{
 	name = "NanoTrasen Offices"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "lp" = (
@@ -3255,6 +3664,9 @@
 	pixel_x = 2;
 	pixel_y = 2
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "lq" = (
@@ -3275,7 +3687,7 @@
 /area/centcom/terminal)
 "lt" = (
 /obj/structure/table/bench/wooden,
-/turf/simulated/floor/grass,
+/turf/simulated/floor/fakesnow,
 /area/centcom/main_hall)
 "lu" = (
 /obj/structure/bed/chair{
@@ -3349,6 +3761,12 @@
 /obj/machinery/camera/network/crescent,
 /turf/simulated/floor/tiled/freezer,
 /area/centcom/security)
+"lH" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/reinforced,
+/area/centcom/terminal)
 "lI" = (
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
@@ -3412,8 +3830,18 @@
 /obj/structure/shuttle/engine/heater{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
+"lX" = (
+/obj/structure/flora/tree/pine/xmas/presents,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
 "lY" = (
 /obj/structure/table/reinforced,
 /obj/machinery/recharger{
@@ -3430,6 +3858,9 @@
 	},
 /obj/effect/floor_decal/corner/blue/bordercorner2{
 	dir = 6
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
@@ -3517,11 +3948,20 @@
 	icon_state = "dark"
 	},
 /area/centcom/specops)
+"mm" = (
+/obj/effect/floor_decal/borderfloor,
+/obj/effect/floor_decal/corner/blue/border,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "mn" = (
 /obj/machinery/door/airlock/glass_security{
 	name = "Warden's Office";
 	req_access = list(3)
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "mo" = (
@@ -3557,6 +3997,13 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"mw" = (
+/obj/machinery/recharge_station,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/bathroom)
 "mx" = (
 /obj/effect/floor_decal/borderfloorwhite,
 /obj/effect/floor_decal/borderfloorwhite/corner2{
@@ -3585,6 +4032,21 @@
 	},
 /turf/simulated/floor/plating,
 /area/shuttle/ccboat)
+"mC" = (
+/obj/effect/floor_decal/borderfloorwhite{
+	dir = 4
+	},
+/obj/effect/floor_decal/borderfloorwhite/corner2{
+	dir = 5
+	},
+/obj/effect/floor_decal/borderfloorwhite/corner2{
+	dir = 6
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/bathroom)
 "mD" = (
 /obj/machinery/vending/cigarette,
 /obj/effect/floor_decal/corner/yellow/diagonal,
@@ -3614,7 +4076,7 @@
 	name = "engine lift"
 	},
 /turf/simulated/floor/tiled/steel,
-/area/centcom)
+/area/centcom/terminal)
 "mH" = (
 /obj/machinery/atm{
 	pixel_y = 30
@@ -3628,8 +4090,15 @@
 "mJ" = (
 /obj/structure/table/woodentable,
 /obj/item/weapon/reagent_containers/food/snacks/meatballspagetti,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/centcom/restaurant)
+"mK" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/bathroom)
 "mL" = (
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 1
@@ -3639,7 +4108,7 @@
 	icon_state = "reinforced";
 	name = "reinforced floor"
 	},
-/area/centcom)
+/area/centcom/terminal)
 "mM" = (
 /obj/machinery/pipedispenser/orderable,
 /turf/simulated/floor/tiled{
@@ -3669,6 +4138,9 @@
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 9
 	},
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
@@ -3683,6 +4155,13 @@
 	icon_state = "dark"
 	},
 /area/centcom/specops)
+"mT" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "mU" = (
 /obj/machinery/portable_atmospherics/powered/scrubber,
 /turf/simulated/floor/tiled{
@@ -3765,6 +4244,16 @@
 /obj/item/weapon/storage/mre/menu11,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/specops)
+"nc" = (
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 8
+	},
+/obj/effect/floor_decal/steeldecal/steel_decals9,
+/obj/machinery/light,
+/turf/simulated/floor/tiled{
+	icon_state = "white"
+	},
+/area/centcom/living)
 "nd" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
@@ -3803,6 +4292,9 @@
 	id = "thunderdome";
 	name = "Thunderdome Blast Door"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/unsimulated/floor/techfloor_grid,
 /area/tdome/tdome1)
 "nk" = (
@@ -3819,8 +4311,20 @@
 "nm" = (
 /obj/effect/floor_decal/borderfloor,
 /obj/effect/floor_decal/borderfloor/corner2,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
+"nn" = (
+/obj/machinery/door/airlock/glass_security{
+	name = "Security";
+	req_access = newlist()
+	},
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "no" = (
 /obj/structure/table/standard,
 /obj/item/clothing/accessory/badge/holo,
@@ -3853,6 +4357,17 @@
 /obj/item/weapon/folder/red,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"ns" = (
+/obj/item/decoration/new_year/snowflake,
+/turf/simulated/wall/r_wall,
+/area/centcom/main_hall)
+"nt" = (
+/obj/item/decoration/new_year/snowman,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "nv" = (
 /obj/structure/table/standard,
 /obj/machinery/computer/med_data/laptop,
@@ -3890,6 +4405,10 @@
 /obj/machinery/photocopier/faxmachine,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
+"nz" = (
+/obj/item/decoration/new_year/snowflake,
+/turf/simulated/wall/r_wall,
+/area/centcom/bathroom)
 "nA" = (
 /obj/machinery/portable_atmospherics/hydroponics,
 /obj/effect/floor_decal/borderfloorblack{
@@ -3906,6 +4425,11 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/control)
+"nC" = (
+/obj/effect/floor_decal/industrial/outline,
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "nD" = (
 /obj/machinery/computer/ship/engines/adv,
 /turf/simulated/floor/tiled/eris/dark/cargo,
@@ -3935,6 +4459,12 @@
 /area/centcom/security{
 	name = "\improper CentCom Security Arrivals"
 	})
+"nI" = (
+/obj/effect/floor_decal/borderfloor,
+/obj/effect/floor_decal/corner/blue/border,
+/obj/machinery/light,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "nJ" = (
 /obj/structure/table/glass,
 /obj/item/weapon/reagent_containers/glass/bottle/biomass{
@@ -3969,6 +4499,18 @@
 	},
 /turf/simulated/floor/tiled/eris/dark/cargo,
 /area/shuttle/ccboat)
+"nM" = (
+/obj/structure/table/rack,
+/obj/item/clothing/gloves/arm_guard/combat,
+/obj/item/clothing/shoes/leg_guard/combat,
+/obj/item/clothing/suit/armor/combat,
+/obj/item/clothing/head/helmet/combat,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "nN" = (
 /obj/effect/floor_decal/industrial/warning/corner,
 /turf/unsimulated/floor{
@@ -3976,7 +4518,7 @@
 	icon_state = "reinforced";
 	name = "reinforced floor"
 	},
-/area/centcom)
+/area/centcom/terminal)
 "nO" = (
 /obj/structure/table/rack,
 /obj/item/weapon/gun/energy/pulse_rifle,
@@ -4011,6 +4553,18 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
+"nS" = (
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 1
+	},
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/freezer,
+/area/centcom/bathroom)
 "nU" = (
 /obj/structure/table/woodentable{
 	dir = 5
@@ -4092,6 +4646,14 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/holding)
+"oe" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security{
+	name = "\improper CentCom Residential Security"
+	})
 "of" = (
 /obj/machinery/embedded_controller/radio/simple_docking_controller{
 	frequency = 1380;
@@ -4110,10 +4672,8 @@
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
 "oh" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 8
-	},
-/turf/simulated/floor/reinforced,
+/obj/structure/flora/tree/pine/xmas,
+/turf/simulated/floor/outdoors/grass/sif/virgo3b,
 /area/centcom)
 "oi" = (
 /obj/structure/table/rack,
@@ -4183,6 +4743,9 @@
 /obj/effect/floor_decal/borderfloor{
 	dir = 8;
 	pixel_x = 16
+	},
+/obj/machinery/light{
+	dir = 1
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
@@ -4278,12 +4841,22 @@
 /obj/random/forgotten_tram,
 /turf/simulated/floor/tiled,
 /area/centcom/terminal/tramfluff)
+"oH" = (
+/obj/machinery/camera/network/crescent{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "oI" = (
 /obj/effect/floor_decal/borderfloorwhite{
 	dir = 6
 	},
 /obj/effect/floor_decal/corner/green/border{
 	dir = 6
+	},
+/obj/machinery/light{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
@@ -4294,6 +4867,10 @@
 /area/centcom/security{
 	name = "\improper CentCom Security Arrivals"
 	})
+"oK" = (
+/obj/machinery/light,
+/turf/simulated/floor/lino,
+/area/centcom/command)
 "oL" = (
 /obj/effect/floor_decal/borderfloorwhite{
 	dir = 6
@@ -4312,9 +4889,11 @@
 /turf/simulated/floor/tiled,
 /area/centcom/control)
 "oN" = (
-/obj/structure/grille,
-/obj/structure/window/reinforced/full,
-/turf/simulated/floor,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "oO" = (
 /obj/effect/floor_decal/borderfloorblack{
@@ -4328,6 +4907,9 @@
 /obj/item/clothing/head/helmet/space/deathsquad{
 	name = "swat helmet"
 	},
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/command)
 "oR" = (
@@ -4337,8 +4919,11 @@
 /turf/simulated/floor/tiled/eris/dark/techfloor_grid,
 /area/shuttle/ccboat)
 "oS" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "oT" = (
 /obj/structure/reagent_dispensers/watertank,
 /turf/simulated/floor/tiled{
@@ -4354,12 +4939,13 @@
 	icon_state = "reinforced";
 	name = "reinforced floor"
 	},
-/area/centcom)
+/area/centcom/terminal)
 "oV" = (
 /obj/machinery/door/airlock/security{
 	id_tag = "front";
 	name = "Security"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "oW" = (
@@ -4382,6 +4968,16 @@
 /obj/machinery/ntnet_relay,
 /turf/unsimulated/floor/steel,
 /area/centcom/control)
+"oZ" = (
+/obj/machinery/light/flamp/noshade,
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
+"pa" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/lino,
+/area/centcom/command)
 "pb" = (
 /obj/effect/floor_decal/borderfloorwhite{
 	dir = 4
@@ -4391,6 +4987,12 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"pc" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/lino,
+/area/centcom/command)
 "pd" = (
 /obj/effect/floor_decal/borderfloor{
 	dir = 8
@@ -4419,10 +5021,18 @@
 	opacity = 0
 	},
 /obj/machinery/door/firedoor,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
 	})
+"pj" = (
+/obj/effect/floor_decal/industrial/warning/dust/corner{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/evac)
 "pm" = (
 /obj/structure/table/reinforced,
 /obj/machinery/computer/skills,
@@ -4490,6 +5100,13 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/terminal/tramfluff)
+"ps" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "pt" = (
 /obj/machinery/vending/hydronutrients,
 /obj/effect/floor_decal/borderfloorblack{
@@ -4509,6 +5126,7 @@
 "pu" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/glass,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "pv" = (
@@ -4555,8 +5173,9 @@
 /area/centcom/medical)
 "pC" = (
 /obj/structure/table/standard,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "pD" = (
 /obj/structure/closet/bombclosetsecurity,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -4591,6 +5210,7 @@
 /obj/structure/sign/department/interrogation{
 	plane = -34
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/centcom/security)
 "pI" = (
@@ -4634,6 +5254,18 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"pN" = (
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 4
+	},
+/obj/effect/floor_decal/steeldecal/steel_decals9,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled{
+	icon_state = "white"
+	},
+/area/centcom/living)
 "pO" = (
 /obj/structure/bed/chair/sofa/bench/right{
 	padding_color = "#99AAFF"
@@ -4656,6 +5288,9 @@
 "pR" = (
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 1
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
@@ -4698,6 +5333,12 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"pX" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "pY" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
@@ -4716,6 +5357,9 @@
 /obj/machinery/door/window/brigdoor{
 	req_access = list(63);
 	req_one_access = list(1)
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
@@ -4784,6 +5428,7 @@
 "qg" = (
 /obj/structure/table/woodentable,
 /obj/item/weapon/reagent_containers/food/drinks/bottle/space_mountain_wind,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/lino,
 /area/centcom/restaurant)
 "qi" = (
@@ -4804,6 +5449,9 @@
 	dir = 10
 	},
 /obj/machinery/clonepod/transhuman/full,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "qj" = (
@@ -4822,12 +5470,19 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/bar)
+"qo" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "qq" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/multi_tile/metal{
 	name = "NanoTrasen Offices";
 	req_one_access = list(101)
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "qr" = (
@@ -4857,7 +5512,7 @@
 	name = "Port Escape Centcom"
 	},
 /turf/simulated/floor/reinforced,
-/area/centcom)
+/area/centcom/terminal)
 "qw" = (
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 1
@@ -5135,6 +5790,10 @@
 /obj/effect/floor_decal/borderfloor/corner2{
 	dir = 6
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "ro" = (
@@ -5239,10 +5898,17 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"rE" = (
+/obj/structure/snowman,
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
 "rF" = (
 /obj/effect/floor_decal/industrial/warning,
+/obj/machinery/light/floortube{
+	pixel_y = 4
+	},
 /turf/simulated/floor/reinforced,
-/area/centcom)
+/area/centcom/terminal)
 "rG" = (
 /obj/machinery/door/airlock/angled_bay/standard/glass{
 	door_color = "#9fccc7";
@@ -5253,13 +5919,13 @@
 /turf/simulated/floor/tiled/steel_ridged,
 /area/shuttle/ccboat)
 "rH" = (
-/obj/structure/flora/ausbushes/ppflowers,
-/turf/simulated/floor/grass,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/fakesnow,
 /area/centcom/main_hall)
 "rI" = (
-/obj/structure/flora/pottedplant{
-	icon_state = "plant-22"
-	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
 /area/centcom/living)
 "rJ" = (
@@ -5275,6 +5941,9 @@
 /obj/effect/floor_decal/corner/blue/bordercorner2{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "rK" = (
@@ -5286,6 +5955,7 @@
 	id = "CentComPort";
 	name = "Security Doors"
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "rN" = (
@@ -5297,6 +5967,7 @@
 "rO" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/multi_tile/glass,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "rP" = (
@@ -5304,14 +5975,23 @@
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
+"rQ" = (
+/obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/restaurant)
 "rS" = (
 /obj/structure/grille,
 /obj/effect/blocker,
 /obj/structure/window/reinforced/full{
 	maxhealth = 1e+007
 	},
+/obj/item/decoration/garland/new_year,
 /turf/unsimulated/shuttle/plating,
 /area/tdome/tdomeobserve)
 "rT" = (
@@ -5377,6 +6057,9 @@
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 9
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
@@ -5399,6 +6082,10 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/item/weapon/gun/energy/gun/burst,
 /obj/item/weapon/gun/energy/gun/burst,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "sf" = (
@@ -5447,6 +6134,25 @@
 	},
 /turf/simulated/shuttle/floor/white,
 /area/centcom/terminal)
+"sk" = (
+/obj/effect/floor_decal/borderfloor,
+/obj/effect/floor_decal/borderfloor/corner2{
+	dir = 9
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/command)
+"sl" = (
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/random/multiple/corp_crate,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
 "sm" = (
 /obj/machinery/computer/operating,
 /obj/effect/floor_decal/corner_steel_grid{
@@ -5467,6 +6173,10 @@
 	},
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
@@ -5493,9 +6203,18 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/living)
+"st" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/lino,
+/area/centcom/command)
 "su" = (
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 1
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/terminal)
@@ -5533,6 +6252,13 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
+"sD" = (
+/obj/structure/closet/secure_closet/personal,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/bathroom)
 "sE" = (
 /obj/effect/floor_decal/corner/yellow/diagonal,
 /obj/effect/floor_decal/corner/blue/diagonal{
@@ -5549,6 +6275,7 @@
 	name = "Colonial Security Airlock";
 	req_access = list(63)
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "sJ" = (
@@ -5590,6 +6317,9 @@
 /obj/effect/floor_decal/corner/blue/bordercorner2{
 	dir = 4
 	},
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "sN" = (
@@ -5615,6 +6345,9 @@
 	dir = 6
 	},
 /obj/machinery/camera/network/crescent,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/living)
 "sR" = (
@@ -5630,7 +6363,27 @@
 	name = "Starboard Escape Centcom"
 	},
 /turf/simulated/floor/reinforced,
-/area/centcom)
+/area/centcom/terminal)
+"sT" = (
+/obj/machinery/door/firedoor,
+/obj/machinery/door/airlock/multi_tile/glass{
+	dir = 2
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/restaurant)
+"sV" = (
+/obj/effect/floor_decal/borderfloorwhite,
+/obj/effect/floor_decal/borderfloorwhite/corner2{
+	dir = 9
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/bathroom)
 "sW" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 4
@@ -5645,6 +6398,9 @@
 	},
 /obj/item/weapon/folder/red_hos,
 /obj/item/weapon/pen/multi,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/command)
 "ta" = (
@@ -5701,6 +6457,9 @@
 /obj/machinery/computer/arcade{
 	dir = 4
 	},
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "tj" = (
@@ -5730,6 +6489,9 @@
 	locked = 1;
 	name = "Shuttle Hatch"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/shuttle/floor,
 /area/shuttle/supply)
 "to" = (
@@ -5756,14 +6518,32 @@
 /obj/structure/sign/department/medbay{
 	plane = -34
 	},
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/centcom/medical)
+"tv" = (
+/obj/structure/table/rack,
+/obj/item/clothing/gloves/arm_guard/riot,
+/obj/item/clothing/shoes/leg_guard/riot,
+/obj/item/clothing/suit/armor/riot/alt,
+/obj/item/clothing/head/helmet/riot,
+/obj/item/weapon/shield/riot,
+/obj/item/weapon/melee/baton/loaded,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "tw" = (
 /obj/structure/table/reinforced,
 /obj/machinery/door/window/brigdoor{
 	dir = 8;
 	req_access = list(63);
 	req_one_access = newlist()
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
@@ -5778,6 +6558,9 @@
 /obj/item/weapon/storage/box/donkpockets,
 /obj/effect/floor_decal/borderfloorblack,
 /obj/effect/floor_decal/corner/blue/border,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
@@ -5814,6 +6597,13 @@
 /obj/machinery/mecha_part_fabricator/pros,
 /turf/simulated/floor/tiled,
 /area/centcom/control)
+"tG" = (
+/obj/structure/bed/chair{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "tH" = (
 /obj/effect/floor_decal/corner/grey/diagonal{
 	dir = 4
@@ -5828,6 +6618,9 @@
 	},
 /obj/item/weapon/material/kitchen/rollingpin,
 /obj/item/weapon/material/knife/butch,
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/bar)
 "tI" = (
@@ -5854,7 +6647,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "tM" = (
 /obj/item/device/camera,
 /turf/unsimulated/floor/steel,
@@ -5905,6 +6698,9 @@
 /obj/item/weapon/stool/padded{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "tV" = (
@@ -5945,6 +6741,18 @@
 /obj/machinery/camera/network/crescent,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"ud" = (
+/obj/effect/floor_decal/borderfloorwhite{
+	dir = 8
+	},
+/obj/effect/floor_decal/corner/paleblue/border{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/medical)
 "uf" = (
 /obj/structure/bed/chair/shuttle{
 	dir = 4
@@ -5958,6 +6766,13 @@
 	},
 /turf/simulated/floor,
 /area/shuttle/supply)
+"ui" = (
+/obj/structure/bed/chair/wood/wings{
+	dir = 1
+	},
+/obj/machinery/light,
+/turf/simulated/floor/wood,
+/area/centcom/restaurant)
 "uj" = (
 /obj/structure/sink{
 	dir = 4;
@@ -5982,13 +6797,17 @@
 	req_access = list(101)
 	},
 /turf/simulated/floor/tiled,
-/area/centcom/control)
+/area/centcom/main_hall)
 "un" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
+/obj/machinery/light/floortube{
+	dir = 1;
+	pixel_y = 6
+	},
 /turf/simulated/floor/reinforced,
-/area/centcom)
+/area/centcom/terminal)
 "uo" = (
 /obj/machinery/teleport/hub,
 /turf/simulated/floor/tiled{
@@ -6017,6 +6836,12 @@
 	},
 /turf/unsimulated/floor/steel,
 /area/tdome/tdomeadmin)
+"us" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/lino,
+/area/centcom/command)
 "ut" = (
 /obj/structure/closet/wardrobe/robotics_black,
 /obj/item/device/radio/headset/headset_sci{
@@ -6052,6 +6877,16 @@
 /obj/effect/floor_decal/derelict/d6,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
+"ux" = (
+/obj/structure/table/standard,
+/obj/effect/floor_decal/borderfloor{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "uy" = (
 /obj/structure/table/rack,
 /obj/item/clothing/gloves/arm_guard/laserproof,
@@ -6071,8 +6906,9 @@
 "uA" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor,
-/area/centcom)
+/area/centcom/terminal)
 "uB" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 1
@@ -6152,6 +6988,7 @@
 "uN" = (
 /obj/effect/floor_decal/rust,
 /obj/effect/floor_decal/industrial/warning/dust,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
 "uO" = (
@@ -6162,8 +6999,20 @@
 /obj/item/weapon/gun/projectile/automatic/battlerifle,
 /obj/item/weapon/gun/projectile/automatic/battlerifle,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"uP" = (
+/obj/structure/bed/chair{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "uQ" = (
 /obj/effect/floor_decal/spline/fancy/wood{
 	dir = 8
@@ -6177,6 +7026,9 @@
 /obj/structure/table/rack,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/item/ammo_magazine/m95,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "uU" = (
@@ -6206,6 +7058,13 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"uW" = (
+/obj/effect/floor_decal/spline/fancy/wood{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "uX" = (
 /obj/machinery/vending/coffee,
 /turf/simulated/floor/wood,
@@ -6297,6 +7156,9 @@
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 6
 	},
+/obj/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "vo" = (
@@ -6336,7 +7198,7 @@
 /area/centcom/control)
 "vy" = (
 /turf/simulated/floor/tiled/steel,
-/area/centcom)
+/area/centcom/terminal)
 "vz" = (
 /obj/structure/table/rack,
 /obj/item/clothing/gloves/arm_guard/riot,
@@ -6404,6 +7266,10 @@
 "vI" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor,
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
@@ -6418,6 +7284,10 @@
 	opacity = 0
 	},
 /obj/structure/fans/tiny,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "vL" = (
@@ -6565,6 +7435,7 @@
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
 /obj/structure/sign/warning/lethal_turrets,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor,
 /area/centcom/control)
 "wc" = (
@@ -6600,6 +7471,15 @@
 /obj/item/weapon/storage/backpack/dufflebag/syndie/ammo,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"wj" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor,
+/area/centcom/control)
 "wk" = (
 /obj/structure/table/reinforced,
 /obj/item/weapon/storage/box/survival/comp{
@@ -6656,16 +7536,26 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"wq" = (
+/obj/effect/floor_decal/industrial/outline,
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "wr" = (
 /obj/machinery/door/airlock/command{
 	id_tag = "HoSdoor";
 	name = "Head of Security";
 	req_access = list(58)
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/command)
 "ws" = (
 /obj/structure/table/glass,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "wt" = (
@@ -6680,6 +7570,13 @@
 /obj/item/weapon/storage/box/handcuffs,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"wx" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/item/decoration/tinsel/new_year,
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor,
+/area/centcom/security)
 "wy" = (
 /obj/effect/floor_decal/borderfloorwhite,
 /obj/effect/floor_decal/corner/paleblue/border,
@@ -6690,6 +7587,9 @@
 "wB" = (
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 2
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
@@ -6717,6 +7617,18 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"wE" = (
+/obj/structure/table/rack,
+/obj/item/clothing/gloves/arm_guard/laserproof,
+/obj/item/clothing/shoes/leg_guard/laserproof,
+/obj/item/clothing/suit/armor/laserproof,
+/obj/item/clothing/head/helmet/laserproof,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "wJ" = (
 /obj/machinery/shield_capacitor,
 /turf/simulated/floor/tiled{
@@ -6746,6 +7658,15 @@
 /obj/item/weapon/backup_implanter,
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"wN" = (
+/obj/structure/bed/chair{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "wO" = (
 /obj/effect/floor_decal/borderfloorblack,
 /obj/effect/floor_decal/corner/blue/border,
@@ -6757,6 +7678,9 @@
 	dir = 9
 	},
 /obj/effect/floor_decal/corner/blue/bordercorner2,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
@@ -6802,6 +7726,9 @@
 /area/centcom/control)
 "wS" = (
 /obj/machinery/door/airlock,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "wU" = (
@@ -6849,6 +7776,7 @@
 /obj/effect/floor_decal/corner/blue/bordercorner2{
 	dir = 8
 	},
+/obj/machinery/light,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "wY" = (
@@ -6857,6 +7785,12 @@
 "wZ" = (
 /turf/simulated/floor/tiled/dark,
 /area/centcom/specops)
+"xa" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/reinforced,
+/area/centcom/terminal)
 "xb" = (
 /obj/structure/bed/padded,
 /obj/machinery/camera/network/crescent,
@@ -6869,6 +7803,7 @@
 /area/centcom/holding)
 "xe" = (
 /obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "xh" = (
@@ -6901,6 +7836,9 @@
 	},
 /obj/effect/floor_decal/corner/paleblue/bordercorner2{
 	dir = 4
+	},
+/obj/machinery/light{
+	dir = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
@@ -6983,6 +7921,9 @@
 	name = "Confiscated Items";
 	req_access = list(3)
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "xv" = (
@@ -6993,6 +7934,13 @@
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
 	})
+"xw" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "xx" = (
 /obj/structure/table/woodentable{
 	dir = 5
@@ -7038,6 +7986,7 @@
 	name = "Security Door";
 	opacity = 0
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
@@ -7050,6 +7999,9 @@
 	dir = 10
 	},
 /obj/structure/closet/secure_closet/nanotrasen_security,
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
@@ -7078,8 +8030,16 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
+"xK" = (
+/obj/machinery/light,
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "xM" = (
 /obj/machinery/light{
 	dir = 4
@@ -7130,8 +8090,9 @@
 /turf/simulated/shuttle/floor/white,
 /area/centcom/terminal)
 "xV" = (
-/turf/unsimulated/wall,
-/area/centcom/main_hall)
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/wood,
+/area/centcom/restaurant)
 "xX" = (
 /turf/unsimulated/floor/steel,
 /area/tdome/tdomeadmin)
@@ -7211,6 +8172,9 @@
 /obj/effect/floor_decal/corner/paleblue/bordercorner2{
 	dir = 6
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "yf" = (
@@ -7269,7 +8233,7 @@
 "ym" = (
 /obj/effect/floor_decal/industrial/warning/corner,
 /turf/simulated/floor/reinforced,
-/area/centcom)
+/area/centcom/terminal)
 "yn" = (
 /obj/structure/window/reinforced{
 	dir = 1
@@ -7289,6 +8253,26 @@
 /obj/effect/floor_decal/corner/blue/border,
 /turf/simulated/floor/tiled,
 /area/centcom/holding)
+"yp" = (
+/obj/machinery/light,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
+"yq" = (
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 8
+	},
+/obj/effect/floor_decal/steeldecal/steel_decals9,
+/obj/effect/floor_decal/steeldecal/steel_decals10{
+	dir = 5
+	},
+/obj/effect/floor_decal/steeldecal/steel_decals10{
+	dir = 6
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/living)
 "yr" = (
 /obj/structure/table/woodentable{
 	dir = 5
@@ -7306,7 +8290,7 @@
 	icon_state = "reinforced";
 	name = "reinforced floor"
 	},
-/area/centcom)
+/area/centcom/terminal)
 "yu" = (
 /obj/machinery/power/thermoregulator,
 /turf/simulated/floor/tiled{
@@ -7340,11 +8324,15 @@
 	pixel_x = -5;
 	pixel_y = -1
 	},
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "yy" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/multi_tile/glass,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled{
 	icon_state = "white"
 	},
@@ -7446,6 +8434,7 @@
 	dir = 8
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/garland/new_year,
 /turf/unsimulated/shuttle/plating,
 /area/centcom)
 "yU" = (
@@ -7458,6 +8447,9 @@
 	dir = 10
 	},
 /obj/structure/window/reinforced{
+	dir = 8
+	},
+/obj/item/decoration/tinsel/new_year{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark,
@@ -7478,8 +8470,18 @@
 	on_store_visible_message_2 = "to the colony districts.";
 	time_till_despawn = 5
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/living)
+"yX" = (
+/obj/machinery/igniter,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/unsimulated/floor/techfloor_grid,
+/area/tdome)
 "yY" = (
 /obj/effect/floor_decal/corner/grey/diagonal{
 	dir = 4
@@ -7501,6 +8503,10 @@
 /obj/structure/closet/crate/bin,
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
+"zc" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/evac)
 "zf" = (
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
@@ -7538,7 +8544,7 @@
 	icon_state = "reinforced";
 	name = "reinforced floor"
 	},
-/area/centcom)
+/area/centcom/terminal)
 "zm" = (
 /obj/structure/closet{
 	name = "Evidence Closet"
@@ -7551,6 +8557,16 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"zn" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 8
+	},
+/obj/machinery/light/floortube{
+	dir = 8;
+	pixel_x = 1
+	},
+/turf/simulated/floor/reinforced,
+/area/centcom/terminal)
 "zo" = (
 /obj/effect/floor_decal/industrial/outline,
 /turf/simulated/floor/tiled/dark,
@@ -7658,6 +8674,9 @@
 /obj/structure/table/rack,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/item/weapon/gun/projectile/automatic/l6_saw,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "zu" = (
@@ -7703,12 +8722,33 @@
 	icon_state = "dark"
 	},
 /area/centcom/specops)
+"zA" = (
+/obj/structure/table/rack,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/item/weapon/cell/device/weapon{
+	pixel_x = -2;
+	pixel_y = -2
+	},
+/obj/item/weapon/cell/device/weapon{
+	pixel_x = -2;
+	pixel_y = -2
+	},
+/obj/item/weapon/cell/device/weapon{
+	pixel_x = -2;
+	pixel_y = -2
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "zB" = (
 /obj/effect/floor_decal/industrial/warning/corner{
 	dir = 4
 	},
 /turf/simulated/floor/reinforced,
-/area/centcom)
+/area/centcom/terminal)
 "zC" = (
 /obj/structure/flora/pottedplant{
 	icon_state = "plant-22"
@@ -7721,6 +8761,10 @@
 /obj/item/weapon/storage/secure/briefcase/nsfw_pack_hybrid_combat,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/specops)
+"zE" = (
+/obj/machinery/light,
+/turf/simulated/floor/wood,
+/area/centcom/restaurant)
 "zF" = (
 /obj/effect/floor_decal/corner/grey/diagonal{
 	dir = 4
@@ -7728,6 +8772,24 @@
 /obj/machinery/vending/dinnerware,
 /turf/simulated/floor/tiled/white,
 /area/centcom/bar)
+"zG" = (
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 4
+	},
+/obj/effect/floor_decal/steeldecal/steel_decals9,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/living)
+"zH" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "zI" = (
 /obj/machinery/door/firedoor/glass,
 /obj/structure/grille,
@@ -7753,6 +8815,7 @@
 /obj/machinery/door/airlock{
 	name = "Brig Restroom"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "zM" = (
@@ -7763,12 +8826,22 @@
 /area/shuttle/escape)
 "zN" = (
 /obj/machinery/vending/snack,
+/obj/machinery/light,
 /turf/simulated/floor/wood,
 /area/centcom/restaurant)
 "zO" = (
 /obj/machinery/vending/cigarette,
 /turf/simulated/floor/carpet,
 /area/centcom/restaurant)
+"zQ" = (
+/obj/structure/bed/chair/shuttle{
+	dir = 4
+	},
+/obj/item/decoration/new_year/wreath{
+	pixel_y = -32
+	},
+/turf/simulated/shuttle/floor/black,
+/area/shuttle/escape)
 "zR" = (
 /obj/structure/table/standard,
 /obj/machinery/recharger,
@@ -7779,7 +8852,7 @@
 /obj/structure/table/reinforced,
 /obj/machinery/computer/skills,
 /turf/simulated/floor/tiled,
-/area/centcom/control)
+/area/centcom/main_hall)
 "zT" = (
 /obj/effect/floor_decal/borderfloorwhite{
 	dir = 4
@@ -7812,6 +8885,7 @@
 "zZ" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/centcom/terminal)
 "Aa" = (
@@ -7857,9 +8931,19 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/living)
-"Ai" = (
-/obj/structure/sign/department/armory,
+"Ah" = (
+/obj/effect/floor_decal/industrial/warning/dust/corner{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
+/area/centcom/evac)
+"Ai" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/structure/sign/department/armory,
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor,
 /area/centcom/security)
 "Aj" = (
 /obj/machinery/door/airlock/freezer{
@@ -7938,6 +9022,10 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"Av" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/living)
 "Aw" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 5
@@ -7960,6 +9048,7 @@
 "AA" = (
 /obj/structure/table/woodentable,
 /obj/item/weapon/reagent_containers/food/drinks/bottle/grenadine,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/lino,
 /area/centcom/restaurant)
 "AB" = (
@@ -7979,6 +9068,11 @@
 /area/centcom/security)
 "AF" = (
 /turf/simulated/wall/r_wall,
+/area/centcom/restaurant)
+"AG" = (
+/obj/structure/table/woodentable,
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor/wood,
 /area/centcom/restaurant)
 "AH" = (
 /obj/structure/bed/chair/shuttle{
@@ -8022,8 +9116,15 @@
 "AQ" = (
 /obj/machinery/door/airlock/multi_tile/glass,
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
+"AR" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/evac)
 "AT" = (
 /obj/structure/table/rack,
 /obj/item/clothing/suit/armor/swat,
@@ -8069,6 +9170,12 @@
 	},
 /turf/simulated/shuttle/floor,
 /area/centcom/terminal)
+"AV" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "AX" = (
 /obj/structure/table/rack,
 /obj/item/weapon/rig/ert,
@@ -8106,6 +9213,7 @@
 "Bc" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor/plating,
 /area/centcom/terminal)
 "Bd" = (
@@ -8118,6 +9226,15 @@
 	},
 /turf/simulated/shuttle/floor,
 /area/centcom/terminal)
+"Bg" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/item/device/flashlight/lamp/fir_small,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor,
+/area/centcom/security)
 "Bh" = (
 /turf/unsimulated/wall,
 /area/centcom/specops)
@@ -8126,8 +9243,20 @@
 	dir = 1
 	},
 /obj/machinery/vending/coffee,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
+"Bl" = (
+/obj/structure/bed/chair/shuttle{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/shuttle/floor/black,
+/area/shuttle/escape)
 "Bm" = (
 /obj/structure/bed/chair/wood/wings{
 	dir = 4
@@ -8138,6 +9267,18 @@
 /obj/effect/floor_decal/rust/mono_rusted3,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
+"Bq" = (
+/obj/effect/floor_decal/borderfloorblack{
+	dir = 4
+	},
+/obj/effect/floor_decal/corner/blue/border{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "Br" = (
 /turf/simulated/floor/tiled/steel_grid,
 /area/centcom/terminal)
@@ -8165,6 +9306,20 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"Bx" = (
+/obj/machinery/door/firedoor,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
+"By" = (
+/obj/structure/bed/chair/shuttle{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/shuttle/floor/black,
+/area/shuttle/escape)
 "Bz" = (
 /obj/structure/closet{
 	name = "welding equipment"
@@ -8206,6 +9361,7 @@
 /area/centcom/security)
 "BG" = (
 /obj/structure/undies_wardrobe,
+/obj/machinery/light,
 /turf/simulated/floor/tiled/freezer,
 /area/centcom/bathroom)
 "BH" = (
@@ -8256,7 +9412,7 @@
 	req_access = list(101)
 	},
 /turf/simulated/floor/tiled,
-/area/centcom/control)
+/area/centcom/main_hall)
 "BN" = (
 /obj/structure/closet{
 	name = "Evidence Closet"
@@ -8301,6 +9457,13 @@
 	icon_state = "dark"
 	},
 /area/centcom/specops)
+"BS" = (
+/obj/structure/bed/chair{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "BT" = (
 /obj/structure/sink{
 	dir = 4;
@@ -8324,6 +9487,7 @@
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
 /obj/structure/sign/department/commander,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor,
 /area/centcom/command)
 "BV" = (
@@ -8331,11 +9495,15 @@
 	dir = 2
 	},
 /turf/simulated/floor/tiled,
-/area/centcom/main_hall)
+/area/centcom/control)
 "BW" = (
 /obj/machinery/camera/network/crescent,
 /turf/simulated/floor/tiled,
 /area/centcom/bathroom)
+"BY" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled/steel,
+/area/centcom/terminal)
 "BZ" = (
 /obj/structure/sink{
 	dir = 4;
@@ -8357,20 +9525,48 @@
 /obj/item/weapon/reagent_containers/food/snacks/toastedsandwich{
 	pixel_y = 10
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/lino,
 /area/centcom/restaurant)
+"Cd" = (
+/obj/machinery/door/airlock{
+	name = "Unit 2"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/bathroom)
+"Ce" = (
+/obj/effect/floor_decal/borderfloor{
+	dir = 4
+	},
+/obj/effect/floor_decal/corner/blue/border{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "Cg" = (
 /obj/effect/floor_decal/corner_steel_grid/diagonal,
 /obj/effect/floor_decal/industrial/warning/dust/corner{
 	dir = 4
 	},
 /obj/machinery/light/flamp/noshade,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
 "Ci" = (
 /obj/machinery/chem_master,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/specops)
+"Co" = (
+/obj/item/decoration/new_year/snowman,
+/turf/simulated/shuttle/wall,
+/area/shuttle/supply)
 "Cq" = (
 /obj/structure/sign/nanotrasen,
 /turf/simulated/wall/r_wall,
@@ -8387,6 +9583,10 @@
 	},
 /obj/effect/floor_decal/borderfloor/corner2{
 	dir = 10
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
@@ -8466,6 +9666,9 @@
 	req_access = list(58);
 	req_one_access = list(19)
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "CF" = (
@@ -8535,6 +9738,20 @@
 /obj/item/stack/cable_coil,
 /turf/simulated/floor/tiled,
 /area/centcom/control)
+"CH" = (
+/obj/structure/bed/padded,
+/obj/item/weapon/bedsheet/green,
+/obj/effect/floor_decal/borderfloorwhite{
+	dir = 1
+	},
+/obj/effect/floor_decal/corner/green/border{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/medical)
 "CI" = (
 /obj/machinery/recharger/wallcharger{
 	pixel_x = 4;
@@ -8565,9 +9782,14 @@
 /obj/effect/floor_decal/industrial/warning/dust{
 	dir = 1
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
 "CM" = (
+/turf/simulated/wall/r_wall,
+/area/centcom/main_hall)
+"CQ" = (
+/obj/item/decoration/new_year/snowman,
 /turf/simulated/wall/r_wall,
 /area/centcom/main_hall)
 "CT" = (
@@ -8620,6 +9842,22 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/bathroom)
+"CY" = (
+/obj/structure/reagent_dispensers/water_cooler/full,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/command)
+"Da" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "Db" = (
 /obj/machinery/camera/network/thunder{
 	alpha = 0;
@@ -8630,6 +9868,9 @@
 "Dc" = (
 /obj/machinery/door/airlock{
 	name = "Prison Showers"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/freezer,
 /area/centcom/security)
@@ -8647,6 +9888,9 @@
 /obj/item/ammo_magazine/ammo_box/b12g/flash,
 /obj/item/ammo_magazine/ammo_box/b12g/flash,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "Df" = (
@@ -8676,6 +9920,16 @@
 	},
 /turf/unsimulated/floor/techfloor_grid,
 /area/tdome/tdome1)
+"Dl" = (
+/obj/structure/table/woodentable,
+/obj/item/weapon/material/ashtray/glass,
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor/carpet,
+/area/centcom/restaurant)
+"Dm" = (
+/obj/item/decoration/new_year,
+/turf/simulated/wall/r_wall,
+/area/centcom/restaurant)
 "Dn" = (
 /obj/structure/table/glass{
 	desc = "It's a table, it has some scracthes..they say 'Mlem'."
@@ -8717,10 +9971,33 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/living)
+"Dt" = (
+/obj/machinery/door/blast/regular{
+	id = "thunderdome";
+	name = "Thunderdome Blast Door"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/turf/unsimulated/floor/techfloor_grid,
+/area/tdome/tdome1)
 "Du" = (
 /obj/structure/bed/chair/office/dark,
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"Dv" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/holding)
+"Dw" = (
+/obj/effect/floor_decal/borderfloor,
+/obj/effect/floor_decal/corner/blue/border,
+/obj/structure/closet/secure_closet/nanotrasen_security,
+/obj/machinery/light,
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "Dx" = (
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "tram"
@@ -8762,6 +10039,7 @@
 	pixel_y = 8
 	},
 /obj/structure/table/glass,
+/obj/machinery/light,
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "DC" = (
@@ -8772,6 +10050,9 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/corner/paleblue/border{
+	dir = 8
+	},
+/obj/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/white,
@@ -8810,6 +10091,16 @@
 	},
 /turf/unsimulated/floor/techfloor_grid,
 /area/tdome/tdome1)
+"DK" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/unsimulated/floor{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "reinforced";
+	name = "reinforced floor"
+	},
+/area/centcom/terminal)
 "DL" = (
 /obj/structure/filingcabinet/filingcabinet,
 /obj/effect/floor_decal/borderfloor{
@@ -8888,12 +10179,30 @@
 /obj/effect/floor_decal/corner/blue/bordercorner2{
 	dir = 4
 	},
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"DU" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/unsimulated/floor/techfloor_grid,
+/area/tdome)
 "DV" = (
 /obj/machinery/mob_bank,
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
+"DW" = (
+/obj/structure/bed/chair/shuttle{
+	dir = 4
+	},
+/obj/item/decoration/new_year/wreath{
+	pixel_y = 32
+	},
+/turf/simulated/shuttle/floor/black,
+/area/shuttle/escape)
 "DX" = (
 /obj/effect/floor_decal/industrial/outline,
 /turf/simulated/floor/tiled,
@@ -8904,6 +10213,7 @@
 /area/centcom/control)
 "Eb" = (
 /obj/structure/reagent_dispensers/water_cooler/full,
+/obj/machinery/light,
 /turf/simulated/floor/tiled/freezer,
 /area/centcom/bathroom)
 "Ec" = (
@@ -8934,11 +10244,15 @@
 	name = "Security Doors";
 	opacity = 0
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/living)
 "Ee" = (
 /obj/structure/table/reinforced,
 /obj/machinery/chemical_dispenser/bar_soft/full,
+/obj/machinery/light,
 /turf/simulated/floor/lino,
 /area/centcom/restaurant)
 "Eh" = (
@@ -8969,6 +10283,25 @@
 /obj/item/weapon/reagent_containers/blood/OMinus,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/specops)
+"El" = (
+/obj/item/clothing/glasses/sunglasses/sechud/tactical,
+/obj/item/clothing/gloves/tactical,
+/obj/item/clothing/head/helmet/tactical,
+/obj/item/clothing/mask/balaclava/tactical,
+/obj/item/clothing/shoes/boots/tactical,
+/obj/item/clothing/suit/armor/tactical,
+/obj/item/clothing/under/tactical,
+/obj/item/weapon/storage/belt/security/tactical,
+/obj/structure/closet{
+	desc = "It's a storage unit for standard-issue attire.";
+	name = "tactical equipment"
+	},
+/obj/effect/floor_decal/industrial/outline/grey,
+/obj/item/weapon/storage/backpack/dufflebag/syndie/ammo,
+/obj/item/weapon/storage/backpack/satchel/sec,
+/obj/machinery/light,
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "Em" = (
 /obj/effect/floor_decal/borderfloorblack,
 /obj/effect/floor_decal/corner/blue/border,
@@ -8982,6 +10315,9 @@
 /obj/item/weapon/storage/box/handcuffs,
 /obj/item/weapon/gun/energy/gun,
 /obj/item/weapon/shield/riot,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Security Arrivals"
@@ -9006,6 +10342,7 @@
 "Eq" = (
 /obj/structure/table/woodentable,
 /obj/item/weapon/reagent_containers/food/snacks/bigbiteburger,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/centcom/restaurant)
 "Es" = (
@@ -9043,6 +10380,9 @@
 /area/centcom/command)
 "Ev" = (
 /obj/machinery/door/airlock,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "Ew" = (
@@ -9061,7 +10401,7 @@
 	icon_state = "reinforced";
 	name = "reinforced floor"
 	},
-/area/centcom)
+/area/centcom/terminal)
 "EA" = (
 /obj/structure/bed/chair/office/dark{
 	dir = 1
@@ -9102,9 +10442,35 @@
 /area/centcom/specops)
 "EJ" = (
 /obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled{
 	icon_state = "white"
 	},
+/area/centcom/medical)
+"EK" = (
+/obj/structure/table/rack,
+/obj/item/clothing/gloves/arm_guard/bulletproof,
+/obj/item/clothing/shoes/leg_guard/bulletproof,
+/obj/item/clothing/suit/armor/bulletproof/alt,
+/obj/item/clothing/head/helmet/bulletproof,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/machinery/light,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
+"EL" = (
+/obj/effect/floor_decal/borderfloorwhite{
+	dir = 8
+	},
+/obj/effect/floor_decal/corner/green/border{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "EM" = (
 /obj/effect/floor_decal/industrial/warning/dust{
@@ -9128,8 +10494,15 @@
 	req_one_access = list(101)
 	},
 /obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
+"ES" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/evac)
 "ET" = (
 /obj/effect/floor_decal/steeldecal/steel_decals9{
 	dir = 4
@@ -9156,6 +10529,9 @@
 "EW" = (
 /obj/machinery/door/airlock/security{
 	name = "Security"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
@@ -9214,6 +10590,7 @@
 	dir = 8
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/garland/new_year,
 /turf/unsimulated/shuttle/plating,
 /area/centcom/main_hall)
 "Fa" = (
@@ -9296,6 +10673,10 @@
 /obj/effect/floor_decal/borderfloor/corner2{
 	dir = 8
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "Fk" = (
@@ -9352,6 +10733,7 @@
 "Fy" = (
 /obj/structure/table/woodentable,
 /obj/item/weapon/reagent_containers/food/drinks/bottle/cola,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/lino,
 /area/centcom/restaurant)
 "Fz" = (
@@ -9380,6 +10762,7 @@
 /obj/machinery/door/airlock/glass{
 	name = "Locker Room"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/bathroom)
 "FD" = (
@@ -9401,10 +10784,20 @@
 /area/centcom/command)
 "FG" = (
 /obj/machinery/camera/network/crescent,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
 	})
+"FJ" = (
+/obj/structure/bed/chair{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "FK" = (
 /obj/structure/table/rack,
 /obj/item/weapon/rig/ert/security,
@@ -9502,8 +10895,13 @@
 "FZ" = (
 /obj/effect/floor_decal/industrial/warning/dust/corner,
 /obj/machinery/light/flamp/noshade,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
+"Gb" = (
+/obj/item/weapon/gift,
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
 "Gc" = (
 /obj/structure/table/steel,
 /obj/item/clothing/shoes/boots/jackboots{
@@ -9572,6 +10970,12 @@
 /obj/item/device/taperecorder,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"Gn" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/carpet,
+/area/centcom/restaurant)
 "Gr" = (
 /obj/structure/table/rack,
 /obj/item/weapon/gun/projectile/automatic/l6_saw,
@@ -9591,7 +10995,19 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/item/weapon/gun/energy/lasercannon,
 /obj/item/weapon/gun/energy/lasercannon,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/dark,
+/area/centcom/security)
+"Gt" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/item/device/flashlight/lamp/fir_small,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/turf/simulated/floor,
 /area/centcom/security)
 "Gu" = (
 /obj/effect/floor_decal/borderfloor,
@@ -9615,6 +11031,9 @@
 	name = "Station Intercom (Security)";
 	pixel_y = 27
 	},
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
@@ -9628,6 +11047,9 @@
 	},
 /obj/structure/table/woodentable,
 /obj/item/weapon/storage/box/handcuffs,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/command)
 "GA" = (
@@ -9650,6 +11072,9 @@
 /obj/machinery/computer/arcade{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "GD" = (
@@ -9665,6 +11090,12 @@
 	icon_state = "dark"
 	},
 /area/centcom/specops)
+"GG" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/terminal)
 "GH" = (
 /obj/structure/bed/padded,
 /obj/machinery/camera/network/crescent,
@@ -9693,6 +11124,7 @@
 	req_access = list(63);
 	req_one_access = list(1)
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "GJ" = (
@@ -9725,8 +11157,15 @@
 	req_access = list(63);
 	req_one_access = list(1)
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"GN" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "GO" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
@@ -9758,6 +11197,9 @@
 "GS" = (
 /obj/effect/floor_decal/industrial/outline,
 /obj/structure/closet/secure_closet/nanotrasen_security,
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "GT" = (
@@ -9777,7 +11219,7 @@
 	name = "engine lift"
 	},
 /turf/simulated/floor/tiled/steel,
-/area/centcom)
+/area/centcom/terminal)
 "GV" = (
 /obj/machinery/r_n_d/destructive_analyzer,
 /turf/simulated/floor/tiled/white,
@@ -9785,7 +11227,7 @@
 "GW" = (
 /obj/structure/sign/nosmoking_2,
 /turf/simulated/wall/r_wall,
-/area/centcom/control)
+/area/centcom/main_hall)
 "GY" = (
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 5
@@ -9820,6 +11262,7 @@
 "Hd" = (
 /obj/structure/table/woodentable,
 /obj/item/weapon/reagent_containers/food/snacks/meatballsoup,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/wood,
 /area/centcom/restaurant)
 "Hf" = (
@@ -9855,6 +11298,12 @@
 /obj/effect/floor_decal/derelict/d12,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
+"Hj" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "Hk" = (
 /obj/effect/floor_decal/borderfloor{
 	dir = 1
@@ -9875,6 +11324,7 @@
 	name = "Security";
 	req_access = newlist()
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "Hs" = (
@@ -9888,10 +11338,7 @@
 /area/centcom/security)
 "Hu" = (
 /obj/structure/table/woodentable,
-/obj/item/device/flashlight/lamp/green{
-	pixel_x = 10;
-	pixel_y = 12
-	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/command)
 "Hw" = (
@@ -9903,6 +11350,9 @@
 	dir = 1
 	},
 /obj/machinery/camera/network/crescent,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "Hx" = (
@@ -9923,6 +11373,9 @@
 /obj/machinery/door/airlock/glass_security{
 	name = "Colonial Security Airlock";
 	req_access = list(63)
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
@@ -9960,6 +11413,9 @@
 /obj/effect/floor_decal/corner/green/bordercorner2{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "HC" = (
@@ -9980,6 +11436,12 @@
 	icon_state = "dark"
 	},
 /area/centcom/control)
+"HD" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
 "HE" = (
 /obj/machinery/door/window/brigdoor/southleft{
 	id = "CellC3";
@@ -10054,6 +11516,7 @@
 /obj/effect/floor_decal/corner/orange/border{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "HP" = (
@@ -10092,6 +11555,10 @@
 /obj/machinery/vending/cigarette,
 /turf/simulated/floor/wood,
 /area/centcom/restaurant)
+"HX" = (
+/obj/machinery/light,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "HY" = (
 /obj/machinery/door/airlock/centcom{
 	name = "General Access";
@@ -10238,6 +11705,9 @@
 	dir = 4
 	},
 /obj/machinery/vending/medical,
+/obj/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "Is" = (
@@ -10279,6 +11749,13 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"Ix" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/obj/item/weapon/a_gift,
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
 "Iy" = (
 /obj/structure/shuttle/window,
 /obj/structure/grille,
@@ -10301,6 +11778,9 @@
 	},
 /obj/effect/floor_decal/corner/paleblue/border{
 	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
@@ -10346,6 +11826,12 @@
 	icon_state = "white"
 	},
 /area/centcom/living)
+"IF" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/living)
 "IG" = (
 /obj/structure/table/reinforced,
 /obj/item/weapon/book/manual/security_space_law,
@@ -10358,6 +11844,7 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "IH" = (
@@ -10374,6 +11861,9 @@
 	dir = 1
 	},
 /obj/effect/floor_decal/corner/green/border{
+	dir = 1
+	},
+/obj/machinery/light{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/white,
@@ -10416,6 +11906,9 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/table/rack,
 /obj/item/weapon/gun/energy/gun/nuclear,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "IP" = (
@@ -10431,6 +11924,8 @@
 "IR" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/centcom/command)
 "IS" = (
@@ -10454,6 +11949,12 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/control)
+"IV" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
+/turf/simulated/floor,
+/area/centcom/security)
 "IX" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 9
@@ -10516,6 +12017,12 @@
 /obj/item/weapon/card/id/gold/captain/spare,
 /turf/simulated/floor/tiled,
 /area/centcom/control)
+"Jh" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/wood,
+/area/centcom/restaurant)
 "Ji" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 5
@@ -10528,19 +12035,67 @@
 /turf/simulated/floor/tiled/white,
 /area/centcom/control)
 "Jl" = (
-/obj/machinery/light/flamp/noshade,
-/turf/simulated/floor/grass,
+/obj/structure/flora/tree/pine/xmas/presents,
+/turf/simulated/floor/fakesnow,
 /area/centcom/main_hall)
 "Jm" = (
 /obj/machinery/computer/card{
 	dir = 8
 	},
 /turf/simulated/floor/tiled,
-/area/centcom/control)
+/area/centcom/main_hall)
+"Jo" = (
+/obj/structure/table/fancyblack,
+/obj/item/weapon/reagent_containers/food/snacks/chocolate_bunny,
+/obj/item/weapon/reagent_containers/food/snacks/chocolate_bunny,
+/obj/item/weapon/reagent_containers/food/snacks/chocolate_bunny,
+/obj/item/weapon/reagent_containers/food/snacks/chocolate_bunny,
+/obj/item/weapon/reagent_containers/food/snacks/chocolate_bunny,
+/obj/item/weapon/reagent_containers/food/snacks/candy/lollipop{
+	pixel_x = 9
+	},
+/obj/item/weapon/reagent_containers/food/snacks/candy/lollipop{
+	pixel_x = 9
+	},
+/obj/item/weapon/reagent_containers/food/snacks/candy/lollipop{
+	pixel_x = 9
+	},
+/obj/item/weapon/reagent_containers/food/snacks/candy/lollipop{
+	pixel_x = 9
+	},
+/obj/item/weapon/reagent_containers/food/snacks/candy/lollipop{
+	pixel_x = 9
+	},
+/obj/item/weapon/reagent_containers/food/snacks/gingerbreadman{
+	pixel_x = -9;
+	pixel_y = -2
+	},
+/obj/item/weapon/reagent_containers/food/snacks/gingerbreadman{
+	pixel_x = -9;
+	pixel_y = -2
+	},
+/obj/item/weapon/reagent_containers/food/snacks/gingerbreadman{
+	pixel_x = -9;
+	pixel_y = -2
+	},
+/obj/item/weapon/reagent_containers/food/snacks/gingerbreadman{
+	pixel_x = -9;
+	pixel_y = -2
+	},
+/obj/item/weapon/reagent_containers/food/snacks/gingerbreadman{
+	pixel_x = -9;
+	pixel_y = -2
+	},
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/shuttle/floor/black,
+/area/shuttle/escape)
 "Jp" = (
 /obj/machinery/door/airlock/medical{
 	name = "Operating Theatre";
 	req_access = list(45)
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
@@ -10554,11 +12109,18 @@
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 10
 	},
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "Jr" = (
 /turf/simulated/shuttle/wall,
 /area/shuttle/supply)
+"Js" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "Jt" = (
 /obj/item/clothing/glasses/welding/superior,
 /obj/item/clothing/glasses/welding/superior,
@@ -10602,6 +12164,9 @@
 /obj/effect/floor_decal/corner/blue/bordercorner2{
 	dir = 6
 	},
+/obj/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "Jx" = (
@@ -10616,6 +12181,10 @@
 	},
 /obj/effect/floor_decal/borderfloor/corner2{
 	dir = 5
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
@@ -10678,6 +12247,7 @@
 /obj/random/medical/lite,
 /obj/effect/floor_decal/borderfloor,
 /obj/effect/floor_decal/corner/blue/border,
+/obj/machinery/light,
 /turf/simulated/floor/tiled,
 /area/centcom/holding)
 "JJ" = (
@@ -10715,6 +12285,16 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/control)
+"JO" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/unsimulated/floor{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "reinforced";
+	name = "reinforced floor"
+	},
+/area/centcom/terminal)
 "JP" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 8
@@ -10820,11 +12400,15 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "Ke" = (
-/obj/structure/flora/ausbushes/ywflowers,
-/turf/simulated/floor/grass,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/fakesnow,
 /area/centcom/main_hall)
 "Kf" = (
 /turf/simulated/floor/maglev,
@@ -10844,12 +12428,26 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/holding)
+"Kk" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/living)
 "Kl" = (
 /obj/effect/floor_decal/industrial/warning{
 	dir = 5
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"Km" = (
+/obj/machinery/door/airlock/centcom{
+	name = "General Access";
+	req_access = list(101)
+	},
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "Kn" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 9
@@ -10876,6 +12474,9 @@
 	},
 /obj/effect/floor_decal/corner_steel_grid{
 	dir = 10
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
@@ -10938,10 +12539,23 @@
 /obj/machinery/door/airlock{
 	name = "Unisex Showers"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/freezer,
 /area/centcom/bathroom)
+"KE" = (
+/obj/structure/closet/crate,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/terminal)
 "KF" = (
 /obj/structure/bed/chair/office/dark,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "KG" = (
@@ -10991,8 +12605,9 @@
 	req_one_access = list()
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "KN" = (
 /obj/effect/floor_decal/borderfloor,
 /obj/effect/floor_decal/borderfloor/corner2{
@@ -11008,11 +12623,17 @@
 	icon_state = "burst_l"
 	},
 /turf/simulated/floor/tiled/steel,
-/area/centcom)
+/area/centcom/terminal)
 "KP" = (
 /obj/effect/floor_decal/derelict/d3,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
+"KQ" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor,
+/area/centcom/main_hall)
 "KS" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 4
@@ -11025,6 +12646,9 @@
 	},
 /obj/effect/floor_decal/corner/blue/bordercorner2{
 	dir = 5
+	},
+/obj/machinery/light{
+	dir = 4
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
@@ -11077,6 +12701,14 @@
 	},
 /turf/simulated/floor/carpet,
 /area/centcom/command)
+"KZ" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security{
+	name = "\improper CentCom Residential Security"
+	})
 "La" = (
 /obj/structure/table/reinforced,
 /obj/structure/window/reinforced{
@@ -11181,6 +12813,10 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 8
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "Ll" = (
@@ -11192,6 +12828,14 @@
 	},
 /turf/unsimulated/floor/techfloor_grid,
 /area/tdome/tdome1)
+"Ln" = (
+/obj/effect/floor_decal/borderfloorwhite,
+/obj/effect/floor_decal/corner/green/border,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/medical)
 "Lo" = (
 /obj/structure/closet/wardrobe/orange,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -11223,6 +12867,7 @@
 	req_access = list(63);
 	req_one_access = list(1)
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "Lr" = (
@@ -11239,11 +12884,16 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "Ls" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/centcom/restaurant)
 "Lu" = (
@@ -11285,6 +12935,10 @@
 	opacity = 0
 	},
 /obj/structure/fans/tiny,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "LA" = (
@@ -11297,6 +12951,11 @@
 /obj/machinery/camera/network/crescent,
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"LC" = (
+/obj/structure/table/reinforced,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "LE" = (
 /obj/effect/floor_decal/fancy_shuttle{
 	fancy_shuttle_tag = "tram"
@@ -11332,6 +12991,10 @@
 /obj/machinery/recharger{
 	pixel_y = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "LH" = (
@@ -11351,9 +13014,32 @@
 /obj/effect/floor_decal/corner/orange/bordercorner2,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"LJ" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
+"LK" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "LM" = (
 /obj/structure/toilet,
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/dark,
+/area/centcom/security)
+"LN" = (
+/obj/machinery/door/airlock,
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
 /area/centcom/security)
 "LP" = (
 /obj/structure/table/reinforced,
@@ -11391,6 +13077,12 @@
 	},
 /turf/simulated/floor/wood,
 /area/centcom/specops)
+"LR" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "LS" = (
 /obj/item/device/radio/intercom{
 	broadcasting = 1;
@@ -11405,6 +13097,13 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/control)
+"LT" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/item/decoration/tinsel/new_year,
+/obj/item/device/flashlight/lamp/fir_small,
+/turf/simulated/floor,
+/area/centcom/command)
 "LV" = (
 /obj/machinery/door/airlock/security{
 	name = "Security"
@@ -11445,6 +13144,14 @@
 "Mb" = (
 /turf/simulated/shuttle/floor,
 /area/shuttle/supply)
+"Mc" = (
+/obj/effect/floor_decal/borderfloor,
+/obj/effect/floor_decal/corner/blue/border,
+/obj/effect/floor_decal/borderfloor/corner2,
+/obj/effect/floor_decal/corner/blue/bordercorner2,
+/obj/machinery/light,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "Md" = (
 /obj/structure/window/reinforced{
 	dir = 1
@@ -11459,6 +13166,14 @@
 	icon_state = "dark"
 	},
 /area/centcom/specops)
+"Me" = (
+/obj/machinery/deployable/barrier,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "Mf" = (
 /obj/structure/table/woodentable,
 /obj/item/weapon/reagent_containers/food/snacks/roastbeef,
@@ -11544,11 +13259,9 @@
 /turf/simulated/floor/wood,
 /area/centcom/restaurant)
 "Ml" = (
-/obj/effect/floor_decal/industrial/warning{
-	dir = 4
-	},
-/turf/simulated/floor/reinforced,
-/area/centcom)
+/obj/machinery/light,
+/turf/simulated/floor/tiled/freezer,
+/area/centcom/security)
 "Mm" = (
 /obj/item/device/radio/intercom{
 	dir = 1;
@@ -11566,7 +13279,14 @@
 	icon_state = "reinforced";
 	name = "reinforced floor"
 	},
-/area/centcom)
+/area/centcom/terminal)
+"Mo" = (
+/obj/machinery/light/floortube{
+	dir = 1;
+	pixel_y = 6
+	},
+/turf/simulated/floor/reinforced,
+/area/centcom/terminal)
 "Mp" = (
 /obj/effect/floor_decal/borderfloorwhite{
 	dir = 4
@@ -11609,7 +13329,7 @@
 "Mt" = (
 /obj/structure/closet/crate,
 /turf/simulated/floor/tiled/dark,
-/area/centcom)
+/area/centcom/terminal)
 "Mv" = (
 /obj/structure/table/reinforced,
 /obj/item/weapon/storage/box/syringes{
@@ -11645,6 +13365,7 @@
 "Mz" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/centcom/security{
 	name = "\improper CentCom Security Arrivals"
@@ -11750,9 +13471,7 @@
 /area/centcom/control)
 "MQ" = (
 /obj/structure/table/standard,
-/obj/structure/flora/pottedplant{
-	pixel_y = 10
-	},
+/obj/item/device/flashlight/lamp/fir_small,
 /obj/effect/floor_decal/borderfloor{
 	dir = 10
 	},
@@ -11775,6 +13494,12 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/bathroom)
+"MT" = (
+/obj/effect/floor_decal/industrial/outline,
+/obj/structure/closet/secure_closet/nanotrasen_security,
+/obj/machinery/light,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "MU" = (
 /obj/structure/table/rack,
 /obj/item/rig_module/chem_dispenser/combat,
@@ -11804,7 +13529,7 @@
 	tag_door = null
 	},
 /turf/simulated/floor/reinforced,
-/area/centcom)
+/area/centcom/terminal)
 "MZ" = (
 /obj/structure/railing,
 /obj/structure/railing{
@@ -11830,6 +13555,18 @@
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
 	})
+"Nc" = (
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 8
+	},
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 1
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/living)
 "Nd" = (
 /obj/effect/floor_decal/borderfloorblack,
 /obj/effect/floor_decal/corner/blue/border,
@@ -11838,6 +13575,9 @@
 "Nf" = (
 /obj/structure/closet/crate/bin,
 /obj/effect/floor_decal/borderfloorwhite{
+	dir = 8
+	},
+/obj/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/white,
@@ -11849,8 +13589,9 @@
 	req_access = list(31);
 	req_one_access = list()
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "Nj" = (
 /obj/structure/table/rack,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -11884,6 +13625,7 @@
 /obj/structure/toilet{
 	dir = 4
 	},
+/obj/machinery/light/small,
 /turf/simulated/floor/tiled/freezer,
 /area/centcom/security)
 "No" = (
@@ -11898,6 +13640,9 @@
 	dir = 1
 	},
 /obj/machinery/vending/coffee,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "Ns" = (
@@ -11939,6 +13684,9 @@
 /obj/machinery/camera/network/crescent,
 /obj/item/weapon/reagent_containers/glass/beaker/large,
 /obj/item/weapon/reagent_containers/glass/beaker/large,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "Nw" = (
@@ -11967,6 +13715,7 @@
 "NA" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/centcom/medical)
 "NB" = (
@@ -11983,6 +13732,12 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
+"NG" = (
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/reinforced,
+/area/centcom/terminal)
 "NH" = (
 /obj/structure/sign/nanotrasen,
 /turf/simulated/wall/r_wall,
@@ -12032,6 +13787,7 @@
 /obj/effect/floor_decal/industrial/warning/dust/corner{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
 "NP" = (
@@ -12044,8 +13800,11 @@
 	dir = 8;
 	icon_state = "burst_l"
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "NR" = (
 /obj/structure/bed/chair/shuttle{
 	dir = 4
@@ -12091,6 +13850,18 @@
 	},
 /turf/simulated/floor/tiled/eris/dark/cargo,
 /area/shuttle/ccboat)
+"NY" = (
+/obj/effect/floor_decal/borderfloor{
+	dir = 8
+	},
+/obj/effect/floor_decal/corner/blue/border{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "NZ" = (
 /obj/machinery/disease2/isolator,
 /obj/effect/floor_decal/borderfloorwhite{
@@ -12099,6 +13870,9 @@
 /obj/effect/floor_decal/corner/green/border{
 	dir = 5
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "Oa" = (
@@ -12106,6 +13880,9 @@
 	dir = 8
 	},
 /obj/effect/floor_decal/corner/orange/border{
+	dir = 8
+	},
+/obj/machinery/light{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/dark,
@@ -12148,9 +13925,18 @@
 /obj/item/weapon/folder/blue_hop,
 /turf/simulated/floor/carpet,
 /area/centcom/command)
+"Ok" = (
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/random/multiple/corp_crate,
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
 "Ol" = (
 /obj/item/weapon/stool/padded,
 /turf/simulated/floor/tiled,
+/area/centcom/bathroom)
+"Om" = (
+/obj/machinery/light,
+/turf/simulated/floor/tiled/white,
 /area/centcom/bathroom)
 "On" = (
 /obj/machinery/r_n_d/circuit_imprinter,
@@ -12200,6 +13986,21 @@
 /obj/structure/bed/chair,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"Ou" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
+"Ov" = (
+/obj/effect/floor_decal/borderfloor,
+/obj/effect/floor_decal/corner/blue/border,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "Ow" = (
 /obj/structure/table/reinforced,
 /obj/machinery/microwave,
@@ -12209,6 +14010,7 @@
 /obj/effect/floor_decal/corner/orange/border{
 	dir = 8
 	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "Ox" = (
@@ -12222,8 +14024,23 @@
 /obj/machinery/recharger{
 	pixel_y = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/command)
+"Oy" = (
+/obj/effect/floor_decal/borderfloorblack{
+	dir = 1
+	},
+/obj/effect/floor_decal/corner/blue/border{
+	dir = 1
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "Oz" = (
 /obj/structure/table/woodentable{
 	dir = 5
@@ -12239,6 +14056,12 @@
 /obj/effect/floor_decal/corner/blue/border,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"OB" = (
+/obj/machinery/light/floortube{
+	pixel_y = 4
+	},
+/turf/simulated/floor/reinforced,
+/area/centcom/terminal)
 "OC" = (
 /obj/structure/bed/chair/shuttle{
 	dir = 4
@@ -12306,6 +14129,9 @@
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 9
 	},
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "OJ" = (
@@ -12324,11 +14150,16 @@
 /obj/effect/floor_decal/borderfloor/corner2{
 	dir = 6
 	},
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "OL" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/multi_tile/glass,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "OM" = (
@@ -12348,6 +14179,9 @@
 /obj/effect/floor_decal/steeldecal/steel_decals10{
 	dir = 8
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/freezer,
 /area/centcom/bathroom)
 "OR" = (
@@ -12360,6 +14194,9 @@
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 8
 	},
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Security Arrivals"
@@ -12367,6 +14204,10 @@
 "OS" = (
 /obj/structure/table/standard,
 /obj/effect/floor_decal/borderfloor,
+/obj/item/device/flashlight/lamp/fir_small,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "OU" = (
@@ -12393,12 +14234,19 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"OX" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "OY" = (
 /obj/machinery/computer/ship/helm/adv,
 /turf/simulated/floor/tiled/eris/dark/cargo,
 /area/shuttle/ccboat)
 "OZ" = (
 /obj/structure/table/standard,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "Pa" = (
@@ -12449,6 +14297,12 @@
 /obj/effect/floor_decal/steeldecal/steel_decals9,
 /turf/simulated/floor/tiled/freezer,
 /area/centcom/bathroom)
+"Pe" = (
+/obj/effect/floor_decal/borderfloor,
+/obj/effect/floor_decal/corner/blue/border,
+/obj/machinery/light,
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "Pf" = (
 /obj/structure/table/woodentable,
 /obj/item/weapon/reagent_containers/food/snacks/meatsteak,
@@ -12462,6 +14316,17 @@
 /obj/machinery/door/blast/regular,
 /turf/unsimulated/floor/techfloor_grid,
 /area/centcom/evac)
+"Pi" = (
+/obj/machinery/door/airlock/security{
+	name = "Security"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security{
+	name = "\improper CentCom Security Arrivals"
+	})
 "Pk" = (
 /obj/effect/fancy_shuttle/orangeline{
 	dir = 1;
@@ -12495,6 +14360,9 @@
 "Po" = (
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 2
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
@@ -12543,12 +14411,15 @@
 /obj/machinery/computer/crew{
 	dir = 4
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "Pt" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "Pu" = (
 /obj/effect/floor_decal/borderfloor{
 	pixel_y = -16
@@ -12570,6 +14441,19 @@
 /obj/structure/undies_wardrobe,
 /turf/simulated/floor/wood,
 /area/centcom/specops)
+"Px" = (
+/obj/effect/floor_decal/borderfloor{
+	dir = 1
+	},
+/obj/effect/floor_decal/corner/blue/border{
+	dir = 1
+	},
+/obj/machinery/camera/network/crescent,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "Pz" = (
 /obj/structure/bed/chair{
 	dir = 4
@@ -12587,6 +14471,7 @@
 	},
 /obj/structure/window/reinforced,
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/garland/new_year,
 /turf/unsimulated/shuttle/plating,
 /area/centcom/terminal)
 "PE" = (
@@ -12604,6 +14489,9 @@
 	},
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 5
+	},
+/obj/machinery/light{
+	dir = 1
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
@@ -12764,6 +14652,12 @@
 /obj/machinery/reagentgrinder,
 /turf/simulated/floor/tiled/white,
 /area/centcom/bar)
+"Qa" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/lino,
+/area/centcom/command)
 "Qb" = (
 /obj/machinery/computer/pod{
 	id = "thunderdomehea";
@@ -12784,12 +14678,19 @@
 /obj/structure/extinguisher_cabinet{
 	pixel_y = 30
 	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "Qe" = (
 /obj/effect/floor_decal/industrial/outline,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"Qf" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
 "Qg" = (
 /obj/structure/table/reinforced,
 /obj/item/weapon/storage/belt/security/tactical,
@@ -12838,6 +14739,12 @@
 /area/centcom/security{
 	name = "\improper CentCom Residential Security"
 	})
+"Qm" = (
+/obj/structure/table/reinforced,
+/obj/item/weapon/folder/red,
+/obj/machinery/light/floortube,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "Qn" = (
 /obj/machinery/sleep_console{
 	dir = 4
@@ -12863,11 +14770,12 @@
 /turf/simulated/floor/carpet,
 /area/centcom/restaurant)
 "Qr" = (
-/turf/simulated/floor/grass,
+/turf/simulated/floor/fakesnow,
 /area/centcom/main_hall)
 "Qs" = (
 /obj/effect/floor_decal/rust/steel_decals_rusted2,
 /obj/effect/floor_decal/industrial/warning/dust,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
 "Qt" = (
@@ -12945,6 +14853,10 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"QB" = (
+/obj/item/decoration/new_year/wreath,
+/turf/simulated/wall/r_wall,
+/area/centcom/main_hall)
 "QC" = (
 /obj/structure/table/rack,
 /obj/effect/floor_decal/industrial/outline/yellow,
@@ -12954,8 +14866,17 @@
 /obj/item/clothing/suit/storage/vest/heavy/officer,
 /obj/item/clothing/suit/storage/vest/heavy/officer,
 /obj/item/clothing/suit/storage/vest/heavy/officer,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"QD" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/steel,
+/area/centcom/terminal)
 "QF" = (
 /obj/structure/table/standard,
 /obj/item/weapon/storage/box/empslite{
@@ -12988,6 +14909,7 @@
 	dir = 10;
 	pixel_x = 16
 	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "QH" = (
@@ -13054,6 +14976,19 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
+"QN" = (
+/obj/structure/table/rack,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/item/weapon/gun/energy/gun,
+/obj/item/weapon/gun/energy/gun,
+/obj/item/weapon/gun/energy/gun,
+/obj/machinery/light,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "QP" = (
 /obj/structure/shuttle/engine/propulsion{
 	dir = 1
@@ -13111,6 +15046,7 @@
 /obj/effect/floor_decal/corner/blue/bordercorner2{
 	dir = 8
 	},
+/obj/machinery/light,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "QX" = (
@@ -13125,6 +15061,13 @@
 /obj/machinery/reagentgrinder,
 /turf/simulated/floor/tiled/white,
 /area/centcom/control)
+"QZ" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "Ra" = (
 /obj/structure/table/rack,
 /obj/item/clothing/under/color/green,
@@ -13154,6 +15097,9 @@
 	dir = 1;
 	name = "Station Intercom (General)";
 	pixel_y = 21
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
@@ -13200,6 +15146,12 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/control)
+"Rj" = (
+/obj/structure/grille,
+/obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
+/turf/simulated/floor,
+/area/centcom/command)
 "Rk" = (
 /obj/structure/table/reinforced,
 /obj/item/weapon/storage/firstaid/toxin{
@@ -13256,6 +15208,9 @@
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "Rr" = (
@@ -13265,12 +15220,23 @@
 /obj/structure/closet/walllocker_double/hydrant/west,
 /turf/simulated/floor/tiled,
 /area/centcom/terminal/tramfluff)
+"Rs" = (
+/obj/machinery/light/flamp/noshade,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/evac)
 "Rt" = (
 /obj/machinery/flasher/portable,
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /obj/structure/window/reinforced,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"Ru" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/bathroom)
 "Rv" = (
 /obj/machinery/door/airlock/centcom{
 	name = "Teleporter";
@@ -13281,7 +15247,7 @@
 "Rw" = (
 /obj/machinery/teleport/hub,
 /turf/simulated/floor/tiled,
-/area/centcom/main_hall)
+/area/centcom/control)
 "Rx" = (
 /obj/structure/reagent_dispensers/water_cooler/full,
 /obj/effect/floor_decal/borderfloorwhite{
@@ -13316,6 +15282,9 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/item/weapon/gun/energy/ionrifle/pistol,
 /obj/item/weapon/gun/energy/ionrifle/pistol,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "RA" = (
@@ -13344,8 +15313,9 @@
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "RF" = (
-/obj/structure/flora/ausbushes/brflowers,
-/turf/simulated/floor/grass,
+/obj/item/decoration/garland/new_year/short,
+/obj/item/weapon/a_gift,
+/turf/simulated/floor/fakesnow,
 /area/centcom/main_hall)
 "RG" = (
 /obj/effect/floor_decal/borderfloorblack{
@@ -13357,6 +15327,9 @@
 /obj/structure/table/reinforced,
 /obj/item/weapon/storage/box/donkpockets,
 /obj/item/weapon/storage/box/donkpockets,
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Security Arrivals"
@@ -13378,12 +15351,16 @@
 	dir = 8
 	},
 /obj/structure/closet/crate/bin,
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/bathroom)
 "RL" = (
 /obj/machinery/door/airlock/security{
 	name = "Security"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "RO" = (
@@ -13400,6 +15377,7 @@
 	name = "Virology Access";
 	req_access = list(5)
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "RQ" = (
@@ -13412,6 +15390,13 @@
 /obj/effect/floor_decal/derelict/d2,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
+"RT" = (
+/obj/effect/floor_decal/industrial/warning,
+/obj/machinery/light/floortube{
+	pixel_y = -6
+	},
+/turf/simulated/floor/reinforced,
+/area/centcom/terminal)
 "RU" = (
 /obj/machinery/porta_turret/crescent{
 	density = 1
@@ -13546,8 +15531,18 @@
 /obj/effect/floor_decal/industrial/outline/grey,
 /obj/item/weapon/storage/box/teargas,
 /obj/item/weapon/storage/box/teargas,
+/obj/machinery/light{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"Sj" = (
+/obj/effect/floor_decal/industrial/outline,
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "Sk" = (
 /obj/structure/table/marble,
 /obj/machinery/microwave{
@@ -13600,6 +15595,19 @@
 "Sp" = (
 /turf/unsimulated/floor/steel,
 /area/centcom/control)
+"Sq" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
+"St" = (
+/obj/machinery/door/airlock{
+	name = "Unisex Restrooms"
+	},
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/centcom/bathroom)
 "Su" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full{
@@ -13609,6 +15617,7 @@
 	dir = 1
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/garland/new_year,
 /turf/unsimulated/shuttle/plating,
 /area/centcom)
 "Sw" = (
@@ -13643,6 +15652,10 @@
 	pixel_y = 25
 	},
 /obj/machinery/door/firedoor,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "Sz" = (
@@ -13652,6 +15665,16 @@
 /area/centcom/restaurant)
 "SA" = (
 /turf/simulated/wall/r_wall,
+/area/centcom/terminal)
+"SB" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 4
+	},
+/obj/machinery/light/floortube{
+	dir = 4;
+	pixel_x = 6
+	},
+/turf/simulated/floor/reinforced,
 /area/centcom/terminal)
 "SC" = (
 /obj/structure/bed/chair/sofa/bench/right{
@@ -13663,6 +15686,19 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/terminal/tramfluff)
+"SE" = (
+/obj/structure/table/rack{
+	dir = 4
+	},
+/obj/item/clothing/suit/space/void/security,
+/obj/item/clothing/suit/space/void/security,
+/obj/item/clothing/head/helmet/space/void/security,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "SF" = (
 /obj/effect/floor_decal/steeldecal/steel_decals9,
 /obj/effect/floor_decal/steeldecal/steel_decals9{
@@ -13715,7 +15751,7 @@
 "SS" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/steel,
-/area/centcom)
+/area/centcom/terminal)
 "ST" = (
 /obj/machinery/door/airlock/highsecurity{
 	desc = "SHIT IS LIT";
@@ -13731,6 +15767,10 @@
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/control)
+"SV" = (
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "SW" = (
 /obj/machinery/vending/boozeomat,
 /turf/simulated/floor/lino,
@@ -13766,13 +15806,23 @@
 /obj/structure/closet/crate/bin,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
-"Te" = (
-/obj/machinery/door/airlock/centcom{
-	name = "General Access";
-	req_access = list(101)
+"Tb" = (
+/obj/effect/floor_decal/borderfloorwhite{
+	dir = 8
 	},
-/turf/simulated/floor/tiled,
-/area/centcom/main_hall)
+/obj/effect/floor_decal/corner/paleblue/border{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/medical)
+"Te" = (
+/obj/structure/bed/chair/wood/wings,
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/wood,
+/area/centcom/restaurant)
 "Tf" = (
 /obj/effect/floor_decal/borderfloorblack{
 	dir = 10
@@ -13855,6 +15905,12 @@
 	icon_state = "dark"
 	},
 /area/centcom/specops)
+"Tn" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
 "To" = (
 /obj/structure/sign/department/bar,
 /turf/simulated/wall/r_wall,
@@ -13864,6 +15920,14 @@
 /obj/effect/floor_decal/corner/blue/border,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
+"Tv" = (
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
 "Tw" = (
 /obj/structure/table/glass,
 /obj/item/device/healthanalyzer/phasic,
@@ -13877,6 +15941,9 @@
 	pixel_y = 5
 	},
 /obj/item/weapon/pen,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "Ty" = (
@@ -13887,6 +15954,9 @@
 	dir = 1
 	},
 /obj/machinery/photocopier,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/command)
 "Tz" = (
@@ -13912,8 +15982,18 @@
 	req_one_access = list(1)
 	},
 /obj/item/weapon/pen,
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
+"TC" = (
+/obj/effect/floor_decal/corner/grey/diagonal{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/bar)
 "TF" = (
 /obj/structure/table/rack,
 /obj/item/clothing/under/color/red,
@@ -13926,6 +16006,13 @@
 /area/centcom/security{
 	name = "\improper CentCom Security Arrivals"
 	})
+"TH" = (
+/obj/structure/bed/chair{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "TJ" = (
 /obj/effect/floor_decal/emblem/stellardelight/center,
 /turf/simulated/shuttle/floor/white,
@@ -13980,6 +16067,10 @@
 	icon_state = "white"
 	},
 /area/centcom/living)
+"TR" = (
+/obj/item/device/flashlight/lamp/fir/special,
+/turf/unsimulated/floor/techfloor_grid,
+/area/tdome)
 "TS" = (
 /obj/effect/floor_decal/borderfloorwhite{
 	dir = 10
@@ -14046,6 +16137,9 @@
 	},
 /obj/effect/floor_decal/borderfloorblack/corner2,
 /obj/effect/floor_decal/corner/blue/bordercorner2,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "Ub" = (
@@ -14065,6 +16159,13 @@
 /obj/item/weapon/storage/backpack/ert/commander,
 /turf/simulated/floor/wood,
 /area/centcom/specops)
+"Ue" = (
+/obj/structure/flora/tree/pine/xmas/presents,
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
 "Uf" = (
 /obj/effect/floor_decal/borderfloorblack,
 /obj/effect/floor_decal/corner/blue/border,
@@ -14091,6 +16192,7 @@
 /obj/effect/floor_decal/borderfloor/corner2{
 	dir = 5
 	},
+/obj/item/device/flashlight/lamp/fir_small,
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "Um" = (
@@ -14099,15 +16201,33 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"Uo" = (
+/obj/structure/table/rack{
+	dir = 4
+	},
+/obj/item/clothing/suit/space/void/security,
+/obj/item/clothing/suit/space/void/security,
+/obj/item/clothing/head/helmet/space/void/security,
+/obj/item/clothing/head/helmet/space/void/security,
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "Up" = (
 /obj/effect/floor_decal/industrial/hatch/yellow,
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "Uq" = (
 /obj/structure/table/standard,
 /obj/item/device/mmi,
 /turf/simulated/floor/tiled,
 /area/centcom/control)
+"Ur" = (
+/obj/item/weapon/a_gift,
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
 "Us" = (
 /obj/machinery/newscaster{
 	pixel_y = 30
@@ -14129,12 +16249,17 @@
 /obj/item/weapon/reagent_containers/glass/beaker/sulphuric,
 /turf/simulated/floor/tiled,
 /area/centcom/control)
+"Uv" = (
+/obj/machinery/light,
+/turf/simulated/floor/tiled/white,
+/area/centcom/bar)
 "Uw" = (
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor/tiled/white,
 /area/centcom/control)
 "Ux" = (
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "Uy" = (
@@ -14182,6 +16307,22 @@
 /obj/item/weapon/gun/projectile/automatic/pdw,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark,
+/area/centcom/security)
+"UG" = (
+/obj/effect/floor_decal/borderfloor{
+	dir = 1
+	},
+/obj/effect/floor_decal/corner/blue/border{
+	dir = 1
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled,
 /area/centcom/security)
 "UH" = (
 /obj/structure/table/reinforced,
@@ -14231,6 +16372,9 @@
 	desc = "You can't get in. Heh.";
 	layer = 1;
 	name = "Blocker"
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/living)
@@ -14366,15 +16510,21 @@
 /obj/item/ammo_magazine/ammo_box/b12g/beanbag,
 /obj/item/ammo_magazine/ammo_box/b12g/beanbag,
 /obj/effect/floor_decal/industrial/outline/yellow,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "Vc" = (
 /obj/structure/table/marble,
 /obj/machinery/chemical_dispenser/bar_coffee/full,
+/obj/machinery/light,
 /turf/simulated/floor/lino,
 /area/centcom/command)
 "Vd" = (
 /obj/machinery/recharge_station,
+/obj/machinery/light/small,
 /turf/simulated/floor/tiled/white,
 /area/centcom/bathroom)
 "Ve" = (
@@ -14383,12 +16533,16 @@
 /obj/item/weapon/gun/energy/gun,
 /obj/item/weapon/gun/energy/gun,
 /obj/item/weapon/gun/energy/gun,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "Vf" = (
 /obj/machinery/door/airlock/security{
 	name = "Security"
 	},
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security{
 	name = "\improper CentCom Security Arrivals"
@@ -14496,6 +16650,18 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/security)
+"Vy" = (
+/obj/effect/floor_decal/borderfloor{
+	dir = 1
+	},
+/obj/effect/floor_decal/corner/blue/border{
+	dir = 1
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "Vz" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
@@ -14534,6 +16700,9 @@
 /obj/effect/floor_decal/borderfloor{
 	dir = 4
 	},
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "VE" = (
@@ -14571,6 +16740,7 @@
 /obj/effect/floor_decal/corner/blue/border{
 	dir = 10
 	},
+/obj/machinery/light,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "VJ" = (
@@ -14591,6 +16761,16 @@
 /obj/machinery/computer/security/telescreen,
 /turf/unsimulated/floor/steel,
 /area/tdome/tdomeobserve)
+"VO" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/unsimulated/floor{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "reinforced";
+	name = "reinforced floor"
+	},
+/area/centcom/terminal)
 "VP" = (
 /turf/simulated/shuttle/floor/white,
 /area/centcom/terminal)
@@ -14623,6 +16803,10 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"VS" = (
+/obj/structure/snowman,
+/turf/simulated/floor/outdoors/grass/sif/virgo3b,
+/area/centcom)
 "VT" = (
 /obj/structure/bed/padded,
 /obj/item/weapon/bedsheet/orange,
@@ -14653,6 +16837,16 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/centcom/terminal)
+"VW" = (
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/structure/table/rack,
+/obj/item/weapon/gun/energy/gun/nuclear,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "VY" = (
 /obj/effect/floor_decal/borderfloorwhite,
 /obj/effect/floor_decal/corner/paleblue/border,
@@ -14678,6 +16872,9 @@
 	},
 /obj/effect/floor_decal/corner/paleblue/bordercorner2{
 	dir = 10
+	},
+/obj/machinery/light{
+	dir = 8
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
@@ -14713,6 +16910,16 @@
 	dir = 9
 	},
 /obj/machinery/camera/network/crescent,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
+"Wg" = (
+/obj/effect/floor_decal/borderfloor{
+	dir = 8
+	},
+/obj/effect/floor_decal/corner/blue/border{
+	dir = 8
+	},
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/security)
 "Wk" = (
@@ -14773,8 +16980,9 @@
 "Wt" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/random/multiple/corp_crate,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "Wu" = (
 /obj/structure/closet/emcloset,
 /turf/simulated/floor/tiled/eris/dark/techfloor_grid,
@@ -14816,16 +17024,34 @@
 /obj/machinery/door/airlock/multi_tile/glass{
 	dir = 2
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
 "Wz" = (
 /turf/simulated/shuttle/wall,
 /area/centcom/terminal)
+"WB" = (
+/obj/structure/table/standard,
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
+"WC" = (
+/obj/effect/floor_decal/borderfloor{
+	dir = 4
+	},
+/obj/effect/floor_decal/corner/blue/border{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "WD" = (
 /obj/machinery/door/airlock/multi_tile/glass{
 	req_access = list(5)
 	},
 /obj/machinery/door/firedoor/multi_tile,
+/obj/item/decoration/tinsel/new_year,
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "WF" = (
@@ -14847,7 +17073,7 @@
 	req_one_access = list(13)
 	},
 /turf/simulated/floor/reinforced,
-/area/centcom)
+/area/centcom/terminal)
 "WH" = (
 /turf/simulated/wall/r_wall,
 /area/centcom/security{
@@ -14898,8 +17124,22 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/living)
+"WN" = (
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
 "WQ" = (
 /obj/effect/floor_decal/spline/fancy/wood,
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
+"WR" = (
+/obj/machinery/door/airlock/centcom{
+	name = "General Access";
+	req_access = list(101)
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "WS" = (
@@ -14908,6 +17148,18 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/centcom/terminal)
+"WT" = (
+/obj/effect/floor_decal/industrial/warning{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark,
+/area/centcom/living)
 "WV" = (
 /obj/effect/floor_decal/borderfloorblack,
 /obj/effect/floor_decal/corner/blue/border,
@@ -14956,6 +17208,16 @@
 /obj/structure/window/reinforced/full,
 /turf/simulated/floor,
 /area/centcom/security)
+"Xe" = (
+/obj/effect/floor_decal/steeldecal/steel_decals9,
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 1
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/freezer,
+/area/centcom/security)
 "Xf" = (
 /obj/effect/floor_decal/corner/yellow{
 	dir = 5
@@ -14993,6 +17255,10 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 4
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/main_hall)
 "Xm" = (
@@ -15024,6 +17290,7 @@
 /area/centcom/specops)
 "Xp" = (
 /obj/effect/floor_decal/industrial/warning/dust,
+/obj/item/decoration/garland/new_year/short,
 /turf/simulated/floor/tiled,
 /area/centcom/evac)
 "Xq" = (
@@ -15051,6 +17318,9 @@
 "Xt" = (
 /obj/structure/toilet{
 	dir = 8
+	},
+/obj/machinery/light/small{
+	dir = 1
 	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/bathroom)
@@ -15099,7 +17369,7 @@
 	name = "unnerving letter"
 	},
 /turf/simulated/floor/tiled/dark,
-/area/centcom)
+/area/centcom/terminal)
 "Xz" = (
 /obj/structure/bed/chair/sofa/bench/right{
 	dir = 4;
@@ -15125,6 +17395,9 @@
 	dir = 10
 	},
 /obj/machinery/smartfridge/virology,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/tiled/white,
 /area/centcom/medical)
 "XE" = (
@@ -15151,6 +17424,9 @@
 "XI" = (
 /obj/machinery/computer/security/telescreen/entertainment{
 	pixel_y = 30
+	},
+/obj/machinery/light{
+	dir = 1
 	},
 /turf/simulated/floor/lino,
 /area/centcom/command)
@@ -15186,6 +17462,7 @@
 	dir = 8
 	},
 /obj/machinery/door/firedoor/glass,
+/obj/item/decoration/garland/new_year,
 /turf/unsimulated/shuttle/plating,
 /area/centcom/terminal)
 "XR" = (
@@ -15193,6 +17470,15 @@
 /obj/item/weapon/book/manual/security_space_law,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"XS" = (
+/obj/structure/bed/chair{
+	dir = 4
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "XT" = (
 /obj/effect/floor_decal/emblem/orangeline{
 	dir = 8
@@ -15203,9 +17489,18 @@
 /obj/structure/shuttle/engine/propulsion,
 /turf/simulated/shuttle/plating/carry,
 /area/centcom/terminal)
+"XW" = (
+/obj/structure/bed/chair{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "XX" = (
 /turf/simulated/floor/tiled/dark,
-/area/centcom)
+/area/centcom/terminal)
 "XY" = (
 /obj/machinery/door/airlock/angled_bay/external/glass{
 	dir = 4;
@@ -15253,6 +17548,17 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"Yf" = (
+/obj/machinery/flasher/portable,
+/obj/effect/floor_decal/industrial/hatch/yellow,
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year{
+	pixel_x = -32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "Yg" = (
 /obj/structure/sign/department/commander,
 /turf/simulated/wall/r_wall,
@@ -15266,6 +17572,21 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"Yl" = (
+/obj/effect/floor_decal/industrial/outline/yellow,
+/obj/item/decoration/garland/new_year{
+	pixel_x = 32
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/terminal)
+"Ym" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security{
+	name = "\improper CentCom Residential Security"
+	})
 "Yn" = (
 /obj/effect/floor_decal/steeldecal/steel_decals9{
 	dir = 1
@@ -15323,7 +17644,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/tiled,
-/area/centcom)
+/area/centcom/terminal)
 "Yu" = (
 /turf/simulated/floor/tiled{
 	icon_state = "dark"
@@ -15338,10 +17659,20 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"Yx" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/obj/item/weapon/a_gift,
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
 "Yy" = (
 /obj/structure/table/rack,
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/item/weapon/gun/energy/xray,
+/obj/machinery/light{
+	dir = 1
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "YA" = (
@@ -15355,19 +17686,31 @@
 	locked = 1;
 	name = "Shuttle Hatch"
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/terminal/tramfluff)
+"YB" = (
+/obj/machinery/door/airlock/security{
+	name = "Security"
+	},
+/obj/item/decoration/tinsel/new_year,
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "YE" = (
 /obj/machinery/optable,
 /obj/effect/floor_decal/steeldecal/steel_decals9,
 /obj/effect/floor_decal/steeldecal/steel_decals9{
 	dir = 8
 	},
+/obj/machinery/light,
 /turf/simulated/floor/tiled/dark,
 /area/centcom/medical)
 "YF" = (
 /obj/structure/grille,
 /obj/structure/window/reinforced/full,
+/obj/item/decoration/garland/new_year,
 /turf/simulated/floor,
 /area/centcom/bar)
 "YG" = (
@@ -15391,7 +17734,7 @@
 	dir = 1
 	},
 /turf/simulated/floor/tiled/steel,
-/area/centcom)
+/area/centcom/terminal)
 "YL" = (
 /obj/effect/floor_decal/corner/grey/diagonal{
 	dir = 4
@@ -15412,8 +17755,18 @@
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/item/weapon/gun/energy/netgun,
 /obj/item/weapon/gun/energy/netgun,
+/obj/item/decoration/tinsel/new_year{
+	dir = 8;
+	pixel_x = -12
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"YN" = (
+/obj/effect/floor_decal/borderfloor,
+/obj/effect/floor_decal/borderfloor/corner2,
+/obj/machinery/light,
+/turf/simulated/floor/tiled,
+/area/centcom/command)
 "YQ" = (
 /obj/machinery/computer/secure_data{
 	dir = 1
@@ -15426,6 +17779,22 @@
 	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"YT" = (
+/obj/item/weapon/stool/padded,
+/obj/effect/floor_decal/borderfloorblack,
+/obj/effect/floor_decal/corner/orange/border,
+/obj/machinery/light,
+/turf/simulated/floor/tiled/dark,
+/area/centcom/security)
+"YV" = (
+/obj/structure/flora/pottedplant{
+	icon_state = "plant-22"
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/simulated/floor/wood,
+/area/centcom/restaurant)
 "YX" = (
 /obj/structure/table/reinforced,
 /obj/item/weapon/material/knife/tacknife/combatknife,
@@ -15444,6 +17813,16 @@
 	icon_state = "dark"
 	},
 /area/centcom/specops)
+"YZ" = (
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 8
+	},
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 1
+	},
+/obj/item/decoration/garland/new_year/short,
+/turf/simulated/floor/tiled,
+/area/centcom/living)
 "Zc" = (
 /obj/structure/bed/chair/office/dark{
 	dir = 1
@@ -15529,8 +17908,25 @@
 /obj/effect/floor_decal/industrial/warning{
 	dir = 1
 	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
+"Zo" = (
+/obj/item/device/flashlight/lamp/fir/special,
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
+"Zq" = (
+/obj/effect/floor_decal/steeldecal/steel_decals9{
+	dir = 8
+	},
+/obj/effect/floor_decal/steeldecal/steel_decals9,
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/freezer,
+/area/centcom/bathroom)
 "Zr" = (
 /obj/structure/table/glass,
 /obj/item/roller,
@@ -15579,6 +17975,9 @@
 /obj/effect/floor_decal/borderfloor{
 	dir = 8
 	},
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "Zx" = (
@@ -15606,6 +18005,16 @@
 	},
 /turf/simulated/floor/tiled,
 /area/centcom/holding)
+"Zz" = (
+/obj/structure/bed/padded,
+/obj/item/weapon/bedsheet/green,
+/obj/effect/floor_decal/borderfloorwhite,
+/obj/effect/floor_decal/corner/green/border,
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled/white,
+/area/centcom/medical)
 "ZA" = (
 /obj/structure/table/steel,
 /obj/item/weapon/paper_bin{
@@ -15660,6 +18069,15 @@
 /obj/machinery/camera/network/crescent,
 /turf/simulated/floor/wood,
 /area/centcom/restaurant)
+"ZG" = (
+/obj/structure/sign/painting/public{
+	pixel_y = 30
+	},
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/main_hall)
 "ZH" = (
 /obj/machinery/door/airlock/command{
 	name = "Thunderdome";
@@ -15667,6 +18085,13 @@
 	},
 /turf/unsimulated/floor/steel,
 /area/tdome/tdomeadmin)
+"ZJ" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 4
+	},
+/obj/item/weapon/gift,
+/turf/simulated/floor/fakesnow,
+/area/centcom/main_hall)
 "ZK" = (
 /obj/structure/table/reinforced,
 /obj/machinery/recharger{
@@ -15679,6 +18104,12 @@
 "ZL" = (
 /turf/simulated/floor/tiled/dark,
 /area/centcom/living)
+"ZO" = (
+/obj/item/decoration/tinsel/new_year{
+	dir = 8
+	},
+/turf/simulated/floor/tiled,
+/area/centcom/security)
 "ZQ" = (
 /obj/structure/sink{
 	dir = 8;
@@ -15719,6 +18150,9 @@
 	},
 /obj/item/weapon/pen,
 /obj/machinery/camera/network/crescent,
+/obj/item/decoration/garland/new_year{
+	pixel_y = 32
+	},
 /turf/simulated/floor/tiled,
 /area/centcom/command)
 "ZU" = (
@@ -15740,11 +18174,17 @@
 "ZY" = (
 /obj/effect/floor_decal/industrial/outline/yellow,
 /obj/structure/dispenser/oxygen,
+/obj/machinery/light{
+	dir = 8
+	},
 /turf/simulated/floor/tiled/dark,
 /area/centcom/security)
 "ZZ" = (
+/obj/item/decoration/garland/new_year{
+	pixel_y = -32
+	},
 /turf/simulated/floor/reinforced,
-/area/centcom)
+/area/centcom/terminal)
 
 (1,1,1) = {"
 Ay
@@ -17985,7 +20425,7 @@ ex
 ex
 ex
 ex
-ex
+oh
 ex
 ex
 ex
@@ -18107,23 +20547,23 @@ ex
 ex
 ex
 ex
+oh
+ex
+ex
+ex
+ex
+oh
+ex
+ex
+ex
+ex
+oh
 ex
 ex
 ex
 ex
 ex
-ex
-ex
-ex
-ex
-ex
-ex
-ex
-ex
-ex
-ex
-ex
-ex
+oh
 ex
 ex
 ex
@@ -18250,30 +20690,30 @@ ex
 ex
 ex
 ex
+VS
 ex
 ex
 ex
 ex
+VS
 ex
 ex
 ex
 ex
+VS
 ex
 ex
 ex
 ex
+VS
 ex
 ex
 ex
 ex
+VS
 ex
 ex
-ex
-ex
-ex
-ex
-ex
-ex
+oh
 ex
 bR
 bR
@@ -18387,6 +20827,7 @@ ex
 ex
 ex
 ex
+oh
 ex
 ex
 ex
@@ -18403,8 +20844,7 @@ ex
 ex
 ex
 ex
-ex
-ex
+oh
 ex
 ex
 ex
@@ -18678,22 +21118,22 @@ EB
 vA
 vA
 vA
+zn
 vA
 vA
 vA
 vA
+zn
 vA
 vA
 vA
 vA
+zn
 vA
 vA
 vA
 vA
-vA
-vA
-vA
-vA
+zn
 vA
 vA
 vA
@@ -18807,13 +21247,13 @@ ex
 ex
 ex
 ex
+oh
 ex
 ex
 ex
 ex
 ex
-ex
-ex
+VS
 ex
 Su
 VV
@@ -19086,7 +21526,7 @@ ex
 ex
 ex
 ex
-ex
+oh
 ex
 ex
 ex
@@ -19124,7 +21564,7 @@ HP
 Wz
 tQ
 tQ
-fX
+RT
 fC
 bR
 bR
@@ -19238,7 +21678,7 @@ ex
 ex
 ex
 ex
-ex
+oh
 ex
 ex
 Su
@@ -19352,6 +21792,7 @@ ex
 ex
 ex
 ex
+oh
 ex
 ex
 ex
@@ -19360,8 +21801,7 @@ ex
 ex
 ex
 ex
-ex
-ex
+oh
 ex
 ex
 ex
@@ -19498,6 +21938,8 @@ ex
 ex
 ex
 ex
+oh
+oh
 ex
 ex
 ex
@@ -19505,9 +21947,7 @@ ex
 ex
 ex
 ex
-ex
-ex
-ex
+oh
 ex
 ex
 ex
@@ -19657,14 +22097,14 @@ ex
 ex
 ex
 ex
+oh
+ex
+VS
+ex
+oh
 ex
 ex
-ex
-ex
-ex
-ex
-ex
-ex
+VS
 ex
 ex
 Su
@@ -19779,7 +22219,7 @@ bR
 bR
 bR
 ex
-ex
+VS
 ex
 ex
 ex
@@ -19834,7 +22274,7 @@ Wz
 Wz
 Wz
 tQ
-fX
+RT
 fC
 bR
 bR
@@ -20048,29 +22488,29 @@ bR
 bR
 SA
 tQ
+bv
+tQ
+NG
+tQ
+bv
+tQ
+NG
+tQ
+bv
+NG
+tQ
+NG
+bv
+tQ
+NG
 tQ
 tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
+bv
 SA
 ex
 ex
 ex
-ex
+oh
 ex
 ex
 ex
@@ -20087,7 +22527,7 @@ dR
 dR
 dR
 dR
-dR
+fw
 dR
 dR
 dR
@@ -20216,7 +22656,7 @@ ex
 ex
 ex
 ex
-ex
+oh
 ex
 ex
 ex
@@ -20225,11 +22665,11 @@ ex
 ex
 ex
 CM
+Ou
 dR
 dR
 dR
-dR
-dR
+fw
 dR
 dR
 dR
@@ -20331,7 +22771,7 @@ bR
 bR
 bR
 SA
-tQ
+lH
 tQ
 tQ
 Ll
@@ -20351,6 +22791,7 @@ tQ
 tQ
 tQ
 PD
+VS
 ex
 ex
 ex
@@ -20362,19 +22803,18 @@ ex
 ex
 ex
 ex
-ex
-ex
+oh
 ex
 ex
 CM
+Hj
 dR
 dR
 dR
+fw
 dR
 dR
-dR
-dR
-dR
+jH
 dR
 dR
 pu
@@ -20479,13 +22919,13 @@ Ll
 Ll
 Ll
 Ll
-Sc
+By
 Sc
 Sc
 jh
 Sc
 Sc
-Sc
+By
 Ll
 Ll
 Ll
@@ -20495,24 +22935,24 @@ tQ
 PD
 ex
 ex
+VS
 ex
 ex
 ex
 ex
+VS
 ex
 ex
 ex
 ex
-ex
-ex
-ex
+VS
 ex
 ex
 CM
-rB
-dR
-dR
-dR
+ZG
+bZ
+bZ
+bZ
 CM
 CM
 CM
@@ -20615,7 +23055,7 @@ bR
 bR
 bR
 SA
-tQ
+Mo
 tQ
 ae
 Sc
@@ -20633,12 +23073,13 @@ co
 Sc
 ae
 tQ
-tQ
+OB
 SA
 ex
 ex
 ex
 ex
+oh
 ex
 ex
 ex
@@ -20649,19 +23090,18 @@ ex
 ex
 ex
 ex
-ex
-CM
+ns
 dR
 dR
 dR
 dR
 CM
+ap
+bJ
 dT
-oS
-dT
-oS
-oS
-oS
+bJ
+bJ
+Qf
 VV
 tQ
 Wz
@@ -20686,7 +23126,7 @@ Wz
 Wz
 Wz
 tQ
-fX
+RT
 fC
 bR
 bR
@@ -20760,7 +23200,7 @@ SA
 tQ
 tQ
 Ll
-Sc
+fZ
 Sc
 Sc
 dG
@@ -20772,38 +23212,38 @@ Sc
 gg
 Sc
 Sc
-Sc
+dD
 Ll
 tQ
-tQ
+ZZ
 SA
-fC
-yT
-yT
-yT
-fC
-fC
-yT
-yT
-yT
-fC
-fC
-yT
-yT
-yT
-fC
+SA
+XQ
+XQ
+XQ
+SA
+SA
+XQ
+XQ
+XQ
+SA
+SA
+XQ
+XQ
+XQ
+SA
 CM
-dR
+Hj
 dR
 dR
 dR
 CM
 lW
-oS
-oS
-oS
-dT
-oS
+bJ
+bJ
+bJ
+ap
+Qf
 VV
 tQ
 HP
@@ -20899,7 +23339,7 @@ bR
 bR
 bR
 SA
-tQ
+lH
 tQ
 PW
 jh
@@ -20919,33 +23359,33 @@ PW
 tQ
 tQ
 SA
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
+tQ
+tQ
+tQ
+tQ
+bv
+tQ
+tQ
+tQ
+tQ
+tQ
+bv
+tQ
+tQ
+tQ
+tQ
 CM
 dR
 dR
 dR
 dR
-CM
-oS
+ns
+bJ
 vy
 vy
 vy
 vy
-oS
+Qf
 VV
 tQ
 QP
@@ -21044,50 +23484,50 @@ SA
 tQ
 tQ
 Ll
-Sc
-Sc
-Sc
-jh
-Sc
-Sc
-Sc
+DW
 Sc
 Sc
 jh
 Sc
 Sc
+Jo
 Sc
+Sc
+jh
+Sc
+Sc
+zQ
 Ll
 tQ
 tQ
 SA
-ZZ
+tQ
 ym
-Ml
-Ml
-Ml
-Ml
+lr
+lr
+lr
+lr
 zB
-ZZ
+tQ
 ym
-Ml
-Ml
-Ml
-Ml
+lr
+lr
+lr
+lr
 zB
-ZZ
+tQ
 AQ
 dR
 dR
 dR
-dR
+yp
 CM
-oS
+bJ
 KO
 mG
 YK
 vy
-oS
+Qf
 VV
 tQ
 QP
@@ -21203,33 +23643,33 @@ Ll
 tQ
 tQ
 SA
-ZZ
-rF
-ZZ
+tQ
+fX
+tQ
 qu
-ZZ
-ZZ
-un
-ZZ
-rF
-ZZ
-ZZ
-ZZ
-ZZ
-un
-ZZ
+tQ
+tQ
+VV
+tQ
+fX
+tQ
+tQ
+tQ
+tQ
+VV
+tQ
 Ux
 dR
 dR
 dR
 dR
 CM
-oS
+Tn
 vy
 vy
 vy
 vy
-oS
+Qf
 VV
 tQ
 Wz
@@ -21325,7 +23765,7 @@ bR
 bR
 bR
 SA
-tQ
+lH
 tQ
 tQ
 Ll
@@ -21343,22 +23783,22 @@ Ll
 Ll
 tQ
 tQ
-tQ
+ZZ
 SA
-ZZ
-rF
-ZZ
-ZZ
-ZZ
-ZZ
-un
-ZZ
-rF
-ZZ
-ZZ
-ZZ
-ZZ
-un
+tQ
+fX
+tQ
+tQ
+tQ
+tQ
+VV
+tQ
+fX
+tQ
+tQ
+tQ
+tQ
+VV
 ZZ
 CM
 dR
@@ -21366,12 +23806,12 @@ dR
 dR
 dR
 CM
-oS
+bJ
 SS
 GU
 fj
 vy
-oS
+Qf
 VV
 tQ
 tQ
@@ -21396,7 +23836,7 @@ HP
 Wz
 tQ
 tQ
-fX
+RT
 fC
 bR
 bR
@@ -21487,33 +23927,33 @@ tQ
 tQ
 tQ
 SA
-ZZ
+tQ
+fX
+tQ
+tQ
+tQ
+tQ
+VV
+tQ
 rF
-ZZ
-ZZ
-ZZ
-ZZ
-un
-ZZ
-rF
-ZZ
-ZZ
-ZZ
-ZZ
-un
-ZZ
-CM
-dR
+tQ
+tQ
+tQ
+tQ
+VV
+tQ
+ns
+Ou
 dR
 dR
 dR
 CM
-oS
+bJ
 vy
 vy
 vy
 vy
-oS
+Qf
 VV
 tQ
 tQ
@@ -21629,33 +24069,33 @@ tQ
 tQ
 tQ
 SA
-ZZ
-rF
-ZZ
-ZZ
-ZZ
-ZZ
-un
-ZZ
-rF
-ZZ
-ZZ
-ZZ
-ZZ
-un
-ZZ
+tQ
+fX
+tQ
+tQ
+tQ
+tQ
+VV
+tQ
+fX
+tQ
+tQ
+tQ
+tQ
+VV
+tQ
 CM
-dR
-dR
-dR
-dR
+zH
+oN
+oN
+oN
 CM
 NQ
-oS
+bJ
 cf
-oS
-oS
-oS
+bJ
+bJ
+Qf
 VV
 tQ
 tQ
@@ -21751,7 +24191,7 @@ bR
 bR
 bR
 SA
-tQ
+Mo
 tQ
 tQ
 tQ
@@ -21769,22 +24209,22 @@ tQ
 tQ
 tQ
 tQ
-tQ
+OB
 SA
-ZZ
-rF
-ZZ
-ZZ
-ZZ
-ZZ
+tQ
+fX
+tQ
+tQ
+tQ
+tQ
 un
-ZZ
-rF
-ZZ
-ZZ
-ZZ
-ZZ
-un
+tQ
+fX
+tQ
+tQ
+tQ
+tQ
+VV
 ZZ
 CM
 dR
@@ -21793,31 +24233,31 @@ dR
 dR
 CM
 cf
-oS
-oS
-oS
-NQ
-oS
+bJ
+ff
+bJ
+dr
+Qf
 Ji
 lr
 lr
 lr
+SB
 lr
 lr
 lr
 lr
+SB
 lr
 lr
 lr
 lr
+SB
 lr
 lr
 lr
 lr
-lr
-lr
-lr
-lr
+SB
 lr
 lr
 lr
@@ -21913,49 +24353,49 @@ tQ
 tQ
 tQ
 SA
-ZZ
-rF
-ZZ
-ZZ
-ZZ
-ZZ
-un
-ZZ
-rF
-ZZ
+tQ
+fX
+tQ
+tQ
+tQ
+tQ
+VV
+tQ
+fX
+tQ
 sS
-ZZ
-ZZ
-un
-ZZ
+tQ
+tQ
+VV
+tQ
 AQ
 dR
 dR
 dR
 dR
-CM
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
+ns
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
 fC
 fC
 fC
@@ -22046,58 +24486,58 @@ hm
 Sc
 Sd
 Sc
-Sc
+Bl
 Ll
 tQ
 tQ
 tQ
 tQ
 tQ
-tQ
+ZZ
 SA
-ZZ
+tQ
 gm
-oh
-oh
-oh
-oh
+vA
+vA
+vA
+vA
 iu
-ZZ
+tQ
 gm
-oh
-oh
-oh
-oh
+vA
+vA
+vA
+vA
 iu
-ZZ
+tQ
 Ux
 dR
 dR
 dR
 dR
-dR
-oS
+Js
+bJ
 KM
+bJ
 oS
-oS
-Wt
+Ok
 Wt
 Pt
-Wt
-fC
+sl
+SA
 vy
+QD
 vy
-vy
-fC
-Mt
+SA
+KE
 Mt
 XX
 Mt
-Mt
+KE
 Mt
 XX
 Mt
-Mt
+KE
 fC
 bR
 bR
@@ -22177,7 +24617,7 @@ bR
 bR
 bR
 SA
-tQ
+lH
 tQ
 tQ
 tQ
@@ -22197,40 +24637,40 @@ tQ
 tQ
 tQ
 SA
-ZZ
-ZZ
-ZZ
+as
+tQ
+tQ
 WG
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
-ZZ
+xa
+tQ
+tQ
+as
+tQ
+tQ
 MX
-ZZ
-ZZ
-ZZ
-ZZ
-CM
+xa
+tQ
+tQ
+as
+ns
 dR
 dR
 dR
 dR
-dR
+Js
 Pt
 bw
-oS
-oS
+bJ
+bJ
+vy
+BY
+vy
+vy
+SA
 vy
 vy
 vy
-vy
-fC
-vy
-vy
-vy
-fC
+SA
 XX
 XX
 XX
@@ -22320,24 +24760,24 @@ bR
 bR
 SA
 tQ
+as
+tQ
+tQ
+tQ
+as
+tQ
+tQ
+tQ
+as
+tQ
+tQ
+tQ
+as
 tQ
 tQ
 tQ
 tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
-tQ
+as
 SA
 CM
 CM
@@ -22345,34 +24785,34 @@ CM
 CM
 CM
 CM
+ns
 CM
 CM
 CM
 CM
 CM
+ns
 CM
 CM
 CM
-CM
-CM
+rB
 dR
 dR
 dR
-dR
-dR
+Js
 Pt
 uA
-pC
-oS
-oS
-oS
-oS
-oS
+WB
+bJ
+bJ
+Qf
+bJ
+bJ
 Ng
 vy
 vy
 vy
-fC
+SA
 Mt
 Mt
 XX
@@ -22480,54 +24920,54 @@ dR
 dR
 dR
 dR
+Js
+dR
+dR
+jB
+dR
+dR
+dR
+dR
+Js
+dR
+jB
 dR
 dR
 dR
 dR
 dR
+Js
 dR
 dR
 dR
 dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-CM
-rB
-dR
-dR
-dR
-dR
+Js
 Pt
 uA
 pC
-oS
+bJ
 Pt
 Wt
 Pt
 Pt
-fC
+SA
 vy
 vy
 vy
 bw
-XX
-XX
-XX
-XX
-XX
-XX
-XX
-XX
-XX
+GG
+GG
+GG
+GG
+GG
+GG
+GG
+GG
+GG
 bw
-fC
-fC
-fC
+SA
+SA
+SA
 bR
 bR
 bR
@@ -22622,6 +25062,7 @@ dR
 dR
 dR
 dR
+Js
 dR
 dR
 dR
@@ -22629,6 +25070,7 @@ dR
 dR
 dR
 dR
+Js
 dR
 dR
 dR
@@ -22636,23 +25078,21 @@ dR
 dR
 dR
 dR
+Js
 dR
 dR
 dR
 dR
-dR
-dR
-dR
-dR
+Js
 Up
 bY
 Yt
-oS
-oS
-oS
-oS
-oS
-fC
+bJ
+bJ
+Qf
+bJ
+bJ
+SA
 Mn
 Mn
 Mn
@@ -22669,7 +25109,7 @@ Mn
 Mn
 Mn
 Mn
-fC
+SA
 bR
 bR
 bR
@@ -22747,54 +25187,54 @@ bR
 bR
 CM
 dR
+hP
+dR
+dR
+dR
+dR
+hP
+dR
+dR
+hP
+dR
+dR
+dR
+dR
+hP
+dR
+dR
+dR
+Js
 dR
 dR
 dR
 dR
 dR
+hP
+dR
+Js
 dR
 dR
 dR
 dR
+hP
+dR
+dR
+Js
 dR
 dR
 dR
 dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-CM
-dR
-dR
-dR
-dR
-dR
+Js
 tL
-fC
+SA
 kh
-oS
-Wt
-Pt
-Wt
-Pt
-fC
+HD
+Ok
+Tv
+Ok
+Yl
+SA
 Mn
 nN
 Ey
@@ -22811,7 +25251,7 @@ Ey
 Ey
 lk
 Mn
-fC
+SA
 bR
 bR
 bR
@@ -22893,6 +25333,13 @@ CM
 CM
 CM
 CM
+iJ
+CM
+CM
+CQ
+CM
+CM
+iJ
 CM
 CM
 CM
@@ -22900,33 +25347,27 @@ CM
 CM
 CM
 CM
+ns
 CM
 CM
 CM
 CM
 CM
 CM
+ns
 CM
 CM
 CM
 CM
 CM
 CM
+ns
 CM
-CM
-CM
-CM
-CM
-CM
-CM
-CM
-CM
-CM
-CM
-rB
-dR
-dR
-dR
+ad
+kS
+kS
+kS
+nz
 iH
 iH
 iH
@@ -22935,9 +25376,8 @@ iH
 iH
 iH
 iH
-iH
-fC
-Mn
+SA
+JO
 ys
 Mn
 Mn
@@ -22952,8 +25392,8 @@ Mn
 Mn
 Mn
 bd
-Mn
-fC
+cT
+SA
 bR
 bR
 bR
@@ -23064,7 +25504,7 @@ ZQ
 RJ
 CX
 Tk
-iH
+nz
 dR
 dR
 dR
@@ -23078,16 +25518,16 @@ kC
 kC
 MR
 iH
-fC
+SA
 Mn
 ys
 Mn
 Mn
 Mn
+hB
 Mn
 Mn
-Mn
-Mn
+hB
 Mn
 Mn
 Mn
@@ -23095,7 +25535,7 @@ Mn
 Mn
 bd
 Mn
-fC
+SA
 bR
 bR
 bR
@@ -23218,20 +25658,20 @@ dM
 dM
 dM
 dM
-mx
+sV
 iH
-fC
+SA
 Mn
 ys
 Mn
 Jr
-Jr
+Co
 Jr
 tm
 tm
 Jr
 Jr
-Jr
+Co
 Jr
 Mn
 Mn
@@ -23341,28 +25781,28 @@ bR
 bR
 bR
 iH
+Ru
 dM
 dM
 dM
 dM
 dM
 dM
-dM
-Zj
+St
 dR
 dR
 dR
 dR
-Zj
+St
 dM
 dM
 dM
 dM
 dM
 dM
-dM
+Om
 iH
-fC
+SA
 Mn
 ys
 Mn
@@ -23484,7 +25924,7 @@ bR
 bR
 iH
 dM
-Mp
+mC
 dM
 Mp
 dM
@@ -23504,7 +25944,7 @@ dM
 Mp
 dM
 iH
-fC
+SA
 Mn
 ys
 Mn
@@ -23646,8 +26086,8 @@ lO
 iH
 jW
 iH
-fC
-Mn
+SA
+JO
 ys
 Mn
 iY
@@ -23662,7 +26102,7 @@ xt
 Mn
 Mn
 bd
-Mn
+cT
 fC
 bR
 bR
@@ -23769,26 +26209,26 @@ wY
 wY
 Vd
 iH
-Xt
+kz
 iH
-Xt
+kz
 iH
-Xt
+kz
 iH
 PX
 dR
 dR
 DX
 iH
-Xt
+kz
 iH
-Xt
+kz
 iH
-Xt
+kz
 iH
 Vd
 iH
-fC
+SA
 Mn
 ys
 Mn
@@ -23894,7 +26334,7 @@ ZX
 bR
 wY
 kO
-vm
+EL
 vm
 GC
 ti
@@ -23920,7 +26360,7 @@ iH
 NP
 dR
 dR
-DX
+jz
 iH
 iH
 iH
@@ -23930,7 +26370,7 @@ iH
 iH
 iH
 iH
-fC
+SA
 Mn
 ys
 Mn
@@ -24072,7 +26512,7 @@ WH
 WH
 WH
 WH
-fC
+SA
 Mn
 ys
 Mn
@@ -24214,16 +26654,16 @@ WH
 IX
 RG
 mi
-fC
+SA
 Mn
 ys
 Mn
 Mn
 Mn
+DK
 Mn
 Mn
-Mn
-Mn
+DK
 Mn
 Mn
 Mn
@@ -24314,7 +26754,7 @@ vL
 vL
 vL
 vL
-yw
+yX
 ZX
 bR
 bR
@@ -24356,8 +26796,8 @@ WH
 fq
 TG
 HG
-fC
-Mn
+SA
+JO
 ys
 Mn
 Mn
@@ -24372,7 +26812,7 @@ Mn
 Mn
 Mn
 bd
-Mn
+cT
 fC
 bR
 bR
@@ -24456,16 +26896,16 @@ vL
 vL
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
 wY
-QA
+CH
 qX
 qX
 qX
-uz
+Zz
 wY
 bR
 bR
@@ -24498,7 +26938,7 @@ WH
 Uz
 TG
 Em
-fC
+SA
 Mn
 oU
 zl
@@ -24598,7 +27038,7 @@ vL
 vL
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
@@ -24627,7 +27067,7 @@ wY
 wY
 wY
 wY
-dR
+Ou
 dR
 dR
 dR
@@ -24640,22 +27080,22 @@ Vf
 TG
 RW
 TG
-fC
+SA
+Mn
+aN
 Mn
 Mn
 Mn
 Mn
+VO
 Mn
 Mn
 Mn
 Mn
+VO
 Mn
 Mn
-Mn
-Mn
-Mn
-Mn
-Mn
+VO
 Mn
 fC
 bR
@@ -24740,7 +27180,7 @@ vL
 vL
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
@@ -24765,8 +27205,8 @@ wY
 Yr
 Ps
 wM
-cJ
-cJ
+Tb
+ud
 Zr
 wY
 vJ
@@ -24781,24 +27221,24 @@ WH
 WH
 WH
 WH
-Vf
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
-fC
+Pi
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
+SA
 fC
 bR
 bR
@@ -24882,7 +27322,7 @@ vL
 vL
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
@@ -24915,21 +27355,21 @@ nQ
 dR
 dR
 dR
-oN
+kr
 gG
-dR
-dR
-up
-up
+ed
+jB
+FJ
+wN
 mN
 up
 dR
 dR
+wN
+FJ
 up
-up
-up
-up
-Vr
+wN
+hr
 za
 CM
 bR
@@ -25008,9 +27448,9 @@ mq
 mq
 mq
 lN
-CM
-CM
-CM
+jm
+jm
+jm
 ZX
 in
 uY
@@ -25024,7 +27464,7 @@ vL
 vL
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
@@ -25057,18 +27497,18 @@ dR
 dR
 dR
 dR
-oN
+kr
 gG
 eN
 Zl
+mT
 Zl
 Zl
 Zl
 Zl
 Zl
 Zl
-Zl
-Zl
+mT
 Zl
 Zl
 Pl
@@ -25150,9 +27590,9 @@ mq
 mq
 mq
 lN
-UX
-dR
-dR
+RU
+Vt
+Vt
 ZX
 in
 in
@@ -25163,10 +27603,10 @@ vL
 vL
 vL
 vL
+TR
 vL
 vL
-vL
-vL
+DU
 ZX
 bR
 bR
@@ -25199,22 +27639,22 @@ dR
 dR
 dR
 dR
-oN
+kr
 gG
 WQ
 Qr
-Qr
+Ke
 Qr
 Qr
 Qr
 lt
 lt
 Qr
-Qr
+Ke
 Qr
 Qr
 Cw
-dR
+GN
 CM
 bR
 bR
@@ -25292,9 +27732,9 @@ mq
 mq
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZH
 in
 in
@@ -25308,7 +27748,7 @@ yA
 Db
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
@@ -25341,22 +27781,22 @@ dR
 dR
 dR
 dR
-oN
+kr
 fr
 WQ
 Qr
-Jl
+oZ
+Ue
+Yx
 rH
 rH
+ZJ
 rH
-rH
-rH
-rH
-rH
+Qr
 Jl
 Qr
 Cw
-dR
+yp
 CM
 bR
 bR
@@ -25434,9 +27874,9 @@ mq
 mq
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 kD
 in
 in
@@ -25450,7 +27890,7 @@ vL
 vL
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
@@ -25487,15 +27927,15 @@ rO
 dR
 WQ
 Qr
-RF
+Ke
 Qr
 Qr
 Qr
 Qr
+rE
 Qr
+Ke
 Qr
-Qr
-RF
 Qr
 Cw
 dR
@@ -25576,9 +28016,9 @@ Th
 Gd
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 kD
 in
 uY
@@ -25592,7 +28032,7 @@ vL
 vL
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
@@ -25601,7 +28041,7 @@ pJ
 qX
 qX
 qX
-ac
+Ln
 wY
 Ec
 DC
@@ -25613,7 +28053,7 @@ qX
 ke
 qX
 qX
-qX
+er
 qX
 qX
 qX
@@ -25625,22 +28065,22 @@ dR
 dR
 dR
 dR
-cm
+eg
 dR
 WQ
 lt
 RF
 Qr
 Qr
-rH
+Gb
 Qr
 Qr
-Ke
 Qr
 RF
+Qr
 lt
 Cw
-iz
+eO
 CM
 bR
 bR
@@ -25718,9 +28158,9 @@ OD
 oz
 mq
 lN
-fr
-dR
-dR
+qW
+Vt
+Vt
 kD
 qA
 uY
@@ -25734,7 +28174,7 @@ vL
 vL
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
@@ -25767,22 +28207,22 @@ dR
 dR
 dR
 dR
-oN
+kr
 Uy
 WQ
 Qr
-RF
+Ke
+rE
 Qr
 Qr
+Zo
 Qr
 Qr
-Qr
-Qr
-Qr
-RF
+Ke
+Gb
 Qr
 Cw
-iz
+eO
 CM
 bR
 bR
@@ -25860,9 +28300,9 @@ RA
 oz
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZX
 in
 uY
@@ -25876,7 +28316,7 @@ vL
 vL
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
@@ -25909,22 +28349,22 @@ BH
 dR
 dR
 dR
-oN
+kr
 PE
 WQ
 Qr
-RF
+ie
 Qr
 Qr
 Qr
-RF
+Qr
 Qr
 Qr
 Ke
-RF
+Qr
 Qr
 Cw
-iz
+eO
 CM
 bR
 bR
@@ -26002,9 +28442,9 @@ RA
 oz
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZX
 qA
 uY
@@ -26018,7 +28458,7 @@ vL
 vL
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
@@ -26032,7 +28472,7 @@ wY
 HA
 tN
 qX
-qX
+er
 qX
 ye
 eY
@@ -26047,7 +28487,7 @@ IB
 UN
 aU
 wY
-dR
+Ou
 dR
 dR
 dR
@@ -26055,18 +28495,18 @@ rO
 dR
 WQ
 lt
-RF
-Qr
-rH
+Ke
 Qr
 Qr
 Qr
 Qr
 Qr
-RF
+Gb
+Ke
+rE
 lt
 Cw
-iz
+eO
 CM
 bR
 bR
@@ -26144,9 +28584,9 @@ RA
 oz
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZX
 in
 in
@@ -26160,7 +28600,7 @@ vL
 vL
 vL
 vL
-vL
+DU
 ZX
 bR
 bR
@@ -26193,19 +28633,19 @@ dl
 dR
 dR
 dR
-cm
+eg
 dR
 WQ
 Qr
-RF
+Ke
+Qr
+Gb
 Qr
 Qr
 Qr
 Qr
+Ke
 Qr
-Qr
-Qr
-RF
 Qr
 Cw
 dR
@@ -26286,9 +28726,9 @@ xC
 oz
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZX
 vr
 Io
@@ -26302,7 +28742,7 @@ vL
 vL
 vL
 vL
-yw
+yX
 ZX
 bR
 bR
@@ -26325,32 +28765,32 @@ gw
 az
 bc
 VC
+XW
+XS
 NE
-NE
-NE
-NE
+XS
 IK
-IR
+Rj
 dR
 dR
 dR
 dR
-oN
+kr
 fr
 WQ
 Qr
-Jl
-rH
-rH
-rH
-rH
-rH
-rH
-rH
+oZ
+lX
+jO
+Ix
+jO
+aI
+jO
+Qr
 Jl
 Qr
 Cw
-dR
+yp
 CM
 bR
 bR
@@ -26428,9 +28868,9 @@ RA
 oz
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZX
 ZX
 ZX
@@ -26438,12 +28878,12 @@ Ew
 ZX
 ZX
 ZX
-ni
-ni
-ni
-ni
-ni
-ni
+Dt
+Dt
+Dt
+Dt
+Dt
+Dt
 ZX
 ZX
 ZX
@@ -26455,11 +28895,11 @@ bR
 bR
 bR
 wY
-GT
+iI
 Eo
 qd
 bc
-Zf
+ux
 vX
 IL
 IL
@@ -26477,20 +28917,20 @@ dR
 dR
 dR
 dR
-oN
+kr
 gG
 WQ
 Qr
+Ke
 Qr
-Qr
-Qr
+rE
 Qr
 lt
 lt
 Qr
+Ke
 Qr
-Qr
-Qr
+Ur
 Cw
 dR
 CM
@@ -26570,9 +29010,9 @@ xC
 oz
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZX
 tA
 xX
@@ -26614,27 +29054,27 @@ IL
 IL
 IL
 IL
-IR
+LT
 dR
 dR
 dR
 dR
-oN
+kr
 gG
 hj
 uQ
+uW
 uQ
 uQ
 uQ
 uQ
 uQ
 uQ
-uQ
-uQ
+uW
 uQ
 uQ
 Qu
-dR
+GN
 CM
 bR
 bR
@@ -26712,9 +29152,9 @@ RA
 oz
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZX
 Gk
 xX
@@ -26761,21 +29201,21 @@ dR
 dR
 dR
 dR
-oN
+kr
 gG
+nt
 dR
-dR
-Xa
-Xa
-Xa
-Xa
-dR
-dR
-Xa
+TH
 Xa
 Xa
 Xa
 dR
+dR
+Xa
+TH
+Xa
+Xa
+ed
 za
 CM
 bR
@@ -26854,9 +29294,9 @@ RA
 oz
 mq
 Eh
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZX
 Qb
 xX
@@ -26881,7 +29321,7 @@ bR
 bR
 bR
 wY
-GT
+iI
 Eo
 KL
 bc
@@ -26903,7 +29343,7 @@ dR
 dR
 dR
 dR
-AF
+Dm
 AF
 AF
 AF
@@ -26996,9 +29436,9 @@ RA
 oz
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZX
 xX
 xX
@@ -27016,11 +29456,11 @@ lJ
 Ra
 ZX
 bR
-CM
-CM
-CM
-CM
-CM
+jm
+jm
+jm
+jm
+jm
 bR
 wY
 hq
@@ -27028,10 +29468,10 @@ vQ
 am
 bc
 dE
-IL
+ps
 rn
 Jy
-IL
+ps
 nm
 bc
 VD
@@ -27040,7 +29480,7 @@ Uj
 IL
 IL
 IL
-IR
+LT
 dR
 dR
 dR
@@ -27048,11 +29488,11 @@ dR
 iz
 AF
 KW
+xV
 DF
 DF
 DF
-DF
-DF
+xV
 DF
 DF
 DF
@@ -27138,9 +29578,9 @@ OD
 oz
 mq
 Eh
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZX
 ur
 xX
@@ -27158,11 +29598,11 @@ lJ
 Ra
 ZX
 bR
-CM
+jm
 BV
-dR
-dR
-CM
+Vt
+Vt
+jm
 bR
 wY
 wY
@@ -27183,18 +29623,18 @@ IL
 IL
 IL
 NH
-dR
+Ou
 dR
 dR
 dR
 DB
 AF
 ZF
-DF
+xV
 Bm
 Bm
 DF
-DF
+xV
 DF
 Bm
 Bm
@@ -27210,7 +29650,7 @@ dI
 dI
 Aj
 hJ
-hJ
+Uv
 nq
 bR
 yi
@@ -27280,9 +29720,9 @@ ZW
 bs
 mq
 lN
-fr
-dR
-dR
+qW
+Vt
+Vt
 ZX
 xX
 xX
@@ -27300,15 +29740,15 @@ ZX
 ZX
 ZX
 bR
-CM
+jm
 fS
-dR
-dR
-CM
+Vt
+Vt
+jm
 bR
 CM
 UX
-dR
+Sq
 UX
 bc
 Bi
@@ -27324,7 +29764,7 @@ Sf
 IL
 IL
 IL
-IR
+LT
 fr
 dR
 dR
@@ -27332,11 +29772,11 @@ dR
 iz
 AF
 Us
-Fm
+Te
 Qp
 EX
 TN
-DF
+xV
 Fm
 cM
 zj
@@ -27422,9 +29862,9 @@ mq
 mq
 mq
 lN
-dR
-dR
-dR
+Vt
+Vt
+Vt
 ZX
 xX
 xX
@@ -27442,11 +29882,11 @@ ZX
 bR
 bR
 bR
-CM
+jm
 Rw
-dR
-dR
-CM
+Vt
+Vt
+jm
 bR
 CM
 dR
@@ -27458,7 +29898,7 @@ Pu
 vU
 lB
 IL
-nm
+YN
 bc
 KT
 lR
@@ -27467,18 +29907,18 @@ IL
 IL
 IL
 NH
-dR
+Ou
 dR
 dR
 dR
 AF
 AF
 nF
-Fm
+Te
 xy
 Eq
 TN
-DF
+xV
 Fm
 mJ
 Cz
@@ -27564,43 +30004,43 @@ lN
 lN
 lN
 lN
-dR
-dR
-dR
-xV
-xV
-xV
-xV
-xV
-xV
-xV
-xV
-xV
-xV
-xV
-xV
-xV
-xV
-CM
-CM
-CM
-CM
-oN
-CM
-Te
-CM
-CM
+Vt
+Vt
+Vt
+cI
+cI
+cI
+cI
+cI
+cI
+cI
+cI
+cI
+cI
+cI
+cI
+cI
+cI
+jm
+jm
+jm
+jm
+XN
+jm
+HY
+jm
+jm
 id
-dR
-dR
-dR
+kS
+kS
+kS
 bc
 LG
-IL
+ps
 Fj
 Ct
-IL
-iS
+ps
+sk
 bc
 ot
 ds
@@ -27608,7 +30048,7 @@ QG
 IL
 IL
 IL
-IR
+LT
 dR
 dR
 dR
@@ -27616,11 +30056,11 @@ dR
 AF
 HW
 DF
-DF
+xV
 oA
 oA
 DF
-DF
+xV
 DF
 oA
 oA
@@ -27705,37 +30145,37 @@ mq
 mq
 mq
 lN
-UX
-dR
-dR
-dR
-dR
-Vr
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-Vr
-dR
-dR
-dR
-dR
-dR
+RU
+Vt
+Vt
+Vt
+Vt
+EP
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+EP
+Vt
+Vt
+Vt
+Vt
+Vt
 rL
 dR
 dR
-dR
+GN
 bc
 bP
 nG
@@ -27758,11 +30198,11 @@ dR
 Ls
 va
 DF
+xV
 DF
 DF
 DF
-DF
-DF
+xV
 DF
 DF
 DF
@@ -27773,7 +30213,7 @@ jg
 le
 le
 hc
-dI
+TC
 dI
 ZB
 nq
@@ -27847,33 +30287,33 @@ mq
 mq
 mq
 lN
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
 rL
 dR
 dR
@@ -27900,18 +30340,18 @@ dR
 Ls
 lD
 DF
-DF
+xV
 Bm
 Bm
 DF
+xV
 DF
 DF
 DF
 DF
 DF
 DF
-DF
-DF
+xV
 DF
 AF
 nq
@@ -27989,33 +30429,33 @@ mq
 mq
 mq
 lN
-UX
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
+RU
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
+Vt
 rL
 dR
 dR
@@ -28034,26 +30474,26 @@ IL
 IL
 IL
 IL
-IR
+LT
 dR
 dR
 dR
-dR
+yp
 AF
 cd
 DF
-Fm
+Te
 Sz
 Mf
 TN
+xV
 DF
 DF
 DF
 DF
 DF
 DF
-DF
-DF
+xV
 uX
 AF
 bR
@@ -28158,10 +30598,10 @@ jm
 jm
 jm
 jm
-pv
-cm
-cm
-cm
+id
+hb
+hb
+hb
 bc
 Zf
 lR
@@ -28176,7 +30616,7 @@ IL
 IL
 IL
 Eu
-IR
+Rj
 dR
 dR
 dR
@@ -28184,18 +30624,18 @@ dR
 AF
 jc
 DF
-Fm
+Te
 Hd
 Pf
 TN
+xV
 DF
 DF
 DF
 DF
 DF
 DF
-DF
-DF
+xV
 ri
 AF
 bR
@@ -28300,7 +30740,7 @@ jm
 bC
 eS
 sN
-jm
+CM
 dR
 dR
 dR
@@ -28312,13 +30752,13 @@ IL
 OK
 Wr
 bc
-VC
-CF
+CY
+fc
 rd
 CF
-CF
+uP
 PB
-IR
+Rj
 dR
 dR
 dR
@@ -28326,18 +30766,18 @@ dR
 Ls
 ZF
 DF
-DF
+xV
 oA
 oA
 DF
+xV
 DF
 DF
 DF
 DF
 DF
 DF
-DF
-DF
+xV
 zN
 AF
 Dd
@@ -28363,7 +30803,7 @@ bJ
 bJ
 SA
 SA
-bJ
+kX
 su
 SA
 SA
@@ -28442,14 +30882,14 @@ ct
 No
 Sp
 XK
-jm
-dR
+CM
+Hj
 dR
 dR
 bc
 bc
 bc
-IL
+qo
 Po
 bc
 bc
@@ -28468,18 +30908,18 @@ dR
 Ls
 KW
 DF
+xV
 DF
 DF
 DF
-DF
-DF
+xV
 rr
+Jh
 DF
 DF
 DF
 DF
-DF
-DF
+xV
 bG
 AF
 Fg
@@ -28584,29 +31024,29 @@ HY
 Sp
 Sp
 Sp
-jm
+CM
+Ou
 dR
-dR
-dR
+GN
 bc
 or
+fN
 ay
 ay
-ay
-ay
+fN
 nx
 iH
 tx
+sD
 tx
 tx
-tx
-tx
+sD
 yj
 iH
-mP
-dR
-dR
-dR
+oN
+oN
+oN
+oN
 AF
 AF
 AF
@@ -28617,8 +31057,8 @@ Ls
 AF
 AF
 To
-gx
-ef
+rQ
+sT
 Ls
 Ls
 AF
@@ -28636,7 +31076,7 @@ eh
 uH
 CW
 QK
-QK
+Ym
 CW
 uH
 zZ
@@ -28726,7 +31166,7 @@ ct
 XK
 Sp
 qY
-jm
+CM
 dR
 dR
 dR
@@ -28745,35 +31185,35 @@ gZ
 gZ
 gZ
 iH
+mP
 dR
 dR
 dR
-dR
-cm
+Bx
 KV
 dR
+fw
+dR
+dR
+dR
+oH
+dR
+fw
 dR
 dR
 dR
 dR
-Vr
-dR
-dR
-dR
-dR
-dR
-dR
-dR
+Js
 dR
 dR
 ss
-ss
+YZ
 ss
 UO
 ss
+YZ
 ss
-ss
-ss
+Nc
 PI
 pi
 QK
@@ -28787,11 +31227,11 @@ dR
 dR
 dR
 dR
+Js
 dR
 dR
 dR
-dR
-dR
+yp
 CM
 bR
 bR
@@ -28868,17 +31308,17 @@ jm
 ft
 Sp
 Rb
-jm
+CM
 rB
 dR
 dR
 bc
-ay
+Qa
 Pg
-tJ
+fM
 xr
 An
-ay
+oK
 iH
 Ol
 Ol
@@ -28891,29 +31331,29 @@ dR
 dR
 dR
 dR
-cm
+Bx
+dR
+dR
+fw
+dR
+dR
+dR
+Js
+dR
+fw
 dR
 dR
 dR
 dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
+Js
 dR
 dR
 vd
+Av
 vd
 vd
 vd
-vd
-vd
+Av
 vd
 vd
 vd
@@ -28929,7 +31369,7 @@ dR
 dR
 dR
 dR
-dR
+Js
 dR
 dR
 dR
@@ -29010,10 +31450,10 @@ ct
 jP
 Sp
 ok
-jm
-Vt
-Vt
-Vt
+CM
+dR
+dR
+dR
 bc
 kV
 Pg
@@ -29033,29 +31473,29 @@ dR
 dR
 dR
 dR
-cm
+Bx
+dR
+dR
+fw
+dR
+dR
+dR
+Js
+jH
+fw
 dR
 dR
 dR
 dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
+Js
+jH
 dR
 Fo
-Fo
+zG
 Fo
 ET
 Fo
-Fo
+zG
 Fo
 Fo
 SF
@@ -29070,12 +31510,12 @@ dR
 dR
 dR
 dR
+hP
+Js
 dR
 dR
 dR
-dR
-dR
-dR
+GN
 CM
 bR
 bR
@@ -29152,17 +31592,17 @@ HY
 Sp
 Sp
 oY
-jm
-Vt
-Vt
-Vt
+CM
+Hj
+dR
+yp
 bc
-ay
+pc
 Pg
 KY
 tJ
 An
-ay
+us
 iH
 iH
 iH
@@ -29171,10 +31611,10 @@ OQ
 iH
 iH
 iH
-DV
-dR
-dR
-dR
+oN
+oN
+oN
+oN
 iH
 iH
 iH
@@ -29208,14 +31648,14 @@ to
 to
 uH
 CM
+iJ
 CM
-CM
-CM
+QB
 CM
 CM
 CM
 qj
-lI
+ES
 Wy
 qj
 CM
@@ -29294,10 +31734,10 @@ ct
 Sp
 Sp
 Sp
-jm
-Vt
-Vt
-Vt
+CM
+dR
+dR
+dR
 bc
 Od
 Pg
@@ -29326,7 +31766,7 @@ eT
 dM
 Dh
 iH
-KW
+YV
 DF
 DF
 DF
@@ -29436,10 +31876,10 @@ jm
 hW
 Kr
 Zu
-jm
-Vt
-Vt
-Vt
+CM
+dR
+dR
+dR
 bc
 bl
 qr
@@ -29455,7 +31895,7 @@ jo
 kt
 jo
 iH
-dR
+Ou
 dR
 dR
 dR
@@ -29473,7 +31913,7 @@ DF
 DF
 Fm
 tX
-tX
+AG
 TN
 AF
 Dd
@@ -29499,7 +31939,7 @@ bR
 bR
 bR
 qj
-lI
+AR
 lI
 qj
 bR
@@ -29574,14 +32014,14 @@ jm
 Vt
 Vt
 Vt
-jm
-jm
-jm
-jm
-pv
-Vt
-Vt
-Vt
+CM
+CM
+CM
+CM
+id
+bZ
+bZ
+bZ
 bc
 XI
 qr
@@ -29601,7 +32041,7 @@ fb
 dR
 dR
 dR
-Zj
+St
 dM
 dM
 dM
@@ -29616,7 +32056,7 @@ DF
 Fm
 tX
 tX
-TN
+ui
 AF
 bR
 bR
@@ -29717,13 +32157,13 @@ Vt
 Vt
 Vt
 cF
-Vt
-RU
+Ou
+UX
 wb
-RU
-Vt
-Vt
-Vt
+UX
+dR
+dR
+dR
 bc
 bl
 qr
@@ -29739,18 +32179,18 @@ jo
 kt
 jo
 iH
-dR
+DV
 dR
 dR
 dR
 iH
-dM
+Ru
 Mp
 dM
-Mp
+mC
 dM
 Mp
-dM
+mK
 iH
 Mk
 DF
@@ -29858,18 +32298,18 @@ jm
 Vt
 Vt
 Vt
-HY
-Vt
-Vt
+Km
+dR
+dR
 jA
-Vt
-Vt
-Vt
-Vt
+dR
+dR
+dR
+dR
 bc
 Od
 Pg
-tJ
+fM
 yr
 An
 ay
@@ -29884,11 +32324,11 @@ iH
 rB
 dR
 dR
-dR
+yp
 iH
 Ic
 iH
-Cx
+Cd
 iH
 lO
 iH
@@ -30001,20 +32441,20 @@ Vt
 Vt
 Vt
 GW
-qW
-RU
-XN
-RU
+fr
+UX
+KQ
+UX
 dR
 dR
 dR
 bc
-ay
+pc
 Pg
 sp
 Hy
 An
-ay
+us
 iH
 iH
 iH
@@ -30023,10 +32463,10 @@ KC
 iH
 iH
 iH
-dR
-dR
-dR
-dR
+oN
+oN
+oN
+oN
 iH
 Xt
 iH
@@ -30034,13 +32474,13 @@ Xt
 iH
 Xt
 iH
-Vd
+mw
 iH
 xs
 DF
 DF
 Fm
-tX
+AG
 tX
 TN
 AF
@@ -30142,14 +32582,14 @@ XN
 Vt
 Vt
 Vt
-jm
-HY
-XN
-jm
-pv
-dR
-dR
-dR
+CM
+WR
+wj
+CM
+id
+Da
+kS
+kS
 bc
 kV
 Pg
@@ -30210,7 +32650,7 @@ bR
 bR
 qj
 lI
-lI
+hS
 qj
 bR
 bR
@@ -30284,21 +32724,21 @@ jm
 Vt
 Vt
 Vt
-jm
-Vt
+CM
+Ou
 um
 zS
-XN
+kr
 dR
 dR
 dR
 bc
-ay
+Qa
 Pg
 nU
 OV
 An
-ay
+oK
 iH
 sv
 hh
@@ -30307,7 +32747,7 @@ jo
 Pd
 Gf
 iH
-dR
+Ou
 dR
 dR
 dR
@@ -30317,7 +32757,7 @@ wt
 kP
 qV
 yh
-vT
+Dl
 vT
 zO
 DF
@@ -30326,7 +32766,7 @@ DF
 DF
 DF
 DF
-DF
+zE
 AF
 bR
 bR
@@ -30426,11 +32866,11 @@ Vt
 Vt
 Vt
 Vt
-HY
-Vt
+Km
+dR
 BM
 gt
-XN
+kr
 dR
 dR
 dR
@@ -30454,7 +32894,7 @@ dR
 dR
 dR
 Ls
-Qq
+iB
 wt
 BD
 BD
@@ -30493,7 +32933,7 @@ Ph
 Ph
 Ph
 qj
-lI
+ES
 pR
 qj
 Ph
@@ -30568,27 +33008,27 @@ Vt
 Vt
 Vt
 RU
-jm
+CM
 Jm
 hs
-jm
-jm
+CM
+CM
 dR
 dR
 dR
 bc
 nx
+st
+pa
 ay
-ay
-ay
-ay
+st
 TV
 iH
 sv
-hh
+nS
 Vh
 Vh
-Pd
+Zq
 Gf
 iH
 dR
@@ -30601,7 +33041,7 @@ wt
 BD
 BD
 Wb
-BD
+Gn
 BD
 BD
 DF
@@ -30619,7 +33059,7 @@ bR
 uH
 FG
 zf
-zf
+KZ
 zf
 xv
 zf
@@ -30715,9 +33155,9 @@ wc
 wc
 wc
 wc
-cm
-cm
-cm
+cC
+cC
+cC
 bc
 bc
 bc
@@ -30851,64 +33291,64 @@ Fc
 wg
 tW
 wc
+SE
 Yd
-Yd
 gP
 gP
-gP
+Uo
 wc
 dR
 dR
 dR
-cm
+Bx
 dR
 Vr
-dR
+Sq
 XF
 dR
 dR
-dR
+Js
 XF
 dR
-dR
+Sq
 Vr
 dR
 dR
-cm
+Bx
 dR
 dR
 dR
 dR
-cm
+Bx
 dR
 dR
 dR
 dR
-dR
-dR
-dR
-dR
-dR
-dR
+Js
 dR
 dR
 dR
 dR
 dR
-Vr
 dR
 dR
 dR
 dR
+dR
+oH
+dR
+dR
+dR
+Js
 dR
 dR
 DX
+Sj
 DX
-DX
-vI
+dK
 Gv
 Qi
-zf
+oe
 uH
 qj
 lI
@@ -30994,7 +33434,7 @@ dB
 kR
 wc
 dB
-dB
+AV
 dB
 dB
 dB
@@ -31002,7 +33442,31 @@ wc
 dR
 dR
 dR
-cm
+Bx
+dR
+dR
+dR
+dR
+dR
+dR
+Js
+dR
+dR
+dR
+dR
+dR
+dR
+Bx
+dR
+dR
+dR
+dR
+Bx
+dR
+dR
+dR
+dR
+Js
 dR
 dR
 dR
@@ -31013,35 +33477,11 @@ dR
 dR
 dR
 dR
+Js
 dR
 dR
 dR
-cm
-dR
-dR
-dR
-dR
-cm
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
-dR
+Js
 dR
 dR
 dR
@@ -31144,30 +33584,31 @@ wc
 UX
 dR
 dR
-cm
+Bx
 dR
 dR
 dR
 En
 dR
 dR
+Js
 dR
 dR
 dR
 dR
 dR
 dR
-dR
-cm
-dR
+Bx
 dR
 dR
 dR
-cm
+dR
+Bx
 dR
 dR
 En
 dR
+Js
 dR
 dR
 dR
@@ -31178,21 +33619,20 @@ dR
 dR
 dR
 dR
+Js
 dR
 dR
 dR
-dR
-dR
-dR
+Js
 dR
 dR
 dR
 dR
 RY
-vI
+iQ
 Na
 ox
-zf
+oe
 uH
 qj
 lI
@@ -31297,9 +33737,9 @@ Cq
 EW
 EW
 Cq
-Xd
-Xd
-Xd
+IV
+IV
+IV
 wc
 Sy
 cm
@@ -31311,11 +33751,11 @@ wc
 wc
 wc
 wc
-Xd
-Xd
+IV
+IV
 wc
 Cq
-be
+ZO
 wB
 Cq
 wc
@@ -31417,7 +33857,7 @@ dB
 dB
 qZ
 dB
-dB
+xK
 wc
 xH
 el
@@ -31426,7 +33866,7 @@ Ky
 uO
 dX
 vz
-vz
+tv
 vz
 wc
 GH
@@ -31442,7 +33882,7 @@ wc
 We
 hN
 iw
-Xd
+IV
 dR
 dR
 dR
@@ -31559,7 +33999,7 @@ qe
 dB
 NK
 dB
-dB
+LR
 wc
 la
 dB
@@ -31569,22 +34009,22 @@ dB
 dB
 dB
 dB
-dB
+xK
 wc
 MD
-jJ
+Dv
 ip
 Ig
 jJ
 yo
 wc
-Ze
+Vy
 rA
 wc
 VA
 Um
 Zg
-Xd
+IV
 dR
 dR
 dR
@@ -31615,7 +34055,7 @@ vd
 vd
 vd
 Ds
-IR
+Rj
 lq
 IL
 dy
@@ -31702,6 +34142,7 @@ dB
 dB
 dB
 dB
+WN
 dB
 dB
 dB
@@ -31710,8 +34151,7 @@ dB
 dB
 dB
 dB
-dB
-dB
+LR
 wc
 HT
 HT
@@ -31722,15 +34162,15 @@ JH
 wc
 Ze
 be
-EW
+YB
 be
 be
 OA
-Xd
+IV
 fr
 dR
 dR
-dR
+yp
 wc
 IN
 Lq
@@ -31744,20 +34184,20 @@ be
 be
 be
 be
-wS
+LN
 be
 be
 be
 be
 wc
-oa
+yq
 vd
 do
 vd
 do
 vd
 Ds
-IR
+Rj
 is
 vl
 Tt
@@ -31844,7 +34284,7 @@ dB
 dB
 dB
 dB
-dB
+WN
 dB
 dB
 dB
@@ -31868,7 +34308,7 @@ wc
 DT
 be
 sa
-Xd
+IV
 dR
 dR
 dR
@@ -31899,10 +34339,10 @@ vd
 do
 vd
 Ds
-IR
+Rj
 LH
 Wc
-Tt
+Pe
 bc
 qj
 lI
@@ -31985,7 +34425,7 @@ dY
 dB
 GR
 dB
-dB
+LR
 wc
 Ad
 dB
@@ -31998,19 +34438,19 @@ dB
 dB
 wc
 xb
-jJ
+Dv
 YG
 jJ
 jJ
 PT
 wc
 Ze
-oC
+nI
 wc
 Hh
 Wd
 Wv
-Xd
+IV
 dR
 dR
 dR
@@ -32041,10 +34481,10 @@ vd
 do
 vd
 Ds
-IR
+Rj
 TB
 vl
-Tt
+mm
 bc
 qj
 lI
@@ -32123,7 +34563,7 @@ yY
 yY
 yb
 wc
-dB
+LK
 dB
 wW
 dB
@@ -32149,9 +34589,9 @@ ix
 Jz
 oC
 wc
-Xd
+IV
 pp
-Xd
+IV
 Cq
 Kd
 Lr
@@ -32163,7 +34603,7 @@ wc
 vB
 Tf
 wc
-Yw
+Oy
 DR
 wc
 br
@@ -32172,7 +34612,7 @@ Xr
 cQ
 wc
 Oh
-Xd
+IV
 nV
 be
 wc
@@ -32183,10 +34623,10 @@ vd
 vd
 vd
 Ds
-IR
+Rj
 rx
 IL
-Tt
+mm
 bc
 qj
 lI
@@ -32266,10 +34706,10 @@ yY
 Nt
 wc
 Vb
-dB
+xw
 YM
-dB
-IO
+xw
+VW
 wc
 wc
 wc
@@ -32294,13 +34734,13 @@ wc
 gX
 Qw
 Qw
-Qw
+ij
 fk
 dR
 dR
 Pp
 gQ
-be
+OX
 wc
 qQ
 Lv
@@ -32314,9 +34754,9 @@ KS
 dB
 RL
 dB
-Xd
+IV
 xB
-be
+HX
 wc
 RY
 UV
@@ -32325,29 +34765,29 @@ UV
 UV
 UV
 RY
-IR
+Rj
 Nw
 IL
 Nu
 bc
 qj
 lI
-hA
+pj
 EM
 lI
 lI
 BP
 bh
-kH
+Ah
 lI
 lI
-hA
+pj
 EM
 lI
 lI
 lI
 bh
-kH
+Ah
 lI
 qj
 bR
@@ -32419,16 +34859,16 @@ PN
 yd
 kT
 Wo
-IR
+Rj
 Kl
 lc
 wc
 oc
-jJ
+Dv
 HE
 ka
 fi
-jJ
+Dv
 Hn
 be
 be
@@ -32436,7 +34876,7 @@ ba
 be
 be
 be
-be
+SV
 fk
 DX
 DX
@@ -32445,7 +34885,7 @@ gQ
 JC
 ix
 qa
-Xd
+Bg
 wc
 jI
 Zi
@@ -32456,7 +34896,7 @@ wc
 wc
 wc
 KF
-Xd
+IV
 Xd
 Xd
 wc
@@ -32467,29 +34907,29 @@ jC
 jC
 NS
 WM
-IR
+Rj
 rs
 IL
 AL
 bc
 qj
 fI
-lI
+zc
 hA
 cw
 eo
 cw
 kH
-fI
+Rs
 lI
 lI
-fI
+Rs
 hA
 cw
 aK
 cw
 kH
-lI
+zc
 fI
 qj
 bR
@@ -32561,7 +35001,7 @@ PN
 PN
 PN
 Ca
-IR
+Rj
 Hk
 Jv
 wc
@@ -32578,7 +35018,7 @@ wc
 SY
 be
 be
-be
+SV
 fk
 DX
 DX
@@ -32591,28 +35031,28 @@ dB
 sH
 dB
 dB
-af
+nn
 dB
 dB
-dB
+AV
 Lo
 wc
 Ub
-Xd
+IV
 YS
-dB
+xK
 wc
-NW
+WT
 ZL
 ZL
 ZL
 ZL
 ZL
 ts
-IR
+Rj
 gR
 IL
-AL
+Dw
 bc
 qj
 qj
@@ -32695,7 +35135,7 @@ IM
 dB
 Bs
 dB
-uU
+El
 wc
 Ox
 PN
@@ -32708,7 +35148,7 @@ Jz
 rA
 FW
 Xq
-pd
+NY
 pd
 Gj
 pd
@@ -32720,7 +35160,7 @@ wc
 mY
 IG
 pm
-Qw
+nC
 fk
 DX
 DX
@@ -32733,14 +35173,14 @@ dB
 sH
 dB
 dB
-af
+nn
 dB
 dB
 dB
 Lo
 wc
 dB
-Xd
+IV
 gT
 dB
 wc
@@ -32749,11 +35189,11 @@ ZL
 au
 ZL
 au
-ZL
+IF
 ts
 bc
 DL
-IL
+pX
 lY
 bc
 bR
@@ -32833,7 +35273,7 @@ hZ
 hZ
 Wl
 wc
-dB
+LK
 dB
 VU
 dB
@@ -32848,6 +35288,7 @@ PN
 wr
 be
 be
+SV
 be
 be
 be
@@ -32857,12 +35298,11 @@ be
 be
 be
 be
-be
-EW
+YB
 be
 qt
 Xc
-Qw
+nC
 fk
 DX
 DX
@@ -32871,15 +35311,15 @@ gQ
 JC
 ix
 tw
-Xd
+Gt
 wc
 sM
 WV
 wc
-Xd
+IV
 af
 af
-Xd
+IV
 wc
 wc
 wc
@@ -32989,7 +35429,7 @@ PN
 Uf
 BU
 Hk
-Jv
+Mc
 Yg
 jX
 MO
@@ -33003,21 +35443,21 @@ cz
 wc
 pV
 Xu
-Xd
-Qw
+IV
+wq
 fk
 dR
 dR
 Pp
 gQ
-be
+LJ
 wc
 sw
 wX
 wc
 uc
 Nd
-Xd
+IV
 pt
 dB
 dB
@@ -33129,7 +35569,7 @@ PN
 PN
 PN
 Ca
-IR
+Rj
 Ze
 oC
 wc
@@ -33137,9 +35577,9 @@ wc
 wc
 wc
 wc
-Ze
-be
-oC
+UG
+QZ
+Ov
 wc
 wc
 wc
@@ -33159,17 +35599,17 @@ uJ
 wc
 si
 Nd
-Xd
+IV
 UR
 dB
 Qe
 dB
 dB
 dB
+WN
 dB
 dB
-dB
-lK
+YT
 wc
 bO
 wc
@@ -33271,12 +35711,12 @@ PN
 It
 sW
 Am
-IR
+Rj
 Ze
 oC
 wc
 tl
-pd
+NY
 pd
 pd
 Hs
@@ -33289,7 +35729,7 @@ hT
 HU
 qE
 wc
-vd
+Kk
 vd
 vd
 vd
@@ -33298,17 +35738,17 @@ Re
 VR
 dB
 QJ
-Xd
+IV
 Yw
 Nd
-Xd
+IV
 ro
 dB
 Qe
 dB
 dB
 Pz
-Pz
+tG
 Pz
 dB
 fo
@@ -33402,10 +35842,10 @@ wc
 wc
 wc
 sd
-dB
-kW
-dB
-Ve
+xw
+zA
+xw
+QN
 wc
 wc
 wc
@@ -33429,7 +35869,7 @@ qT
 rV
 Lu
 bm
-qE
+MT
 wc
 AI
 vd
@@ -33440,17 +35880,17 @@ lV
 dB
 dB
 ll
-Xd
+IV
 Zh
 Nd
-Xd
+IV
 Ob
 dB
 Qe
 dB
 Os
 Gl
-eW
+LC
 XR
 CC
 dB
@@ -33549,13 +35989,13 @@ kW
 dB
 Ve
 wc
-KH
+Yf
 Rt
 be
 Pq
-dq
-dq
-Xd
+bp
+Me
+IV
 Ze
 oC
 wc
@@ -33585,21 +36025,21 @@ dB
 mn
 dB
 Nd
-Xd
+IV
 PS
 dB
 Qe
 dB
 Os
 eW
-eW
+LC
 WL
 CC
 LI
 wc
 HQ
 lg
-lg
+Ml
 wc
 bR
 bR
@@ -33697,7 +36137,7 @@ be
 Pq
 dq
 dq
-Xd
+wx
 Jz
 oC
 wc
@@ -33706,7 +36146,7 @@ be
 be
 be
 be
-nr
+Qm
 Zc
 be
 oC
@@ -33718,23 +36158,23 @@ wc
 Af
 vd
 vd
-vd
+kk
 wc
 cB
 dB
 dB
 ec
-Xd
+IV
 dB
 Nd
-Xd
+IV
 nA
 dB
 Qe
 dB
 dB
 YS
-YS
+BS
 YS
 dB
 lK
@@ -33842,7 +36282,7 @@ be
 Hn
 be
 PV
-pd
+Wg
 Hs
 be
 yk
@@ -33866,10 +36306,10 @@ FV
 dB
 Jw
 eL
-Xd
+IV
 dB
 Rp
-Xd
+IV
 PU
 wo
 de
@@ -33984,7 +36424,7 @@ be
 Hn
 be
 rq
-MO
+WC
 uV
 be
 yk
@@ -33997,7 +36437,7 @@ rq
 uV
 be
 bm
-qE
+MT
 wc
 Dd
 UL
@@ -34015,13 +36455,13 @@ wc
 wc
 wc
 wc
-Xd
+IV
 aV
-Xd
+IV
 wc
-Xd
+IV
 aV
-Xd
+IV
 wc
 tO
 aQ
@@ -34125,14 +36565,14 @@ be
 be
 Ai
 Hk
-oC
+nI
 wc
-dQ
+Px
 be
 be
 be
 be
-nr
+Qm
 Zc
 be
 oC
@@ -34257,7 +36697,7 @@ cS
 dB
 nh
 dB
-Oq
+EK
 wc
 FU
 be
@@ -34265,7 +36705,7 @@ be
 be
 be
 be
-Xd
+IV
 Ze
 oC
 wc
@@ -34286,7 +36726,7 @@ wc
 dg
 vj
 vj
-bj
+nc
 wc
 bx
 dB
@@ -34407,7 +36847,7 @@ QU
 be
 pD
 be
-Xd
+IV
 Ze
 oC
 wc
@@ -34537,49 +36977,49 @@ Vt
 RZ
 Ut
 wc
-uy
+wE
 dB
-nh
+nM
 dB
 Oq
 wc
 Rc
 DS
 rD
-be
+LJ
 pD
 QC
-Xd
+IV
 Ta
 vn
 wc
 Ip
 MO
 MO
+Ce
 MO
 MO
 MO
-MO
-MO
+Ce
 As
 OW
 uD
 Ku
-qE
+MT
 wc
 nX
-qL
+pN
 qL
 IE
 wc
 Qt
-pM
+Bq
 pM
 Nz
 wc
 Qt
 pM
-pM
+Bq
 eK
 OF
 wc
@@ -34592,7 +37032,7 @@ de
 qG
 wc
 tO
-aQ
+Xe
 EH
 wc
 bR

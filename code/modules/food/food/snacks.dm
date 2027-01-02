@@ -1854,6 +1854,20 @@
 	nutriment_amt = 5
 	bitesize = 2
 
+/obj/item/weapon/reagent_containers/food/snacks/snowball
+	name = "snowball"
+	desc = "Get ready for a snowball fight!"
+	icon = 'icons/obj/weapons.dmi'
+	icon_state = "snowball"
+	volume = 7
+	filling_color = "#ffffff"
+	bitesize = 1
+	nutriment_amt = 2
+	nutriment_desc = list("water" = 2)
+	center_of_mass = list("x"=16, "y"=11)
+	force = 0
+	throwforce = 1
+
 /obj/item/weapon/reagent_containers/food/snacks/microfries
 	name = "micro fries"
 	desc = "Soft and rubbery, should have fried them. Good for smaller crewmembers, maybe?"
