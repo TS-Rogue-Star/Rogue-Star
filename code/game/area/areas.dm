@@ -286,21 +286,6 @@
 	if (fire || eject || party)
 		update_icon()
 
-/area/proc/usage(var/chan, var/include_static = TRUE)
-	var/used = 0
-	switch(chan)
-		if(LIGHT)
-			used += oneoff_light + (include_static * static_light)
-		if(EQUIP)
-			used += oneoff_equip + (include_static * static_equip)
-		if(ENVIRON)
-			used += oneoff_environ + (include_static * static_environ)
-		if(TOTAL)
-			used += oneoff_light + (include_static * static_light)
-			used += oneoff_equip + (include_static * static_equip)
-			used += oneoff_environ + (include_static * static_environ)
-	return used
-
 // Helper for APCs; will generally be called every tick.
 /area/proc/clear_usage()
 	oneoff_equip = 0

@@ -1,3 +1,7 @@
+///////////////////////////////////////////////////////////////////////////////
+// Updated by Lira for Rogue Star December 2026: APC Processing Optimization //
+///////////////////////////////////////////////////////////////////////////////
+
 GLOBAL_LIST_EMPTY(apcs)
 
 #define CRITICAL_APC_EMP_PROTECTION 10 // EMP effect duration is divided by this number if the APC has "critical" flag
@@ -1017,15 +1021,18 @@ GLOBAL_LIST_EMPTY(apcs)
 	else
 		return 0
 
+// RS Add Start: APC Processing Optimization (Lira, December 2026)
+#define APC_CAN_CHARGE (chargemode && charging == 1 && operating)
+#define APC_DRAW_POWER(amount) (terminal?.powernet?.draw_power(amount) || 0)
+// RS Add End
+
 //Returns 1 if the APC should attempt to charge
 /obj/machinery/power/apc/proc/attempt_charging()
-	return (chargemode && charging == 1 && operating)
+	return APC_CAN_CHARGE // RS Edit: APC Processing Optimization (Lira, December 2026)
 
-
+// RS Edit: APC Processing Optimization (Lira, December 2026)
 /obj/machinery/power/apc/draw_power(var/amount)
-	if(terminal && terminal.powernet)
-		return terminal.powernet.draw_power(amount)
-	return 0
+	return APC_DRAW_POWER(amount)
 
 /obj/machinery/power/apc/avail()
 	if(terminal)
@@ -1033,8 +1040,10 @@ GLOBAL_LIST_EMPTY(apcs)
 	else
 		return 0
 
+// RS Edit: APC Processing Optimization (Lira, December 2026)
 /obj/machinery/power/apc/process()
-	if(!area.requires_power)
+	var/area/room = area
+	if(!room.requires_power)
 		return PROCESS_KILL
 	if(stat & (BROKEN|MAINT))
 		return
@@ -1045,22 +1054,24 @@ GLOBAL_LIST_EMPTY(apcs)
 		force_update = 1
 		return
 
-	lastused_light = area.usage(LIGHT, lighting >= POWERCHAN_ON)
-	lastused_equip = area.usage(EQUIP, equipment >= POWERCHAN_ON)
-	lastused_environ = area.usage(ENVIRON, environ >= POWERCHAN_ON)
-	area.clear_usage()
-
-	lastused_total = lastused_light + lastused_equip + lastused_environ
-
 	//store states to update icon if any change
 	var/last_lt = lighting
 	var/last_eq = equipment
 	var/last_en = environ
 	var/last_ch = charging
 
-	var/excess = surplus()
+	lastused_light = room.oneoff_light + ((last_lt >= POWERCHAN_ON) * room.static_light)
+	lastused_equip = room.oneoff_equip + ((last_eq >= POWERCHAN_ON) * room.static_equip)
+	lastused_environ = room.oneoff_environ + ((last_en >= POWERCHAN_ON) * room.static_environ)
+	room.clear_usage()
 
-	if(!avail())
+	lastused_total = lastused_light + lastused_equip + lastused_environ // For total power used only.
+
+	var/datum/powernet/grid = terminal?.powernet
+	var/available = grid?.avail
+	var/excess = grid ? available - grid.load : 0
+
+	if(!available)
 		main_status = APC_EXTERNAL_POWER_NOTCONNECTED
 	else if(excess < 0)
 		main_status = APC_EXTERNAL_POWER_NOENERGY
@@ -1077,11 +1088,11 @@ GLOBAL_LIST_EMPTY(apcs)
 
 		if(excess > lastused_total)		// if power excess recharge the cell
 										// by the same amount just used
-			var/draw = draw_power(cellused/CELLRATE) // draw the power needed to charge this cell
+			var/draw = APC_DRAW_POWER(cellused / CELLRATE) // draw the power needed to charge this cell
 			cell.give(draw * CELLRATE, FALSE) // RS Edit: APC and Cell Appearance Optimization (Lira, October 2026)
 		else		// no excess, and not enough per-apc
 			if( (cell.charge/CELLRATE + excess) >= lastused_total)		// can we draw enough from cell+grid to cover last usage?
-				var/draw = draw_power(excess)
+				var/draw = APC_DRAW_POWER(excess)
 				cell.charge = min(cell.maxcharge, cell.charge + CELLRATE * draw)	//recharge with what we can
 				charging = 0
 			else	// not enough power available to run the last tick!
@@ -1093,18 +1104,24 @@ GLOBAL_LIST_EMPTY(apcs)
 				environ = autoset(environ, 0)
 				autoflag = 0
 
+		// Allow the APC to operate as normal if the cell can charge
+		if(charging && longtermpower < 10)
+			longtermpower += 1
+		else if(longtermpower > -10)
+			longtermpower -= 2
 
 		// Set channels depending on how much charge we have left
-		update_channels()
+		if(longtermpower <= 0 || autoflag != 3)
+			update_channels()
 
 		// now trickle-charge the cell
 		lastused_charging = 0 // Clear the variable for new use.
-		if(attempt_charging())
+		if(APC_CAN_CHARGE)
 			if(excess > 0)		// check to make sure we have enough to charge
 				// Max charge is capped to % per second constant
 				var/ch = min(excess*CELLRATE, cell.maxcharge*chargelevel)
 
-				ch = draw_power(ch/CELLRATE) // Removes the power we're taking from the grid
+				ch = APC_DRAW_POWER(ch / CELLRATE) // Removes the power we're taking from the grid
 				cell.give(ch*CELLRATE, FALSE) // actually recharge the cell // RS Edit: APC and Cell Appearance Optimization (Lira, October 2026)
 				lastused_charging = ch
 				lastused_total += ch // Sensors need this to stop reporting APC charging as "Other" load
@@ -1157,29 +1174,30 @@ GLOBAL_LIST_EMPTY(apcs)
 		update_icon()
 	// RS Edit End
 
-/obj/machinery/power/apc/proc/update_channels()
-	// Allow the APC to operate as normal if the cell can charge
-	if(charging && longtermpower < 10)
-		longtermpower += 1
-	else if(longtermpower > -10)
-		longtermpower -= 2
+// RS Add Start: APC Processing Optimization (Lira, December 2026)
+#undef APC_CAN_CHARGE
+#undef APC_DRAW_POWER
+// RS Add End
 
-	if((cell.percent() > 30) || longtermpower > 0)              // Put most likely at the top so we don't check it last, effeciency 101
+// RS Edit: APC Processing Optimization (Lira, December 2026)
+/obj/machinery/power/apc/proc/update_channels()
+	var/chargePercent = cell.percent()
+	if(chargePercent > 30 || longtermpower > 0)	// Put most likely at the top so we don't check it last, effeciency 101
 		if(autoflag != 3)
 			equipment = autoset(equipment, 1)
 			lighting = autoset(lighting, 1)
 			environ = autoset(environ, 1)
 			autoflag = 3
 			power_alarm.clearAlarm(loc, src)
-	else if((cell.percent() <= 30) && (cell.percent() > 15) && longtermpower < 0)                       // <30%, turn off equipment
+	else if(chargePercent > 15 && longtermpower < 0)	// <30%, turn off equipment
 		if(autoflag != 2)
 			equipment = autoset(equipment, 2)
 			lighting = autoset(lighting, 1)
 			environ = autoset(environ, 1)
 			power_alarm.triggerAlarm(loc, src, hidden=alarms_hidden)
 			autoflag = 2
-	else if(cell.percent() <= 15)        // <15%, turn off lighting & equipment
-		if((autoflag > 1 && longtermpower < 0) || (autoflag > 1 && longtermpower >= 0))
+	else if(chargePercent <= 15)	// <15%, turn off lighting & equipment
+		if(autoflag > 1)
 			equipment = autoset(equipment, 2)
 			lighting = autoset(lighting, 2)
 			environ = autoset(environ, 1)
